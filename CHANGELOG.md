@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-29
 
+### oan-da-app-ui 0.0.1-develop.78 (develop)
+
+- Merge pull request #105 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@4f09e368612b)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-11-29
+
 ### oan-da-services 0.0.11-staging.9 (staging)
 
 - Merge pull request #128 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@3cb9c74fe08d)
