@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-29
 
+### openg2p-da-registry 1.0.1-staging.1 (staging)
+
+- Merge pull request #90 from yash7473/feat/executive-officer-zone-location (Centre-for-Open-Societal-Systems/da-registry@16794c901ad5)
+- Images and rollback: [releases/history/staging/openg2p-da-registry.md](releases/history/staging/openg2p-da-registry.md)
+
+## 2026-11-29
+
 ### oan-da-services 0.0.11-develop.87 (develop)
 
 - Merge pull request #124 from pavanns/fix/staging-drop-cap-chown (Centre-for-Open-Societal-Systems/oan_da_app_services@c3b016071dd2)
