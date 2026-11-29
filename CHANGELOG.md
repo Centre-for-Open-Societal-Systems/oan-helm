@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-29
 
+### oan-a2c-service 0.0.1-develop.51 (develop)
+
+- Merge pull request #170 from arnavam/feat/dynamic-registry-view (Centre-for-Open-Societal-Systems/oan_a2c@6a3b4cfa4e72)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-11-29
+
 ### openg2p-farmer-registry 1.0.1-develop.3 (develop)
 
 - fix(ci): allow the native worker probe in the job's new folder (#356) (Centre-for-Open-Societal-Systems/farmer-registry@36b86369438a)
