@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-29
 
+### openg2p-farmer-registry 1.0.0-staging.1 (staging)
+
+- Staging: take the object-store host from oan-helm's farmer values (#353) (Centre-for-Open-Societal-Systems/farmer-registry@6c254db5ce0e)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-11-29
+
 ### openg2p-da-registry 1.0.1-staging.1 (staging)
 
 - Merge pull request #90 from yash7473/feat/executive-officer-zone-location (Centre-for-Open-Societal-Systems/da-registry@16794c901ad5)
