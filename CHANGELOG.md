@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-29
 
+### openg2p-farmer-registry 1.0.1-develop.3 (develop)
+
+- fix(ci): allow the native worker probe in the job's new folder (#356) (Centre-for-Open-Societal-Systems/farmer-registry@36b86369438a)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-11-29
+
 ### oan-da-services 0.0.11-develop.90 (develop)
 
 - Merge pull request #131 from Nikky-05/feat/gatherings-planner-status (Centre-for-Open-Societal-Systems/oan_da_app_services@0769ad865042)
