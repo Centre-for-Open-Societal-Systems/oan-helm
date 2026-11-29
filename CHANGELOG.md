@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-29
 
+### oan-da-services 0.0.11-develop.88 (develop)
+
+- Merge pull request #126 from pavanns/fix/verify-qa-path (Centre-for-Open-Societal-Systems/oan_da_app_services@8c15850bfafa)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-11-29
+
 ### openg2p-farmer-registry 1.0.0-staging.1 (staging)
 
 - Staging: take the object-store host from oan-helm's farmer values (#353) (Centre-for-Open-Societal-Systems/farmer-registry@6c254db5ce0e)
