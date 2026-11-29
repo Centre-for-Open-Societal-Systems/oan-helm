@@ -255,6 +255,15 @@ openg2p-consent-manager:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
       tag: 0.0.0-develop.7@sha256:87fda6df8a2597d670b9a13ac48b46b9112b50b72b25f24b4eb6ff17e705fd7e
     envVars:
+      # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1), as on dev. An empty
+      # endpoint URL means AWS. Keys: Secret consent-manager-otp-dev (minio-access-key and
+      # minio-secret-key hold the AWS IAM user's keys).
+      CONSENT_MANAGER_OTP_PUBLISH_ENDPOINT_URL: ''
+      CONSENT_MANAGER_OTP_PUBLISH_REGION: ap-south-1
+      # SMS through the 8028 gateway stays off for now, so the bucket copy above is written.
+      # Secret consent-sms8028 and the oan-phone-map key are already in place for when it is
+      # switched to 'true'.
+      CONSENT_MANAGER_SMS8028_ENABLED: 'false'
       CONSENT_MANAGER_AWE_CALLBACK_URL: http://{{ .Release.Name }}-cm-api.{{ .Release.Namespace }}.svc.cluster.local/consent/v1/awe/webhooks/decision
     istio:
       virtualservice:
