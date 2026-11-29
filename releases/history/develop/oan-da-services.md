@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.90
+
+<!-- source-commit: 0769ad8650422da63cb37cb70ed3038cb84bc423 version: 0.0.11-develop.90 -->
+Published 2026-11-29. Archive SHA-256 `7c61662c95a543ce123d0e89116dba818ec3aea8be417f98c3900a0811622f6a`.
+
+- Change: Merge pull request #131 from Nikky-05/feat/gatherings-planner-status
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@0769ad865042](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/0769ad8650422da63cb37cb70ed3038cb84bc423)
+- Changes since 0.0.11-develop.89: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/3f2a42def861b989b247b6c2888100b520f96d78...0769ad8650422da63cb37cb70ed3038cb84bc423
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.90` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.90.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.89
 
 <!-- source-commit: 3f2a42def861b989b247b6c2888100b520f96d78 version: 0.0.11-develop.89 -->

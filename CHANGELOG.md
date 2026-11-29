@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-29
 
+### oan-da-services 0.0.11-develop.90 (develop)
+
+- Merge pull request #131 from Nikky-05/feat/gatherings-planner-status (Centre-for-Open-Societal-Systems/oan_da_app_services@0769ad865042)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.90 (develop)
+
+- Merge pull request #131 from Nikky-05/feat/gatherings-planner-status (Centre-for-Open-Societal-Systems/oan_da_app_services@0769ad865042)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-11-29
+
 ### oan-da-services 0.0.11-develop.89 (develop)
 
 - Merge pull request #129 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@3f2a42def861)

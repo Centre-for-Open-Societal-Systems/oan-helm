@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.90
+
+<!-- source-commit: 0769ad8650422da63cb37cb70ed3038cb84bc423 version: 0.0.11-develop.90 -->
+Published 2026-11-29. Archive SHA-256 `e501fdcdf9e59dfe220ffaa51690b10434790a7b0075625c852000371297116c`.
+
+- Change: Merge pull request #131 from Nikky-05/feat/gatherings-planner-status
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@0769ad865042](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/0769ad8650422da63cb37cb70ed3038cb84bc423)
+- Changes since 0.0.11-develop.89: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/3f2a42def861b989b247b6c2888100b520f96d78...0769ad8650422da63cb37cb70ed3038cb84bc423
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.90.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.89
 
 <!-- source-commit: 3f2a42def861b989b247b6c2888100b520f96d78 version: 0.0.11-develop.89 -->
