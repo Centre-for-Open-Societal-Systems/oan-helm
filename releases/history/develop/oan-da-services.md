@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.87
+
+<!-- source-commit: c3b016071dd2bcee5458f5b7f8ebc6fe1ebf9439 version: 0.0.11-develop.87 -->
+Published 2026-11-29. Archive SHA-256 `1b8d52cbe5f92915ce303cfd9f607f4f8d460120951cc29f516275935acaf18f`.
+
+- Change: Merge pull request #124 from pavanns/fix/staging-drop-cap-chown
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@c3b016071dd2](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/c3b016071dd2bcee5458f5b7f8ebc6fe1ebf9439)
+- Changes since 0.0.11-develop.86: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/51637c389d8c9044619d5d8672e42d846bbe2b73...c3b016071dd2bcee5458f5b7f8ebc6fe1ebf9439
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.87` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.87.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.86
 
 <!-- source-commit: 51637c389d8c9044619d5d8672e42d846bbe2b73 version: 0.0.11-develop.86 -->

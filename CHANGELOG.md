@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-11-29
+
+### oan-da-services 0.0.11-develop.87 (develop)
+
+- Merge pull request #124 from pavanns/fix/staging-drop-cap-chown (Centre-for-Open-Societal-Systems/oan_da_app_services@c3b016071dd2)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
 ## 2026-11-28
 
 ### oan-a2c-service 0.0.1-develop.50 (develop)
