@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-29
 
+### oan-da-services 0.0.11-develop.89 (develop)
+
+- Merge pull request #129 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@3f2a42def861)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.89 (develop)
+
+- Merge pull request #129 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@3f2a42def861)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+### oan-da-app-ui 0.0.1-staging.5 (staging)
+
+- Merge pull request #106 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@a55ebf8fc3d1)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-11-29
+
 ### oan-da-app-ui 0.0.1-develop.78 (develop)
 
 - Merge pull request #105 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@4f09e368612b)
