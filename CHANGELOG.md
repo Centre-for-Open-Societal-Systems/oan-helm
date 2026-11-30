@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-farmer-app-service 0.0.1-develop.9 (develop)
+
+- Merge pull request #14 from arnavam/feat/marketplace-price-sync (Centre-for-Open-Societal-Systems/oan_farmer_app_service@3bbf4b8807bd)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-11-30
+
 ### openg2p-farmer-registry 1.0.1-develop.7 (develop)
 
 - feat: check the household head against the farmer's answer; farmer tables as dialogs (#360) (Centre-for-Open-Societal-Systems/farmer-registry@1528b329901f)
