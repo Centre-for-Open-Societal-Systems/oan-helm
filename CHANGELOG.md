@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-a2c-ui 0.0.1-develop.20 (develop)
+
+- Merge pull request #130 from arnavam/feat/bank-application-consent-details (Centre-for-Open-Societal-Systems/oan_a2c_ui@1519c172d2e0)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-11-30
+
 ### oan-da-services 0.0.11-develop.94 (develop)
 
 - Merge pull request #135 from Nikky-05/feat/beneficiary-segment-manage (Centre-for-Open-Societal-Systems/oan_da_app_services@61a2f39d49c7)
