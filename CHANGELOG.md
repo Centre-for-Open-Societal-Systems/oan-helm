@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-grievance-ui 0.0.1-develop.72 (develop)
+
+- Merge pull request #101 from dhruvbhatt701/fix/STG-518-guest-link-path (Centre-for-Open-Societal-Systems/oan_grievance_ui@49a7f19994f0)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+### oan-a2c-ui 0.0.1-staging.7 (staging)
+
+- Merge pull request #130 from arnavam/feat/bank-application-consent-details (Centre-for-Open-Societal-Systems/oan_a2c_ui@1519c172d2e0)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-11-30
+
 ### oan-a2c-ui 0.0.1-develop.19 (develop)
 
 - Merge pull request #130 from arnavam/feat/bank-application-consent-details (Centre-for-Open-Societal-Systems/oan_a2c_ui@1519c172d2e0)
