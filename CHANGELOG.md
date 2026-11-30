@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-farmer-app-gateway 0.0.1-develop.8 (develop)
+
+- Merge pull request #14 from arnavam/feat/marketplace-price-sync (Centre-for-Open-Societal-Systems/oan_farmer_app_service@3bbf4b8807bd)
+- Images and rollback: [releases/history/develop/oan-farmer-app-gateway.md](releases/history/develop/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-develop.8 (develop)
+
+- Merge pull request #14 from arnavam/feat/marketplace-price-sync (Centre-for-Open-Societal-Systems/oan_farmer_app_service@3bbf4b8807bd)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+### oan-da-app-ui 0.0.1-develop.84 (develop)
+
+- Merge pull request #113 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@4d61236a6c0e)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-11-30
+
 ### oan-grievance-ui 0.0.1-develop.72 (develop)
 
 - Merge pull request #101 from dhruvbhatt701/fix/STG-518-guest-link-path (Centre-for-Open-Societal-Systems/oan_grievance_ui@49a7f19994f0)

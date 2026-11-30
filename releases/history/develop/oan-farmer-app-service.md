@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.8
+
+<!-- source-commit: 3bbf4b8807bdfde8edf90baecb2da41a47f24805 version: 0.0.1-develop.8 -->
+Published 2026-11-30. Archive SHA-256 `25982000f7be4a843d68f0cff0d8da905e4e64e94e70897db3b8abb0030cb3ad`.
+
+- Change: Merge pull request #14 from arnavam/feat/marketplace-price-sync
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@3bbf4b8807bd](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/3bbf4b8807bdfde8edf90baecb2da41a47f24805)
+- Changes since 0.0.1-develop.7: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/0d60d8a363221a1d79740e767adef93eb7e30447...3bbf4b8807bdfde8edf90baecb2da41a47f24805
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-farmer-app-service/farmer-app-service:0.0.1-develop.8@sha256:2aa88e7db20c162ca521bb92b9cf8f35c4474b47491de986d821a6ebd7d9831a` |
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-service-0.0.1-develop.8.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.7
 
 <!-- source-commit: 0d60d8a363221a1d79740e767adef93eb7e30447 version: 0.0.1-develop.7 -->
