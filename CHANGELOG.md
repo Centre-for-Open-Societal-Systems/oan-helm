@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### openg2p-farmer-registry 1.0.2-staging.5 (staging)
+
+- chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/farmer-registry@a5eb792a5adf)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-11-30
+
 ### leads-api 0.1.0-develop.6 (develop)
 
 - Merge pull request #35 from pavanns/feat/staging-promote-develop-image (Centre-for-Open-Societal-Systems/leads-api@88894d0e90eb)
