@@ -86,8 +86,16 @@ inside the official `dxflrs/amd64_garage:v2.2.0` image (what OpenG2P runs).
 1. **Inventory** the 4 VMs: done, above.
 2. **Disks**: done on all four (above). Mounted and in fstab by UUID (`findmnt --verify` clean). Garage's systemd unit
    (step 3) will require both mounts.
-3. **Install** on each VM (`hosts/garage/install.sh`): binary, user `garage`, `/etc/garage.toml`, secret files,
-   systemd unit, ufw. Start Garage.
+3. **Install**: done 2026-11-30 on all four (`hosts/garage/install.sh`, `garage.toml.tmpl`, `garage.service`,
+   `secrets.sh`; copies in `/root/openg2p-garage` on each VM):
+   - binary v2.2.0, SHA-256 `ec761bb9…1aab` = the binary in `dxflrs/amd64_garage:v2.2.0` (image layer digest checked too);
+   - user `garage`; `/etc/garage.toml`: lmdb, 1 MiB blocks, `replication_factor = 3`, `consistent`, zstd 1, region
+     `us-east-1`, metadata snapshot every 6 h; systemd `garage.service` requires both volumes;
+   - secrets generated on garage-1 and piped VM to VM, never printed: `/etc/garage/{rpc_secret,admin_token,metrics_token}`
+     (garage, 600), identical on all four;
+   - ufw on: 22; 3901 only from the other three Garage VMs; 3900 and 3903 only from the 5 workers (13 rules);
+   - result: `garage` active, 3900/3901/3903 listening, no errors. `/health` = 503 until the layout exists (step 4).
+   Node IDs (public, not secret): garage-1 `fad60a99…`, garage-2 `bbf1558d…`, garage-3 `19798a6e…`, garage-4 `39dc0fff…`.
 4. **Form the cluster** (`hosts/garage/bootstrap.sh`): connect the nodes, assign zones z1–z4 with capacity, apply the
    layout; `garage status` shows 4 healthy nodes.
 5. **Buckets and keys**: create the buckets, the main and read-only keys, grant them.

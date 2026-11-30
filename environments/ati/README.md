@@ -21,7 +21,7 @@ ATI-specific differences kept here.
 | Database path in the cluster: `infra` Services → VMs, HAProxy `db-proxy` (5432 RW / 5433 RO / 6432 pool) | **done** | [manifests/infra-db.yaml](manifests/infra-db.yaml), [manifests/db-proxy.yaml](manifests/db-proxy.yaml) |
 | Private ECR pulls: CronJob refreshes `ecr-creds` in farmer, crop, live, da-registry | **done** | [ECR-PULL.md](ECR-PULL.md), [manifests/ecr-creds-refresh.yaml](manifests/ecr-creds-refresh.yaml) |
 | Istio 1.31.4, ingress gateway only (NodePort 30080 / 30443 / 30521) | **done** | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [values/istio/](values/istio/) |
-| Garage object store on 4 VMs (.199–.202), replacing MinIO | steps 1–2 done (inventory, disks, hostnames); step 3 (install v2.2.0) next | [GARAGE.md](GARAGE.md) |
+| Garage object store on 4 VMs (.199–.202), replacing MinIO | steps 1–3 done (inventory, disks, hostnames, v2.2.0 installed and running); step 4 (cluster layout) next | [GARAGE.md](GARAGE.md) |
 | Commons (`openg2p-commons-base` 2.3.4 + `commons-services`), then the farmer registry | next | [STAGING-TO-ATI-CONFIG.md](STAGING-TO-ATI-CONFIG.md): every staging release, database, object-store, hostname and secret, and what ATI must change |
 
 The three files in `manifests/` were applied with `kubectl apply` (nothing reconciles them). They can be packaged into a
