@@ -24,6 +24,12 @@ namespaces:
   observability:
     podSecurity: privileged
 
+  # The Jenkins deployer's ServiceAccount jenkins-qa-deployer (oan-cluster-access, release in ci). No
+  # workloads: nothing reaches it. Already in the release on QA; without it here, an upgrade from these
+  # values would drop the ci NetworkPolicies.
+  ci:
+    allowFrom: []
+
   # Shared PostgreSQL: the Frappe services, the sandbox API (database sandbox_db_oan) and leads-api (leads_db).
   frappe-common:
     allowFrom: [a2c, grievance, da-app, farmer-app, sandbox, leads]
