@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-da-services 0.0.11-develop.95 (develop)
+
+- Merge pull request #137 from pushkar-srivastava-oan/DA-458-kb-category-create-update-ap-is-with-auto-generated-category-id (Centre-for-Open-Societal-Systems/oan_da_app_services@9cfa05e7b4dd)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.95 (develop)
+
+- Merge pull request #137 from pushkar-srivastava-oan/DA-458-kb-category-create-update-ap-is-with-auto-generated-category-id (Centre-for-Open-Societal-Systems/oan_da_app_services@9cfa05e7b4dd)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-11-30
+
 ### oan-a2c-ui 0.0.1-develop.20 (develop)
 
 - Merge pull request #130 from arnavam/feat/bank-application-consent-details (Centre-for-Open-Societal-Systems/oan_a2c_ui@1519c172d2e0)

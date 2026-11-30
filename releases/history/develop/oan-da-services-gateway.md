@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.95
+
+<!-- source-commit: 9cfa05e7b4dd78e5d84f0f63076cbf888c5d5c05 version: 0.0.11-develop.95 -->
+Published 2026-11-30. Archive SHA-256 `29b36ff75ad967706f0a650e7799388ada273e3a30c449ca0a203137648f653e`.
+
+- Change: Merge pull request #137 from pushkar-srivastava-oan/DA-458-kb-category-create-update-ap-is-with-auto-generated-category-id
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@9cfa05e7b4dd](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/9cfa05e7b4dd78e5d84f0f63076cbf888c5d5c05)
+- Changes since 0.0.11-develop.94: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/61a2f39d49c7cb9c2dc1474d68e0cd008cad0891...9cfa05e7b4dd78e5d84f0f63076cbf888c5d5c05
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.95.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.94
 
 <!-- source-commit: 61a2f39d49c7cb9c2dc1474d68e0cd008cad0891 version: 0.0.11-develop.94 -->
