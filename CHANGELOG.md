@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-a2c-service 0.0.1-develop.53 (develop)
+
+- Merge pull request #173 from arnavam/feat/webhook-optional-phone-validation (Centre-for-Open-Societal-Systems/oan_a2c@f56aa765a6b0)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-11-30
+
 ### oan-grievance-ui 0.0.1-develop.71 (develop)
 
 - Merge pull request #97 from arnavam/feat/fayda-id-12-or-16-digits (Centre-for-Open-Societal-Systems/oan_grievance_ui@e435f6e6663c)
