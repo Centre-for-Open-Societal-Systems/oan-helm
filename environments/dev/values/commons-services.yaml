@@ -59,6 +59,14 @@ master-data:
       codelists: true
       samples: false
   masterDataUi:
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides.
+    # The chart pins an upstream digest; digest wins over tag, so both are set here.
+    image:
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
+      tag: 0fbeb56c62d1
+      digest: sha256:d09b3b22737c4cf3914fb6204d627452821542ab3330961cb308880ef11f6526
+      pullSecrets:
+      - ecr-pull-secret
     iamPublicUrl: https://staff-iam.development.oanstaging.com
     envVars:
       COOKIE_DOMAIN: .development.oanstaging.com
@@ -66,6 +74,27 @@ master-data:
       virtualservice:
         gateway: istio-system/development
   masterDataAPI:
+    # Upstream master-data-api 0.0.0-develop.130, mirrored unchanged to ECR by the mds build; the UI above is built on the same upstream commit.
+    # The chart pins an upstream digest; digest wins over tag, so both are set here.
+    image:
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-api
+      tag: 0fbeb56c62d1
+      digest: sha256:e896dad3724d4a6e05add5c9a01310c0bef3cf5e2b9cbe7742a71970b9397770
+      pullSecrets:
+      - ecr-pull-secret
+    # Settings upstream added with develop.130 (token refresh through the staff-portal client).
+    envVars:
+      MASTER_DATA_API_AUTH_OIDC_CLIENT_ID: staff-portal
+      # Same idle window as the Keycloak staff realm ssoSessionIdleTimeout.
+      MASTER_DATA_API_AUTH_REFRESH_TOKEN_TTL_SECONDS: "1800"
+      MASTER_DATA_API_AUTH_COOKIE_MAX_AGE: "1800"
+      MASTER_DATA_API_AUTH_COOKIE_SET_EXPIRES: "true"
+    envVarsFrom:
+      MASTER_DATA_API_AUTH_OIDC_CLIENT_SECRET:
+        secretKeyRef:
+          name: staff-portal
+          key: client_secret
+          optional: true
     hostname: master-data.development.oanstaging.com
     istio:
       virtualservice:
