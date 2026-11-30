@@ -1,0 +1,71 @@
+# Services for the registry PostgreSQL VMs (outside Kubernetes). The VM IPs live ONLY in this file; HAProxy (db-proxy.yaml)
+# reaches the hosts through these names. Same design as openg2p-test's infra-services.yaml (step B/C), but with
+# EndpointSlices (v1 Endpoints is deprecated from Kubernetes 1.33).
+# Apply: kubectl apply -f environments/ati/manifests/infra-db.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: infra
+  labels: {openg2p.org/purpose: external-services}
+  annotations:
+    field.cattle.io/description: "Services for what runs outside Kubernetes: the registry PostgreSQL VMs. Host IPs live only here."
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: registry-db-pri
+  namespace: infra
+  labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: registry-db-pri}
+  annotations:
+    field.cattle.io/description: "registry-db-pri VM 10.1.165.204: PostgreSQL 16 primary :5432, PgBouncer :6432, role check :8008 (ati-setup/DB-SETUP.md)"
+spec:
+  ports:
+    - {name: tcp-postgres, port: 5432, targetPort: 5432, protocol: TCP}
+    - {name: http-role, port: 8008, targetPort: 8008, protocol: TCP}
+    - {name: tcp-pgbouncer, port: 6432, targetPort: 6432, protocol: TCP}
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: registry-db-pri-vm
+  namespace: infra
+  labels:
+    kubernetes.io/service-name: registry-db-pri
+    endpointslice.kubernetes.io/managed-by: openg2p-ati-setup   # not the controller's value, so it isn't garbage-collected
+addressType: IPv4
+ports:
+  - {name: tcp-postgres, port: 5432, protocol: TCP}
+  - {name: http-role, port: 8008, protocol: TCP}
+  - {name: tcp-pgbouncer, port: 6432, protocol: TCP}
+endpoints:
+  - addresses: ["10.1.165.204"]
+    conditions: {ready: true}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: registry-db-rep
+  namespace: infra
+  labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: registry-db-rep}
+  annotations:
+    field.cattle.io/description: "registry-db-rep VM 10.1.165.203: PostgreSQL 16 hot standby :5432, role check :8008 (no PgBouncer)"
+spec:
+  ports:
+    - {name: tcp-postgres, port: 5432, targetPort: 5432, protocol: TCP}
+    - {name: http-role, port: 8008, targetPort: 8008, protocol: TCP}
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: registry-db-rep-vm
+  namespace: infra
+  labels:
+    kubernetes.io/service-name: registry-db-rep
+    endpointslice.kubernetes.io/managed-by: openg2p-ati-setup
+addressType: IPv4
+ports:
+  - {name: tcp-postgres, port: 5432, protocol: TCP}
+  - {name: http-role, port: 8008, protocol: TCP}
+endpoints:
+  - addresses: ["10.1.165.203"]
+    conditions: {ready: true}

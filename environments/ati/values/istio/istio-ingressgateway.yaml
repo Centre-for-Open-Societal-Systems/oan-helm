@@ -1,0 +1,26 @@
+# Istio 1.31.4 `gateway` chart. Release istio-ingressgateway, namespace istio-system.
+# Install/upgrade: install/istio.sh (plain helm, pinned version). See ISTIO.md.
+# The release name gives the Deployment/Service name istio-ingressgateway and the labels app=istio-ingressgateway,
+# istio=ingressgateway, which OpenG2P's Gateway objects select.
+replicaCount: 2
+autoscaling:
+  enabled: false
+podDisruptionBudget:
+  maxUnavailable: 1
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: kubernetes.io/hostname
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels: {app: istio-ingressgateway}
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: null, memory: 1024Mi}   # no CPU limit: a throttled gateway slows every request
+service:
+  # NodePort, as in openg2p-test: any reverse proxy / load balancer in front sends to <any worker>:30080.
+  # externalTrafficPolicy stays Cluster, so every worker answers even without a gateway pod on it.
+  type: NodePort
+  ports:
+    - {name: status-port, port: 15021, protocol: TCP, targetPort: 15021, nodePort: 30521}
+    - {name: http2, port: 80, protocol: TCP, targetPort: 8080, nodePort: 30080}
+    - {name: https, port: 443, protocol: TCP, targetPort: 8443, nodePort: 30443}

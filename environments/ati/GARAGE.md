@@ -1,0 +1,68 @@
+# Garage object store on 4 VMs (plan, 2026-11-30, not started)
+
+OpenG2P `openg2p-commons-base` 2.3.4 replaced MinIO with **Garage** (S3-compatible). On staging and New Dev Garage runs
+**inside** the cluster as the chart's StatefulSet `commons-garage` (one node, NFS volumes). On ATI it runs on **four
+dedicated VMs**, 10.1.165.199–.202, as one Garage cluster, and the cluster reaches it the way it reaches PostgreSQL.
+ATI is a fresh install: nothing is migrated from MinIO, but the consumer settings and pitfalls in the New Dev
+MinIO → Garage runbook (20 Nov 2026) all apply.
+
+## Manual or Helm?
+
+| Part | How | Why |
+|---|---|---|
+| Garage on the 4 VMs | **Scripted install, not Helm**: `hosts/garage/install.sh` run once per VM, `hosts/garage/bootstrap.sh` once for the cluster. Pinned binary, systemd, ufw. Same approach as the PostgreSQL VMs | Helm only deploys into Kubernetes; these are plain VMs |
+| Everything in Kubernetes that uses it | **Helm** (pinned): `openg2p-commons-base` with its own Garage and MinIO **off**, `commons-services` object-store settings pointed at the VMs, the S3 proxy and Services, the public S3 route | Same rule as the rest of the environment: plain Helm releases, visible in Rancher |
+| Keys and the `commons-minio` Secret | Script: key created on a Garage VM, written straight into the Secret, never printed | No secret in git or in Helm values (Rancher shows values) |
+
+The alternative, Garage inside the cluster from commons-base (one Helm release), would leave the four VMs unused and put
+all files on `harvester` volumes of nodes with ~28.5 GB disks. Not recommended.
+
+## Design
+
+| | Plan |
+|---|---|
+| Version | Pinned to the Garage version OpenG2P's commons-base 2.3.4 uses (v2.2.0 on New Dev), static binary, checksum-verified, `apt`-free |
+| Cluster | 4 nodes, **replication factor 3**, consistency `consistent`. Each VM its own zone (z1–z4), so every object is on 3 different VMs. Survives one VM down for reads and writes. Usable space ≈ (sum of data disks) ÷ 3 |
+| Storage per VM | Data and metadata on separate LVM volumes (XFS), mounted at `/var/lib/garage/data` and `/var/lib/garage/meta`. Garage advises the metadata on SSD. Sizes: from the VMs' disks (step 1) |
+| Ports | 3900 S3 API · 3901 RPC between nodes · 3903 admin (health `/health`, metrics `/metrics`). 3902 (static websites) off |
+| Firewall (ufw) | 22; **3901 only from the other 3 Garage VMs**; 3900 and 3903 only from the 5 workers (.105, .108–.111) |
+| Secrets | `rpc_secret` (shared by the 4 nodes), `admin_token`, `metrics_token`: generated on the first VM, copied VM to VM, kept in root-only files (`*_file` options), never printed |
+| Reaching it from pods | Through the existing HAProxy DaemonSet (`db-proxy`): a new S3 frontend on 3900 (and 9000 for old MinIO clients) to the 4 VMs, **health-checked on `:3903/health`**, so a VM that is down is skipped. Plain Service endpoints would keep sending a quarter of requests to a dead VM |
+| Names the apps expect | `commons-garage:3900` (OpenG2P 2.3.4 default) and the compatibility name `commons-minio:9000` (ODK backend, Crop partner API), both pointing at that proxy. Exact objects depend on whether `commons-services`' `objectStore` block can target an external Garage (staging inventory in progress) |
+| Public S3 host(s) | Browsers and ODK Collect follow **presigned URLs**, so each public host the apps sign for (`garage.<domain>`, and the registries' `minio-<registry>.<domain>` on staging) gets an Istio route to the proxy. Unsigned requests must answer 403 |
+| Region | Garage's `s3_region` set to what the OpenG2P/OAN clients sign with (to confirm from commons-base 2.3.4's Garage config), otherwise every signed request fails |
+
+## Buckets and keys
+
+| | |
+|---|---|
+| Buckets (OpenG2P's Garage init list) | `odk-central`, `default`, `documents`, `templates`, `import-files`, `export-files`, `openg2p-geo`, `novu`, `consent-evidence` |
+| OAN service buckets | added as services arrive (New Dev: `a2c-webhook` for A2C) |
+| Main key | read + write on all buckets → Secret `commons/commons-minio` (same Secret name and keys the chart's init Job would write), copied into each registry namespace by commons-services' credentials sync (needs `rbac/object-store-credentials-rbac.yaml`, as staging) |
+| Read-only key | read on all buckets (reporting) |
+| Per-service keys | only where a service needs its own (New Dev lost `cm-otp-publisher` and `a2c-otp-reader` in the migration; on a fresh install create them up front if those features are on) |
+| ODK | `odk-central.s3BucketName: odk-central` and `s3ServerUrl` = the **public** Garage host (New Dev pitfalls 6.8 and 6.11) |
+
+## Steps
+
+1. **Inventory** the 4 VMs (login, as for the DB VMs): OS, CPU, RAM, disks, clock sync, hostnames. Decide disk layout
+   and Garage capacity per node.
+2. **Disks**: LVM + XFS for data and metadata, fstab by UUID, Garage starts only when both are mounted.
+3. **Install** on each VM (`hosts/garage/install.sh`): binary, user `garage`, `/etc/garage.toml`, secret files,
+   systemd unit, ufw. Start Garage.
+4. **Form the cluster** (`hosts/garage/bootstrap.sh`): connect the nodes, assign zones z1–z4 with capacity, apply the
+   layout; `garage status` shows 4 healthy nodes.
+5. **Buckets and keys**: create the buckets, the main and read-only keys, grant them.
+6. **Kubernetes (Helm)**: HAProxy S3 frontends + Services; Secret `commons/commons-minio` from the main key; commons-base
+   with `garage.enabled: false`, `minio.enabled: false`; commons-services object-store values; public Istio route(s).
+7. **Verify**: `garage status`, `garage bucket list`; put/get/delete from a pod through the proxy; a presigned GET
+   through the public host from outside (200), unsigned (403); **stop one VM** and repeat put/get; start it again and
+   check it catches up.
+8. **Record** the result here and in `README.md`.
+
+## Open decisions
+
+1. Disk layout and capacity per VM (after step 1). Is any disk SSD for metadata?
+2. ATI's domain, and so the public S3 host names (with the Istio/HTTPS decision).
+3. Backups: Garage's 3 copies protect against a VM failure, not against deletion. Pick a backup target (e.g. a nightly
+   `rclone` copy to separate storage).
