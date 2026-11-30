@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-a2c-ui 0.0.1-develop.18 (develop)
+
+- Merge pull request #129 from arnavam/feat/dynamic-registry-view (Centre-for-Open-Societal-Systems/oan_a2c_ui@e392fd60d32b)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-11-30
+
 ### oan-grievance-ui 0.0.1-staging.8 (staging)
 
 - Merge pull request #97 from arnavam/feat/fayda-id-12-or-16-digits (Centre-for-Open-Societal-Systems/oan_grievance_ui@e435f6e6663c)
