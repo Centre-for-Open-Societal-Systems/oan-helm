@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-da-app-ui 0.0.1-staging.6 (staging)
+
+- Merge pull request #110 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@d5754d9b34fa)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-11-30
+
 ### oan-a2c-service 0.0.1-develop.54 (develop)
 
 - Merge pull request #173 from arnavam/feat/webhook-optional-phone-validation (Centre-for-Open-Societal-Systems/oan_a2c@f56aa765a6b0)
