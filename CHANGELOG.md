@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### leads-api 0.1.0-develop.5 (develop)
+
+- Merge pull request #37 from Yeswanth07/feature/grievance (Centre-for-Open-Societal-Systems/leads-api@979649dda669)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+## 2026-11-30
+
 ### oan-da-app-ui 0.0.1-develop.82 (develop)
 
 - Merge pull request #111 from Nikky-05/feat/model-farmer-packages (Centre-for-Open-Societal-Systems/oan_da_app_ui@cdefb57531ba)
