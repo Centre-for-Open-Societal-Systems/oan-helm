@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### openg2p-cropsown-registry 1.0.0-staging.60 (staging)
+
+- Merge pull request #322 from rithikharavi-ai/develop (Centre-for-Open-Societal-Systems/cropsown-regsitry@8e3bb0e45ea6)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-11-30
+
 ### oan-grievance-ui 0.0.1-develop.76 (develop)
 
 - Merge pull request #105 from apoorvanengineer-cpu/fix/farmer-one-page-for-all-farmers (Centre-for-Open-Societal-Systems/oan_grievance_ui@5c19f59ad651)
