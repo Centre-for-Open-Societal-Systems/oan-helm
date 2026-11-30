@@ -96,9 +96,13 @@ inside the official `dxflrs/amd64_garage:v2.2.0` image (what OpenG2P runs).
    - ufw on: 22; 3901 only from the other three Garage VMs; 3900 and 3903 only from the 5 workers (13 rules);
    - result: `garage` active, 3900/3901/3903 listening, no errors. `/health` = 503 until the layout exists (step 4).
    Node IDs (public, not secret): garage-1 `fad60a99…`, garage-2 `bbf1558d…`, garage-3 `19798a6e…`, garage-4 `39dc0fff…`.
-4. **Form the cluster** (`hosts/garage/bootstrap.sh`): connect the nodes, assign zones z1–z4 with capacity, apply the
-   layout; `garage status` shows 4 healthy nodes.
-5. **Buckets and keys**: create the buckets, the main and read-only keys, grant them.
+4. **Form the cluster**: done 2026-11-30 (`hosts/garage/bootstrap.sh`, run on garage-1 with the 4 node IDs). Layout
+   version 1: z1 garage-1, z2 garage-2, z3 garage-3, z4 garage-4, 1.4 TB each, 192 partitions per node, every partition
+   on 3 distinct zones. **Effective capacity 1.9 TB.** `garage status`: 4 healthy nodes, v2.2.0; `/health` 200 on all four.
+5. **Buckets and keys**: done 2026-11-30, same script (idempotent: a re-run changes nothing). The 9 OpenG2P buckets;
+   `garage-key` RWO (read, write, owner) on all 9; `garage-readonly-key` R+O on `default`, `documents`, `templates`,
+   `export-files`. Key secrets are not stored anywhere outside Garage: step 6 reads them with
+   `garage key info <name> --show-secret` straight into Secret `commons/commons-minio`.
 6. **Kubernetes (Helm)**: HAProxy S3 frontends + Services; Secret `commons/commons-minio` from the main key; commons-base
    with `garage.enabled: false`, `minio.enabled: false`; commons-services object-store values; public Istio route(s).
 7. **Verify**: `garage status`, `garage bucket list`; put/get/delete from a pod through the proxy; a presigned GET
