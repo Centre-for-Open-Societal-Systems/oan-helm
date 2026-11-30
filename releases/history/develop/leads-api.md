@@ -1,0 +1,22 @@
+# leads-api: develop history
+
+Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
+
+## 0.1.0-develop.4
+
+<!-- source-commit: 4ced577dda9acdcfd42967e30fdfb3a16c5b77a8 version: 0.1.0-develop.4 -->
+Published 2026-11-30. Archive SHA-256 `1a700699d2547bb63ee66ae31a791e0e3ee0df79b0276fc467060bfb53a362fd`.
+
+- Change: Merge pull request #36 from pavanns/feat/publish-chart-oan-helm
+- Source: [Centre-for-Open-Societal-Systems/leads-api@4ced577dda9a](https://github.com/Centre-for-Open-Societal-Systems/leads-api/commit/4ced577dda9acdcfd42967e30fdfb3a16c5b77a8)
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/leads-api/leads-api:0.1.0-develop.4-4ced577@sha256:559eb0c61ab0dff169c3785332009dccf406255adf68a961b8e4115519470d4c` |
+
+Return to this version:
+
+```sh
+helm upgrade leads-api https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/leads-api-0.1.0-develop.4.tgz -n leads --reset-values -f helm/environments/dev/leads-api.yaml --wait --timeout 15m
+```
+

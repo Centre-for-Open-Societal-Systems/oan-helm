@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### leads-api 0.1.0-develop.4 (develop)
+
+- Merge pull request #36 from pavanns/feat/publish-chart-oan-helm (Centre-for-Open-Societal-Systems/leads-api@4ced577dda9a)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+## 2026-11-30
+
 ### oan-da-services 0.0.11-staging.11 (staging)
 
 - Merge pull request #130 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@c8f35b150591)
