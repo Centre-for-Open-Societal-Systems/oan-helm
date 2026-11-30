@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.82
+
+<!-- source-commit: cdefb57531baba6ea79b38568351015ae9273ffc version: 0.0.1-develop.82 -->
+Published 2026-11-30. Archive SHA-256 `ae2345ecf91ee24a516947826b95949d7ce2ab171fe862a87effe47baf9703a7`.
+
+- Change: Merge pull request #111 from Nikky-05/feat/model-farmer-packages
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@cdefb57531ba](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/cdefb57531baba6ea79b38568351015ae9273ffc)
+- Changes since 0.0.1-develop.81: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/afc5cdc038b21aca7fd4a5806f2422f1df245773...cdefb57531baba6ea79b38568351015ae9273ffc
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.82` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.82.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.81
 
 <!-- source-commit: afc5cdc038b21aca7fd4a5806f2422f1df245773 version: 0.0.1-develop.81 -->

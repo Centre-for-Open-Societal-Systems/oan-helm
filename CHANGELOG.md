@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-da-app-ui 0.0.1-develop.82 (develop)
+
+- Merge pull request #111 from Nikky-05/feat/model-farmer-packages (Centre-for-Open-Societal-Systems/oan_da_app_ui@cdefb57531ba)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-11-30
+
 ### oan-da-services 0.0.11-staging.13 (staging)
 
 - Merge pull request #134 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@71f446b4a1e4)
