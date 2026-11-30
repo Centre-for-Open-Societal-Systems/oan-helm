@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-a2c-service 0.0.1-develop.57 (develop)
+
+- Merge pull request #177 from arnavam/fix/chart-partner-id (Centre-for-Open-Societal-Systems/oan_a2c@db043b6fc6ea)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-11-30
+
 ### openg2p-farmer-registry 1.0.2-staging.5 (staging)
 
 - chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/farmer-registry@a5eb792a5adf)
