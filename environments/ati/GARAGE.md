@@ -49,7 +49,7 @@ All four are identical and empty:
 
 | | 10.1.165.199 / .200 / .201 / .202 |
 |---|---|
-| Hostname | **`oan-minio` on all four** (rename to `garage-1`…`garage-4` proposed; needs approval) |
+| Hostname | were all `oan-minio`; **renamed 2026-11-30: .199 `garage-1`, .200 `garage-2`, .201 `garage-3`, .202 `garage-4`** (`hosts/set-hostname.sh`; cloud-init `preserve_hostname: true` keeps it across reboots) |
 | OS | Ubuntu 24.04.4, kernel 6.8.0-136, KVM (Harvester), Intel Xeon (Granite Rapids) |
 | CPU / RAM | 4 vCPU / 15.6 GiB, no swap |
 | Disks | `vda` 15 GB root (12 GB free); **`vdb`–`vdf` 5 × 300 GB, blank** (no signatures, not mounted); `vdg` 1 MB = cloud-init config drive |
@@ -71,20 +71,21 @@ the charts see exactly what they expect:
 Binary checksum: Garage publishes no checksum file next to the binary, so the install compares it with the binary
 inside the official `dxflrs/amd64_garage:v2.2.0` image (what OpenG2P runs).
 
-### Proposed disk layout (step 2)
+### Disk layout (step 2, done 2026-11-30, `hosts/garage/disks.sh`)
 
 | Per VM | |
 |---|---|
 | LVM | `vg_garage` over `vdb`–`vdf` (1.5 TB, linear). A disk added later joins online |
 | Metadata | `lv_meta` **60 GiB**, XFS, `/var/lib/garage/meta` (LMDB; holds tens of millions of objects) |
-| Data | `lv_data` **rest, ≈ 1.44 TiB**, XFS, `/var/lib/garage/data` |
+| Data | `lv_data` **rest = 1.41 TiB (1.55 TB)**, XFS, `/var/lib/garage/data` |
 | Garage capacity | 1.4 TB per node, equal on all four |
 | Cluster usable | 4 × 1.4 TB ÷ 3 copies ≈ **1.9 TB** |
 
 ## Steps
 
 1. **Inventory** the 4 VMs: done, above.
-2. **Disks**: LVM + XFS for data and metadata, fstab by UUID, Garage starts only when both are mounted.
+2. **Disks**: done on all four (above). Mounted and in fstab by UUID (`findmnt --verify` clean). Garage's systemd unit
+   (step 3) will require both mounts.
 3. **Install** on each VM (`hosts/garage/install.sh`): binary, user `garage`, `/etc/garage.toml`, secret files,
    systemd unit, ufw. Start Garage.
 4. **Form the cluster** (`hosts/garage/bootstrap.sh`): connect the nodes, assign zones z1–z4 with capacity, apply the

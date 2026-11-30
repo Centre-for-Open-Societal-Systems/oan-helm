@@ -11,7 +11,7 @@ with each registry's Helm install.
 | Requested | 16 vCPU · 64 GB · 4,000 GB | 60 vCPU · 128 GB · 4,000 GB |
 | Delivered | 16 vCPU · 62.8 GiB · **1,515 GB** (15 GB root + 5 × 300 GB) | 60 vCPU · 125.8 GiB · **1,515 GB** (same) |
 | OS | Ubuntu 24.04.4, KVM, Intel Xeon (Granite Rapids), UTC, NTP synced | same |
-| Hostname today | `oan-registry-db` | `oan-registry-db` (**same name**; rename pending approval) |
+| Hostname | **`registry-db-pri`** (was `oan-registry-db`, renamed 2026-11-30) | **`registry-db-rep`** (was `oan-registry-db`) |
 | PostgreSQL | 16.15 (Ubuntu package), cluster `16/main`, `cluster_name` registry-db-pri | same build, `cluster_name` registry-db-rep |
 
 ## Access
@@ -104,7 +104,7 @@ Verified: on all 5 HAProxy pods the role checks put `registry-db-pri` UP for rea
 |---|---|---|
 | 1 | **Disk: 2.5 TB short on each** (1,515 of 4,000 GB) | ATI. Ideally one more large disk per VM; it joins the volume online (step 1) |
 | 2 | **Confirm SSD/NVMe** backing (virtio reports every disk as rotational) | ATI. If it's HDD, set `random_page_cost` back to 4 and `effective_io_concurrency` to 2 |
-| 3 | Hostnames `registry-db-pri` / `registry-db-rep` (both are `oan-registry-db`) | your approval; `hostnamectl set-hostname`, no reboot |
+| 3 | ~~Hostnames~~ **done 2026-11-30** with `hosts/set-hostname.sh` (cloud-init `preserve_hostname: true`); replication unaffected | — |
 | 4 | ~~App access for the Kubernetes workers~~ **done 2026-11-30**, see *Cluster side* below | — |
 | 5 | Replica access for Superset / backups (`pg_hba` + ufw on .203) | who connects, from where |
 | 6 | Per registry, after its install: `ALTER ROLE <app user> SET max_parallel_workers_per_gather = 0, idle_in_transaction_session_timeout = '60s', plan_cache_mode = force_custom_plan`; per-table autovacuum; PgBouncer entry + userlist | the registries |
