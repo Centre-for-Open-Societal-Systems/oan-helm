@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.55
+
+<!-- source-commit: 6732d94838b4763b20545e099bb693c7548f2c9a version: 0.0.1-develop.55 -->
+Published 2026-11-30. Archive SHA-256 `407a08f6fe19c0516043763d1d366f93455c27b13db6b040d403371d7160ec11`.
+
+- Change: Merge pull request #175 from arnavam/feat/bank-application-consent-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@6732d94838b4](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/6732d94838b4763b20545e099bb693c7548f2c9a)
+- Changes since 0.0.1-develop.52: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/8d9565171a2056ea0123b7943c3483a0fd0c38f2...6732d94838b4763b20545e099bb693c7548f2c9a
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.55.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.52
 
 <!-- source-commit: 8d9565171a2056ea0123b7943c3483a0fd0c38f2 version: 0.0.1-develop.52 -->

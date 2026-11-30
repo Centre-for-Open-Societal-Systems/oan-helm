@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-a2c-gateway 0.0.1-develop.55 (develop)
+
+- Merge pull request #175 from arnavam/feat/bank-application-consent-details (Centre-for-Open-Societal-Systems/oan_a2c@6732d94838b4)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.55 (develop)
+
+- Merge pull request #175 from arnavam/feat/bank-application-consent-details (Centre-for-Open-Societal-Systems/oan_a2c@6732d94838b4)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-11-30
+
 ### openg2p-farmer-registry 1.0.1-develop.6 (develop)
 
 - ci: advance develop version after staging promotion (#366) (Centre-for-Open-Societal-Systems/farmer-registry@d8494929d038)
