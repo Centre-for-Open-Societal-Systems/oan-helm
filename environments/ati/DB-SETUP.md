@@ -87,11 +87,11 @@ Workers: **10.1.165.105, .108, .109, .110, .111** (32 vCPU / 64 GB each). Contro
 | What | Where | Detail |
 |---|---|---|
 | DB access for the workers | both VMs | `pg_hba`: `host all all <worker>/32 scram-sha-256` × 5. ufw from each worker: primary 5432, 6432, 8008; replica 5432, 8008. Nothing else on the subnet (masters, oan-sandbox-01) can reach them |
-| VM addresses | `manifests/infra-db.yaml` → namespace `infra` | Services `registry-db-pri` (5432, 8008, 6432) and `registry-db-rep` (5432, 8008) with EndpointSlices to 10.1.165.204 / .203. **The VM IPs live only here** |
-| HAProxy | `manifests/db-proxy.yaml` → namespace `db-proxy` | DaemonSet `haproxy` (haproxy:3.2.25), one pod per worker; ConfigMap `haproxy-config` |
+| VM addresses | release `ati-platform` (`values/ati-platform.yaml` → `vms`) → namespace `infra` | Services `registry-db-pri` (5432, 8008, 6432) and `registry-db-rep` (5432, 8008) with EndpointSlices to 10.1.165.204 / .203. **The VM IPs live only here** |
+| HAProxy | release `ati-platform` (`charts/ati-platform/templates/proxy*.yaml`) → namespace `db-proxy` | DaemonSet `haproxy` (haproxy:3.2.25), one pod per worker; ConfigMap `haproxy-config` |
 | **What apps use** | `registry-db.db-proxy.svc.cluster.local` | **5432** read-write (primary) · **5433** read-only (replica) · **6432** PgBouncer. `registry-db-read` = read-only on 5432 and 5433 |
 
-Applied with `kubectl apply -f environments/ati/manifests/<file>` on the control plane. `kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.113): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1). Visible in Rancher under Service
+First applied with `kubectl` (2026-11-30), then adopted by the Helm release `ati-platform` (`install/ati-platform.sh`). `kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.113): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1). Visible in Rancher under Service
 Discovery and Workloads, namespaces `infra` and `db-proxy` (not in a Rancher project yet).
 
 Verified: on all 5 HAProxy pods the role checks put `registry-db-pri` UP for read-write and PgBouncer and

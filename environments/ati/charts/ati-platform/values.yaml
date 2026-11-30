@@ -1,0 +1,33 @@
+# Defaults only. The ATI values (VM IPs, images, namespaces) are in environments/ati/values/ati-platform.yaml.
+# Every object carries helm.sh/resource-policy: keep, so `helm uninstall` never removes the database or object-store path.
+vms: []            # [{name, ip, description, labels: {}, ports: [{name, port}]}] -> Service + EndpointSlice in namespace infra
+infraNamespace: infra
+
+proxy:
+  namespace: db-proxy
+  image: docker.io/library/haproxy:3.2.25
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {memory: 512Mi}
+  postgres:
+    primary: registry-db-pri      # names from vms
+    replica: registry-db-rep
+    pgbouncer: registry-db-pri    # VMs that run PgBouncer on 6432
+  garage:
+    enabled: false
+    nodes: []                     # names from vms, each exposing s3 3900 + admin 3903
+
+commonsAliases:
+  enabled: false
+  namespace: commons
+
+ecr:
+  enabled: false
+  registry: ""
+  region: ap-south-1
+  awsSecretName: ecr-refresh-aws  # created outside Helm (keys AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY)
+  secretName: ecr-creds
+  namespaces: []
+  schedule: "0 */8 * * *"
+  awsCliImage: amazon/aws-cli:2.36.43
+  kubectlImage: alpine/k8s:1.35.10

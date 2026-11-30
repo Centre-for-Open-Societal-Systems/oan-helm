@@ -1,0 +1,12 @@
+apiVersion: v2
+name: ati-platform
+description: >-
+  ATI oan-cluster platform glue: Services for the VMs outside Kubernetes (registry PostgreSQL, Garage), the HAProxy
+  proxy in front of them (PostgreSQL RW/RO/PgBouncer, Garage S3), the Commons names the OpenG2P charts expect
+  (commons-garage, commons-minio) and the private-ECR pull-secret refresher. Environment-specific; values in
+  environments/ati/values/ati-platform.yaml. Secrets are never part of this chart.
+type: application
+version: 0.1.0
+appVersion: "2026.11.30"
+annotations:
+  oan.org/environment: ati

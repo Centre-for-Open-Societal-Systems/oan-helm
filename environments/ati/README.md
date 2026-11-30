@@ -18,14 +18,17 @@ ATI-specific differences kept here.
 | Component | State | Where |
 |---|---|---|
 | PostgreSQL 16 primary + streaming replica (VMs .204 / .203), PgBouncer, role check | **done** | [DB-SETUP.md](DB-SETUP.md), [hosts/pg/](hosts/pg/) |
-| Database path in the cluster: `infra` Services → VMs, HAProxy `db-proxy` (5432 RW / 5433 RO / 6432 pool) | **done** | [manifests/infra-db.yaml](manifests/infra-db.yaml), [manifests/db-proxy.yaml](manifests/db-proxy.yaml) |
-| Private ECR pulls: CronJob refreshes `ecr-creds` in farmer, crop, live, da-registry | **done** | [ECR-PULL.md](ECR-PULL.md), [manifests/ecr-creds-refresh.yaml](manifests/ecr-creds-refresh.yaml) |
+| Database path in the cluster: `infra` Services → VMs, HAProxy `db-proxy` (5432 RW / 5433 RO / 6432 pool) | **done** | Helm release `ati-platform`: [charts/ati-platform](charts/ati-platform/) + [values/ati-platform.yaml](values/ati-platform.yaml) |
+| Private ECR pulls: CronJob refreshes `ecr-creds` in farmer, crop, live, da-registry, commons | **done** | [ECR-PULL.md](ECR-PULL.md), release `ati-platform` |
 | Istio 1.31.4, ingress gateway only (NodePort 30080 / 30443 / 30521) | **done** | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [values/istio/](values/istio/) |
-| Garage object store on 4 VMs (.199–.202), replacing MinIO | steps 1–5 done: 4-node cluster, 3 copies, **1.9 TB usable**, 9 buckets + 2 keys; step 6 (Kubernetes side) next | [GARAGE.md](GARAGE.md) |
+| Garage object store on 4 VMs (.199–.202), replacing MinIO | **done** except the public S3 route (needs the domain): 4-node cluster, 3 copies, **1.9 TB usable**, 9 buckets + 2 keys; S3 for pods via `commons-garage:3900` / `commons-minio:9000`; Secret `commons/commons-minio` | [GARAGE.md](GARAGE.md) |
 | Commons (`openg2p-commons-base` 2.3.4 + `commons-services`), then the farmer registry | next | [STAGING-TO-ATI-CONFIG.md](STAGING-TO-ATI-CONFIG.md): every staging release, database, object-store, hostname and secret, and what ATI must change |
 
-The three files in `manifests/` were applied with `kubectl apply` (nothing reconciles them). They can be packaged into a
-small chart and adopted with `helm install --take-ownership` without restarting anything.
+**`ati-platform`** (release in `infra`, `install/ati-platform.sh`) holds everything the environment adds to the cluster
+besides Istio: Services for the 6 VMs, the HAProxy proxy (PostgreSQL + Garage S3), the Commons names `commons-garage`
+/ `commons-minio` and the ECR refresher. It adopted the objects first applied with `kubectl` (`--take-ownership`,
+2026-11-30). Every object is `helm.sh/resource-policy: keep`, so an uninstall can't cut the database or object store.
+Secrets stay outside Helm: `infra/ecr-refresh-aws` (ECR-PULL.md) and `commons/commons-minio` (GARAGE.md).
 
 ## Address map (10.1.165.0/24)
 

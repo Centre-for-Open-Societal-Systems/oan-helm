@@ -1,0 +1,108 @@
+{{- $p := .Values.proxy -}}
+{{- $infra := .Values.infraNamespace -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: haproxy-config
+  namespace: {{ $p.namespace }}
+  labels: {app.kubernetes.io/name: haproxy, app.kubernetes.io/part-of: db-proxy}
+  annotations:
+    {{- include "ati.keep" . | nindent 4 }}
+    field.cattle.io/description: "HAProxy config — :5432 PostgreSQL read-write (primary), :5433 read-only (replica, primary as fallback), :6432 PgBouncer{{ if $p.garage.enabled }}, :3900/:9000 Garage S3{{ end }}, :8404 stats + /metrics"
+data:
+  haproxy.cfg: |
+    global
+      log stdout format raw local0 info
+      maxconn 4000
+      # On restart, close pooled DB connections after 30 s instead of waiting for them forever.
+      hard-stop-after 30s
+
+    defaults
+      mode tcp
+      log global
+      option tcplog
+      # Log failed/aborted connections only — pools reconnect a lot under load.
+      option dontlog-normal
+      timeout connect 5s
+      # Long on purpose: app pools keep idle connections open and HAProxy must not cut them; dead peers are caught by
+      # TCP keepalive instead.
+      timeout client 24h
+      timeout server 24h
+      timeout check 3s
+      option clitcpka
+      option srvtcpka
+
+    frontend stats
+      mode http
+      bind :8404
+      option dontlog-normal
+      monitor-uri /healthz
+      http-request use-service prometheus-exporter if { path /metrics }
+      stats enable
+      stats uri /stats
+      stats refresh 10s
+
+    # 5432 — READ-WRITE. Always the server that says it is the primary.
+    frontend pg_rw
+      bind :5432
+      default_backend pg_primary
+
+    # 5433 — READ-ONLY. The replica; the primary only while no replica is healthy.
+    frontend pg_ro
+      bind :5433
+      use_backend pg_replica if { nbsrv(pg_replica) gt 0 }
+      default_backend pg_primary
+
+    # 6432 — PgBouncer (transaction pooling) on whichever host is primary.
+    frontend pg_pool
+      bind :6432
+      default_backend pg_primary_pool
+
+    # Both hosts in both backends; the role check (:8008) decides which is which, so the ports follow a promotion.
+    # `balance first` sends everything to ONE healthy server; a server that changes role is marked down and its
+    # sessions are closed.
+    backend pg_primary
+      balance first
+      option httpchk
+      http-check send meth GET uri /primary
+      http-check expect status 200
+      default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
+      server {{ $p.postgres.primary }} {{ $p.postgres.primary }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
+      server {{ $p.postgres.replica }} {{ $p.postgres.replica }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
+
+    backend pg_primary_pool
+      balance first
+      option httpchk
+      http-check send meth GET uri /primary
+      http-check expect status 200
+      default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
+      server {{ $p.postgres.pgbouncer }} {{ $p.postgres.pgbouncer }}.{{ $infra }}.svc.cluster.local:6432 check port 8008
+
+    backend pg_replica
+      balance first
+      option httpchk
+      http-check send meth GET uri /replica
+      http-check expect status 200
+      default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
+      server {{ $p.postgres.replica }} {{ $p.postgres.replica }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
+      server {{ $p.postgres.primary }} {{ $p.postgres.primary }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
+    {{- if $p.garage.enabled }}
+
+    # 3900 — Garage S3 (OpenG2P's name commons-garage:3900); 9000 — the same, for clients that still use the MinIO
+    # address commons-minio:9000. Every Garage node serves the whole cluster; a node whose /health (:3903) fails is
+    # skipped. TCP pass-through, so S3 signatures and the Host header reach Garage untouched.
+    frontend garage_s3
+      bind :3900
+      bind :9000
+      default_backend garage_s3
+
+    backend garage_s3
+      balance leastconn
+      option httpchk
+      http-check send meth GET uri /health
+      http-check expect status 200
+      default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
+      {{- range $p.garage.nodes }}
+      server {{ . }} {{ . }}.{{ $infra }}.svc.cluster.local:3900 check port 3903
+      {{- end }}
+    {{- end }}

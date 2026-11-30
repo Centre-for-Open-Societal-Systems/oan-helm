@@ -103,8 +103,21 @@ inside the official `dxflrs/amd64_garage:v2.2.0` image (what OpenG2P runs).
    `garage-key` RWO (read, write, owner) on all 9; `garage-readonly-key` R+O on `default`, `documents`, `templates`,
    `export-files`. Key secrets are not stored anywhere outside Garage: step 6 reads them with
    `garage key info <name> --show-secret` straight into Secret `commons/commons-minio`.
-6. **Kubernetes (Helm)**: HAProxy S3 frontends + Services; Secret `commons/commons-minio` from the main key; commons-base
-   with `garage.enabled: false`, `minio.enabled: false`; commons-services object-store values; public Istio route(s).
+6. **Kubernetes (Helm)**: done 2026-11-30 except the public route.
+   - Release `ati-platform` revision 1 (`charts/ati-platform`, `values/ati-platform.yaml`, `install/ati-platform.sh`):
+     Services `infra/garage-1..4` (3900, 3903); HAProxy frontend `garage_s3` on **3900 and 9000**, `balance leastconn`,
+     each node health-checked on `:3903/health` (all 4 UP on all 5 HAProxy pods); Service `db-proxy/garage`;
+     ExternalNames **`commons/commons-garage:3900`** and **`commons/commons-minio:9000`** → it. The release also adopted
+     the DB Services, the PostgreSQL proxy and the ECR refresher; HAProxy rolled one node at a time, PostgreSQL
+     backends unchanged.
+   - Secret **`commons/commons-minio`** (`root-user`/`root-password` = garage-key, `readonly-user`/`readonly-password` =
+     garage-readonly-key) written by `hosts/garage/commons-minio-secret.py` on garage-1 piped into `kubectl apply
+     --server-side` on the control plane: never printed or stored elsewhere. Re-run the same pipe after rotating a key.
+   - S3 round trip from a pod in `commons` through **both** names: garage-key sees 9 buckets; 1 MiB put/get with
+     matching SHA-256, delete; read-only key lists but cannot write. Bucket left empty.
+   - Still to do, with the Commons install: commons-base `garage.enabled: false`, `minio.enabled: false`;
+     commons-services `objectStore.enabled: true`, `compatService.enabled: false` (ati-platform owns `commons-minio`),
+     `credentialsSync` to the registry namespaces; the **public S3 route** (`objectStore.route`) once the domain is known.
 7. **Verify**: `garage status`, `garage bucket list`; put/get/delete from a pod through the proxy; a presigned GET
    through the public host from outside (200), unsigned (403); **stop one VM** and repeat put/get; start it again and
    check it catches up.

@@ -1,0 +1,53 @@
+# ati-platform (environments/ati/charts/ati-platform) for oan-cluster. Release ati-platform, namespace infra.
+# Install/upgrade: environments/ati/install/ati-platform.sh. No secrets here (Rancher shows these values).
+
+# VMs outside Kubernetes: the ONLY place their IPs live.
+vms:
+  - name: registry-db-pri
+    ip: 10.1.165.204
+    description: "registry-db-pri VM 10.1.165.204: PostgreSQL 16 primary :5432, PgBouncer :6432, role check :8008 (DB-SETUP.md)"
+    labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: registry-db-pri}
+    ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}, {name: tcp-pgbouncer, port: 6432}]
+  - name: registry-db-rep
+    ip: 10.1.165.203
+    description: "registry-db-rep VM 10.1.165.203: PostgreSQL 16 hot standby :5432, role check :8008 (no PgBouncer)"
+    labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: registry-db-rep}
+    ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}]
+  - name: garage-1
+    ip: 10.1.165.199
+    description: "garage-1 VM 10.1.165.199: Garage v2.2.0 S3 :3900, admin/health :3903 (GARAGE.md)"
+    labels: {app.kubernetes.io/name: garage, openg2p.org/external: "true", openg2p.org/host: garage-1}
+    ports: [{name: http-s3, port: 3900}, {name: http-admin, port: 3903}]
+  - name: garage-2
+    ip: 10.1.165.200
+    description: "garage-2 VM 10.1.165.200: Garage v2.2.0 S3 :3900, admin/health :3903"
+    labels: {app.kubernetes.io/name: garage, openg2p.org/external: "true", openg2p.org/host: garage-2}
+    ports: [{name: http-s3, port: 3900}, {name: http-admin, port: 3903}]
+  - name: garage-3
+    ip: 10.1.165.201
+    description: "garage-3 VM 10.1.165.201: Garage v2.2.0 S3 :3900, admin/health :3903"
+    labels: {app.kubernetes.io/name: garage, openg2p.org/external: "true", openg2p.org/host: garage-3}
+    ports: [{name: http-s3, port: 3900}, {name: http-admin, port: 3903}]
+  - name: garage-4
+    ip: 10.1.165.202
+    description: "garage-4 VM 10.1.165.202: Garage v2.2.0 S3 :3900, admin/health :3903"
+    labels: {app.kubernetes.io/name: garage, openg2p.org/external: "true", openg2p.org/host: garage-4}
+    ports: [{name: http-s3, port: 3900}, {name: http-admin, port: 3903}]
+
+proxy:
+  namespace: db-proxy
+  image: docker.io/library/haproxy:3.2.25
+  postgres: {primary: registry-db-pri, replica: registry-db-rep, pgbouncer: registry-db-pri}
+  garage:
+    enabled: true
+    nodes: [garage-1, garage-2, garage-3, garage-4]
+
+# commons/commons-garage:3900 and commons/commons-minio:9000 -> db-proxy/garage (Garage VMs)
+commonsAliases:
+  enabled: true
+  namespace: commons
+
+ecr:
+  enabled: true
+  registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
+  namespaces: [farmer, crop, live, da-registry, commons]
