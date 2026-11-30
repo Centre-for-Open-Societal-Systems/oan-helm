@@ -43,10 +43,47 @@ all files on `harvester` volumes of nodes with ~28.5 GB disks. Not recommended.
 | Per-service keys | only where a service needs its own (New Dev lost `cm-otp-publisher` and `a2c-otp-reader` in the migration; on a fresh install create them up front if those features are on) |
 | ODK | `odk-central.s3BucketName: odk-central` and `s3ServerUrl` = the **public** Garage host (New Dev pitfalls 6.8 and 6.11) |
 
+## Step 1 result: the 4 VMs (2026-11-30, read-only)
+
+All four are identical and empty:
+
+| | 10.1.165.199 / .200 / .201 / .202 |
+|---|---|
+| Hostname | **`oan-minio` on all four** (rename to `garage-1`…`garage-4` proposed; needs approval) |
+| OS | Ubuntu 24.04.4, kernel 6.8.0-136, KVM (Harvester), Intel Xeon (Granite Rapids) |
+| CPU / RAM | 4 vCPU / 15.6 GiB, no swap |
+| Disks | `vda` 15 GB root (12 GB free); **`vdb`–`vdf` 5 × 300 GB, blank** (no signatures, not mounted); `vdg` 1 MB = cloud-init config drive |
+| Disk type | virtio reports every disk as rotational; SSD vs HDD backing unconfirmed (same question as the DB VMs) |
+| Time / access | UTC, NTP synced; admin user with passwordless sudo; ufw inactive |
+| Software | nothing installed or listening (no MinIO, Docker, Garage) |
+| Outbound | `garagehq.deuxfleurs.fr` reachable (the v2.2.0 binary downloads) |
+
+What OpenG2P's in-cluster Garage does (commons-base 2.3.4, `templates/garage/init-job.yaml`), mirrored on the VMs so
+the charts see exactly what they expect:
+
+| | Value |
+|---|---|
+| Version / engine | `dxflrs/amd64_garage:v2.2.0`, LMDB (newest Garage is v2.6.0; stay on OpenG2P's tested v2.2.0) |
+| S3 region | **`us-east-1`** (the clients sign for it) |
+| Keys | `garage-key`: read + write on all 9 buckets; `garage-readonly-key`: read on `default`, `documents`, `templates`, `export-files` |
+| Secret `commons/commons-minio` | `root-user`, `root-password` (garage-key), `readonly-user`, `readonly-password` (garage-readonly-key) |
+
+Binary checksum: Garage publishes no checksum file next to the binary, so the install compares it with the binary
+inside the official `dxflrs/amd64_garage:v2.2.0` image (what OpenG2P runs).
+
+### Proposed disk layout (step 2)
+
+| Per VM | |
+|---|---|
+| LVM | `vg_garage` over `vdb`–`vdf` (1.5 TB, linear). A disk added later joins online |
+| Metadata | `lv_meta` **60 GiB**, XFS, `/var/lib/garage/meta` (LMDB; holds tens of millions of objects) |
+| Data | `lv_data` **rest, ≈ 1.44 TiB**, XFS, `/var/lib/garage/data` |
+| Garage capacity | 1.4 TB per node, equal on all four |
+| Cluster usable | 4 × 1.4 TB ÷ 3 copies ≈ **1.9 TB** |
+
 ## Steps
 
-1. **Inventory** the 4 VMs (login, as for the DB VMs): OS, CPU, RAM, disks, clock sync, hostnames. Decide disk layout
-   and Garage capacity per node.
+1. **Inventory** the 4 VMs: done, above.
 2. **Disks**: LVM + XFS for data and metadata, fstab by UUID, Garage starts only when both are mounted.
 3. **Install** on each VM (`hosts/garage/install.sh`): binary, user `garage`, `/etc/garage.toml`, secret files,
    systemd unit, ufw. Start Garage.
