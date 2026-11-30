@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.8
+
+<!-- source-commit: e435f6e6663c5fb6ae1026470ed484a9bceb5692 version: 0.0.1-staging.8 -->
+Published 2026-11-30. Archive SHA-256 `26faba885d0a77c354fcb3d211981564da051066fd402fdebb73a1b66b6982a8`.
+
+- Change: Merge pull request #97 from arnavam/feat/fayda-id-12-or-16-digits
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@e435f6e6663c](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/e435f6e6663c5fb6ae1026470ed484a9bceb5692)
+- Changes since 0.0.1-staging.7: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/b6f5a923acc59d9de4b1f2ef65f9b60f7a5b4665...e435f6e6663c5fb6ae1026470ed484a9bceb5692
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-staging.8@sha256:cff5ecfa117db894cc33ad51ec624878c8701c091ce40368b923d3ee7b83a6e6` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-ui-0.0.1-staging.8.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.7
 
 <!-- source-commit: b6f5a923acc59d9de4b1f2ef65f9b60f7a5b4665 version: 0.0.1-staging.7 -->
