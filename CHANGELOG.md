@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-a2c-gateway 0.0.1-develop.52 (develop)
+
+- Merge pull request #172 from arnavam/feat/webhook-country-code (Centre-for-Open-Societal-Systems/oan_a2c@8d9565171a20)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.52 (develop)
+
+- Merge pull request #172 from arnavam/feat/webhook-country-code (Centre-for-Open-Societal-Systems/oan_a2c@8d9565171a20)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-11-30
+
 ### oan-da-app-ui 0.0.1-develop.79 (develop)
 
 - Merge pull request #107 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@2b45fcff6e29)

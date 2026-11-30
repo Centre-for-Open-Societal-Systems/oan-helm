@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.52
+
+<!-- source-commit: 8d9565171a2056ea0123b7943c3483a0fd0c38f2 version: 0.0.1-develop.52 -->
+Published 2026-11-30. Archive SHA-256 `2a86dbc824d7bfaa375a39d4533cd5832b46234e9cba1c430dc9c035768db595`.
+
+- Change: Merge pull request #172 from arnavam/feat/webhook-country-code
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@8d9565171a20](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/8d9565171a2056ea0123b7943c3483a0fd0c38f2)
+- Changes since 0.0.1-develop.51: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/6a3b4cfa4e7275c386c7c450358a84825eb0abbd...8d9565171a2056ea0123b7943c3483a0fd0c38f2
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.52` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.52.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.51
 
 <!-- source-commit: 6a3b4cfa4e7275c386c7c450358a84825eb0abbd version: 0.0.1-develop.51 -->

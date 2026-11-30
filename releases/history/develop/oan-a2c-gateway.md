@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.52
+
+<!-- source-commit: 8d9565171a2056ea0123b7943c3483a0fd0c38f2 version: 0.0.1-develop.52 -->
+Published 2026-11-30. Archive SHA-256 `32c73380bdeefee397667a9247af4f6bc33771e2889b7238cc8cb11ece125aee`.
+
+- Change: Merge pull request #172 from arnavam/feat/webhook-country-code
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@8d9565171a20](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/8d9565171a2056ea0123b7943c3483a0fd0c38f2)
+- Changes since 0.0.1-develop.49: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/32722531be055189c9c1a9f6c967642213f6f52e...8d9565171a2056ea0123b7943c3483a0fd0c38f2
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.52.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.49
 
 <!-- source-commit: 32722531be055189c9c1a9f6c967642213f6f52e version: 0.0.1-develop.49 -->
