@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### openg2p-farmer-registry 1.0.1-develop.4 (develop)
+
+- fix(dci): serialize farmer measurements as JSON numbers (#362) (Centre-for-Open-Societal-Systems/farmer-registry@84fc6bb2a12a)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-11-30
+
 ### oan-da-app-ui 0.0.1-staging.6 (staging)
 
 - Merge pull request #110 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@d5754d9b34fa)
