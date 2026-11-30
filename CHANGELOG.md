@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-grievance-ui 0.0.1-develop.71 (develop)
+
+- Merge pull request #97 from arnavam/feat/fayda-id-12-or-16-digits (Centre-for-Open-Societal-Systems/oan_grievance_ui@e435f6e6663c)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-11-30
+
 ### oan-a2c-gateway 0.0.1-develop.52 (develop)
 
 - Merge pull request #172 from arnavam/feat/webhook-country-code (Centre-for-Open-Societal-Systems/oan_a2c@8d9565171a20)
