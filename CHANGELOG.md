@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-grievance-ui 0.0.1-develop.73 (develop)
+
+- Merge pull request #102 from arnavam/fix/reassignment-approver-match (Centre-for-Open-Societal-Systems/oan_grievance_ui@296d9429ff95)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-11-30
+
 ### openg2p-farmer-registry 1.0.2-develop.8 (develop)
 
 - chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/farmer-registry@a5eb792a5adf)

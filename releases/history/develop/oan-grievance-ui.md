@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.73
+
+<!-- source-commit: 296d9429ff9559c7c168a53eb3d2d70a500d60b9 version: 0.0.1-develop.73 -->
+Published 2026-11-30. Archive SHA-256 `84f683af0647e3df70d507e52881b7d4d705297dbaeb5c01641e96329d8e34e0`.
+
+- Change: Merge pull request #102 from arnavam/fix/reassignment-approver-match
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@296d9429ff95](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/296d9429ff9559c7c168a53eb3d2d70a500d60b9)
+- Changes since 0.0.1-develop.72: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/49a7f19994f0987f45ea9e4d87f94a39013f428a...296d9429ff9559c7c168a53eb3d2d70a500d60b9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.73@sha256:2fb20719511497025fb1759ad865992ff4a6eee75660901571d8b15646f2c8e5` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.73.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.72
 
 <!-- source-commit: 49a7f19994f0987f45ea9e4d87f94a39013f428a version: 0.0.1-develop.72 -->
