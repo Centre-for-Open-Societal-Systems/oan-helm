@@ -67,6 +67,12 @@ master-data:
       digest: sha256:d09b3b22737c4cf3914fb6204d627452821542ab3330961cb308880ef11f6526
       pullSecrets:
       - ecr-pull-secret
+    # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
+    # imagePullSecrets line (a '-}}' trims the newline). An explicit affinity skips that branch;
+    # this one places no constraint.
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution: []
     iamPublicUrl: https://staff-iam.development.oanstaging.com
     envVars:
       COOKIE_DOMAIN: .development.oanstaging.com
@@ -82,6 +88,12 @@ master-data:
       digest: sha256:e896dad3724d4a6e05add5c9a01310c0bef3cf5e2b9cbe7742a71970b9397770
       pullSecrets:
       - ecr-pull-secret
+    # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
+    # imagePullSecrets line (a '-}}' trims the newline). An explicit affinity skips that branch;
+    # this one places no constraint.
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution: []
     # Settings upstream added with develop.130 (token refresh through the staff-portal client).
     envVars:
       MASTER_DATA_API_AUTH_OIDC_CLIENT_ID: staff-portal
