@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-da-services 0.0.11-staging.14 (staging)
+
+- Merge pull request #139 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@0c72f9aabd5c)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.14 (staging)
+
+- Merge pull request #139 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@0c72f9aabd5c)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-11-30
+
 ### oan-grievance-ui 0.0.1-develop.77 (develop)
 
 - Merge pull request #104 from arnavam/fix/assisted-grievance-links-farmer (Centre-for-Open-Societal-Systems/oan_grievance_ui@a42e8975ba4b)
