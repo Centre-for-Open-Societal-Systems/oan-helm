@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.94
+
+<!-- source-commit: 61a2f39d49c7cb9c2dc1474d68e0cd008cad0891 version: 0.0.11-develop.94 -->
+Published 2026-11-30. Archive SHA-256 `463d8d0ea4b5708204eabe4f7cf754948e172fb8e787ef8c17a81df07f4bf589`.
+
+- Change: Merge pull request #135 from Nikky-05/feat/beneficiary-segment-manage
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@61a2f39d49c7](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/61a2f39d49c7cb9c2dc1474d68e0cd008cad0891)
+- Changes since 0.0.11-develop.93: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/a7b07d6ce559cb1ba7a1492b919efebda05a66ca...61a2f39d49c7cb9c2dc1474d68e0cd008cad0891
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.94` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.94.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.93
 
 <!-- source-commit: a7b07d6ce559cb1ba7a1492b919efebda05a66ca version: 0.0.11-develop.93 -->

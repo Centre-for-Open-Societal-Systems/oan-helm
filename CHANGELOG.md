@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-da-services 0.0.11-develop.94 (develop)
+
+- Merge pull request #135 from Nikky-05/feat/beneficiary-segment-manage (Centre-for-Open-Societal-Systems/oan_da_app_services@61a2f39d49c7)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.94 (develop)
+
+- Merge pull request #135 from Nikky-05/feat/beneficiary-segment-manage (Centre-for-Open-Societal-Systems/oan_da_app_services@61a2f39d49c7)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-11-30
+
 ### oan-grievance-ui 0.0.1-develop.75 (develop)
 
 - Merge pull request #105 from apoorvanengineer-cpu/fix/farmer-one-page-for-all-farmers (Centre-for-Open-Societal-Systems/oan_grievance_ui@5c19f59ad651)
