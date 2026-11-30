@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.74
+
+<!-- source-commit: 54dfa97f2f027f2dd4fa9fa43cd576f218ff8bfc version: 0.0.1-develop.74 -->
+Published 2026-11-30. Archive SHA-256 `ab0165291d4f7add2bc2e5dcd87517be5f0823a903e44c4c4d4451076128a535`.
+
+- Change: Merge pull request #103 from apoorvanengineer-cpu/fix/officer-edit-scroll-templates-flags
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@54dfa97f2f02](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/54dfa97f2f027f2dd4fa9fa43cd576f218ff8bfc)
+- Changes since 0.0.1-develop.73: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/296d9429ff9559c7c168a53eb3d2d70a500d60b9...54dfa97f2f027f2dd4fa9fa43cd576f218ff8bfc
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.74@sha256:db3a1eb95929a91d53cfc0cdf1197acf9c786f56c66735b848c65aed8ff2265d` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.74.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.73
 
 <!-- source-commit: 296d9429ff9559c7c168a53eb3d2d70a500d60b9 version: 0.0.1-develop.73 -->
