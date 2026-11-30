@@ -1,5 +1,5 @@
 {
-  "helm": "v3.19.0+g3d8990f",
+  "helm": "v4.1.1+g5caf004",
   "chartVersions": {
     "oan-leads-api": "0.1.0-dev.1",
     "oan-sandbox": "1.0.0-dev.20",
@@ -211,6 +211,9 @@
   "packages": 186,
   "currentPackages": 7,
   "historicalPackages": 179,
-  "unreleasedCharts": [],
+  "unreleasedCharts": [
+    "openg2p-commons-services",
+    "openg2p-farmer-registry"
+  ],
   "index": "Relative URLs, SHA-256, HTTP download, exact Helm version selection and repository-based renders verified against loopback server"
 }

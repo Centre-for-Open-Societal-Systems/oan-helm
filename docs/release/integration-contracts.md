@@ -71,7 +71,7 @@ https://docs.openg2p.org/products/registry/registry/design/ingestion-pipeline.
 
 Source: `environments/staging/values/cropsown.yaml` lines 131 to 155 and 253 to 256;
 `environments/staging/values/livestock.yaml` and `environments/dev/values/livestock.yaml`. The Farmer ID
-format, `FR-` followed by 12 digits, and the Fayda ID rule are in `docs/refactor/FARMER-LOOKUP.md` of Crop sown.
+format, `FR-` followed by 10 digits, and the Fayda ID rule are in `docs/refactor/FARMER-LOOKUP.md` of Crop sown (which still says 12 until Crop sown and Livestock accept 10).
 
 The setting names carry a prefix that the naming plan renames to `REGISTRY_FARMER_REFERENCE_`; the plan lists
 the current mount paths and the new ones in [naming-standard.md](naming-standard.md).
