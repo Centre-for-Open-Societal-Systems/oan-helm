@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.86
+
+<!-- source-commit: fbfde6b67b7bbaab1822e1465ad29ac49c26de76 version: 0.0.1-develop.86 -->
+Published 2026-11-30. Archive SHA-256 `f06cbc9003ce769d2e1ba22b4694a473f3634f8e5766982e676e9081d3d5ef64`.
+
+- Change: Merge pull request #115 from meghamishra0708/dev-megha
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@fbfde6b67b7b](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/fbfde6b67b7bbaab1822e1465ad29ac49c26de76)
+- Changes since 0.0.1-develop.85: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/e993bb18b3ef662763415d6cdf349cd1fe2de04b...fbfde6b67b7bbaab1822e1465ad29ac49c26de76
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.86` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.86.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.85
 
 <!-- source-commit: e993bb18b3ef662763415d6cdf349cd1fe2de04b version: 0.0.1-develop.85 -->
