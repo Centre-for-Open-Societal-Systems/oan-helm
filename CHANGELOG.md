@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-grievance-ui 0.0.1-develop.75 (develop)
+
+- Merge pull request #105 from apoorvanengineer-cpu/fix/farmer-one-page-for-all-farmers (Centre-for-Open-Societal-Systems/oan_grievance_ui@5c19f59ad651)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-11-30
+
 ### oan-grievance-ui 0.0.1-develop.74 (develop)
 
 - Merge pull request #103 from apoorvanengineer-cpu/fix/officer-edit-scroll-templates-flags (Centre-for-Open-Societal-Systems/oan_grievance_ui@54dfa97f2f02)
