@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-da-services 0.0.11-develop.93 (develop)
+
+- Merge pull request #136 from pushkar-srivastava-oan/feat/dashboard-today-scoped-get-list (Centre-for-Open-Societal-Systems/oan_da_app_services@a7b07d6ce559)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.93 (develop)
+
+- Merge pull request #136 from pushkar-srivastava-oan/feat/dashboard-today-scoped-get-list (Centre-for-Open-Societal-Systems/oan_da_app_services@a7b07d6ce559)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-11-30
+
 ### openg2p-farmer-registry 1.0.2-staging.4 (staging)
 
 - chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/farmer-registry@a5eb792a5adf)

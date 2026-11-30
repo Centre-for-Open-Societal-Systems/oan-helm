@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.93
+
+<!-- source-commit: a7b07d6ce559cb1ba7a1492b919efebda05a66ca version: 0.0.11-develop.93 -->
+Published 2026-11-30. Archive SHA-256 `fbb0b2bf149eec88aff8e8639ee75920061422bb35db16b40db113817a803380`.
+
+- Change: Merge pull request #136 from pushkar-srivastava-oan/feat/dashboard-today-scoped-get-list
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@a7b07d6ce559](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/a7b07d6ce559cb1ba7a1492b919efebda05a66ca)
+- Changes since 0.0.11-develop.92: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c0d74c4673b19d74483247191b0dc31ca5f012b0...a7b07d6ce559cb1ba7a1492b919efebda05a66ca
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.93.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.92
 
 <!-- source-commit: c0d74c4673b19d74483247191b0dc31ca5f012b0 version: 0.0.11-develop.92 -->

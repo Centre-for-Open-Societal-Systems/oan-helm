@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.93
+
+<!-- source-commit: a7b07d6ce559cb1ba7a1492b919efebda05a66ca version: 0.0.11-develop.93 -->
+Published 2026-11-30. Archive SHA-256 `35f1913cb63299766ca471ecfee7cc41cef55f1ec684082e59c6683f4aed16aa`.
+
+- Change: Merge pull request #136 from pushkar-srivastava-oan/feat/dashboard-today-scoped-get-list
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@a7b07d6ce559](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/a7b07d6ce559cb1ba7a1492b919efebda05a66ca)
+- Changes since 0.0.11-develop.92: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c0d74c4673b19d74483247191b0dc31ca5f012b0...a7b07d6ce559cb1ba7a1492b919efebda05a66ca
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.93` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.93.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.92
 
 <!-- source-commit: c0d74c4673b19d74483247191b0dc31ca5f012b0 version: 0.0.11-develop.92 -->
