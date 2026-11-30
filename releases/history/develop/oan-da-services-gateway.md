@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.92
+
+<!-- source-commit: c0d74c4673b19d74483247191b0dc31ca5f012b0 version: 0.0.11-develop.92 -->
+Published 2026-11-30. Archive SHA-256 `3c49b29697e4b288b800bb8c84b1267d3b15ac5344c9dbf41246adc14de21d9a`.
+
+- Change: Merge pull request #133 from VSV-Coders/feat/api_verify
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@c0d74c4673b1](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/c0d74c4673b19d74483247191b0dc31ca5f012b0)
+- Changes since 0.0.11-develop.90: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/0769ad8650422da63cb37cb70ed3038cb84bc423...c0d74c4673b19d74483247191b0dc31ca5f012b0
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.92.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.90
 
 <!-- source-commit: 0769ad8650422da63cb37cb70ed3038cb84bc423 version: 0.0.11-develop.90 -->

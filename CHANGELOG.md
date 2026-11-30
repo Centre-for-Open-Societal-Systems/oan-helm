@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-da-services 0.0.11-develop.92 (develop)
+
+- Merge pull request #133 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@c0d74c4673b1)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.92 (develop)
+
+- Merge pull request #133 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@c0d74c4673b1)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-11-30
+
 ### openg2p-farmer-registry 1.0.1-develop.4 (develop)
 
 - fix(dci): serialize farmer measurements as JSON numbers (#362) (Centre-for-Open-Societal-Systems/farmer-registry@84fc6bb2a12a)
