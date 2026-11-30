@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### openg2p-cropsown-registry 1.0.0-develop.318 (develop)
+
+- New Dev Crop sown dashboard: sample approvers get Dashboard Viewer (dashboard pin at oan-helm 18f5bca) (#315) (Centre-for-Open-Societal-Systems/cropsown-regsitry@7d76093ac4e2)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-11-30
+
 ### oan-da-services 0.0.11-develop.95 (develop)
 
 - Merge pull request #137 from pushkar-srivastava-oan/DA-458-kb-category-create-update-ap-is-with-auto-generated-category-id (Centre-for-Open-Societal-Systems/oan_da_app_services@9cfa05e7b4dd)
