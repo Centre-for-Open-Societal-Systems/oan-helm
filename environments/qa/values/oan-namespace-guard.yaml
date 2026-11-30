@@ -37,7 +37,10 @@ namespaces:
     allowFrom: [api6-gateway]
   farmer-app:
     allowFrom: [api6-gateway]
+  # privileged: telephony (leads-api helm/leads-api charts/telephony) runs FreeSWITCH on the node's
+  # network (hostNetwork: SIP 5060, RTP 16384-32768), which baseline refuses.
   leads:
     allowFrom: [api6-gateway]
+    podSecurity: privileged
   sandbox:
     allowFrom: [api6-gateway]

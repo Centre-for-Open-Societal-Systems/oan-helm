@@ -16,10 +16,12 @@ deployNamespaces:
 - leads
 - sandbox
 
-# Also the login frappe-common creates for leads-api (appDatabases in oan-frappe-common.yaml): the
-# leads-api chart reads its password at install time (secrets.datasourcePasswordFrom).
+# Also the logins frappe-common creates for leads-api and its telephony lead-service (appDatabases in
+# oan-frappe-common.yaml): the leads-api chart reads their passwords at install time
+# (secrets.datasourcePasswordFrom, telephony.secret.dbPasswordFrom).
 readSecret:
   namespace: frappe-common
   name: oan-frappe-common-db
   extraNames:
   - oan-frappe-common-db-app-leads-db
+  - oan-frappe-common-db-app-lead-db
