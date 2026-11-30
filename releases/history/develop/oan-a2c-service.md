@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.56
+
+<!-- source-commit: 6732d94838b4763b20545e099bb693c7548f2c9a version: 0.0.1-develop.56 -->
+Published 2026-11-30. Archive SHA-256 `39f152060410416e3c386a202937f602278512b77f32aef5f4387086468dbe63`.
+
+- Change: Merge pull request #175 from arnavam/feat/bank-application-consent-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@6732d94838b4](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/6732d94838b4763b20545e099bb693c7548f2c9a)
+- Changes since 0.0.1-develop.55: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/6732d94838b4763b20545e099bb693c7548f2c9a...6732d94838b4763b20545e099bb693c7548f2c9a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.56` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.56.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.55
 
 <!-- source-commit: 6732d94838b4763b20545e099bb693c7548f2c9a version: 0.0.1-develop.55 -->
