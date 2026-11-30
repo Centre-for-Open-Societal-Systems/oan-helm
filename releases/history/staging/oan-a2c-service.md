@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.10
+
+<!-- source-commit: 9f4883384a60d3e0262102c398f26f86974ef477 version: 0.0.1-staging.10 -->
+Published 2026-11-30. Archive SHA-256 `a58058a9aabec26e249846a4058f60656387047606b14e4d08a102a70aa67cb3`.
+
+- Change: Merge pull request #176 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@9f4883384a60](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/9f4883384a60d3e0262102c398f26f86974ef477)
+- Changes since 0.0.1-staging.9: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/b6ef3ff75e23964a3307ccf4615b0095ca9f11e1...9f4883384a60d3e0262102c398f26f86974ef477
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.10` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.10.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.9
 
 <!-- source-commit: b6ef3ff75e23964a3307ccf4615b0095ca9f11e1 version: 0.0.1-staging.9 -->

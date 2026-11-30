@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-11-30
 
+### oan-a2c-gateway 0.0.1-staging.10 (staging)
+
+- Merge pull request #176 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@9f4883384a60)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.10 (staging)
+
+- Merge pull request #176 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@9f4883384a60)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-11-30
+
 ### oan-grievance-ui 0.0.1-develop.73 (develop)
 
 - Merge pull request #102 from arnavam/fix/reassignment-approver-match (Centre-for-Open-Societal-Systems/oan_grievance_ui@296d9429ff95)
