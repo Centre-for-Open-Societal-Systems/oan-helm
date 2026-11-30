@@ -86,6 +86,41 @@ data:
       default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
       server {{ $p.postgres.replica }} {{ $p.postgres.replica }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
       server {{ $p.postgres.primary }} {{ $p.postgres.primary }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
+    {{- if $p.commonsDb.enabled }}
+    {{- $c := $p.commonsDb }}
+
+    # Commons' PostgreSQL ({{ $c.server }}), a separate server from the registry DB. Service db-proxy/commons-db maps
+    # 5432 -> {{ $c.rwPort }} (read-write) and 5433 -> {{ $c.roPort }} (read-only: the replica if there is one, else the primary).
+    frontend commons_rw
+      bind :{{ $c.rwPort }}
+      default_backend commons_primary
+
+    frontend commons_ro
+      bind :{{ $c.roPort }}
+      {{- if $c.replica }}
+      use_backend commons_replica if { nbsrv(commons_replica) gt 0 }
+      {{- end }}
+      default_backend commons_primary
+
+    backend commons_primary
+      balance first
+      option httpchk
+      http-check send meth GET uri /primary
+      http-check expect status 200
+      default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
+      server {{ $c.server }} {{ $c.server }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
+      {{- if $c.replica }}
+      server {{ $c.replica }} {{ $c.replica }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
+
+    backend commons_replica
+      balance first
+      option httpchk
+      http-check send meth GET uri /replica
+      http-check expect status 200
+      default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
+      server {{ $c.replica }} {{ $c.replica }}.{{ $infra }}.svc.cluster.local:5432 check port 8008
+      {{- end }}
+    {{- end }}
     {{- if $p.garage.enabled }}
 
     # 3900 — Garage S3 (OpenG2P's name commons-garage:3900); 9000 — the same, for clients that still use the MinIO

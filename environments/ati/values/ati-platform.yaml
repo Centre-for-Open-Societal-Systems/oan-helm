@@ -13,6 +13,11 @@ vms:
     description: "registry-db-rep VM 10.1.165.203: PostgreSQL 16 hot standby :5432, role check :8008 (no PgBouncer)"
     labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: registry-db-rep}
     ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}]
+  - name: commons-db
+    ip: 10.1.165.206
+    description: "commons-db VM 10.1.165.206 (oan-common-db-01): PostgreSQL 16 for Commons, single read-write server, role check :8008 (DB-SETUP.md)"
+    labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: commons-db}
+    ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}]
   - name: garage-1
     ip: 10.1.165.199
     description: "garage-1 VM 10.1.165.199: Garage v2.2.0 S3 :3900, admin/health :3903 (GARAGE.md)"
@@ -38,10 +43,14 @@ proxy:
   namespace: db-proxy
   image: docker.io/library/haproxy:3.2.25
   postgres: {primary: registry-db-pri, replica: registry-db-rep, pgbouncer: registry-db-pri}
+  commonsDb:
+    enabled: true
+    server: commons-db   # single read-write server (no replica)
   garage:
     enabled: true
     nodes: [garage-1, garage-2, garage-3, garage-4]
 
+# commons/commons-postgresql(+ -read) -> db-proxy/commons-db (commons-db VM);
 # commons/commons-garage:3900 and commons/commons-minio:9000 -> db-proxy/garage (Garage VMs)
 commonsAliases:
   enabled: true

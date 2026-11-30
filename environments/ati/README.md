@@ -17,7 +17,7 @@ ATI-specific differences kept here.
 
 | Component | State | Where |
 |---|---|---|
-| PostgreSQL 16 primary + streaming replica (VMs .204 / .203), PgBouncer, role check | **done** | [DB-SETUP.md](DB-SETUP.md), [hosts/pg/](hosts/pg/) |
+| PostgreSQL 16 for the registries: primary + streaming replica (VMs .204 / .203), PgBouncer, role check; for Commons: commons-db (.206), single server | **done** | [DB-SETUP.md](DB-SETUP.md), [hosts/pg/](hosts/pg/) |
 | Database path in the cluster: `infra` Services → VMs, HAProxy `db-proxy` (5432 RW / 5433 RO / 6432 pool) | **done** | Helm release `ati-platform`: [charts/ati-platform](charts/ati-platform/) + [values/ati-platform.yaml](values/ati-platform.yaml) |
 | Private ECR pulls: CronJob refreshes `ecr-creds` in farmer, crop, live, da-registry, commons | **done** | [ECR-PULL.md](ECR-PULL.md), release `ati-platform` |
 | Istio 1.31.4, ingress gateway only (NodePort 30080 / 30443 / 30521) | **done** | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [values/istio/](values/istio/) |
@@ -38,6 +38,7 @@ Secrets stay outside Helm: `infra/ecr-refresh-aws` (ECR-PULL.md) and `commons/co
 | .105, .108, .109, .110, .111 | oan-cluster-worker-* | RKE2 workers (32 vCPU / 64 GB, ~28.5 GB disk each) |
 | .204 | registry-db-pri | PostgreSQL 16 primary, PgBouncer :6432, role check :8008 |
 | .203 | registry-db-rep | PostgreSQL 16 hot standby, role check :8008 |
+| .206 | oan-common-db-01 (commons-db) | PostgreSQL 16 for Commons, single read-write server, role check :8008 |
 | .199, .200, .201, .202 | garage-1 … garage-4 | Garage object store cluster (4 vCPU / 16 GB, 60 GiB meta + 1.41 TiB data each), see [GARAGE.md](GARAGE.md) |
 | .208 | oan-sandbox-01 | admin / jump host on the same network |
 

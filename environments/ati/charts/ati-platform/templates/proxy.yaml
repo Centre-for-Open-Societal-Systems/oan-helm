@@ -31,6 +31,10 @@ spec:
             - {name: pg-rw, containerPort: 5432}
             - {name: pg-ro, containerPort: 5433}
             - {name: pg-pool, containerPort: 6432}
+            {{- if $p.commonsDb.enabled }}
+            - {name: commons-rw, containerPort: {{ $p.commonsDb.rwPort }}}
+            - {name: commons-ro, containerPort: {{ $p.commonsDb.roPort }}}
+            {{- end }}
             {{- if $p.garage.enabled }}
             - {name: s3, containerPort: 3900}
             - {name: s3-compat, containerPort: 9000}
@@ -87,6 +91,24 @@ spec:
   ports:
     - {name: tcp-postgres, port: 5432, targetPort: pg-ro}
     - {name: tcp-postgres-ro, port: 5433, targetPort: pg-ro}
+{{- if $p.commonsDb.enabled }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: commons-db
+  namespace: {{ $p.namespace }}
+  labels: {app.kubernetes.io/name: haproxy, app.kubernetes.io/part-of: db-proxy}
+  annotations:
+    {{- include "ati.keep" . | nindent 4 }}
+    field.cattle.io/description: "Commons PostgreSQL ({{ $p.commonsDb.server }}) via HAProxy — :5432 READ-WRITE, :5433 READ-ONLY. commons/commons-postgresql points here."
+spec:
+  selector: {app.kubernetes.io/name: haproxy}
+  trafficDistribution: PreferSameNode
+  ports:
+    - {name: tcp-postgres-rw, port: 5432, targetPort: commons-rw}
+    - {name: tcp-postgres-ro, port: 5433, targetPort: commons-ro}
+{{- end }}
 {{- if $p.garage.enabled }}
 ---
 apiVersion: v1

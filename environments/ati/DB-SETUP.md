@@ -98,6 +98,29 @@ Verified: on all 5 HAProxy pods the role checks put `registry-db-pri` UP for rea
 `registry-db-rep` UP for read-only (the opposite entries DOWN, as designed). A `pg_isready` pod on each worker:
 5432, 5433 and 6432 all accepting. That also proves Calico SNATs pod traffic to the worker IP, which the VM firewalls allow.
 
+## commons-db (10.1.165.206), 2026-11-30
+
+Commons' own PostgreSQL, a **separate server** from the registry DBs (user's decision). **Single read-write server**,
+no replica (one can be added later with `pg_basebackup`, as for registry-db-rep).
+
+| | |
+|---|---|
+| VM | `oan-common-db-01` (cloud-init's own name, so kept), Ubuntu 24.04.4, 8 vCPU / 31.3 GiB, 15 GB root + 1 × 300 GB |
+| Disk | `hosts/pg/disks.sh /dev/vdb`: LVM `vg_pgdata/lv_pgdata` 299.8 GB XFS at `/var/lib/postgresql` |
+| PostgreSQL | 16.15, held; cluster `16/main`, `cluster_name` **commons-db**, C.UTF-8, **data checksums on**; settings `hosts/pg/50-openg2p-commons.conf` (300 connections, 8 GB shared_buffers, 22 GB cache, 8 workers, jit off, lz4 WAL, pg_stat_statements) |
+| Kernel | `hosts/pg/60-openg2p-postgresql-commons.conf`: 4,335 huge pages (4,106 used), overcommit 2/80, swappiness 10 |
+| `postgres` password | generated on the VM, `/root/.openg2p/postgres-password` (root, 600); PostgreSQL got only the SCRAM verifier. For the k8s Secret `commons/commons-postgresql` |
+| Access | `pg_hba` + ufw: 5432 and 8008 from the 5 workers only; SSH |
+| Role check | `pg-role-check` :8008 (`/primary` 200, `/replica` 503) |
+| In the cluster | `ati-platform` 0.2.0 (revision 2): Service `infra/commons-db` → .206; HAProxy `commons_rw` :15432 / `commons_ro` :15433 (both to commons-db until a replica exists); Service **`db-proxy/commons-db`** 5432 RW / 5433 RO; names **`commons/commons-postgresql`** (5432/5433) and **`commons/commons-postgresql-read`** (5433) |
+| Verified | HAProxy `commons_primary/commons-db` UP on all 5 pods; `pg_isready` OK through `commons-postgresql:5432/5433`, `commons-postgresql-read:5433` and `registry-db.db-proxy:5432` from pods on two workers |
+
+**Consequence of the separate server (for the registry installs):** each registry's db-seed job reaches its own DB,
+`master_data` and `awe` through one host (`global.postgresqlHost`). The registries therefore need a database-name router
+(PgBouncer) in front of both servers, or a post-renderer patch on every registry install. Plan: the router (keeps
+Rancher installs working). Registry values must also set `global.postgresqlHost` to it instead of the chart default
+`commons-postgresql` (which is now Commons' server).
+
 ## Still to do
 
 | # | Item | Needs |

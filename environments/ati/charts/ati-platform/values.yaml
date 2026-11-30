@@ -13,6 +13,13 @@ proxy:
     primary: registry-db-pri      # names from vms
     replica: registry-db-rep
     pgbouncer: registry-db-pri    # VMs that run PgBouncer on 6432
+  # Commons' own PostgreSQL (separate server): its own HAProxy ports, Service db-proxy/commons-db (5432 RW, 5433 RO).
+  commonsDb:
+    enabled: false
+    server: commons-db          # name from vms
+    replica: ""                # empty = single server: read-only goes to it too
+    rwPort: 15432               # HAProxy container ports (5432/5433 are the registry DB's)
+    roPort: 15433
   garage:
     enabled: false
     nodes: []                     # names from vms, each exposing s3 3900 + admin 3903
