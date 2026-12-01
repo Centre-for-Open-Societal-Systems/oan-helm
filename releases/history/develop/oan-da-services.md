@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.98
+
+<!-- source-commit: 28d4de2775564ed0e69e346d501f7d44b08ffeaa version: 0.0.11-develop.98 -->
+Published 2026-12-01. Archive SHA-256 `5cef24b8ad31ca579cd4a8d3c51b147a074b355dd87aa860eef09113a5732d49`.
+
+- Change: Merge pull request #142 from pavanns/fix/flush-asset-cache-after-deploy
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@28d4de277556](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/28d4de2775564ed0e69e346d501f7d44b08ffeaa)
+- Changes since 0.0.11-develop.97: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/57b2bf4fc9bf77405365da19de99193fe09184db...28d4de2775564ed0e69e346d501f7d44b08ffeaa
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.98` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.98.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.97
 
 <!-- source-commit: 57b2bf4fc9bf77405365da19de99193fe09184db version: 0.0.11-develop.97 -->
