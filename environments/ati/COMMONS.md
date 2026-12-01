@@ -1,9 +1,28 @@
-# Commons on oan-cluster (prepared 2026-12-01, not installed yet)
+# Commons on oan-cluster (installed 2026-12-01; IAM registrations wait for DNS + certificate)
 
 OpenG2P Commons for ATI: release **`commons`** (`openg2p-commons-base` 2.3.4) and release **`commons-services`**
 (`openg2p-commons-services` 1.0.0-dev.58), namespace `commons`, both plain pinned Helm releases from this repository.
-Adapted from `environments/staging`; every ATI difference is in the files below. Server-side dry runs of both releases
-passed on 2026-12-01 (nothing applied).
+Adapted from `environments/staging`; every ATI difference is in the files below.
+
+## Install result (2026-12-01)
+
+| Step | Result |
+|---|---|
+| ati-platform revision 3 | Gateway + Ingress `istio-system/oan`, 4 Roles/RoleBindings. `*.oan.ati.gov.et` through Traefik 10.1.165.53 reaches Istio (`server: istio-envoy`, 404 until a route exists), HTTP and HTTPS; other hosts stop at Traefik |
+| Secrets | `commons-postgresql` (32-char password from commons-db), `commons-websub-encryption`, `consent-manager-otp-dev`; a pod logged in to commons-db as `postgres` through `commons-postgresql` |
+| `commons` revision 1 | **deployed**. Keycloak (realms `master`, `staff`, issuer `https://keycloak.oan.ati.gov.et/realms/staff`), Kafka + UI, Redis ×2; databases `keycloak`, `odkdb`, `mosip_keymgr`; all 5 jobs complete |
+| `commons-services` revision 1 | **failed** (Helm status), but **all 28 workloads ready**, 17 routes, databases `master_data`, `awe`, `iam`, `audit_manager`, `partner_management`, `consent_manager`. Hooks done: db-password-sync, Consent sanity (6 passed), **Master Data geography + code lists** (14 / 125 / 1,362 / 19,535 units, published), Garage credentials copied to farmer/crop/live/da-registry |
+| Failed | IAM registration of Master Data (regular Job) and AWE (hook): the IAM staff API calls Keycloak's admin API at `https://keycloak.oan.ati.gov.et` (`IAM_STAFF_KEYCLOAK_ADMIN_URL` / `_BASE_URL`, derived from the domain), which has no DNS yet (`Name does not resolve`) |
+| Not run (after the failed hook) | partner-management IAM registration, Keycloak public-client URLs, ConfigMap pod roll-out, hook stamps |
+| Nodes | workers' 28.5 GB disks 36–56 % used (images 5.7–9.9 GB) with Commons only; kubelet starts deleting images at 85 % |
+
+The nodes resolve through ATI's internal DNS (10.1.10.30/.35/.40, which already answers `rancher.ati.gov.et` with an
+internal address), so once ATI adds `*.oan.ati.gov.et` → 10.1.165.53 there, pods resolve it with no cluster change.
+
+**To finish** (after ATI's DNS record and publicly trusted certificate are in place, and the certificate is on the
+Ingress): delete the failed regular Job `commons-services-master-data-iam-register-1` (same name next time, so Helm
+would not re-create it), then run `install/commons.sh services` again. The upgrade re-runs every after-install job.
+`master-data.geoSeed.load.geo` is already `false` for that run.
 
 | File | What |
 |---|---|
@@ -37,9 +56,10 @@ passed on 2026-12-01 (nothing applied).
 
 ## Before the certificate
 
-Everything installs without ATI's certificate and DNS: no install job of either release calls a public address
-(checked on the rendered charts; the ones that mention one only store it), and no pod needs one to become ready.
-What waits for them:
+Every workload installs and becomes ready without ATI's certificate and DNS, and the install jobs themselves use
+in-cluster addresses. **Correction (found at install):** the IAM registration jobs call the IAM staff API, and IAM
+calls Keycloak's admin API at the public address, so those registrations (and the hooks after them) wait for DNS +
+certificate too. What waits for them:
 
 - browsers: until the certificate, Traefik answers HTTPS with its own untrusted certificate (testing works past the
   browser warning, with a hosts-file entry until DNS exists);
@@ -66,8 +86,8 @@ VM, `HELM` / `KUBECTL` are helm/kubectl there (`sudo … --kubeconfig /etc/ranch
 
 ## After the first install
 
-- Set `master-data.geoSeed.load.geo: false` in `values/commons-services.yaml` (later upgrades must not reload the
-  geography) and commit.
+- `master-data.geoSeed.load.geo: false` in `values/commons-services.yaml` (later upgrades must not reload the
+  geography): **done** after the 2026-12-01 install.
 - **Change the staff realm's `admin` password** (keycloak-init creates `admin` / `admin`) in the Keycloak console,
   before any host is reachable from outside. keycloak-init leaves existing clients alone; after the first upgrade,
   check that it left the changed password alone too.

@@ -24,9 +24,10 @@ openg2p-inji-certify:
   enabled: false
 
 master-data:
-  # Fresh, empty master_data: the first install loads the ETH-OAN pack's geography (geo: true), code lists and
-  # publishes them. After the first successful install set geo: false (as staging did), so later upgrades only
-  # upsert code lists. samples (the pack's sample people) stays off on ATI: no test people in this environment.
+  # The first install (2026-12-01) loaded the ETH-OAN pack's geography into the empty master_data (14 / 125 / 1,362 /
+  # 19,535 units, published). geo is false from then on (as staging): reloading it fails on the existing levels and
+  # stops the upgrade at this hook. Later upgrades only upsert code lists. samples (the pack's sample people) stays
+  # off on ATI: no test people in this environment.
   geoSeed:
     objectStore:
       endpoint: http://commons-garage:3900     # Garage VMs via ati-platform's commons-garage name
@@ -37,7 +38,7 @@ master-data:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
       tag: 1.0.0-develop.67@sha256:6b19f317d26577a5bfab8ca42a269f61f7734ad34baaff0644709c89f19596a8
     load:
-      geo: true
+      geo: false
       codelists: true
       samples: false
   masterDataUi:
