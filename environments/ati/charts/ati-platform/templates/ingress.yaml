@@ -2,7 +2,7 @@
      ends HTTPS and sends every *.<domain> request to the Istio ingress gateway (ClusterIP), which routes it by the
      charts' VirtualServices through the Gateway below. Istio is only that router: no service mesh (ISTIO.md). */ -}}
 {{- if .Values.ingress.enabled }}
-{{- $i := .Values.ingress }}
+{{- $i := merge (dict "domain" (required "global.baseDomain must be set (environments/ati/values/domain.yaml)" .Values.global.baseDomain)) .Values.ingress }}
 apiVersion: networking.istio.io/v1
 kind: Gateway
 metadata:

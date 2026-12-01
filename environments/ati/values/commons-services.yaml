@@ -1,39 +1,22 @@
 # ATI (oan-cluster) values for release `commons-services` (chart openg2p-commons-services, pinned in
 # ../commons-services.chart; archive repository/openg2p-commons-services-<version>.tgz in this repo, checked against
 # repository/SHA256SUMS). Adapted from environments/staging/values/commons-services.yaml. No secrets here: Rancher
-# shows release values. Install: install/commons.sh services (see COMMONS.md).
+# shows release values. Install: install/commons.sh services (COMMONS.md), which passes values/domain.yaml first.
+#
+# Hosts: none spelled out. The chart derives every host, URL and cookie domain from global.baseDomain
+# (values/domain.yaml): keycloak.<baseDomain> and its issuer, staff-iam., agent-iam., staff-portal., iam-staff-ui.,
+# master-data., master-data-ui., awe., auditmanager., partner-management., partner-management-partner-api.,
+# consent-manager., consent-manager-partner., odk-central., cookie domain .<baseDomain>. The few settings the chart
+# doesn't derive are written as '{{ .Values.global.baseDomain }}' templates below (checked by rendering: same output
+# as spelling the hosts out).
 #
 # Features (decided 2026-11-30): the core services the registries need (IAM, staff portal, Master Data, AWE, audit
 # manager, partner management, consent manager, keymanager, WebSub) plus ODK Central. OFF: Superset, Inji Certify,
 # eSignet + mock identity system + mock identities, the IAM beneficiary portal (logs in through eSignet), the
 # Aggregation API with its staff grant/secret, and the Consent partner portal.
 #
-# Hosts: <name>.oan.ati.gov.et. Every route uses the Istio Gateway istio-system/oan (ati-platform chart), behind
-# ATI's Traefik (10.1.165.53). Charts pass `gateway:` through without tpl, so each one is listed.
-global:
-  baseDomain: oan.ati.gov.et
-  keycloakBaseUrl: https://keycloak.oan.ati.gov.et
-  keycloakInternalUrl: http://commons-keycloak.commons.svc.cluster.local:80
-  keycloakExternalIssuerUrl: https://keycloak.oan.ati.gov.et/realms/staff
-  keycloakIssuerUrl: http://commons-keycloak.commons.svc.cluster.local:80/realms/staff
-  iamHostname: staff-iam.oan.ati.gov.et
-  staffPortalApiHostname: staff-iam.oan.ati.gov.et
-  agentPortalApiHostname: agent-iam.oan.ati.gov.et
-  staffPortalHostname: staff-portal.oan.ati.gov.et
-  staffPortalCookieDomain: .oan.ati.gov.et
-  authCookieDomain: .oan.ati.gov.et
-  cookieDomain: .oan.ati.gov.et
-  iamUrl: https://staff-iam.oan.ati.gov.et
-  iamServiceUrl: http://commons-services-iam-staff-portal-api.commons.svc.cluster.local
-  masterDataHostname: master-data-ui.oan.ati.gov.et
-  masterDataUiHostname: master-data-ui.oan.ati.gov.et
-  masterDataApiUrl: http://commons-services-master-data-api.commons.svc.cluster.local
-  aweHostname: awe.oan.ati.gov.et
-  aweBaseUrl: http://commons-services-awe.commons.svc.cluster.local
-  odkHostname: odk-central.oan.ati.gov.et
-  supersetHostname: ''
-  certifyHostname: ''
-  agentPortalHostname: ''
+# Routes: every one uses the Istio Gateway istio-system/oan (ati-platform chart), behind ATI's Traefik. The charts
+# pass `gateway:` through without tpl, so each is listed.
 
 superset:
   enabled: false
@@ -41,9 +24,6 @@ openg2p-inji-certify:
   enabled: false
 
 master-data:
-  global:
-    masterDataHostname: master-data-ui.oan.ati.gov.et
-    masterDataUiHostname: master-data-ui.oan.ati.gov.et
   # Fresh, empty master_data: the first install loads the ETH-OAN pack's geography (geo: true), code lists and
   # publishes them. After the first successful install set geo: false (as staging did), so later upgrades only
   # upsert code lists. samples (the pack's sample people) stays off on ATI: no test people in this environment.
@@ -61,14 +41,10 @@ master-data:
       codelists: true
       samples: false
   masterDataUi:
-    iamPublicUrl: https://staff-iam.oan.ati.gov.et
-    envVars:
-      COOKIE_DOMAIN: .oan.ati.gov.et
     istio:
       virtualservice:
         gateway: istio-system/oan
   masterDataAPI:
-    hostname: master-data.oan.ati.gov.et
     catalogue:
       boundaryStore:
         endpoint: http://commons-garage:3900
@@ -79,7 +55,7 @@ master-data:
 odk-central:
   # ODK answers a download of an uploaded blob with a 307 to a URL presigned for this host, so it must be the
   # public Garage host that browsers and ODK Collect reach, not commons-garage:3900 (Garage runbook 6.11).
-  s3ServerUrl: https://garage.oan.ati.gov.et
+  s3ServerUrl: 'https://garage.{{ .Values.global.baseDomain }}'
   # Bucket created on the Garage VMs (GARAGE.md); the subchart default odk-central-blobs does not exist.
   s3BucketName: odk-central
   odk-central-enketo:
@@ -95,9 +71,6 @@ odk-central:
           echo "Waiting for Garage..."
           sleep 2
         done
-  backend:
-    envVars:
-      OIDC_ISSUER_URL: https://keycloak.oan.ati.gov.et/realms/staff
   istio:
     virtualservice:
       gateway: istio-system/oan
@@ -105,14 +78,8 @@ odk-central:
 # eSignet, the mock identity system and its test people: off (not for this environment).
 esignet:
   enabled: false
-  metrics:
-    serviceMonitor:
-      enabled: false
 mock-identity-system:
   enabled: false
-  metrics:
-    serviceMonitor:
-      enabled: false
 mockIdentities:
   enabled: false
 
@@ -121,27 +88,12 @@ keymanager:
   metrics:
     serviceMonitor:
       enabled: false
-  istio:
-    virtualservice:
-      gateway: istio-system/oan
 
 openg2p-iam-service:
   global:
-    keycloakApplicationUrl: https://keycloak.oan.ati.gov.et
-    registryApplicationUrl: https://farmer-registry.oan.ati.gov.et
     # No MinIO console (Garage has none): an empty URL hides the tile (Garage runbook 6.10).
     minioApplicationUrl: ''
-    supersetApplicationUrl: ''
-    iamStaffUiApplicationUrl: https://iam-staff-ui.oan.ati.gov.et
-    masterDataApplicationUrl: https://master-data-ui.oan.ati.gov.et
-    aweApplicationUrl: https://awe.oan.ati.gov.et
-    staffPortalDefaultRedirectUri: https://staff-portal.oan.ati.gov.et
-    agentPortalDefaultRedirectUri: ''
   iamStaffUi:
-    hostname: iam-staff-ui.oan.ati.gov.et
-    envVars:
-      COOKIE_DOMAIN: .oan.ati.gov.et
-      BACKEND_API_URL: https://staff-iam.oan.ati.gov.et
     istio:
       virtualservice:
         gateway: istio-system/oan
@@ -156,29 +108,18 @@ openg2p-iam-service:
 
 openg2p-staff-portal-ui:
   staffPortalUi:
-    envVars:
-      COOKIE_DOMAIN: .oan.ati.gov.et
-      IAM_URL: https://staff-iam.oan.ati.gov.et
     istio:
       virtualservice:
         gateway: istio-system/oan
 
 openg2p-audit-manager:
-  global:
-    auditManagerHostname: auditmanager.oan.ati.gov.et
   auditManager:
     istio:
       virtualservice:
         gateway: istio-system/oan
 
 partner-management:
-  global:
-    staffPortalUiHostname: partner-management.oan.ati.gov.et
-    partnerApiHostname: partner-management-partner-api.oan.ati.gov.et
   staffPortalUi:
-    envVars:
-      IAM_URL: https://staff-iam.oan.ati.gov.et
-      KEYCLOAK_LOGOUT_URL: https://keycloak.oan.ati.gov.et/realms/staff/protocol/openid-connect/logout
     istio:
       virtualservice:
         gateway: istio-system/oan
@@ -238,13 +179,8 @@ openg2p-consent-manager:
         rewriteUri: /
       gateway:
         enabled: false
-  global:
-    consentManagerHostname: consent-manager.oan.ati.gov.et
-    consentManagerPartnerHostname: consent-manager-partner.oan.ati.gov.et
-    consentManagerBeneHostname: ''
   consentManagerApi:
     image:
-      pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
       tag: 0.0.0-develop.7@sha256:87fda6df8a2597d670b9a13ac48b46b9112b50b72b25f24b4eb6ff17e705fd7e
     envVars:
@@ -253,21 +189,15 @@ openg2p-consent-manager:
       # install/commons-secrets.sh.
       CONSENT_MANAGER_OTP_PUBLISH_ENABLED: 'false'
       CONSENT_MANAGER_SMS8028_ENABLED: 'false'
-      CONSENT_MANAGER_AWE_CALLBACK_URL: http://{{ .Release.Name }}-cm-api.{{ .Release.Namespace }}.svc.cluster.local/consent/v1/awe/webhooks/decision
     istio:
       virtualservice:
         gateway: istio-system/oan
   ui:
     image:
-      pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-ui-1.0.2
       tag: 0.0.0-develop.7@sha256:496b23ccbdafcc6667cc891c36af45006fd6ccb5ded5cd2af03faaf39f77f50b
-    istio:
-      virtualservice:
-        gateway: istio-system/oan
   sanity:
     image:
-      pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-sanity-1.0.2
       tag: 0.0.0-develop.7@sha256:abb3307a1e15bbb53fe8328a3724eda6b2644663b5fe0cabf21be982a15970d7
 
@@ -290,13 +220,13 @@ aggregationStaffClientSecret:
   enabled: false
 aggregationStaffGrant:
   enabled: false
-  users: []
 consentPartnerPortal:
   enabled: false
 iamBenePortalApi:
   enabled: false
 
-# Staff-realm public clients answer only on the ATI hosts (fresh install: prune keeps exactly these).
+# Staff-realm public clients answer only on the ATI hosts (fresh install: prune keeps exactly these). Hostname
+# settings are themselves templates, hence `tpl`.
 keycloakPublicClientUrls:
   prune: true
   extraClients:
@@ -309,9 +239,9 @@ keycloakPublicClientUrls:
   - realm: staff
     clientId: awe-admin-portal
     redirectUris:
-    - 'https://{{ .Values.global.aweHostname }}/*'
+    - 'https://{{ tpl .Values.global.aweHostname $ }}/*'
     webOrigins:
-    - 'https://{{ .Values.global.aweHostname }}'
+    - 'https://{{ tpl .Values.global.aweHostname $ }}'
   - realm: staff
     clientId: iam-staff-ui
     redirectUris:
@@ -330,7 +260,7 @@ objectStore:
   route:
     enabled: true
     hosts:
-    - garage.oan.ati.gov.et
+    - 'garage.{{ .Values.global.baseDomain }}'
     gateway: istio-system/oan
   compatService:
     enabled: false

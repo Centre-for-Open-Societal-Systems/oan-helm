@@ -9,7 +9,8 @@ passed on 2026-12-01 (nothing applied).
 |---|---|
 | [`commons-base.chart`](commons-base.chart) | `2.3.4 <sha256>`: downloaded from OpenG2P's Helm repo by the install script, checked against the sha256 (same pin as staging) |
 | [`commons-services.chart`](commons-services.chart) | `1.0.0-dev.58`: archive `repository/openg2p-commons-services-1.0.0-dev.58.tgz` in this repo, checked against `repository/SHA256SUMS` (same pin as staging) |
-| [`values/commons-base.yaml`](values/commons-base.yaml), [`values/commons-services.yaml`](values/commons-services.yaml) | ATI values (no secrets: Rancher shows release values) |
+| [`values/domain.yaml`](values/domain.yaml) | **the only place the domain is set** (`global.baseDomain: oan.ati.gov.et`). Every install script passes it first to every release; nothing else names the domain |
+| [`values/commons-base.yaml`](values/commons-base.yaml), [`values/commons-services.yaml`](values/commons-services.yaml) | ATI values (no secrets: Rancher shows release values). No host names: the charts derive them from `global.baseDomain`; the two settings they don't (ODK's `s3ServerUrl`, the Garage route host) are `{{ .Values.global.baseDomain }}` templates. Checked by rendering: identical output to spelling every host out |
 | [`install/commons-secrets.sh`](install/commons-secrets.sh) | the 3 Secrets the charts read but don't create |
 | [`install/commons.sh`](install/commons.sh) | `base` / `services`: sha check, then `helm upgrade --install`; `DRY=1` = server dry run |
 | `ati-platform` 0.3.0 ([chart](charts/ati-platform/), [values](values/ati-platform.yaml)) | adds the Istio Gateway `istio-system/oan`, the Traefik Ingress `istio-system/oan`, and the Roles for commons-services' credentials sync in farmer/crop/live/da-registry |
@@ -18,7 +19,7 @@ passed on 2026-12-01 (nothing applied).
 
 | | ATI | Staging |
 |---|---|---|
-| Domain | **`*.oan.ati.gov.et`**, cookie domain `.oan.ati.gov.et` | `*.qa.oanstaging.com` |
+| Domain | **`*.oan.ati.gov.et`**, cookie domain `.oan.ati.gov.et`, set once in `values/domain.yaml` | `*.qa.oanstaging.com`, spelled out in every values file |
 | Web entry | ATI's Traefik (IngressClass `traefik`, 10.1.165.53) → Istio gateway (ClusterIP) → Gateway `istio-system/oan` | host nginx → Istio NodePort, Gateway `istio-system/staging` |
 | PostgreSQL | commons-db VM (10.1.165.206) via `commons-postgresql` (ati-platform); bundled PostgreSQL off | bundled in `commons` |
 | Object store | the 4 Garage VMs via `commons-garage` / `commons-minio` (ati-platform); bundled Garage, MinIO and the compat Service off; public route `garage.oan.ati.gov.et`; credentials sync to the 4 registry namespaces | bundled Garage + MinIO |

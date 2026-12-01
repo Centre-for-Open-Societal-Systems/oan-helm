@@ -56,12 +56,12 @@ commonsAliases:
   enabled: true
   namespace: commons
 
-# Web entry for *.oan.ati.gov.et: Istio Gateway istio-system/oan (every chart's `gateway:` names it) and a Traefik
-# Ingress (ATI's IngressClass traefik, LoadBalancer 10.1.165.53) -> istio-ingressgateway:80 (ClusterIP).
-# tlsSecretName stays empty until ATI's *.oan.ati.gov.et certificate is in Secret istio-system/<name> (COMMONS.md).
+# Web entry for *.<baseDomain> (values/domain.yaml, passed first by install/ati-platform.sh): Istio Gateway
+# istio-system/oan (every chart's `gateway:` names it) and a Traefik Ingress (ATI's IngressClass traefik,
+# LoadBalancer 10.1.165.53) -> istio-ingressgateway:80 (ClusterIP). tlsSecretName stays empty until ATI's wildcard
+# certificate for the domain is in Secret istio-system/<name> (COMMONS.md).
 ingress:
   enabled: true
-  domain: oan.ati.gov.et
   gatewayName: oan
   tlsSecretName: ""
 

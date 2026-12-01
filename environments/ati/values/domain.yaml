@@ -1,0 +1,11 @@
+# The ATI domain: the ONLY place it is set. Every web address is <name>.<baseDomain> (keycloak.<baseDomain>,
+# staff-portal.<baseDomain>, garage.<baseDomain>, ...) and the login cookie domain is .<baseDomain>.
+#
+# The install scripts pass this file FIRST to every release (ati-platform, commons, commons-services, and the
+# registries later); no other values file names the domain. The charts derive their hosts from global.baseDomain,
+# and the few settings they don't derive are written as '{{ .Values.global.baseDomain }}' templates.
+#
+# Changing it after an install also needs: a certificate for the new name, DNS, and Keycloak's client redirect URIs
+# (keycloakPublicClientUrls) re-applied; users' tokens issued under the old name stop working.
+global:
+  baseDomain: oan.ati.gov.et

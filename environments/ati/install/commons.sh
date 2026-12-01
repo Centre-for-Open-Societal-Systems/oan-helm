@@ -6,7 +6,8 @@
 #   services -> release commons-services  chart openg2p-commons-services: environments/ati/commons-services.chart
 #               ("<version>"), the archive repository/openg2p-commons-services-<version>.tgz in this repository,
 #               checked against repository/SHA256SUMS.
-# Values: environments/ati/values/commons-base.yaml / commons-services.yaml (passed on stdin). No secret values: the
+# Values: environments/ati/values/domain.yaml (the environment's one domain setting) first, then
+# values/commons-base.yaml / commons-services.yaml (passed on stdin). No secret values: the
 # charts generate their own passwords on the first install and keep them on upgrades; Secrets they need but do not
 # create come from install/commons-secrets.sh.
 #
@@ -49,19 +50,22 @@ esac
 [ "$(sha256 "$archive")" = "$want" ] || die "$chart-$version.tgz does not match its pinned sha256"
 echo "== $release: $chart $version (sha256 ok), values $values"
 
+echo "   domain: $(awk '/baseDomain:/{print $2}' values/domain.yaml) (values/domain.yaml)"
+
 if [ -n "${REMOTE:-}" ]; then
-  target="/tmp/$chart-$version.tgz"
+  target="/tmp/$chart-$version.tgz" domain=/tmp/ati-domain.yaml
   $REMOTE "cat > $target" < "$archive"
+  $REMOTE "cat > $domain" < values/domain.yaml
 else
-  target=$archive
+  target=$archive domain=values/domain.yaml
 fi
 
 if [ "${DRY:-0}" = 1 ]; then
   # Only kinds and names are printed (and --hide-secret keeps Secret data out of the output in any case).
-  $HELM upgrade --install "$release" "$target" -n "$ns" -f - --dry-run=server --hide-secret < "$values" \
+  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f - --dry-run=server --hide-secret < "$values" \
     | awk '/^kind: /{k=$2} /^  name: /{if(k){print k, $2; k=""}}' | sort | uniq -c | sort -k2
 else
-  $HELM upgrade --install "$release" "$target" -n "$ns" -f - --wait --timeout "${HELM_TIMEOUT:-30m}" < "$values"
+  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f - --wait --timeout "${HELM_TIMEOUT:-30m}" < "$values"
   $HELM status "$release" -n "$ns" | head -6
 fi
-[ -n "${REMOTE:-}" ] && $REMOTE "rm -f $target" || true
+[ -n "${REMOTE:-}" ] && $REMOTE "rm -f $target $domain" || true

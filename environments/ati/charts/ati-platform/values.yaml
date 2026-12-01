@@ -28,12 +28,15 @@ commonsAliases:
   enabled: false
   namespace: commons
 
-# Web entry: Istio Gateway <namespace>/<gatewayName> for *.<domain> + a Traefik Ingress sending *.<domain> to the Istio
-# ingress gateway. tlsSecretName: a kubernetes.io/tls Secret in <namespace> (created outside Helm); empty = Traefik's
-# default certificate.
+# The environment's domain, shared with every other release (environments/ati/values/domain.yaml).
+global:
+  baseDomain: ""
+
+# Web entry: Istio Gateway <namespace>/<gatewayName> for *.<global.baseDomain> + a Traefik Ingress sending
+# *.<global.baseDomain> to the Istio ingress gateway. tlsSecretName: a kubernetes.io/tls Secret in <namespace>
+# (created outside Helm); empty = Traefik's default certificate.
 ingress:
   enabled: false
-  domain: ""
   namespace: istio-system
   gatewayName: oan
   ingressClassName: traefik

@@ -1,17 +1,17 @@
 # ATI (oan-cluster) values for release `commons` (chart openg2p-commons-base, pinned in ../commons-base.chart).
-# A FRESH install: these values plus the chart's defaults are everything the release gets (no saved values, no
-# --reuse-values). No secrets here: Rancher shows release values. Install: install/commons.sh base (see COMMONS.md).
+# A FRESH install: values/domain.yaml + these values + the chart's defaults are everything the release gets (no saved
+# values, no --reuse-values). No secrets here: Rancher shows release values. Install: install/commons.sh base
+# (COMMONS.md), which passes values/domain.yaml first.
+#
+# Hosts: none here. The chart derives every host from global.baseDomain (values/domain.yaml): keycloak.<baseDomain>
+# (also Keycloak's KC_HOSTNAME, so the token issuer), kafka.<baseDomain>, garage.<baseDomain>.
 #
 # What differs from staging (environments/staging/values/commons-base.yaml):
-# - hosts on oan.ati.gov.et; Traefik (10.1.165.53) -> Istio Gateway istio-system/oan (ati-platform chart);
+# - Traefik (10.1.165.53) -> Istio Gateway istio-system/oan (ati-platform chart);
 # - PostgreSQL is the commons-db VM (10.1.165.206), not the bundled one;
 # - object store is the 4 Garage VMs, not the bundled Garage/MinIO (ati-platform owns commons-garage/commons-minio);
 # - no SoftHSM (only eSignet and mock identity use it; both are off on ATI).
 global:
-  baseDomain: oan.ati.gov.et
-  # These two default to <name>.<baseDomain> already; stated because staging states them.
-  kafkaUiHostname: kafka.oan.ati.gov.et
-  garageHostname: garage.oan.ati.gov.et
   # External PostgreSQL. Both names are the chart defaults and already exist:
   #   Service commons/commons-postgresql (ExternalName, ati-platform) -> db-proxy/commons-db -> commons-db VM;
   #   Secret  commons/commons-postgresql (key postgres-password) = the VM's postgres superuser, created by
