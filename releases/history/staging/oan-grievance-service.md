@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.21
+
+<!-- source-commit: 4aeed7b26e27d057f631f9ebd17480797f5c46d7 version: 0.0.1-staging.21 -->
+Published 2026-12-01. Archive SHA-256 `3fefbc621407e345774d8a2de880a5a92bc83d573d6ffe487fbd8bbca4930be9`.
+
+- Change: Merge pull request #176 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@4aeed7b26e27](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/4aeed7b26e27d057f631f9ebd17480797f5c46d7)
+- Changes since 0.0.1-staging.19: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/5cdcf3b88060b0615b77f43c27bc3be62e8b5d28...4aeed7b26e27d057f631f9ebd17480797f5c46d7
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-staging.21` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-service-0.0.1-staging.21.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.19
 
 <!-- source-commit: 5cdcf3b88060b0615b77f43c27bc3be62e8b5d28 version: 0.0.1-staging.19 -->

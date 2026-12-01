@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### oan-grievance-gateway 0.0.1-staging.21 (staging)
+
+- Merge pull request #176 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@4aeed7b26e27)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.21 (staging)
+
+- Merge pull request #176 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@4aeed7b26e27)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-01
+
 ### oan-grievance-gateway 0.0.1-develop.133 (develop)
 
 - Merge pull request #175 from arnavam/fix/sensitive-flag-for-assisted-receipt (Centre-for-Open-Societal-Systems/oan_grievance_service@de771b466d77)
