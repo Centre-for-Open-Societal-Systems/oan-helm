@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### oan-cluster-access 0.0.1-develop.3
+
+Previous version: 0.0.1-develop.2.
+
+- feat(qa): let the deployer read the oan-ivr-vendor gateway key for leads-api (70d12d5)
+
+## 2026-12-01
+
 ### oan-identitygovernance-gateway 0.0.0-develop.1 (develop)
 
 - Merge pull request #12 from arnavam/feat/permlevel-registry-kind-audit-manager (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@75787d6c9a25)
