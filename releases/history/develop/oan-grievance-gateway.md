@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.131
+
+<!-- source-commit: 62c3b77d4bb92d123bb281b62f27d658ae4f063e version: 0.0.1-develop.131 -->
+Published 2026-12-01. Archive SHA-256 `0537aa3ebb2e89442da9d67a5d42f2d1f69a5ef6d1f5e2d6702cbd74c94cf6a8`.
+
+- Change: Merge pull request #172 from arnavam/fix/submitter-profile-area-fallback
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@62c3b77d4bb9](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/62c3b77d4bb92d123bb281b62f27d658ae4f063e)
+- Changes since 0.0.1-develop.127: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/9b2877e5b40fa65dc34c9a6449f3be5608977256...62c3b77d4bb92d123bb281b62f27d658ae4f063e
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.131.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.127
 
 <!-- source-commit: 9b2877e5b40fa65dc34c9a6449f3be5608977256 version: 0.0.1-develop.127 -->
