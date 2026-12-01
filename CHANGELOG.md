@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### openg2p-livestock-registry 1.0.0-develop.236 (develop)
+
+- Merge pull request #272 from Centre-for-Open-Societal-Systems/fix/livestock-farmer-tab-split (Centre-for-Open-Societal-Systems/livestock-registry@095532063448)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-01
+
 ### oan-grievance-gateway 0.0.1-develop.132 (develop)
 
 - Merge pull request #174 from arnavam/fix/reassignment-approver-receiving-desk-senior (Centre-for-Open-Societal-Systems/oan_grievance_service@fc05c00966f2)
