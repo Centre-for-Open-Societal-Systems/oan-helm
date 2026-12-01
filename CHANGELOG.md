@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### oan-grievance-gateway 0.0.1-staging.19 (staging)
+
+- Merge pull request #173 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@5cdcf3b88060)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.19 (staging)
+
+- Merge pull request #173 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@5cdcf3b88060)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-01
+
 ### oan-grievance-gateway 0.0.1-develop.131 (develop)
 
 - Merge pull request #172 from arnavam/fix/submitter-profile-area-fallback (Centre-for-Open-Societal-Systems/oan_grievance_service@62c3b77d4bb9)
