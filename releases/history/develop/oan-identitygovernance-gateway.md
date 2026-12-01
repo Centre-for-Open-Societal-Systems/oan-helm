@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.10
+
+<!-- source-commit: 75787d6c9a25d920b3eb381e13d8e7a252ae05a0 version: 0.0.0-develop.10 -->
+Published 2026-12-01. Archive SHA-256 `f18bc236fd2314fa635b8ceff227cc51cdbcde999f3a3fdeb9f303b831bc58ac`.
+
+- Change: Merge pull request #12 from arnavam/feat/permlevel-registry-kind-audit-manager
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@75787d6c9a25](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/75787d6c9a25d920b3eb381e13d8e7a252ae05a0)
+- Changes since 0.0.0-develop.1: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/75787d6c9a25d920b3eb381e13d8e7a252ae05a0...75787d6c9a25d920b3eb381e13d8e7a252ae05a0
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.10.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.1
 
 <!-- source-commit: 75787d6c9a25d920b3eb381e13d8e7a252ae05a0 version: 0.0.0-develop.1 -->

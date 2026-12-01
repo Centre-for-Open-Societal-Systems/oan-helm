@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### oan-identitygovernance-gateway 0.0.0-develop.10 (develop)
+
+- Merge pull request #12 from arnavam/feat/permlevel-registry-kind-audit-manager (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@75787d6c9a25)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.10 (develop)
+
+- Merge pull request #12 from arnavam/feat/permlevel-registry-kind-audit-manager (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@75787d6c9a25)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-01
+
 ### oan-farmer-app-service 0.0.1-develop.12 (develop)
 
 - Merge pull request #17 from arnavam/fix/seed-upstreams-to-db (Centre-for-Open-Societal-Systems/oan_farmer_app_service@3bf5c442bb16)
