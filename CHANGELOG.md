@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### leads-api 0.1.0-staging.6 (staging)
+
+- Merge pull request #38 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@2f7c5923c568)
+- Images and rollback: [releases/history/staging/leads-api.md](releases/history/staging/leads-api.md)
+
+## 2026-12-01
+
 ### oan-a2c-gateway 0.0.1-staging.11 (staging)
 
 - Merge pull request #179 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@63553818cc28)
