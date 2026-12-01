@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.132
+
+<!-- source-commit: fc05c00966f24ceda1b55fb0d46bc59d5fe27f5a version: 0.0.1-develop.132 -->
+Published 2026-12-01. Archive SHA-256 `4e9c1c8c23b90bd28aed12fe17b1aafab10138de5d9d4350e61bda122ae87311`.
+
+- Change: Merge pull request #174 from arnavam/fix/reassignment-approver-receiving-desk-senior
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@fc05c00966f2](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/fc05c00966f24ceda1b55fb0d46bc59d5fe27f5a)
+- Changes since 0.0.1-develop.131: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/62c3b77d4bb92d123bb281b62f27d658ae4f063e...fc05c00966f24ceda1b55fb0d46bc59d5fe27f5a
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.132.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.131
 
 <!-- source-commit: 62c3b77d4bb92d123bb281b62f27d658ae4f063e version: 0.0.1-develop.131 -->

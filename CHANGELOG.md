@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### oan-grievance-gateway 0.0.1-develop.132 (develop)
+
+- Merge pull request #174 from arnavam/fix/reassignment-approver-receiving-desk-senior (Centre-for-Open-Societal-Systems/oan_grievance_service@fc05c00966f2)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.132 (develop)
+
+- Merge pull request #174 from arnavam/fix/reassignment-approver-receiving-desk-senior (Centre-for-Open-Societal-Systems/oan_grievance_service@fc05c00966f2)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-01
+
 ### openg2p-livestock-registry 1.0.0-develop.235 (develop)
 
 - Merge pull request #270 from Centre-for-Open-Societal-Systems/fix/livestock-farmer-profile-tab-label (Centre-for-Open-Societal-Systems/livestock-registry@0563f3c9dacd)
