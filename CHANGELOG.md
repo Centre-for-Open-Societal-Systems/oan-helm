@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### openg2p-commons-services 1.0.0-dev.61
+
+Previous version: 1.0.0-dev.60.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.7 (6b1c354)
+
+## 2026-12-01
+
 ### oan-da-services 0.0.11-develop.98 (develop)
 
 - Merge pull request #142 from pavanns/fix/flush-asset-cache-after-deploy (Centre-for-Open-Societal-Systems/oan_da_app_services@28d4de277556)
