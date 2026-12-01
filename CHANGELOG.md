@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-01
+
+### oan-grievance-ui 0.0.1-staging.10 (staging)
+
+- Merge pull request #104 from arnavam/fix/assisted-grievance-links-farmer (Centre-for-Open-Societal-Systems/oan_grievance_ui@a42e8975ba4b)
+- Images and rollback: [releases/history/staging/oan-grievance-ui.md](releases/history/staging/oan-grievance-ui.md)
+
 ## 2026-11-30
 
 ### oan-da-services 0.0.11-develop.97 (develop)
