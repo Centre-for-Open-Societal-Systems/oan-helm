@@ -54,9 +54,12 @@ master-data:
     # ids, so loading it fails on the unique level mnemonic and stops every
     # upgrade at this hook. Replacing the geography is the separate fresh
     # geography cutover, not a side effect of an upgrade.
+    # Code lists are off too: the COSS mds extensions (openg2p-data
+    # scripts/mds-extensions) and client data edit the pack lists in place, and
+    # a re-load on upgrade re-publishes the pack versions over those changes.
     load:
       geo: false
-      codelists: true
+      codelists: false
       samples: false
   masterDataUi:
     # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at 3ff5beb8a5e4.
