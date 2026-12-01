@@ -15,3 +15,9 @@ deployNamespaces:
 - leads
 # Central RBAC (oan_identitygovernance_service, release identitygovernance; ci/deploy-helm-dev.sh).
 - identitygovernance
+
+# The APISIX consumer key of oan-ivr-vendor (api6-gateway), which leads-api sends to A2C's
+# /v1/webhooks/leads (key-auth): the leads-api chart reads it at install time
+# (secrets.valuesFrom.A2C_WEBHOOK_API_KEY in leads-api helm/environments/dev/leads-api.yaml).
+gatewayReadSecrets:
+- oan-ivr-vendor
