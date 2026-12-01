@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### oan-farmer-app-service 0.0.1-develop.12 (develop)
+
+- Merge pull request #17 from arnavam/fix/seed-upstreams-to-db (Centre-for-Open-Societal-Systems/oan_farmer_app_service@3bf5c442bb16)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-01
+
 ### oan-farmer-app-service 0.0.1-develop.11 (develop)
 
 - Merge pull request #15 from arnavam/fix/seed-settings-defaults (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a3e30dab151c)
