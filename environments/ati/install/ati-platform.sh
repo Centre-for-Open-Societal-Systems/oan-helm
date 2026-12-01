@@ -1,7 +1,8 @@
 #!/bin/sh
-# Install or upgrade the ati-platform chart (environments/ati/charts/ati-platform) as release `ati-platform` in
-# namespace infra, with environments/ati/values/domain.yaml + values/ati-platform.yaml. Plain Helm, pinned (the chart
-# is in this repo).
+# Install or upgrade the ati-platform chart as release `ati-platform` in namespace infra, with
+# environments/ati/values/domain.yaml + values/ati-platform.yaml. Plain Helm, pinned. It installs the PUBLISHED
+# package environments/ati/repository/ati-platform-<version>.tgz (the one Rancher lists, RANCHER.md), after checking
+# it matches charts/ati-platform; if the source changed, run install/publish-chart.sh (and bump the version) first.
 #
 #   environments/ati/install/ati-platform.sh                 # local helm, KUBECONFIG -> oan-cluster
 # Helm on another machine (e.g. a control-plane node): REMOTE runs a command there (the packaged chart is copied with
@@ -14,9 +15,8 @@ set -eu
 cd "$(dirname "$0")/.."
 HELM=${HELM:-helm}
 KUBECTL=${KUBECTL:-kubectl}
-tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-COPYFILE_DISABLE=1 helm package charts/ati-platform -d "$tmp" >/dev/null
-pkg=$(ls "$tmp"/ati-platform-*.tgz)
+CHECK=1 install/publish-chart.sh
+pkg=repository/ati-platform-$(awk '/^version:/{print $2; exit}' charts/ati-platform/Chart.yaml).tgz
 # values/domain.yaml (the environment's one domain setting) goes first, then this release's values (on stdin).
 if [ -n "${REMOTE:-}" ]; then
   $REMOTE "cat > /tmp/ati-platform.tgz" < "$pkg"; chart=/tmp/ati-platform.tgz

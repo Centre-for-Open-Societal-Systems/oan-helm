@@ -7,7 +7,12 @@ description: >-
   Ingress) and the cross-namespace Roles commons-services needs. Environment-specific; values in
   environments/ati/values/ati-platform.yaml. Secrets are never part of this chart.
 type: application
-version: 0.3.0
+version: 0.3.1
 appVersion: "2026.12.01"
 annotations:
   oan.org/environment: ati
+  # Rancher (Apps → Charts, repository ati-helm): display name and the release name/namespace it offers.
+  catalog.cattle.io/display-name: ATI platform (VM services, DB/S3 proxy, web entry, ECR refresher)
+  catalog.cattle.io/release-name: ati-platform
+  catalog.cattle.io/namespace: infra
+  catalog.cattle.io/kube-version: ">=1.30.0-0"
