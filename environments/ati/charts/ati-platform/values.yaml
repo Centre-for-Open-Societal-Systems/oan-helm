@@ -28,6 +28,26 @@ commonsAliases:
   enabled: false
   namespace: commons
 
+# PostgreSQL router (templates/db-router.yaml): one host name for databases on different servers, chosen by database
+# name. Clients sign in with their own user; the router looks it up on that database's server (role authUser,
+# created with Secret authSecretName by install/db-router-auth.sh).
+dbRouter:
+  enabled: false
+  namespace: db-proxy
+  name: db-router
+  # edoburu/pgbouncer 1.25.2 (multi-arch index digest)
+  image: docker.io/edoburu/pgbouncer:v1.25.2-p0@sha256:7d7a27d9e90985cab5cf42256f5c13a3120baa4b055b69df37beb272b89b2340
+  replicas: 2
+  authUser: pgbouncer_auth
+  authSecretName: db-router-auth
+  servers: {}       # name -> {host, port}
+  databases: {}     # database name -> server name
+  maxClientConn: 2000
+  serverConnectionsPerUserAndDatabase: 100
+  resources:
+    requests: {cpu: 50m, memory: 32Mi}
+    limits: {memory: 256Mi}
+
 # The environment's domain, shared with every other release (environments/ati/values/domain.yaml).
 global:
   baseDomain: ""

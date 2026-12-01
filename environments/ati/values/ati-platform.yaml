@@ -50,6 +50,22 @@ proxy:
     enabled: true
     nodes: [garage-1, garage-2, garage-3, garage-4]
 
+# PostgreSQL router db-proxy/db-router:5432 (FARMER.md, "Database"): picks the server by database name. The registries'
+# global.postgresqlHost names it, because their db-seed reaches the registry DB, master_data and awe through that one
+# setting. Through HAProxy, so each server's own failover handling still applies. Add a registry's databases here
+# before installing it.
+dbRouter:
+  enabled: true
+  servers:
+    registry: {host: registry-db.db-proxy.svc.cluster.local, port: 5432}   # registry-db primary
+    commons: {host: commons-db.db-proxy.svc.cluster.local, port: 5432}     # commons-db
+  databases:
+    farmer_registry: registry
+    farmer_registry_idgenerator: registry
+    master_data: commons
+    awe: commons
+    audit_manager: commons
+
 # commons/commons-postgresql(+ -read) -> db-proxy/commons-db (commons-db VM);
 # commons/commons-garage:3900 and commons/commons-minio:9000 -> db-proxy/garage (Garage VMs)
 commonsAliases:

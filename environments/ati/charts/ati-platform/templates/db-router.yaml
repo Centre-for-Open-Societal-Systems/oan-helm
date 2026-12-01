@@ -1,0 +1,104 @@
+{{- /* The database router: PgBouncer in session mode that picks the PostgreSQL server by DATABASE NAME, so one host
+     name can serve databases that live on different servers. Needed because some OpenG2P jobs reach several databases
+     through a single setting (the registries' db-seed: the registry DB, master_data and awe, all via
+     global.postgresqlHost), while ATI keeps Commons (commons-db) and the registries (registry-db) on separate servers.
+
+     Sign-in: a client uses its own PostgreSQL user and password, exactly as against the server. The router looks the
+     user up on the server of the database it asked for (auth_query through role <authUser>, in that server's `postgres`
+     database, via one lookup alias per server) and passes the SCRAM sign-in through. Superusers are excluded by the
+     lookup function, and a database that is not in `databases` is refused. The role, its function and the Secret
+     <authSecretName> (key userlist.txt, the role's password) come from install/db-router-auth.sh, never from values. */ -}}
+{{- if .Values.dbRouter.enabled }}
+{{- $r := .Values.dbRouter }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $r.name }}
+  namespace: {{ $r.namespace }}
+  labels: {app.kubernetes.io/name: {{ $r.name }}, app.kubernetes.io/part-of: db-proxy}
+  annotations:
+    {{- include "ati.keep" . | nindent 4 }}
+    field.cattle.io/description: "PostgreSQL router (PgBouncer, session mode): picks the server by database name. Config: ConfigMap {{ $r.name }}-config; sign-in lookups: Secret {{ $r.authSecretName }}."
+spec:
+  replicas: {{ $r.replicas }}
+  selector: {matchLabels: {app.kubernetes.io/name: {{ $r.name }}}}
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: {{ $r.name }}, app.kubernetes.io/part-of: db-proxy}
+      annotations:
+        # a config change rolls the pods one at a time
+        checksum/config: {{ include (print $.Template.BasePath "/db-router-config.yaml") . | sha256sum }}
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70     # `postgres` in the image
+        runAsGroup: 70
+        fsGroup: 70       # the Secret's file (mode 0440) is readable through the group
+        seccompProfile: {type: RuntimeDefault}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector: {matchLabels: {app.kubernetes.io/name: {{ $r.name }}}}
+      containers:
+        - name: pgbouncer
+          image: {{ $r.image }}
+          # the image's own entrypoint writes a config from environment variables; run PgBouncer on ours instead
+          command: ["/usr/bin/pgbouncer", "/etc/pgbouncer/pgbouncer.ini"]
+          ports:
+            - {name: postgres, containerPort: 5432}
+          readinessProbe:
+            tcpSocket: {port: postgres}
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: {port: postgres}
+            periodSeconds: 10
+            failureThreshold: 6
+          lifecycle:
+            # let the Service drop the pod before PgBouncer stops taking new clients
+            preStop: {exec: {command: ["/bin/sh", "-c", "sleep 5"]}}
+          resources:
+            {{- toYaml $r.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: config, mountPath: /etc/pgbouncer, readOnly: true}
+            - {name: auth, mountPath: /etc/pgbouncer-auth, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: config, configMap: {name: {{ $r.name }}-config}}
+        - {name: auth, secret: {secretName: {{ $r.authSecretName }}, defaultMode: 0440}}
+        - {name: tmp, emptyDir: {medium: Memory, sizeLimit: 16Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $r.name }}
+  namespace: {{ $r.namespace }}
+  labels: {app.kubernetes.io/name: {{ $r.name }}, app.kubernetes.io/part-of: db-proxy}
+  annotations:
+    {{- include "ati.keep" . | nindent 4 }}
+    field.cattle.io/description: "PostgreSQL router :5432 — databases {{ keys $r.databases | sortAlpha | join ", " }}"
+spec:
+  selector: {app.kubernetes.io/name: {{ $r.name }}}
+  ports:
+    - {name: tcp-postgres, port: 5432, targetPort: postgres}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $r.name }}
+  namespace: {{ $r.namespace }}
+  labels: {app.kubernetes.io/name: {{ $r.name }}, app.kubernetes.io/part-of: db-proxy}
+  annotations:
+    {{- include "ati.keep" . | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector: {matchLabels: {app.kubernetes.io/name: {{ $r.name }}}}
+{{- end }}
