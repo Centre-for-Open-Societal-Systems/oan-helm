@@ -33,11 +33,40 @@ can serve the old index for a few minutes).
 
 | Action | Works as is? | Why |
 |---|---|---|
-| **ati-platform: Upgrade** to a newer chart version (Installed Apps → ns `infra` → `ati-platform` → ⋮ → Upgrade → version → keep the values → Upgrade) | **Yes** | The form starts from the release's stored values, which already include `global.baseDomain` and everything in `values/ati-platform.yaml`. Checked for 0.3.0 → 0.3.1: identical objects |
-| ati-platform: **uninstall + install** (a "reinstall") | **No** | The chart's defaults install nothing useful (no VMs, no domain), and every object is kept on uninstall (`resource-policy: keep`); a new install from Rancher cannot take them over ("exists and cannot be imported"). Use `install/ati-platform.sh` (`--take-ownership`) |
+| **ati-platform: Upgrade** to a newer chart version (Installed Apps → ns `infra` → `ati-platform` → ⋮ → Upgrade → version → keep the values → Upgrade) | **Yes** | The form starts from the release's stored values, which already include `global.baseDomain` and everything in `values/ati-platform.yaml`. Checked for 0.3.0 → 0.3.1 → 0.3.2: identical objects (0.3.2 changes only the readme Rancher shows) |
+| ati-platform: **uninstall + install** (a "reinstall") | **Only with the values pasted in**; prefer Upgrade | Every object is kept on uninstall (`resource-policy: keep`) and still carries Helm's owner labels, so an install with the **same** release name `ati-platform` in `infra` takes them over (checked 2026-12-01, Helm 3.22.1; another release name fails "exists and cannot be imported"). But the install form starts from the chart's defaults, which install nothing useful (no VMs, no web entry, no domain): paste `values/domain.yaml` + `values/ati-platform.yaml` into Edit YAML first, or use `install/ati-platform.sh` |
+| commons / commons-services: **uninstall + install** | **No, never** | Their generated Secrets (Keycloak admin, Redis, Kafka cluster ID, ODK, keymanager, ...) have no keep policy: uninstall deletes them and a new install makes new random ones that no longer match what is kept (Kafka's volume `data-commons-kafka-controller-0` has the old cluster ID; the databases on commons-db keep their data). Use Upgrade |
 | **commons: Upgrade** (same version or newer) | Yes, with the stored values | Same archive as the pin. Values: stored ones = `domain.yaml` + `values/commons-base.yaml` as installed |
 | **commons-services: Upgrade** | **Not as is, today** | (1) its stored values still say `master-data.geoSeed.load.geo: true` (the first install's); git now says `false`, and reloading the geography stops the upgrade: change it in the form, or use the script; (2) set **Timeout ≥ 1800 s** (Rancher's default 600 s; the install took ~10 min plus its jobs); (3) delete the failed Job `commons-services-master-data-iam-register-1` first; (4) until ATI's DNS + certificate exist the IAM registrations fail again (COMMONS.md) |
 | Any install from scratch in Rancher | **No** (needs care) | The form starts from chart defaults: paste `values/domain.yaml` + the release's values file into the YAML view; Secrets from `install/commons-secrets.sh` must exist first |
 
 **Rule:** change values in the files here first, then apply them (script, or paste into Rancher's form). A value
 changed only in Rancher is not in git, and the next scripted install reverts it.
+
+## Changing the domain
+
+Every release keeps its **own copy** of `global.baseDomain` (the scripts pass `values/domain.yaml` to each one), and
+Rancher has no values shared between releases. Each release derives all its hosts from that one key (its stored values
+hold no other domain text), so a change of `global.baseDomain` in one release's Edit YAML re-renders that whole release:
+
+| Release | What carries the domain (2026-12-01) |
+|---|---|
+| `ati-platform` | Istio Gateway `oan` and the Traefik Ingress: which hosts are let in |
+| `commons` | Keycloak (its public hostname, so the token issuer), 2 VirtualServices, 2 ConfigMaps, a Gateway |
+| `commons-services` | 15 VirtualServices, 11 Deployments, 10 ConfigMaps, 2 Secrets, a CronJob, Job `master-data-iam-register-1` |
+| registries (later) | their hosts, and the Keycloak issuer they accept |
+
+Changed in one release only, the hosts no longer match (the Gateway lets in `*.<new>` while the VirtualServices still
+route `*.<old>`, or the reverse): everything answers 404 or login fails. To change it:
+
+1. First: DNS `*.<new>` → the Traefik address, a certificate for `*.<new>` in the TLS Secret, new `ingress.tlsSecretName`
+   if the Secret's name changes.
+2. Change `values/domain.yaml` (nothing else), commit, push.
+3. `install/ati-platform.sh`, `install/commons.sh base`, `install/commons.sh services`, then each registry: one edit,
+   every release. Delete Job `commons-services-master-data-iam-register-1` before the services step (a Job's pod spec
+   can't be changed; Helm fails on it).
+4. After: users log in again (tokens from the old address stop working); check the Keycloak client redirect URIs
+   (`keycloakPublicClientUrls`) and the IAM registrations ran.
+
+The same can be done in Rancher (Upgrade → Edit YAML → `global.baseDomain`, release by release), but then git still
+has the old domain and the next scripted run puts it back.

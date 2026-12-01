@@ -9,6 +9,8 @@ Traefik Ingress for `*.<baseDomain>`) and the Roles commons-services needs in th
 own defaults install nothing useful.
 
 - **Upgrade** keeps the release's current values: picking a newer chart version works as is.
-- Do **not** uninstall and reinstall: every object is kept on uninstall, and a new install can't take them over from
-  here. Use `environments/ati/install/ati-platform.sh` (it adopts them).
+- Prefer Upgrade to uninstall + install. Every object is kept on uninstall; a new install takes them over only under
+  the same release name (`ati-platform`, namespace `infra`), and only with the values above pasted into Edit YAML:
+  the chart's own defaults install nothing useful.
+- To change the domain, change it in every release (RANCHER.md, "Changing the domain"), not only here.
 - A value changed here is not in git: copy it back to the values file, or the next scripted install reverts it.
