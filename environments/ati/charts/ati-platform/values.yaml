@@ -28,6 +28,25 @@ commonsAliases:
   enabled: false
   namespace: commons
 
+# Web entry: Istio Gateway <namespace>/<gatewayName> for *.<domain> + a Traefik Ingress sending *.<domain> to the Istio
+# ingress gateway. tlsSecretName: a kubernetes.io/tls Secret in <namespace> (created outside Helm); empty = Traefik's
+# default certificate.
+ingress:
+  enabled: false
+  domain: ""
+  namespace: istio-system
+  gatewayName: oan
+  ingressClassName: traefik
+  istioService: istio-ingressgateway
+  istioPort: 80
+  tlsSecretName: ""
+
+# Roles in the registry namespaces for commons-services' credentials sync (copies Secret commons-minio).
+objectStoreCredentialsRbac:
+  enabled: false
+  serviceAccount: {namespace: commons, name: commons-services-object-store-credentials}
+  namespaces: []
+
 ecr:
   enabled: false
   registry: ""

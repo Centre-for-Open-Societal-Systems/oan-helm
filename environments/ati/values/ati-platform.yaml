@@ -56,6 +56,20 @@ commonsAliases:
   enabled: true
   namespace: commons
 
+# Web entry for *.oan.ati.gov.et: Istio Gateway istio-system/oan (every chart's `gateway:` names it) and a Traefik
+# Ingress (ATI's IngressClass traefik, LoadBalancer 10.1.165.53) -> istio-ingressgateway:80 (ClusterIP).
+# tlsSecretName stays empty until ATI's *.oan.ati.gov.et certificate is in Secret istio-system/<name> (COMMONS.md).
+ingress:
+  enabled: true
+  domain: oan.ati.gov.et
+  gatewayName: oan
+  tlsSecretName: ""
+
+# Roles for commons-services' credentials sync (copies Secret commons-minio into the registry namespaces).
+objectStoreCredentialsRbac:
+  enabled: true
+  namespaces: [farmer, crop, live, da-registry]
+
 ecr:
   enabled: true
   registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
