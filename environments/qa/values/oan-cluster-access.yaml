@@ -25,3 +25,9 @@ readSecret:
   extraNames:
   - oan-frappe-common-db-app-leads-db
   - oan-frappe-common-db-app-lead-db
+
+# The APISIX consumer key of oan-ivr-vendor (api6-gateway), which leads-api sends to A2C's
+# /v1/webhooks/leads (key-auth): the leads-api chart reads it at install time
+# (secrets.valuesFrom.A2C_WEBHOOK_API_KEY in leads-api helm/environments/staging/leads-api.yaml).
+gatewayReadSecrets:
+- oan-ivr-vendor
