@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### openg2p-livestock-registry 1.0.0-develop.235 (develop)
+
+- Merge pull request #270 from Centre-for-Open-Societal-Systems/fix/livestock-farmer-profile-tab-label (Centre-for-Open-Societal-Systems/livestock-registry@0563f3c9dacd)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-01
+
 ### leads-api 0.1.0-staging.6 (staging)
 
 - Merge pull request #38 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@2f7c5923c568)
