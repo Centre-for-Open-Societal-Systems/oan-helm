@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### oan-farmer-app-gateway 0.0.1-develop.10 (develop)
+
+- Merge pull request #15 from arnavam/fix/seed-settings-defaults (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a3e30dab151c)
+- Images and rollback: [releases/history/develop/oan-farmer-app-gateway.md](releases/history/develop/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-develop.10 (develop)
+
+- Merge pull request #15 from arnavam/fix/seed-settings-defaults (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a3e30dab151c)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-01
+
 ### oan-cluster-access 0.0.1-develop.3
 
 Previous version: 0.0.1-develop.2.
