@@ -3,7 +3,8 @@
 # lists them under Installed Apps (namespace istio-system). Pinned version: nothing changes unless this is re-run.
 #
 # Usage (from the repository root, KUBECONFIG pointing at oan-cluster):
-#   environments/ati/install/istio.sh
+#   environments/ati/install/istio.sh                         # all three releases, in order
+#   environments/ati/install/istio.sh istio-ingressgateway    # only the named release(s)
 # Helm can also run elsewhere (e.g. on a control-plane node): values are read from stdin, so set HELM to the full
 # command, e.g.  HELM="ssh <cp-node> sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml" environments/ati/install/istio.sh
 set -eu
@@ -13,6 +14,7 @@ VERSION=1.31.4
 REPO=https://blob.istio.io/istio-release/charts
 for spec in istio-base:base istiod:istiod istio-ingressgateway:gateway; do
   release=${spec%%:*}; chart=${spec#*:}
+  if [ $# -gt 0 ]; then case " $* " in *" $release "*) ;; *) continue ;; esac; fi
   echo "== $release ($chart $VERSION)"
   $HELM upgrade --install "$release" "$chart" --repo "$REPO" --version "$VERSION" -n istio-system --create-namespace \
     -f - --wait --timeout 10m < "values/istio/$release.yaml"

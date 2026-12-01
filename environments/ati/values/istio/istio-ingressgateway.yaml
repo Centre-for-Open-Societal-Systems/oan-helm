@@ -17,10 +17,10 @@ resources:
   requests: {cpu: 100m, memory: 128Mi}
   limits: {cpu: null, memory: 1024Mi}   # no CPU limit: a throttled gateway slows every request
 service:
-  # NodePort, as in openg2p-test: any reverse proxy / load balancer in front sends to <any worker>:30080.
-  # externalTrafficPolicy stays Cluster, so every worker answers even without a gateway pod on it.
-  type: NodePort
+  # ClusterIP (2026-12-01): reachable only inside the cluster. The front door is ATI's Traefik (IngressClass traefik,
+  # LoadBalancer 10.1.165.53), which ends HTTPS and forwards plain HTTP to port 80 here. No NodePort, so nothing on the
+  # 10.1.165.0/24 network can reach the apps around Traefik. (Was NodePort 30080/30443/30521, as on openg2p-test.)
+  type: ClusterIP
   ports:
-    - {name: status-port, port: 15021, protocol: TCP, targetPort: 15021, nodePort: 30521}
-    - {name: http2, port: 80, protocol: TCP, targetPort: 8080, nodePort: 30080}
-    - {name: https, port: 443, protocol: TCP, targetPort: 8443, nodePort: 30443}
+    - {name: status-port, port: 15021, protocol: TCP, targetPort: 15021}   # health: /healthz/ready
+    - {name: http2, port: 80, protocol: TCP, targetPort: 8080}             # OpenG2P Gateways listen on 8080

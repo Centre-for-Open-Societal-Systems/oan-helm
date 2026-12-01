@@ -20,7 +20,7 @@ ATI-specific differences kept here.
 | PostgreSQL 16 for the registries: primary + streaming replica (VMs .204 / .203), PgBouncer, role check; for Commons: commons-db (.206), single server | **done** | [DB-SETUP.md](DB-SETUP.md), [hosts/pg/](hosts/pg/) |
 | Database path in the cluster: `infra` Services → VMs, HAProxy `db-proxy` (5432 RW / 5433 RO / 6432 pool) | **done** | Helm release `ati-platform`: [charts/ati-platform](charts/ati-platform/) + [values/ati-platform.yaml](values/ati-platform.yaml) |
 | Private ECR pulls: CronJob refreshes `ecr-creds` in farmer, crop, live, da-registry, commons | **done** | [ECR-PULL.md](ECR-PULL.md), release `ati-platform` |
-| Istio 1.31.4, ingress gateway only (NodePort 30080 / 30443 / 30521) | **done** | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [values/istio/](values/istio/) |
+| Istio 1.31.4, ingress gateway only, **ClusterIP** behind ATI's Traefik (router for the charts' routes; no service mesh) | **done**; Traefik Ingress + Gateway for `*.oan.ati.gov.et` wait on ATI's certificate | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [values/istio/](values/istio/) |
 | Garage object store on 4 VMs (.199–.202), replacing MinIO | **done** except the public S3 route (needs the domain): 4-node cluster, 3 copies, **1.9 TB usable**, 9 buckets + 2 keys; S3 for pods via `commons-garage:3900` / `commons-minio:9000`; Secret `commons/commons-minio` | [GARAGE.md](GARAGE.md) |
 | Commons (`openg2p-commons-base` 2.3.4 + `commons-services`), then the farmer registry | next | [STAGING-TO-ATI-CONFIG.md](STAGING-TO-ATI-CONFIG.md): every staging release, database, object-store, hostname and secret, and what ATI must change |
 
@@ -48,6 +48,6 @@ Secrets stay outside Helm: `infra/ecr-refresh-aws` (ECR-PULL.md) and `commons/co
 |---|---|
 | Kubernetes | RKE2 v1.35.10 (Rancher-provisioned on Harvester), Calico, containerd 2.2 |
 | Storage | StorageClass `harvester` only (default) |
-| Ingress | Istio gateway (this environment). RKE2's Traefik is installed but unused; its CRDs include the Kubernetes Gateway API, so use `gateways.networking.istio.io` with kubectl |
+| Ingress | Front door: RKE2's **Traefik** (IngressClass `traefik`, LoadBalancer 10.1.165.53), which ends HTTPS and forwards to the Istio gateway (ClusterIP), which routes by the charts' VirtualServices. Traefik's CRDs include the Kubernetes Gateway API, so use `gateways.networking.istio.io` with kubectl |
 | Not installed | cert-manager, Prometheus operator |
 | App namespaces | commons, farmer, crop, live, da-registry (created by ATI); infra, db-proxy, istio-system (this environment) |
