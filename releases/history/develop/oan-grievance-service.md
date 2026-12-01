@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.133
+
+<!-- source-commit: de771b466d77464e8a9e641f589aacedc0687e3e version: 0.0.1-develop.133 -->
+Published 2026-12-01. Archive SHA-256 `4099f796431bf939fff26d6741c94cb8e39adda25c09b803a6dd10cd48f6c6be`.
+
+- Change: Merge pull request #175 from arnavam/fix/sensitive-flag-for-assisted-receipt
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@de771b466d77](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/de771b466d77464e8a9e641f589aacedc0687e3e)
+- Changes since 0.0.1-develop.132: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/fc05c00966f24ceda1b55fb0d46bc59d5fe27f5a...de771b466d77464e8a9e641f589aacedc0687e3e
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-develop.133` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-service-0.0.1-develop.133.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.132
 
 <!-- source-commit: fc05c00966f24ceda1b55fb0d46bc59d5fe27f5a version: 0.0.1-develop.132 -->

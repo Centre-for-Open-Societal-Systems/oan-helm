@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-01
 
+### oan-grievance-gateway 0.0.1-develop.133 (develop)
+
+- Merge pull request #175 from arnavam/fix/sensitive-flag-for-assisted-receipt (Centre-for-Open-Societal-Systems/oan_grievance_service@de771b466d77)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.133 (develop)
+
+- Merge pull request #175 from arnavam/fix/sensitive-flag-for-assisted-receipt (Centre-for-Open-Societal-Systems/oan_grievance_service@de771b466d77)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-01
+
 ### openg2p-livestock-registry 1.0.0-develop.236 (develop)
 
 - Merge pull request #272 from Centre-for-Open-Societal-Systems/fix/livestock-farmer-tab-split (Centre-for-Open-Societal-Systems/livestock-registry@095532063448)
