@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### openg2p-cropsown-registry 1.0.0-develop.321 (develop)
+
+- Pin New Dev Crop to the central overlay with 10-digit farmer IDs (#328) (Centre-for-Open-Societal-Systems/cropsown-regsitry@df6a1b71a850)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-02
+
 ### oan-identitygovernance-ui 0.0.0-develop.7 (develop)
 
 - Merge pull request #5 from arnavam/feat/enable-role-revoke-by-default (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@ddabff1ebf94)
