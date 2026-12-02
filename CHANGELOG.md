@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-grievance-ui 0.0.1-develop.80 (develop)
+
+- Merge pull request #109 from dhruvbhatt701/fix/STG-529-user-management-ui (Centre-for-Open-Societal-Systems/oan_grievance_ui@983818100090)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-02
+
 ### oan-da-services 0.0.11-develop.100 (develop)
 
 - Merge pull request #149 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@b0c29fde4298)
