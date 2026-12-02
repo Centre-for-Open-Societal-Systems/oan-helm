@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### openg2p-livestock-registry 1.0.0-develop.237 (develop)
+
+- G2R-661: Accept 10-digit Farmer IDs in Livestock (#273) (Centre-for-Open-Societal-Systems/livestock-registry@30c51d8d955b)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-02
+
 ### openg2p-cropsown-registry 1.0.0-develop.319 (develop)
 
 - G2R-660: Accept 10-digit Farmer IDs in Cropsown (#326) (Centre-for-Open-Societal-Systems/cropsown-regsitry@cdc19a483638)
