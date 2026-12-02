@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### openg2p-cropsown-registry 1.0.0-develop.319 (develop)
+
+- G2R-660: Accept 10-digit Farmer IDs in Cropsown (#326) (Centre-for-Open-Societal-Systems/cropsown-regsitry@cdc19a483638)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-02
+
 ### oan-farmer-app-service 0.0.1-develop.13 (develop)
 
 - Merge pull request #18 from arnavam/fix/seed-upstreams-to-db (Centre-for-Open-Societal-Systems/oan_farmer_app_service@e045ec047361)
