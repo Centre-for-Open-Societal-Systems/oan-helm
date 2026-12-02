@@ -1,0 +1,22 @@
+# oan-identitygovernance-ui: develop history
+
+Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
+
+## 0.0.0-develop.3
+
+<!-- source-commit: a0c99d70a0ae2f86446b92b83d9831f8c9382351 version: 0.0.0-develop.3 -->
+Published 2026-12-02. Archive SHA-256 `15ce36430cf1a7fa30e17c943101e41bfa5e766be08d9d0cc09d9d5e38138fce`.
+
+- Change: Merge pull request #3 from arnavam/fix/pnpm-lockfile
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@a0c99d70a0ae](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/a0c99d70a0ae2f86446b92b83d9831f8c9382351)
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.3@sha256:5149fffb4ebcbe898e6c681dd2149acdd6f4ffbe7296ef4a57972b0470e6eae4` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.3.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+

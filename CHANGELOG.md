@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-identitygovernance-ui 0.0.0-develop.3 (develop)
+
+- Merge pull request #3 from arnavam/fix/pnpm-lockfile (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@a0c99d70a0ae)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+## 2026-12-02
+
 ### oan-grievance-gateway 0.0.1-develop.135 (develop)
 
 - Merge pull request #177 from dhruvbhatt701/feature/STG-528-voice-note-sensitive-guest-link (Centre-for-Open-Societal-Systems/oan_grievance_service@3d49515880cc)
