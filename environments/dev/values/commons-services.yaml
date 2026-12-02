@@ -62,12 +62,12 @@ master-data:
       codelists: false
       samples: false
   masterDataUi:
-    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at 8d5a5694179c.
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at c45ce464194a.
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
-      tag: 8d5a5694179c
-      digest: sha256:476f15786f415a2096b74cde53410604508d518973f9a7334a29dd8fa5bcad10
+      tag: c45ce464194a
+      digest: sha256:a11fc61a25f31f1d557ddf83e8d6d74b8380ad16f9174a736a72c1a81a3c7122
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
