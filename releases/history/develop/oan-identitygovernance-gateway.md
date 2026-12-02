@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.4
+
+<!-- source-commit: cf7f15f9fc177df9c70b0776e465deaca9cac75d version: 0.0.0-develop.4 -->
+Published 2026-12-02. Archive SHA-256 `b7e1626ae3ad27adf45bf013009b294c41ca673d93c3d9160e58dbd8126bbf48`.
+
+- Change: Merge pull request #20 from arnavam/fix/greenlet-dependency
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@cf7f15f9fc17](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/cf7f15f9fc177df9c70b0776e465deaca9cac75d)
+- Changes since 0.0.0-develop.10: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/75787d6c9a25d920b3eb381e13d8e7a252ae05a0...cf7f15f9fc177df9c70b0776e465deaca9cac75d
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.4.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.10
 
 <!-- source-commit: 75787d6c9a25d920b3eb381e13d8e7a252ae05a0 version: 0.0.0-develop.10 -->
