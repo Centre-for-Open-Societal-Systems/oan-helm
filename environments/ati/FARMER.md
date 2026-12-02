@@ -10,7 +10,7 @@ name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
 | [install/farmer.sh](install/farmer.sh) | checks the pin and the prerequisites, then `helm upgrade --install` (`DRY=1`: server dry run) |
 | [install/farmer-secrets.sh](install/farmer-secrets.sh) | the Secrets the chart reads but does not create |
 | [install/db-admin-secret.sh](install/db-admin-secret.sh), [install/db-check.sh](install/db-check.sh) | each database server's admin password as a Secret in `db-proxy` (for the router's setup Job); an end-to-end check of the database paths (HAProxy, PgBouncer, the router) |
-| `ati-platform` **0.6.0** | adds the database router `db-proxy/db-router`, configured entirely from `dbRouter` in [values/ati-platform.yaml](values/ati-platform.yaml), and sends HAProxy's PostgreSQL traffic to PgBouncer on the VMs ([PGBOUNCER.md](PGBOUNCER.md)) |
+| `ati-platform` **0.6.1** | adds the database router `db-proxy/db-router`, configured entirely from `dbRouter` in [values/ati-platform.yaml](values/ati-platform.yaml), and sends HAProxy's PostgreSQL traffic to PgBouncer on the VMs ([PGBOUNCER.md](PGBOUNCER.md)) |
 
 ## Chart
 
@@ -129,12 +129,12 @@ The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-re
 3. ATI's ECR key can pull `eoan/farmer-registry/*` (Commons' images from the same registry already pull).
 4. Worker disks: 36-56 % used with Commons only; the farmer images add several GB per node. Ask ATI to enlarge them.
 
-## Install order (review first; nothing here has been run on the cluster or the VMs)
+## Install order (step 1 done 2026-12-02; the farmer steps not run yet)
 
 `CP` runs a command on a control-plane node; the command after the Secret name reaches the server's VM.
 
 ```sh
-# 1. PgBouncer on the VMs, ati-platform 0.6.0 (HAProxy -> PgBouncer, the router), checks, close-direct: PGBOUNCER.md "Install"
+# 1. done 2026-12-02: PgBouncer on the VMs, ati-platform 0.6.1 (HAProxy -> PgBouncer, the router), checks, close-direct (PGBOUNCER.md)
 # 2. then:
 environments/ati/install/farmer-secrets.sh
 DRY=1 environments/ati/install/farmer.sh          # server dry run: kinds and names only

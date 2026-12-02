@@ -1,4 +1,4 @@
-# Database path: HAProxy + PgBouncer (prepared 2026-12-02, not installed)
+# Database path: HAProxy + PgBouncer (installed 2026-12-02)
 
 Every PostgreSQL connection from oan-cluster goes through HAProxy and through PgBouncer on the database VM:
 
@@ -35,7 +35,8 @@ other way in.
 | 15432 `commons_rw` / 15433 `commons_ro` | `commons-db:5432` / `:5433` | commons-db (.206), port `proxy.commonsDb.port` |
 | 3900, 9000 `garage_s3` | `garage:3900`, `:9000` | the 4 Garage VMs, health-checked |
 
-`proxy.postgres.port` and `proxy.commonsDb.port` are **6432** (PgBouncer). ati-platform **0.6.0** made them values;
+`proxy.postgres.port` and `proxy.commonsDb.port` are **6432** (PgBouncer). ati-platform **0.6.0** made them values
+(0.6.1: the router setup Job fix, below);
 before, HAProxy went to PostgreSQL's 5432 and had a separate `:6432` entry for PgBouncer on .204 only, which nothing
 used (removed). The chart refuses to render if a VM doesn't list the port in `vms[].ports` (its `infra` Service
 forwards only the listed ports).
@@ -80,8 +81,10 @@ user gets its own `pool_size` the same way.
 **Other settings:** TLS to clients that ask for it (PostgreSQL's own certificate on the VM, as PostgreSQL offered TLS
 before); none between PgBouncer and PostgreSQL (loopback). `max_client_conn` 2000 per VM. Connect-time settings other
 than PgBouncer's defaults are **refused**, not dropped: e.g. a `search_path` sent at connect time would be accepted but
-silently not applied (PostgreSQL 16), so it is an error instead (same in the router: ati-platform 0.6.0 no longer
-ignores `options`). Admin console, on the VM: `sudo -u postgres psql -h /var/run/postgresql -p 6432 -U pgbouncer_admin
+silently not applied (PostgreSQL 16). Exception: `search_path` is **ignored** (the database/role default applies),
+because Keycloak's JDBC driver sends `search_path=public` (= the default) and was refused at first (see "Installed").
+An app that needs another search_path gets it as a role setting (`ALTER ROLE <user> SET search_path = ...`), which works
+through PgBouncer. The router (registry jobs only) still refuses unknown parameters, including `options`. Admin console, on the VM: `sudo -u postgres psql -h /var/run/postgresql -p 6432 -U pgbouncer_admin
 pgbouncer` (`SHOW POOLS;`, `SHOW CLIENTS;`). Log: `/var/log/postgresql/pgbouncer.log`.
 
 **To change anything:** edit the file here, then `apply.sh install <reach the VM>` for each PostgreSQL VM. The script
@@ -89,7 +92,7 @@ first starts the new configuration on a spare local port and stops if it doesn't
 then it reloads PgBouncer (no connection dropped), or restarts it when a setting changed that PgBouncer only reads at
 start (it asks PgBouncer which: `SHOW CONFIG`). A new worker: add it to `clients` and apply to each VM.
 
-## Install (nothing below has been run; needs the logins to .113, .204, .203, .206)
+## Install (done 2026-12-02, see "Installed"; the same steps for a rebuild)
 
 ```sh
 cd environments/ati
@@ -101,7 +104,7 @@ hosts/pg/pgbouncer/apply.sh install <reach registry-db-rep>
 hosts/pg/pgbouncer/apply.sh install <reach commons-db>
 install/db-admin-secret.sh registry-db-admin <reach registry-db-pri>   # the router's setup Job (FARMER.md)
 install/db-admin-secret.sh commons-db-admin  <reach commons-db>
-DIFF=1 install/ati-platform.sh     # 0.3.0 -> 0.6.0: HAProxy to 6432, the router, the descriptions
+DIFF=1 install/ati-platform.sh     # 0.3.0 -> 0.6.1: HAProxy to 6432, the router, the descriptions
 install/ati-platform.sh            # HAProxy pods restart one worker at a time; apps reconnect
 install/db-check.sh                # every line: the expected server, "PostgreSQL sees 127.0.0.1"
 hosts/pg/pgbouncer/apply.sh status <reach each VM>   # "straight from the network" column: 0 everywhere
@@ -119,6 +122,24 @@ apps reconnect: a short blip per worker. Commons is not in use yet (no DNS), so 
 
 `close-direct` comments out the workers' lines in `pg_hba.conf` (marked `#direct-closed#`, backup kept) and removes
 their ufw 5432 rules. Replication (.203 -> .204), the role check and PgBouncer itself use other lines and are untouched.
+
+## Installed (2026-12-02, 09:47-09:58 UTC)
+
+| Step | Result |
+|---|---|
+| `status` on .204 / .203 / .206 (before) | as expected; Commons had at most 8 connections per app, all direct |
+| `install` on .204, .203, .206 | PgBouncer up on 6432 everywhere, `pooler: up` in the role checks, `postgres` signs in through it (TLS, SCRAM); PostgreSQL only reloaded; replication streaming throughout |
+| `db-admin-secret.sh` registry-db-admin, commons-db-admin | both Secrets in `db-proxy` |
+| `ati-platform.sh` 0.6.0 | applied (HAProxy pods restarted one worker at a time, router up), but the router's setup Job failed: Kubernetes turns `$$` in a container's args into `$`, so `DO $$ ... $$` reached PostgreSQL as `DO $ ...` (the Docker test ran the script without that step). Fixed in **0.6.1** (`$do$`; the chart's other containers checked: nothing else changes) |
+| `ati-platform.sh` 0.6.1 | **deployed, revision 5**; setup Job Complete on both servers |
+| HAProxy, all 5 pods | registry-db-pri UP for writes, registry-db-rep UP for reads, commons-db UP, garage-1..4 UP |
+| `db-check.sh` + a check as `postgres` | commons-postgresql 5432/5433, the router (master_data, awe, audit_manager), registry-db 5432 (-> registry-db-pri) and 5433 (-> registry-db-rep): all through PgBouncer (PostgreSQL sees 127.0.0.1) |
+| `close-direct` on all three | done; a pod connecting straight to any server's 5432 times out; through HAProxy works; replication streaming, lag 0 |
+| **Keycloak** | its JDBC driver sends `search_path=public` at connect time; PgBouncer refused it, so Keycloak could not open new connections from the switch (09:52) until `search_path` was added to `ignore_startup_parameters` (09:55, reload, all three VMs). Since then: connected through PgBouncer, no errors; no other Commons pod logged a database error |
+
+Three idle connections (awe x2, audit_manager) opened at 06:01 straight to commons-db's 5432 were still listed after
+the switch: their HAProxy pods were replaced, which never tells PostgreSQL. They are dead (the apps reconnected through
+PgBouncer) and go when TCP keepalive notices (about 2 h).
 
 ## Tested (2026-12-02, Docker, Ubuntu 24.04 VMs with systemd)
 
@@ -150,7 +171,8 @@ Found and fixed while testing: the trial-run folder unreadable by PgBouncer; `po
 cannot sign in as a client (hence `pgbouncer_local`); a `[users]` entry does the same to that user (no `[users]`
 section); `search_path` silently dropped; reload not forgetting users; 80 sign-ins at once opened 16 lookup
 connections that then sat idle (lookup pool now 5: same result, 5 connections); HAProxy's warning that a frontend and
-backend share the name `garage_s3` (HAProxy 3.3 refuses it; the backend is now `garage_nodes`).
+backend share the name `garage_s3` (HAProxy 3.3 refuses it; the backend is now `garage_nodes`). Not caught by Docker,
+found on the cluster: Kubernetes' `$$` -> `$` in container args; Keycloak's `search_path` (above).
 
 ## Undo
 

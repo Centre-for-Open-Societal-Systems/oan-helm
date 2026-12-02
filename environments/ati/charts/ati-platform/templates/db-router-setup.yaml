@@ -6,6 +6,8 @@
      inside a statement with statement logging and pg_stat_statements switched off for it. The registry replica gets
      both by replication.
 
+     No `$$` anywhere in the script: Kubernetes turns `$$` in a container's args into `$` (hence $do$ / $f$ quoting).
+
      Against a live cluster the chart first checks that every adminSecret exists, so a missing one stops the install
      before anything is applied (instead of a Job that waits for it until Helm's timeout). */ -}}
 {{- if and .Values.dbRouter.enabled .Values.dbRouter.setup.enabled }}
@@ -66,9 +68,9 @@ spec:
               SET LOCAL log_min_duration_statement = -1;
               SET LOCAL log_min_error_statement = 'panic';
               SET LOCAL pg_stat_statements.track_utility = off;
-              DO $$ BEGIN
+              DO $do$ BEGIN
                 IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '{{ $r.auth.user }}') THEN CREATE ROLE {{ $r.auth.user }} LOGIN; END IF;
-              END $$;
+              END $do$;
               ALTER ROLE {{ $r.auth.user }} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD :'pw';
               COMMIT;
               \unset pw
