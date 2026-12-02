@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### openg2p-livestock-registry 1.0.0-develop.238 (develop)
+
+- Add G2R-658 Farmer link characterization and divergence tests (#274) (Centre-for-Open-Societal-Systems/livestock-registry@dc2d4d2df19d)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-02
+
 ### openg2p-cropsown-registry 1.0.0-develop.320 (develop)
 
 - fix(crop): flag a record whose Farmer link does not match its Farmer (#327) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9c52d89c545d)
