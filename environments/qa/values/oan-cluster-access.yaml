@@ -17,6 +17,8 @@ deployNamespaces:
 - sandbox
 # Central RBAC (oan_identitygovernance_service, release identitygovernance; ci/deploy-helm-dev.sh).
 - identitygovernance
+# Campaign Manager service and UI (oan_campaign_manager_service, oan_campaign_manager_ui).
+- campaigns
 
 # Also the logins frappe-common creates for leads-api and its telephony lead-service (appDatabases in
 # oan-frappe-common.yaml): the leads-api chart reads their passwords at install time
