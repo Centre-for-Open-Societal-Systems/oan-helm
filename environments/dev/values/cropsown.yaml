@@ -48,6 +48,14 @@ registry:
       postgresql:
         host: commons-postgresql.commons.svc.cluster.local
     idGenerator:
+      # New Dev Crop only: the id-generator subchart default mints a 12-digit
+      # `farmer` pool. Helm merges maps, so this changes just that type; the
+      # cropsown/production/cluster/infestation types and the pool settings keep
+      # their chart values.
+      appConfig:
+        idTypes:
+          farmer:
+            idLength: 10
       hostname: '{{ tpl .Values.global.idGeneratorHostname $ }}'
       istio:
         virtualservice:
