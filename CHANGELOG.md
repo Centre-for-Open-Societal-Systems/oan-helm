@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-campaigns-ui 0.0.0-develop.6 (develop)
+
+- Merge pull request #5 from arnavam/fix/verify-quote-escape (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@dfd81712c788)
+- Images and rollback: [releases/history/develop/oan-campaigns-ui.md](releases/history/develop/oan-campaigns-ui.md)
+
+## 2026-12-02
+
 ### oan-identitygovernance-ui 0.0.0-develop.6 (develop)
 
 - Merge pull request #4 from meghamishra0708/feat/initial-ui (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@094ded43e719)
