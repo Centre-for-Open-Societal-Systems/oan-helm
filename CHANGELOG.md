@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-da-services 0.0.11-develop.100 (develop)
+
+- Merge pull request #149 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@b0c29fde4298)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-02
+
 ### openg2p-livestock-registry 1.0.0-develop.237 (develop)
 
 - G2R-661: Accept 10-digit Farmer IDs in Livestock (#273) (Centre-for-Open-Societal-Systems/livestock-registry@30c51d8d955b)
