@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-farmer-app-service 0.0.1-staging.6 (staging)
+
+- Merge pull request #18 from arnavam/fix/seed-upstreams-to-db (Centre-for-Open-Societal-Systems/oan_farmer_app_service@e045ec047361)
+- Images and rollback: [releases/history/staging/oan-farmer-app-service.md](releases/history/staging/oan-farmer-app-service.md)
+
+## 2026-12-02
+
 ### oan-grievance-ui 0.0.1-develop.80 (develop)
 
 - Merge pull request #109 from dhruvbhatt701/fix/STG-529-user-management-ui (Centre-for-Open-Societal-Systems/oan_grievance_ui@983818100090)
