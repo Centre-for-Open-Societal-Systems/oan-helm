@@ -69,11 +69,47 @@ GatewayClasses under Gateway.Networking are created by istiod automatically and 
 - **Gateway logs:** `kubectl -n istio-system logs -l app=istio-ingressgateway --tail=100`.
 - **Never** label an app namespace `istio-injection=enabled`: that turns sidecars on for every pod in it.
 
+## Certificate (HTTPS at Traefik)
+
+HTTPS ends at Traefik with the certificate in Secret `istio-system/oan-tls` (the name: `ingress.tlsSecretName` in
+[values/ati-platform.yaml](values/ati-platform.yaml)). The Secret is never in git or Helm: it is made from the
+certificate and key files by [install/tls-secret.sh](install/tls-secret.sh), which streams them from the host that
+holds them to a control-plane node and builds the Secret there in memory; nothing is printed but public details.
+
+```
+SRC="ssh <host with the files>" CERT=<cert file> KEY=<key file> CP="ssh <control-plane node>" install/tls-secret.sh
+CHECK=1 ...      # checks only
+```
+
+It takes the files as delivered (Windows line endings, certificates in any order, root included), sends clients the
+server certificate + intermediates in order, and stops unless: the key matches and has no passphrase, the certificate
+is not expired, the chain verifies against public CAs, and it covers `keycloak.<domain>`. **Renewal = run it again**:
+Traefik reloads the Secret by itself, no ati-platform upgrade. First time only: set `ingress.tlsSecretName` and run
+`install/ati-platform.sh` (adds `tls:` to the Ingress).
+
+**2026-12-02: ATI's `*.ati.gov.et` certificate installed for a trial** (ATI said it covers `*.oan.ati.gov.et`), with
+`NAME_MISMATCH_OK=1`; ati-platform revision 6. Result, tested against 10.1.165.53:
+
+| Request | Certificate served | Client result |
+|---|---|---|
+| `https://oan.ati.gov.et` (a name the certificate lists) | ATI's (CN `ati.gov.et`, Sectigo DV R36) | OK: the certificate and chain are installed correctly |
+| `https://keycloak.oan.ati.gov.et`, `staff-portal.…` (every OAN host) | Traefik's own default (no installed certificate lists the name) | `curl: (60) self-signed certificate` |
+| ATI's certificate forced for `keycloak.oan.ati.gov.et` | ATI's | `Verify return code: 62 (hostname mismatch)` |
+
+A wildcard covers exactly one label (RFC 6125 §6.4.3; CA/Browser Forum rules): `*.ati.gov.et` covers
+`oan.ati.gov.et`, not `keycloak.oan.ati.gov.et`. Check any certificate file with
+`openssl x509 -in <file> -noout -checkhost keycloak.oan.ati.gov.et`. Needed: a certificate listing
+**`*.oan.ati.gov.et`** (its own, or added to ATI's as an extra name); then run `install/tls-secret.sh` again with
+the new files (no other change). Until then every OAN host behaves as before: Traefik's default certificate.
+
+To remove the trial certificate: `tlsSecretName: ""`, `install/ati-platform.sh`, then delete Secret
+`istio-system/oan-tls`.
+
 ## Open
 
 | Item | Needs |
 |---|---|
-| Front door (agreed with ATI 2026-12-01): RKE2's Traefik, IngressClass `traefik`, Service `kube-system/rke2-traefik` LoadBalancer **10.1.165.53**. We add one Ingress (class `traefik`, host `*.oan.ati.gov.et`, namespace `istio-system`) → `istio-ingressgateway:80`, in the `ati-platform` chart | ATI: certificate for **`*.oan.ati.gov.et`** (from a **public** CA: pods call the public names and only trust public CAs; a `*.ati.gov.et` wildcard does not cover a second label), confirm 10.1.165.53 is fixed |
+| Front door (agreed with ATI 2026-12-01): RKE2's Traefik, IngressClass `traefik`, Service `kube-system/rke2-traefik` LoadBalancer **10.1.165.53**. We add one Ingress (class `traefik`, host `*.oan.ati.gov.et`, namespace `istio-system`) → `istio-ingressgateway:80`, in the `ati-platform` chart | ATI: certificate for **`*.oan.ati.gov.et`** (from a **public** CA: pods call the public names and only trust public CAs; the `*.ati.gov.et` wildcard installed on 2026-12-02 does not cover a second label, see "Certificate" above), confirm 10.1.165.53 is fixed |
 | The Istio Gateway for `*.oan.ati.gov.et` on 8080 (openg2p-test's `test/internal` equivalent), which every chart's `gateway:` values point at | in `ati-platform`, with the Ingress |
 | DNS: `*.oan.ati.gov.et` → 10.1.165.53 in ATI's internal DNS (also used by the nodes, so pods resolve it), public DNS if phones/users outside need access | ATI |
 | Traefik's settings (ATI's cluster config): entrypoint read timeout (Traefik 3 default 60 s, too short for large uploads), body size, forwarded headers | check with ATI |

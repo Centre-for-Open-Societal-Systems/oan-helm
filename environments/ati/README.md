@@ -21,7 +21,7 @@ ATI-specific differences kept here.
 | Database path in the cluster: `infra` Services → VMs, HAProxy `db-proxy` (5432 RW / 5433 RO) | **done** | Helm release `ati-platform`: [charts/ati-platform](charts/ati-platform/) + [values/ati-platform.yaml](values/ati-platform.yaml) |
 | **Every** connection through HAProxy → **PgBouncer on each PostgreSQL VM** (.204, .203, .206) → PostgreSQL; direct 5432 closed | **installed 2026-12-02** (ati-platform 0.6.1 rev 5 + [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/)) | [PGBOUNCER.md](PGBOUNCER.md) |
 | Private ECR pulls: CronJob refreshes `ecr-creds` in farmer, crop, live, da-registry, commons | **done** | [ECR-PULL.md](ECR-PULL.md), release `ati-platform` |
-| Istio 1.31.4, ingress gateway only, **ClusterIP** behind ATI's Traefik (router for the charts' routes; no service mesh) | **done**; Traefik Ingress + Gateway for `*.oan.ati.gov.et` wait on ATI's certificate | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [values/istio/](values/istio/) |
+| Istio 1.31.4, ingress gateway only, **ClusterIP** behind ATI's Traefik (router for the charts' routes; no service mesh) | **done**; Traefik Ingress + Gateway for `*.oan.ati.gov.et` installed; certificate Secret `istio-system/oan-tls` installed 2026-12-02 with ATI's `*.ati.gov.et` certificate, which does not cover `*.oan.ati.gov.et` (OAN hosts still get Traefik's default certificate): waits on a `*.oan.ati.gov.et` certificate | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [install/tls-secret.sh](install/tls-secret.sh), [values/istio/](values/istio/) |
 | Garage object store on 4 VMs (.199–.202), replacing MinIO | **done** except the public S3 route (needs the domain): 4-node cluster, 3 copies, **1.9 TB usable**, 9 buckets + 2 keys; S3 for pods via `commons-garage:3900` / `commons-minio:9000`; Secret `commons/commons-minio` | [GARAGE.md](GARAGE.md) |
 | Commons (`openg2p-commons-base` 2.3.4 + `commons-services` 1.0.0-dev.58) on `*.oan.ati.gov.et`, core + ODK | **installed 2026-12-01**: all workloads ready, geography loaded; IAM registrations wait for ATI DNS + certificate (`commons-services` Helm status failed until re-run) | [COMMONS.md](COMMONS.md) |
 | Rancher: repository `ati-helm` (ati-platform chart), what Rancher upgrades can and cannot do | `ati-platform` **0.6.1 deployed** (revision 5) | [RANCHER.md](RANCHER.md) |
@@ -34,7 +34,8 @@ besides Istio: Services for the VMs, the HAProxy proxy (PostgreSQL + Garage S3),
 Ingress `istio-system/oan`) and the credentials-sync Roles. It adopted the objects first applied with `kubectl`
 (`--take-ownership`, 2026-11-30). Every object is `helm.sh/resource-policy: keep`, so an uninstall can't cut the
 database or object store. Secrets stay outside Helm: `infra/ecr-refresh-aws` (ECR-PULL.md), `commons/commons-minio`
-(GARAGE.md) and the Commons Secrets of `install/commons-secrets.sh` (COMMONS.md).
+(GARAGE.md), the Commons Secrets of `install/commons-secrets.sh` (COMMONS.md) and the web certificate
+`istio-system/oan-tls` of `install/tls-secret.sh` (ISTIO.md).
 
 ## Address map (10.1.165.0/24)
 

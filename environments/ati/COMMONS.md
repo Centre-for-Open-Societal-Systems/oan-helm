@@ -91,9 +91,10 @@ VM, `HELM` / `KUBECTL` are helm/kubectl there (`sudo … --kubeconfig /etc/ranch
 - **Change the staff realm's `admin` password** (keycloak-init creates `admin` / `admin`) in the Keycloak console,
   before any host is reachable from outside. keycloak-init leaves existing clients alone; after the first upgrade,
   check that it left the changed password alone too.
-- When ATI's certificate arrives: put it in a `kubernetes.io/tls` Secret in `istio-system` (outside Helm, never in
-  git), set `ingress.tlsSecretName` in `values/ati-platform.yaml`, upgrade ati-platform; then add an HTTP → HTTPS
-  redirect.
+- Certificate: `install/tls-secret.sh` puts it in Secret `istio-system/oan-tls` (outside Helm, never in git) and
+  `ingress.tlsSecretName: oan-tls` is set (ISTIO.md, "Certificate"). Done 2026-12-02 with ATI's `*.ati.gov.et`
+  certificate, which does **not** cover the OAN hosts; with a `*.oan.ati.gov.et` certificate, run the script again.
+  Then add an HTTP → HTTPS redirect.
 
 ## Points to review
 
