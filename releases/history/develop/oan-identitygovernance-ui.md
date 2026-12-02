@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.6
+
+<!-- source-commit: 094ded43e719940c0de4b484d61e0b467d177713 version: 0.0.0-develop.6 -->
+Published 2026-12-02. Archive SHA-256 `aaaae3b41370208516a2afd18802c2b2a3806ba01f15bb215900c22c876186e9`.
+
+- Change: Merge pull request #4 from meghamishra0708/feat/initial-ui
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@094ded43e719](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/094ded43e719940c0de4b484d61e0b467d177713)
+- Changes since 0.0.0-develop.5: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/094ded43e719940c0de4b484d61e0b467d177713...094ded43e719940c0de4b484d61e0b467d177713
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.6@sha256:c334556c39c513f776b3d8eb6f4c96d401545f16b9f16970d05e698ea35994d1` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.6.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.5
 
 <!-- source-commit: 094ded43e719940c0de4b484d61e0b467d177713 version: 0.0.0-develop.5 -->
