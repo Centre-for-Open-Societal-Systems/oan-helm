@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.87
+
+<!-- source-commit: 1bfae4df06b8094d5e7992fc9697b8f9a9483d19 version: 0.0.1-develop.87 -->
+Published 2026-12-02. Archive SHA-256 `a99876f005130b9f5be4c7f828a598482a8e034bc85d9e979baedaa2a8f88477`.
+
+- Change: Merge pull request #118 from snehaldeshpandeoas-rgb/feat/password-reset-otp
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@1bfae4df06b8](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/1bfae4df06b8094d5e7992fc9697b8f9a9483d19)
+- Changes since 0.0.1-develop.86: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/fbfde6b67b7bbaab1822e1465ad29ac49c26de76...1bfae4df06b8094d5e7992fc9697b8f9a9483d19
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.87` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.87.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.86
 
 <!-- source-commit: fbfde6b67b7bbaab1822e1465ad29ac49c26de76 version: 0.0.1-develop.86 -->
