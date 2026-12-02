@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### openg2p-farmer-registry 1.0.2-develop.10 (develop)
+
+- Roll up crops, livestock and farm inputs by farmer in the reporting views (#374) (Centre-for-Open-Societal-Systems/farmer-registry@be9901ad1128)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-02
+
 ### oan-a2c-service 0.0.1-develop.61 (develop)
 
 - Merge pull request #180 from arnavam/fix/ensure-messaging-app-installed (Centre-for-Open-Societal-Systems/oan_a2c@64bc2edb2a53)
