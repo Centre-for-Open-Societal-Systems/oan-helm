@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-grievance-ui 0.0.1-develop.79 (develop)
+
+- Merge pull request #108 from dhruvbhatt701/feature/STG-528-voice-note-sensitive-guest-link (Centre-for-Open-Societal-Systems/oan_grievance_ui@3158c912e268)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-02
+
 ### oan-da-app-ui 0.0.1-develop.87 (develop)
 
 - Merge pull request #118 from snehaldeshpandeoas-rgb/feat/password-reset-otp (Centre-for-Open-Societal-Systems/oan_da_app_ui@1bfae4df06b8)
