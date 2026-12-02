@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.61
+
+<!-- source-commit: 64bc2edb2a53233180663f43b6788648df8d0e10 version: 0.0.1-develop.61 -->
+Published 2026-12-02. Archive SHA-256 `494f74dcd4a8ff56649137ede69282125dd04a8e34b589d7005c5cca91506884`.
+
+- Change: Merge pull request #180 from arnavam/fix/ensure-messaging-app-installed
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@64bc2edb2a53](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/64bc2edb2a53233180663f43b6788648df8d0e10)
+- Changes since 0.0.1-develop.58: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/5816bb9cf99bc751da1facee3e40a4b4f1681d22...64bc2edb2a53233180663f43b6788648df8d0e10
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.61` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.61.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.58
 
 <!-- source-commit: 5816bb9cf99bc751da1facee3e40a4b4f1681d22 version: 0.0.1-develop.58 -->

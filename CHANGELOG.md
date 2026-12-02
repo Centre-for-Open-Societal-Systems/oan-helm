@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-a2c-service 0.0.1-develop.61 (develop)
+
+- Merge pull request #180 from arnavam/fix/ensure-messaging-app-installed (Centre-for-Open-Societal-Systems/oan_a2c@64bc2edb2a53)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-02
+
 ### oan-campaigns-ui 0.0.0-develop.7 (develop)
 
 - Merge pull request #6 from arnavam/feat/auth-via-backend (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@4558c64a3221)
