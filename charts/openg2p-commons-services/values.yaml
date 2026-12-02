@@ -875,7 +875,7 @@ openg2p-consent-manager:
         rewriteUri: /
       gateway:
         enabled: false
-  - enabled: true
+  - enabled: false
     nameOverride: cm-bene-api
     apiAudience: beneficiary
     authEnabled: 'true'
