@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-campaigns-ui 0.0.0-develop.7 (develop)
+
+- Merge pull request #6 from arnavam/feat/auth-via-backend (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@4558c64a3221)
+- Images and rollback: [releases/history/develop/oan-campaigns-ui.md](releases/history/develop/oan-campaigns-ui.md)
+
+## 2026-12-02
+
 ### oan-campaigns-ui 0.0.0-develop.6 (develop)
 
 - Merge pull request #5 from arnavam/fix/verify-quote-escape (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@dfd81712c788)
