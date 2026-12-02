@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-grievance-gateway 0.0.1-develop.135 (develop)
+
+- Merge pull request #177 from dhruvbhatt701/feature/STG-528-voice-note-sensitive-guest-link (Centre-for-Open-Societal-Systems/oan_grievance_service@3d49515880cc)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.135 (develop)
+
+- Merge pull request #177 from dhruvbhatt701/feature/STG-528-voice-note-sensitive-guest-link (Centre-for-Open-Societal-Systems/oan_grievance_service@3d49515880cc)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-02
+
 ### oan-grievance-ui 0.0.1-develop.79 (develop)
 
 - Merge pull request #108 from dhruvbhatt701/feature/STG-528-voice-note-sensitive-guest-link (Centre-for-Open-Societal-Systems/oan_grievance_ui@3158c912e268)

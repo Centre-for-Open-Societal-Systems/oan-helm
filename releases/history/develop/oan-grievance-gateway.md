@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.135
+
+<!-- source-commit: 3d49515880cc96eeee6fb9ff3d494c7172e685b0 version: 0.0.1-develop.135 -->
+Published 2026-12-02. Archive SHA-256 `0bbd960e8089930241dd72846caeea721aa4721f983cec7c576ba4092825d9d9`.
+
+- Change: Merge pull request #177 from dhruvbhatt701/feature/STG-528-voice-note-sensitive-guest-link
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@3d49515880cc](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/3d49515880cc96eeee6fb9ff3d494c7172e685b0)
+- Changes since 0.0.1-develop.134: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/dbff9365ed10f06cf2ca424f0fd5faa12e9f30b2...3d49515880cc96eeee6fb9ff3d494c7172e685b0
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.135.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.134
 
 <!-- source-commit: dbff9365ed10f06cf2ca424f0fd5faa12e9f30b2 version: 0.0.1-develop.134 -->
