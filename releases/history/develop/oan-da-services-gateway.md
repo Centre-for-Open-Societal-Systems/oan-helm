@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.99
+
+<!-- source-commit: 8969f3b0e24ff8d4b31573a120911e587021c191 version: 0.0.11-develop.99 -->
+Published 2026-12-02. Archive SHA-256 `1aca8f2a3da3289cecfc2ab2ce48ce8156fa10576db2cea55c42d6bd445a0db6`.
+
+- Change: Merge pull request #144 from snehaldeshpandeoas-rgb/feat/password-reset-otp
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@8969f3b0e24f](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/8969f3b0e24ff8d4b31573a120911e587021c191)
+- Changes since 0.0.11-develop.97: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/57b2bf4fc9bf77405365da19de99193fe09184db...8969f3b0e24ff8d4b31573a120911e587021c191
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.99.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.97
 
 <!-- source-commit: 57b2bf4fc9bf77405365da19de99193fe09184db version: 0.0.11-develop.97 -->
