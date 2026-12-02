@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-grievance-ui 0.0.1-develop.78 (develop)
+
+- Merge pull request #107 from arnavam/ci/dynamic-aws-account-id (Centre-for-Open-Societal-Systems/oan_grievance_ui@b297aba3f444)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-02
+
 ### oan-grievance-gateway 0.0.1-develop.134 (develop)
 
 - Merge pull request #168 from arnavam/feat/s3-attachment-storage (Centre-for-Open-Societal-Systems/oan_grievance_service@dbff9365ed10)

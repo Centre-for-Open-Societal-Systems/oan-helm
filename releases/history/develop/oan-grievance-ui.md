@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.78
+
+<!-- source-commit: b297aba3f44461e63f4c57dbe5bc552ca964363c version: 0.0.1-develop.78 -->
+Published 2026-12-02. Archive SHA-256 `16648adc0cb96344badbade5652f3da04dd281c26c99fa08ed009359576d442d`.
+
+- Change: Merge pull request #107 from arnavam/ci/dynamic-aws-account-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@b297aba3f444](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/b297aba3f44461e63f4c57dbe5bc552ca964363c)
+- Changes since 0.0.1-develop.77: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/a42e8975ba4ba9eeda74ac0de239f5ae13268ef7...b297aba3f44461e63f4c57dbe5bc552ca964363c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.78@sha256:58ab8950b24ff6f6aaa01dc3dd9ce604f8d36e12cae31476b27e22f6704a9f42` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.78.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.77
 
 <!-- source-commit: a42e8975ba4ba9eeda74ac0de239f5ae13268ef7 version: 0.0.1-develop.77 -->
