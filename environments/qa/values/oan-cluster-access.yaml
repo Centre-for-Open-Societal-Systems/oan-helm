@@ -15,6 +15,8 @@ deployNamespaces:
 - farmer-app
 - leads
 - sandbox
+# Central RBAC (oan_identitygovernance_service, release identitygovernance; ci/deploy-helm-dev.sh).
+- identitygovernance
 
 # Also the logins frappe-common creates for leads-api and its telephony lead-service (appDatabases in
 # oan-frappe-common.yaml): the leads-api chart reads their passwords at install time
