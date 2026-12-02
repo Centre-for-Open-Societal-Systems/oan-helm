@@ -753,7 +753,7 @@ openg2p-consent-manager:
     consentDBUserPasswordKey: consent-manager-db-user
     consentManagerHostname: 'consent-manager.{{ .Values.global.baseDomain }}'
     consentManagerPartnerHostname: 'consent-manager-partner.{{ .Values.global.baseDomain }}'
-    consentManagerBeneHostname: ''
+    consentManagerBeneHostname: 'consent-manager-bene.{{ .Values.global.baseDomain }}'
     partnerManagementApiUrl: http://commons-services-pm-partner-api
     partnerManagementAdminApiUrl: http://commons-services-pm-staff-portal-api
     pmSeedClientId: commons-services-staff-portal
@@ -882,6 +882,9 @@ openg2p-consent-manager:
     signingKeyMounted: false
     hostname: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
     openapiRootPath: /api/consent-manager-bene
+    envVars:
+      CONSENT_MANAGER_AUTH_ISSUER: 'https://esignet.{{ .Values.global.baseDomain }}'
+      CONSENT_MANAGER_AUTH_JWKS_URL: 'https://esignet.{{ .Values.global.baseDomain }}/.well-known/jwks.json'
     istio:
       enabled: true
       virtualservice:

@@ -229,7 +229,7 @@ openg2p-consent-manager:
   global:
     consentManagerHostname: consent-manager.development.oanstaging.com
     consentManagerPartnerHostname: consent-manager-partner.development.oanstaging.com
-    consentManagerBeneHostname: ''
+    consentManagerBeneHostname: consent-manager-bene.development.oanstaging.com
   consentManagerApi:
     envVars:
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1). An empty endpoint URL
@@ -286,7 +286,10 @@ openg2p-consent-manager:
       signingKeyMounted: true
     - apiAudience: beneficiary
       authEnabled: 'true'
-      enabled: false
+      enabled: true
+      envVars:
+        CONSENT_MANAGER_AUTH_ISSUER: https://esignet.development.oanstaging.com
+        CONSENT_MANAGER_AUTH_JWKS_URL: https://esignet.development.oanstaging.com/.well-known/jwks.json
       hostname: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
       istio:
         enabled: true
