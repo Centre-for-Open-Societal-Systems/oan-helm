@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### openg2p-farmer-registry 1.0.2-develop.9 (develop)
+
+- Farmer IDs are FR- and 10 digits (#363) (Centre-for-Open-Societal-Systems/farmer-registry@1fc072879ad2)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-02
+
 ### oan-da-app-ui 0.0.1-develop.88 (develop)
 
 - Merge pull request #119 from snehaldeshpandeoas-rgb/feat/hierarchy-real-data (Centre-for-Open-Societal-Systems/oan_da_app_ui@5e61fa678a25)
