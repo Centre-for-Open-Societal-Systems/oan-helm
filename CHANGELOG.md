@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-da-app-ui 0.0.1-develop.88 (develop)
+
+- Merge pull request #119 from snehaldeshpandeoas-rgb/feat/hierarchy-real-data (Centre-for-Open-Societal-Systems/oan_da_app_ui@5e61fa678a25)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-02
+
 ### oan-grievance-gateway 0.0.1-develop.136 (develop)
 
 - Merge pull request #178 from arnavam/fix/registry-profile-sync-and-assisted-overrides (Centre-for-Open-Societal-Systems/oan_grievance_service@82d67106be4a)
