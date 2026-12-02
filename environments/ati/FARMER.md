@@ -9,8 +9,8 @@ name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
 | [values/farmer.yaml](values/farmer.yaml) | ATI's settings, after [values/domain.yaml](values/domain.yaml) |
 | [install/farmer.sh](install/farmer.sh) | checks the pin and the prerequisites, then `helm upgrade --install` (`DRY=1`: server dry run) |
 | [install/farmer-secrets.sh](install/farmer-secrets.sh) | the Secrets the chart reads but does not create |
-| [install/db-admin-secret.sh](install/db-admin-secret.sh), [install/db-router-check.sh](install/db-router-check.sh) | each database server's admin password as a Secret in `db-proxy` (for the router's setup Job); an end-to-end check of the router |
-| `ati-platform` **0.5.0** | adds the database router `db-proxy/db-router`, configured entirely from `dbRouter` in [values/ati-platform.yaml](values/ati-platform.yaml) (nothing else changes) |
+| [install/db-admin-secret.sh](install/db-admin-secret.sh), [install/db-check.sh](install/db-check.sh) | each database server's admin password as a Secret in `db-proxy` (for the router's setup Job); an end-to-end check of the database paths (HAProxy, PgBouncer, the router) |
+| `ati-platform` **0.6.0** | adds the database router `db-proxy/db-router`, configured entirely from `dbRouter` in [values/ati-platform.yaml](values/ati-platform.yaml), and sends HAProxy's PostgreSQL traffic to PgBouncer on the VMs ([PGBOUNCER.md](PGBOUNCER.md)) |
 
 ## Chart
 
@@ -42,12 +42,13 @@ The farmer databases live on the **registry server** (registry-db: primary .204,
 and `audit_manager` stay on **commons-db** (.206). One chart setting, `global.postgresqlHost`, names the host for the
 registry database **and** `master_data` **and** `awe` in the same job (db-seed; also sanity and the reporting views), so
 one name has to reach both servers. That name is the **database router** `db-router.db-proxy.svc.cluster.local:5432`
-(ati-platform 0.4.0):
+(ati-platform 0.5.0+):
 
 - PgBouncer 1.25.2 (edoburu/pgbouncer, pinned by digest), 2 pods, **session mode**: it routes, it does not pool, so
-  prepared statements, `SET`, advisory locks and `LISTEN` behave as on a direct connection.
-- It picks the server **by database name** (`dbRouter.databases`), through HAProxy, so each server's failover handling
-  still applies. A database not in the list is refused.
+  prepared statements, `SET`, advisory locks and `LISTEN` behave as on a direct connection. Pooling happens behind
+  it, in PgBouncer on each database VM ([PGBOUNCER.md](PGBOUNCER.md)).
+- It picks the server **by database name** (`dbRouter.databases`), then takes the path every app takes: HAProxy
+  (each server's failover handling) -> PgBouncer on the VM -> PostgreSQL. A database not in the list is refused.
 - Clients sign in with **their own** user and password. The router looks the user up on the server of the database
   asked for and passes the SCRAM sign-in through. **Superusers are refused** (the lookup excludes them). A password
   change on a server works at once, with nothing to update in the router.
@@ -78,10 +79,11 @@ before anything is applied. It also makes the sign-in pieces itself, so there is
 | Name in [values/farmer.yaml](values/farmer.yaml) | Host | Used by |
 |---|---|---|
 | `global.postgresqlHost` | `db-router.db-proxy` (the router) | db-seed (registry DB + master_data + awe), sanity, reporting views, id-generator, `COMMON_DB_HOSTNAME` |
-| `global.registryDBHost` | `registry-db.db-proxy` (HAProxy → registry primary) | staff API, partner API, Celery (their registry DB); the two database-creation jobs, which sign in as the server's admin |
-| chart default `commons-postgresql.commons` | commons-db | the master-data settings |
+| `global.registryDBHost` | `registry-db.db-proxy` (HAProxy → PgBouncer on the registry primary; `farmer_registry` transaction-pooled) | staff API, partner API, Celery (their registry DB); the two database-creation jobs, which sign in as the server's admin |
+| chart default `commons-postgresql.commons` | commons-db (HAProxy → PgBouncer on .206) | the master-data settings |
 
-Tested on 2026-12-01 and again on 2026-12-02 for 0.5.0, with Docker: two PostgreSQL 16 servers (every statement
+Tested on 2026-12-01 and on 2026-12-02 for 0.5.0, and again on 2026-12-02 for 0.6.0 in front of HAProxy and the VMs'
+PgBouncer ([PGBOUNCER.md](PGBOUNCER.md), "Tested"). The router's own tests, with Docker: two PostgreSQL 16 servers (every statement
 logged; one with `pg_stat_statements`), the setup Job's script and the router's configuration exactly as the chart
 renders them, read-only root filesystem, user 70:
 
@@ -96,19 +98,9 @@ renders them, read-only root filesystem, user 70:
 | setup Job: role + function on both servers; run again | both made; the re-run changes nothing |
 | the router's password in either server's log, or in `pg_stat_statements` | not there. Control: with only statement logging switched off, `pg_stat_statements` **does** keep the password (the ATI servers load it), hence the Job also switches that off |
 
-PgBouncer on the VMs: **.204 has PgBouncer 1.22.0** (`:6432`, held, running, no databases configured yet, open to the 5
-workers; DB-SETUP.md step 9); **.206 has none**. The router does not use either: it runs in the cluster. The one on .204
-is configured by a file on the VM (`hosts/pg/pgbouncer.ini`), and each registry would need three hand edits there
-(database line, `pgbouncer_hba.conf` line, the user's SCRAM secret copied into `userlist.txt`). Nothing uses it; pooling,
-if a registry needs it, is a per-database setting in the router (above). Proposed: retire it (stop and disable the
-service, close 6432 in ufw, drop HAProxy's 6432 entry from `values/ati-platform.yaml`), with your approval. To check a VM:
-
-```sh
-dpkg-query -W -f='${Package} ${Version} ${Status}\n' pgbouncer     # installed?
-systemctl is-enabled pgbouncer; systemctl is-active pgbouncer      # enabled / running?
-sudo ss -ltnp | grep -E ':6432 '                                   # listening?
-sudo grep -A20 '^\[databases\]' /etc/pgbouncer/pgbouncer.ini       # routes configured?
-```
+PgBouncer on the VMs: every PostgreSQL VM gets it, and every connection goes through it ([PGBOUNCER.md](PGBOUNCER.md)).
+It looks every user up in PostgreSQL itself, so a new registry needs nothing on the VMs either; whether its database
+is transaction-pooled is one line there.
 
 ## Secrets in namespace `farmer`
 
@@ -142,19 +134,17 @@ The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-re
 `CP` runs a command on a control-plane node; the command after the Secret name reaches the server's VM.
 
 ```sh
-environments/ati/install/db-admin-secret.sh registry-db-admin <reach the registry primary VM>   # once per server
-environments/ati/install/db-admin-secret.sh commons-db-admin  <reach the commons-db VM>
-DIFF=1 environments/ati/install/ati-platform.sh   # what 0.5.0 changes: only the router's objects
-environments/ati/install/ati-platform.sh          # ati-platform 0.5.0: router + its setup Job (role + function on both servers)
-environments/ati/install/db-router-check.sh       # Commons' users through the router -> the commons-db address
+# 1. PgBouncer on the VMs, ati-platform 0.6.0 (HAProxy -> PgBouncer, the router), checks, close-direct: PGBOUNCER.md "Install"
+# 2. then:
 environments/ati/install/farmer-secrets.sh
 DRY=1 environments/ati/install/farmer.sh          # server dry run: kinds and names only
 environments/ati/install/farmer.sh
-CHECK_FARMER=1 environments/ati/install/db-router-check.sh   # farmer_registry_user -> the registry primary's address
+CHECK_FARMER=1 environments/ati/install/db-check.sh   # farmer_registry_user: 5432 + router -> registry-db-pri, 5433 -> registry-db-rep
 ```
 
-A Rancher upgrade of ati-platform to 0.5.0 with the stored values does **not** add the router (its settings are new
-in `values/ati-platform.yaml`); use the script the first time. Later router changes can go either way (RANCHER.md).
+A Rancher upgrade of ati-platform to 0.6.0 with the stored values does **not** add the router or switch HAProxy (their
+settings are new in `values/ati-platform.yaml`); use the script the first time. Later router changes can go either way
+(RANCHER.md).
 
 ## Later registries
 

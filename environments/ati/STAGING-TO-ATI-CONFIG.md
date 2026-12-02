@@ -165,7 +165,9 @@ hide two servers behind one host, but postgres-init's `CREATE DATABASE` as `post
 
 Plan on **~35 idle connections for Commons and ~20 per registry** (~115 total idle), and cap Celery concurrency
 (`registry.celeryWorker.args`/`command` are templated: `chart:…openg2p-registry/templates/celery-worker/deployment.yaml:92-96`).
-PgBouncer on 6432 has no pooled DBs yet (ATI `DB-SETUP.md`), and each new role needs a userlist entry there.
+Every connection goes through PgBouncer on the database VM (ATI `PGBOUNCER.md`, prepared 2026-12-02): no per-role or
+per-database step there, and `farmer_registry` is transaction-pooled, so the Celery ceiling above lands on at most 60
+PostgreSQL connections.
 
 ### 2.6 Staging's superuser rotation, and what it needs
 

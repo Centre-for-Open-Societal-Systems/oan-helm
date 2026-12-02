@@ -2,6 +2,29 @@
 helm.sh/resource-policy: keep
 {{- end -}}
 
+{{- /* Checks the proxy values; renders nothing. Every VM HAProxy sends PostgreSQL traffic to must exist in vms and
+     list the port HAProxy uses (its infra Service only forwards the listed ports). Skipped while vms is empty (the
+     chart's own defaults). */ -}}
+{{- define "ati.proxy.validate" -}}
+{{- $p := .Values.proxy -}}
+{{- if .Values.vms -}}
+{{- $vms := dict -}}
+{{- range .Values.vms }}{{ $_ := set $vms .name . }}{{ end -}}
+{{- $uses := list (list "proxy.postgres" $p.postgres.primary $p.postgres.port) (list "proxy.postgres" $p.postgres.replica $p.postgres.port) -}}
+{{- if $p.commonsDb.enabled -}}
+{{- $uses = append $uses (list "proxy.commonsDb" $p.commonsDb.server $p.commonsDb.port) -}}
+{{- if $p.commonsDb.replica }}{{ $uses = append $uses (list "proxy.commonsDb" $p.commonsDb.replica $p.commonsDb.port) }}{{ end -}}
+{{- end -}}
+{{- range $uses -}}
+{{- $what := index . 0 }}{{ $name := index . 1 }}{{ $port := index . 2 -}}
+{{- if not (hasKey $vms $name) }}{{ fail (printf "%s: VM %q is not in vms" $what $name) }}{{ end -}}
+{{- $found := false -}}
+{{- range (get $vms $name).ports }}{{ if eq (int .port) (int $port) }}{{ $found = true }}{{ end }}{{ end -}}
+{{- if not $found }}{{ fail (printf "%s.port %v: VM %s does not list that port in vms[].ports" $what $port $name) }}{{ end -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+
 {{- /* One PgBouncer setting value: numbers without exponent, booleans as 1/0, single quotes around text with spaces
      (the [databases] connection strings need that). */ -}}
 {{- define "ati.dbRouter.value" -}}

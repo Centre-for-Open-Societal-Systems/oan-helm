@@ -9,15 +9,19 @@ proxy:
   resources:
     requests: {cpu: 50m, memory: 64Mi}
     limits: {memory: 512Mi}
+  # Registry PostgreSQL: Service db-proxy/registry-db, 5432 read-write (primary) and 5433 read-only (replica). HAProxy
+  # picks the VM by its role check (:8008) and connects to `port` on it: 6432 = PgBouncer on the VM (pools, then
+  # PostgreSQL on the same VM), 5432 = PostgreSQL directly. Each VM must list that port in vms[].ports.
   postgres:
     primary: registry-db-pri      # names from vms
     replica: registry-db-rep
-    pgbouncer: registry-db-pri    # VMs that run PgBouncer on 6432
+    port: 5432
   # Commons' own PostgreSQL (separate server): its own HAProxy ports, Service db-proxy/commons-db (5432 RW, 5433 RO).
   commonsDb:
     enabled: false
     server: commons-db          # name from vms
     replica: ""                # empty = single server: read-only goes to it too
+    port: 5432                 # on the VM, as proxy.postgres.port
     rwPort: 15432               # HAProxy container ports (5432/5433 are the registry DB's)
     roPort: 15433
   garage:
@@ -62,7 +66,9 @@ dbRouter:
     pool_mode: session
     max_client_conn: 2000
     default_pool_size: 100
-    ignore_startup_parameters: extra_float_digits,options
+    # anything else a client sends at connect time is refused (not silently dropped: e.g. `options` carrying a
+    # search_path), the same as PgBouncer on the VMs
+    ignore_startup_parameters: extra_float_digits
     server_login_retry: 2
     log_connections: 0
     log_disconnections: 0

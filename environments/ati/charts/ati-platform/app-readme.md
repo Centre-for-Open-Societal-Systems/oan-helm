@@ -1,6 +1,7 @@
 # ATI platform
 
-Platform glue for ATI's `oan-cluster`: Services for the PostgreSQL and Garage VMs, the HAProxy proxy in front of them,
+Platform glue for ATI's `oan-cluster`: Services for the PostgreSQL and Garage VMs, the HAProxy proxy in front of them
+(PostgreSQL traffic goes to `proxy.postgres.port` / `proxy.commonsDb.port` on the chosen VM: 6432 = PgBouncer there),
 the Commons names the OpenG2P charts expect, the private-ECR pull-secret refresher, the web entry (Istio Gateway +
 Traefik Ingress for `*.<baseDomain>`), the PostgreSQL router `db-proxy/db-router` (PgBouncer: one name for databases on
 the registry and Commons servers; every setting is under `dbRouter` in the values, and each server's admin password must

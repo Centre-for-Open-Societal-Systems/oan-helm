@@ -32,7 +32,7 @@ files, environment variables or logs.
 | 6 | Logins | both | `postgres` superuser password and role `replicator` (LOGIN REPLICATION), both SCRAM-SHA-256. Set from a verifier computed on the host (`hosts/pg/scram-verifier.py`), so the plaintext never reached PostgreSQL |
 | 7 | Replication | both | slot `registry_db_rep`; `pg_hba`: `host replication replicator 10.1.165.203/32 scram-sha-256`; replica built with `pg_basebackup -R -S registry_db_rep -X stream -c fast`. **Streaming, async, lag ≈ 0** |
 | 8 | Role check | both | `pg-role-check` on **:8008** (`/primary`, `/replica`, `/health`), the same service as openg2p-test step C, for HAProxy |
-| 9 | PgBouncer | primary | `:6432` on 10.1.165.204 + 127.0.0.1, transaction pooling, openg2p-test's pool sizes; **no databases yet** (`hosts/pg/pgbouncer.ini` says how to add one). **Not used**: the cluster's database router (ati-platform `dbRouter`, configured from values) replaces it; proposed to retire (FARMER.md, "Database") |
+| 9 | PgBouncer | all | **Superseded (prepared 2026-12-02, not installed): [PGBOUNCER.md](PGBOUNCER.md)**, PgBouncer on every PostgreSQL VM (.204, .203, .206) from [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/), the only way in from the cluster. Until then: .204 runs the 2026-11-30 setup (`:6432`, no databases, unused) |
 | 10 | Firewall | both | ufw on, default deny. Primary: 22 from anywhere, **5432 from 10.1.165.203 only**. Replica: 22 only |
 
 ### Settings, against openg2p-test
@@ -89,7 +89,7 @@ Workers: **10.1.165.105, .108, .109, .110, .111** (32 vCPU / 64 GB each). Contro
 | DB access for the workers | both VMs | `pg_hba`: `host all all <worker>/32 scram-sha-256` × 5. ufw from each worker: primary 5432, 6432, 8008; replica 5432, 8008. Nothing else on the subnet (masters, oan-sandbox-01) can reach them |
 | VM addresses | release `ati-platform` (`values/ati-platform.yaml` → `vms`) → namespace `infra` | Services `registry-db-pri` (5432, 8008, 6432) and `registry-db-rep` (5432, 8008) with EndpointSlices to 10.1.165.204 / .203. **The VM IPs live only here** |
 | HAProxy | release `ati-platform` (`charts/ati-platform/templates/proxy*.yaml`) → namespace `db-proxy` | DaemonSet `haproxy` (haproxy:3.2.25), one pod per worker; ConfigMap `haproxy-config` |
-| **What apps use** | `registry-db.db-proxy.svc.cluster.local` | **5432** read-write (primary) · **5433** read-only (replica) · **6432** PgBouncer. `registry-db-read` = read-only on 5432 and 5433 |
+| **What apps use** | `registry-db.db-proxy.svc.cluster.local` | **5432** read-write (primary) · **5433** read-only (replica). `registry-db-read` = read-only on 5432 and 5433. From ati-platform 0.6.0 HAProxy sends both to PgBouncer :6432 on the VM ([PGBOUNCER.md](PGBOUNCER.md)); the old `:6432` entry is gone |
 
 First applied with `kubectl` (2026-11-30), then adopted by the Helm release `ati-platform` (`install/ati-platform.sh`). `kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.113): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1). Visible in Rancher under Service
 Discovery and Workloads, namespaces `infra` and `db-proxy` (not in a Rancher project yet).
@@ -130,7 +130,7 @@ Rancher installs working). Registry values must also set `global.postgresqlHost`
 | 3 | ~~Hostnames~~ **done 2026-11-30** with `hosts/set-hostname.sh` (cloud-init `preserve_hostname: true`); replication unaffected | — |
 | 4 | ~~App access for the Kubernetes workers~~ **done 2026-11-30**, see *Cluster side* below | — |
 | 5 | Replica access for Superset / backups (`pg_hba` + ufw on .203) | who connects, from where |
-| 6 | Per registry, after its install: `ALTER ROLE <app user> SET max_parallel_workers_per_gather = 0, idle_in_transaction_session_timeout = '60s', plan_cache_mode = force_custom_plan`; per-table autovacuum; PgBouncer entry + userlist | the registries |
+| 6 | Per registry, after its install: `ALTER ROLE <app user> SET max_parallel_workers_per_gather = 0, idle_in_transaction_session_timeout = '60s', plan_cache_mode = force_custom_plan`; per-table autovacuum; transaction pooling for its database if its apps allow it (one line, [PGBOUNCER.md](PGBOUNCER.md)) | the registries |
 | 7 | Backups (pgBackRest or similar, from the replica) and monitoring (postgres-exporter, Alloy) | storage target; the cluster |
 | 8 | A reboot test of both VMs (fstab, huge pages, service order) | a window with ATI's console available, in case a VM doesn't come back |
 
@@ -140,6 +140,6 @@ Rancher installs working). Registry values must also set `global.postgresqlHost`
 |---|---|
 | `hosts/pg/50-openg2p-primary.conf`, `50-openg2p-replica.conf` | `/etc/postgresql/16/main/conf.d/50-openg2p.conf` |
 | `hosts/pg/60-openg2p-postgresql-primary.conf`, `-replica.conf` | `/etc/sysctl.d/60-openg2p-postgresql.conf` |
-| `hosts/pg/pg-role-check.py`, `.service` | `/usr/local/bin/pg-role-check`, `/etc/systemd/system/pg-role-check.service` |
-| `hosts/pg/pgbouncer.ini`, `pgbouncer_hba.conf` | `/etc/pgbouncer/` (primary) |
+| `hosts/pg/pg-role-check.py`, `.service` | `/usr/local/bin/pg-role-check`, `/etc/systemd/system/pg-role-check.service` (all three VMs; updated by `hosts/pg/pgbouncer/apply.sh`) |
+| `hosts/pg/pgbouncer/` | `/etc/pgbouncer/` and a systemd drop-in on all three VMs, by its `apply.sh` ([PGBOUNCER.md](PGBOUNCER.md)) |
 | `hosts/pg/scram-verifier.py` | `/usr/local/sbin/pg-scram-verifier` (both, root 700) |

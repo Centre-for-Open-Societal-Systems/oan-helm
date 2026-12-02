@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""PostgreSQL role endpoint for HAProxy — ATI registry DBs (copied from openg2p-test INSTALL-RUNBOOK step C).
+"""PostgreSQL role endpoint for HAProxy — ATI PostgreSQL VMs (copied from openg2p-test INSTALL-RUNBOOK step C).
 
-Runs on registry-db-pri (10.1.165.204) and registry-db-rep (10.1.165.203) as user `postgres`, port 8008. HAProxy asks every server
-"are you the primary?" / "are you a usable replica?" and routes by the answer, so the write port
-follows the primary if the replica is ever promoted.
+Runs on registry-db-pri (10.1.165.204), registry-db-rep (10.1.165.203) and commons-db (10.1.165.206) as user
+`postgres`, port 8008. HAProxy asks every server "are you the primary?" / "are you a usable replica?" and routes by the
+answer, so the write port follows the primary if the replica is ever promoted.
+
+HAProxy sends the traffic to PgBouncer on the VM (:6432, PGBOUNCER.md), so with POOLER_PORT set, /primary and /replica
+also answer 503 while nothing accepts connections on 127.0.0.1:POOLER_PORT: HAProxy then skips this VM (the read-only
+port falls back to the primary) instead of sending clients to a closed port.
 
 Same port and paths as Patroni's REST API, so Patroni can replace this file later without any
 change to HAProxy:
@@ -13,17 +17,20 @@ change to HAProxy:
                  no more than MAX_LAG_SECONDS behind (default 30), else 503
   GET /health    200 when PostgreSQL answers at all
 
-The body is JSON: {"role": "primary"|"replica"|"unknown", "wal_receiver": ..., "lag_seconds": ...}.
-Read-only: it runs one SELECT over the local socket (peer auth) and changes nothing.
+The body is JSON: {"role": "primary"|"replica"|"unknown", "wal_receiver": ..., "lag_seconds": ..., "pooler": ...}.
+Read-only: it runs one SELECT over the local socket (peer auth), opens and closes one TCP connection to the pooler, and
+changes nothing.
 """
 import json
 import os
+import socket
 import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 PORT = int(os.environ.get("PORT", "8008"))
 MAX_LAG_SECONDS = float(os.environ.get("MAX_LAG_SECONDS", "30"))
+POOLER_PORT = int(os.environ.get("POOLER_PORT", "0"))  # 0 = no pooler on this VM
 
 # Lag = 0 when everything received has been replayed (an idle primary is not "lag"); otherwise the
 # age of the last replayed commit.
@@ -54,6 +61,16 @@ def state():
     }
 
 
+def pooler_up():
+    if not POOLER_PORT:
+        return None
+    try:
+        with socket.create_connection(("127.0.0.1", POOLER_PORT), timeout=1):
+            return True
+    except OSError:
+        return False
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "pg-role-check"
 
@@ -63,18 +80,21 @@ class Handler(BaseHTTPRequestHandler):
             s = state()
         except Exception:  # psql missing, timed out, …
             s = None
+        pooler = pooler_up()
         if s is None:
             code, s = 503, {"role": "unknown"}
         elif path in PRIMARY_PATHS:
-            code = 200 if s["role"] == "primary" else 503
+            code = 200 if s["role"] == "primary" and pooler is not False else 503
         elif path == "/replica":
             ok = (s["role"] == "replica" and s["wal_receiver"] == "streaming"
-                  and s["lag_seconds"] <= MAX_LAG_SECONDS)
+                  and s["lag_seconds"] <= MAX_LAG_SECONDS and pooler is not False)
             code = 200 if ok else 503
         elif path in HEALTH_PATHS:
             code = 200
         else:
             code, s = 404, {"error": "unknown path"}
+        if code != 404:
+            s["pooler"] = {None: "not checked", True: "up", False: "down"}[pooler]
         body = (json.dumps(s) + "\n").encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")

@@ -60,6 +60,7 @@ spec:
                 PGPASSFILE=/tmp/pgpass psql "host=$2 port=$3 dbname=postgres user=postgres connect_timeout=10 application_name={{ $r.name }}-setup" \
                   -X -q -v ON_ERROR_STOP=1 <<'SQL'
               \set pw `cat /run/router/password`
+              SET client_min_messages = warning;
               BEGIN;
               SET LOCAL log_statement = 'none';
               SET LOCAL log_min_duration_statement = -1;
