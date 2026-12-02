@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.7
+
+<!-- source-commit: ddabff1ebf94e61b083c73f2caffbe5300876dd9 version: 0.0.0-develop.7 -->
+Published 2026-12-02. Archive SHA-256 `4301e711289ba4aebdf702b451c6f40dd255908bb96e4ae8f987c2a476cf6c14`.
+
+- Change: Merge pull request #5 from arnavam/feat/enable-role-revoke-by-default
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@ddabff1ebf94](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/ddabff1ebf94e61b083c73f2caffbe5300876dd9)
+- Changes since 0.0.0-develop.6: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/094ded43e719940c0de4b484d61e0b467d177713...ddabff1ebf94e61b083c73f2caffbe5300876dd9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.7@sha256:cc1ac18da784f92bda18ac99dd9c8a7bae9a5f1d6061a70b21eff2ab49b457b3` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.7.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.6
 
 <!-- source-commit: 094ded43e719940c0de4b484d61e0b467d177713 version: 0.0.0-develop.6 -->
