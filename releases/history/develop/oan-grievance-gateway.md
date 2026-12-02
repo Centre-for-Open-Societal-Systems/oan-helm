@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.134
+
+<!-- source-commit: dbff9365ed10f06cf2ca424f0fd5faa12e9f30b2 version: 0.0.1-develop.134 -->
+Published 2026-12-02. Archive SHA-256 `26e47c8fd2eef8d4af87bdbff064933a2d249d76090fce38997ce7aa203111a7`.
+
+- Change: Merge pull request #168 from arnavam/feat/s3-attachment-storage
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@dbff9365ed10](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/dbff9365ed10f06cf2ca424f0fd5faa12e9f30b2)
+- Changes since 0.0.1-develop.133: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/de771b466d77464e8a9e641f589aacedc0687e3e...dbff9365ed10f06cf2ca424f0fd5faa12e9f30b2
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.134.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.133
 
 <!-- source-commit: de771b466d77464e8a9e641f589aacedc0687e3e version: 0.0.1-develop.133 -->

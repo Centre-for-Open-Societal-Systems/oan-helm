@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-grievance-gateway 0.0.1-develop.134 (develop)
+
+- Merge pull request #168 from arnavam/feat/s3-attachment-storage (Centre-for-Open-Societal-Systems/oan_grievance_service@dbff9365ed10)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.134 (develop)
+
+- Merge pull request #168 from arnavam/feat/s3-attachment-storage (Centre-for-Open-Societal-Systems/oan_grievance_service@dbff9365ed10)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-02
+
 ### frappe-service 0.0.0-develop.51 (develop)
 
 - No description recorded. (unknown source@unknown)
