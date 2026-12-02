@@ -3,10 +3,10 @@
 # before the first install and again whenever one of the Commons Secrets below changes; safe to re-run. No secret value
 # is ever printed, put in a command line, an environment variable or a file outside the cluster.
 #
-#   registry-db-admin   postgres-password = the registry primary VM's postgres password (/root/.openg2p/postgres-password
-#                       on the VM), for the two database-creation jobs (farmer_registry, farmer_registry_idgenerator).
-#                       VM -> pipe -> kubectl on the control plane. Re-applied on every run, so it follows the VM.
-#   copies of commons/<name> (re-applied on every run, so they follow Commons):
+#   registry-db-admin   copy of db-proxy/registry-db-admin (the registry primary's postgres password, made by
+#                       install/db-admin-secret.sh), for the two database-creation jobs (farmer_registry,
+#                       farmer_registry_idgenerator).
+#   copies of commons/<name>:
 #     commons-keycloak               keycloak-init: creates the farmer client in Keycloak (admin password)
 #     master-data-db-user            db-seed: writes the farmer geo widgets into master_data
 #     awe-db-user                    db-seed: registers the farmer callback in awe; sanity
@@ -14,26 +14,24 @@
 #     audit-manager, consent-manager sanity checks
 #
 # Usage (from the repository root):
-#   CP="ssh <control-plane node>" REG="ssh <registry primary VM>" environments/ati/install/farmer-secrets.sh
-# CP and REG run a command on those machines (the user must be able to sudo there). KUBECTL is the kubectl command on
-# the CP side (default: RKE2's kubectl with the node's admin kubeconfig).
+#   CP="ssh <control-plane node>" environments/ati/install/farmer-secrets.sh
+# CP runs a command on that node (the user must be able to sudo there). KUBECTL is the kubectl command on the CP side
+# (default: RKE2's kubectl with the node's admin kubeconfig). Every copy is re-applied on every run, so it follows its
+# source.
 set -eu
 : "${CP:?set CP to a command that runs a shell command on a control-plane node}"
-: "${REG:?set REG to a command that runs a shell command on the registry primary VM}"
 KUBECTL=${KUBECTL:-sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml}
-NS=farmer SRC=commons
-COPIES="commons-keycloak master-data-db-user awe-db-user commons-services-staff-portal audit-manager consent-manager"
+NS=farmer
+# <source namespace>/<name>, copied to farmer/<name>
+COPIES="db-proxy/registry-db-admin commons/commons-keycloak commons/master-data-db-user commons/awe-db-user
+        commons/commons-services-staff-portal commons/audit-manager commons/consent-manager"
 by="environments/ati/install/farmer-secrets.sh"
 
-echo "== registry-db-admin (from the registry primary)"
-$REG "sudo cat /root/.openg2p/postgres-password | tr -d '\n'" \
-  | $CP "$KUBECTL -n $NS create secret generic registry-db-admin --from-file=postgres-password=/dev/stdin \
-           --dry-run=client -o yaml | $KUBECTL apply --server-side --field-manager=ati-farmer-secrets -f - >/dev/null"
-
-for s in $COPIES; do
-  echo "== $s (copy of $SRC/$s)"
+for c in $COPIES; do
+  src=${c%/*} s=${c#*/}
+  echo "== $s (copy of $c)"
   # The copy is written on the control plane straight from the source Secret (type and data only).
-  $CP "$KUBECTL -n $SRC get secret $s -o go-template='apiVersion: v1
+  $CP "$KUBECTL -n $src get secret $s -o go-template='apiVersion: v1
 kind: Secret
 metadata:
   name: {{.metadata.name}}
@@ -42,15 +40,13 @@ type: {{or .type \"Opaque\"}}
 data:
 {{range \$k, \$v := .data}}  {{\$k}}: \"{{\$v}}\"
 {{end}}' | $KUBECTL apply --server-side --field-manager=ati-farmer-secrets -f - >/dev/null"
+  # Describe it in Rancher.
+  $CP "$KUBECTL -n $NS annotate --overwrite secret $s \
+         field.cattle.io/description='Copy of $c, made by $by (not Helm): re-run it when the source changes. See environments/ati/FARMER.md.' >/dev/null"
 done
 
-# Describe them in Rancher, then show key names and value lengths only.
-$CP "$KUBECTL -n $NS annotate --overwrite secret registry-db-admin \
-       field.cattle.io/description='Registry primary postgres password, for the database-creation jobs. Made by $by (not Helm). See environments/ati/FARMER.md.' >/dev/null
-     for s in $COPIES; do
-       $KUBECTL -n $NS annotate --overwrite secret \$s \
-         field.cattle.io/description=\"Copy of $SRC/\$s, made by $by (not Helm): re-run it when the source changes. See environments/ati/FARMER.md.\" >/dev/null
-     done
-     for s in registry-db-admin $COPIES; do
+# Key names and value lengths only.
+names=$(for c in $COPIES; do printf '%s ' "${c#*/}"; done)
+$CP "for s in $names; do
        echo \"-- \$s\"; $KUBECTL -n $NS get secret \$s -o go-template='{{range \$k, \$v := .data}}   {{\$k}}: {{len \$v}} base64 chars{{\"\\n\"}}{{end}}'
      done"

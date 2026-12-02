@@ -32,7 +32,7 @@ files, environment variables or logs.
 | 6 | Logins | both | `postgres` superuser password and role `replicator` (LOGIN REPLICATION), both SCRAM-SHA-256. Set from a verifier computed on the host (`hosts/pg/scram-verifier.py`), so the plaintext never reached PostgreSQL |
 | 7 | Replication | both | slot `registry_db_rep`; `pg_hba`: `host replication replicator 10.1.165.203/32 scram-sha-256`; replica built with `pg_basebackup -R -S registry_db_rep -X stream -c fast`. **Streaming, async, lag ≈ 0** |
 | 8 | Role check | both | `pg-role-check` on **:8008** (`/primary`, `/replica`, `/health`), the same service as openg2p-test step C, for HAProxy |
-| 9 | PgBouncer | primary | `:6432` on 10.1.165.204 + 127.0.0.1, transaction pooling, openg2p-test's pool sizes; **no databases yet** (`hosts/pg/pgbouncer.ini` says how to add one) |
+| 9 | PgBouncer | primary | `:6432` on 10.1.165.204 + 127.0.0.1, transaction pooling, openg2p-test's pool sizes; **no databases yet** (`hosts/pg/pgbouncer.ini` says how to add one). **Not used**: the cluster's database router (ati-platform `dbRouter`, configured from values) replaces it; proposed to retire (FARMER.md, "Database") |
 | 10 | Firewall | both | ufw on, default deny. Primary: 22 from anywhere, **5432 from 10.1.165.203 only**. Replica: 22 only |
 
 ### Settings, against openg2p-test

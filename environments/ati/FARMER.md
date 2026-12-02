@@ -9,8 +9,8 @@ name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
 | [values/farmer.yaml](values/farmer.yaml) | ATI's settings, after [values/domain.yaml](values/domain.yaml) |
 | [install/farmer.sh](install/farmer.sh) | checks the pin and the prerequisites, then `helm upgrade --install` (`DRY=1`: server dry run) |
 | [install/farmer-secrets.sh](install/farmer-secrets.sh) | the Secrets the chart reads but does not create |
-| [install/db-router-auth.sh](install/db-router-auth.sh), [install/db-router-check.sh](install/db-router-check.sh) | the database router's sign-in role and an end-to-end check |
-| `ati-platform` **0.4.0** | adds the database router `db-proxy/db-router` (nothing else changes: checked against the deployed manifest) |
+| [install/db-admin-secret.sh](install/db-admin-secret.sh), [install/db-router-check.sh](install/db-router-check.sh) | each database server's admin password as a Secret in `db-proxy` (for the router's setup Job); an end-to-end check of the router |
+| `ati-platform` **0.5.0** | adds the database router `db-proxy/db-router`, configured entirely from `dbRouter` in [values/ati-platform.yaml](values/ati-platform.yaml) (nothing else changes) |
 
 ## Chart
 
@@ -46,12 +46,34 @@ one name has to reach both servers. That name is the **database router** `db-rou
 
 - PgBouncer 1.25.2 (edoburu/pgbouncer, pinned by digest), 2 pods, **session mode**: it routes, it does not pool, so
   prepared statements, `SET`, advisory locks and `LISTEN` behave as on a direct connection.
-- It picks the server **by database name** (`dbRouter.databases` in [values/ati-platform.yaml](values/ati-platform.yaml)),
-  through HAProxy, so each server's failover handling still applies. A database not in the list is refused.
+- It picks the server **by database name** (`dbRouter.databases`), through HAProxy, so each server's failover handling
+  still applies. A database not in the list is refused.
 - Clients sign in with **their own** user and password. The router looks the user up on the server of the database
-  asked for (role `pgbouncer_auth`, function `pgbouncer.get_auth`, in each server's `postgres` database; made by
-  `install/db-router-auth.sh`) and passes the SCRAM sign-in through. **Superusers are refused** (the lookup excludes
-  them). A password change on a server works at once, with nothing to update in the router.
+  asked for and passes the SCRAM sign-in through. **Superusers are refused** (the lookup excludes them). A password
+  change on a server works at once, with nothing to update in the router.
+
+**Every setting is a value** under `dbRouter` in [values/ati-platform.yaml](values/ati-platform.yaml) (defaults and the
+full list: `charts/ati-platform/values.yaml`). A change is an edit there plus `install/ati-platform.sh` (or Rancher
+Upgrade with the same edit); the pods roll one at a time. Nothing is edited by hand on the servers or in the cluster.
+
+| To | Edit |
+|---|---|
+| add a registry | its databases under `databases`, e.g. `crop_registry: registry` |
+| add a server | `servers.<name>: {host, port, adminSecret}`, after `install/db-admin-secret.sh <adminSecret> <reach the VM>` |
+| change a PgBouncer setting | `pgbouncer.<PgBouncer's own name>` (e.g. `max_client_conn: 3000`); `<name>: null` removes a default |
+| pool one database (transaction mode) | its long form: `farmer_registry: {server: registry, pool_mode: transaction, pool_size: 40}` |
+| size / image | `replicas`, `resources`, `image` |
+
+The chart fixes only what its own wiring needs (listen address and port, `auth_type`, `auth_file`, `auth_query`) and
+refuses values that would break it (a database naming an unknown server, a per-database `host`, a fixed setting),
+before anything is applied. It also makes the sign-in pieces itself, so there is no separate step:
+
+- Secret `db-proxy/db-router-auth`: the password of role `pgbouncer_auth`, generated on the first install and kept;
+- Job `db-proxy/db-router-setup`, after every install and upgrade: on each server, as `postgres` (password from the
+  server's `adminSecret`), role `pgbouncer_auth` (LOGIN, nothing else) and function `pgbouncer.get_auth` (returns
+  one non-superuser's stored SCRAM secret, callable only by that role). The password goes to the server only in a
+  statement with statement logging and `pg_stat_statements` switched off for it. A missing `adminSecret` stops the
+  install before anything is applied.
 
 | Name in [values/farmer.yaml](values/farmer.yaml) | Host | Used by |
 |---|---|---|
@@ -59,8 +81,9 @@ one name has to reach both servers. That name is the **database router** `db-rou
 | `global.registryDBHost` | `registry-db.db-proxy` (HAProxy → registry primary) | staff API, partner API, Celery (their registry DB); the two database-creation jobs, which sign in as the server's admin |
 | chart default `commons-postgresql.commons` | commons-db | the master-data settings |
 
-Tested on 2026-12-01 with Docker (two PostgreSQL 16 servers + the router built from this chart's rendered
-configuration, read-only root filesystem, user 70):
+Tested on 2026-12-01 and again on 2026-12-02 for 0.5.0, with Docker: two PostgreSQL 16 servers (every statement
+logged; one with `pg_stat_statements`), the setup Job's script and the router's configuration exactly as the chart
+renders them, read-only root filesystem, user 70:
 
 | Test | Result |
 |---|---|
@@ -69,10 +92,16 @@ configuration, read-only root filesystem, user 70):
 | `postgres` (superuser) through the router | refused ("no such user") |
 | password changed on the server | new password works at once |
 | asyncpg (incl. prepared statements), psycopg2, SQLAlchemy (both); `pg_isready` (db-seed's wait) | work |
-| `install/db-router-auth.sh` end to end (stand-in kubectl): role + function on both servers, re-run, the password not in either server's log | as expected |
+| a database in the long form with `pool_mode: transaction` | works |
+| setup Job: role + function on both servers; run again | both made; the re-run changes nothing |
+| the router's password in either server's log, or in `pg_stat_statements` | not there. Control: with only statement logging switched off, `pg_stat_statements` **does** keep the password (the ATI servers load it), hence the Job also switches that off |
 
 PgBouncer on the VMs: **.204 has PgBouncer 1.22.0** (`:6432`, held, running, no databases configured yet, open to the 5
-workers); **.206 has none**. The router does not use either: it runs in the cluster. To check a VM:
+workers; DB-SETUP.md step 9); **.206 has none**. The router does not use either: it runs in the cluster. The one on .204
+is configured by a file on the VM (`hosts/pg/pgbouncer.ini`), and each registry would need three hand edits there
+(database line, `pgbouncer_hba.conf` line, the user's SCRAM secret copied into `userlist.txt`). Nothing uses it; pooling,
+if a registry needs it, is a per-database setting in the router (above). Proposed: retire it (stop and disable the
+service, close 6432 in ufw, drop HAProxy's 6432 entry from `values/ati-platform.yaml`), with your approval. To check a VM:
 
 ```sh
 dpkg-query -W -f='${Package} ${Version} ${Status}\n' pgbouncer     # installed?
@@ -110,11 +139,13 @@ The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-re
 
 ## Install order (review first; nothing here has been run on the cluster or the VMs)
 
-`CP`, `REG` and `COM` run a command on a control-plane node, the registry primary VM and the commons-db VM.
+`CP` runs a command on a control-plane node; the command after the Secret name reaches the server's VM.
 
 ```sh
-environments/ati/install/db-router-auth.sh        # role + function on .204 and .206, Secret db-proxy/db-router-auth
-environments/ati/install/ati-platform.sh          # ati-platform 0.4.0: adds db-router (4 objects, nothing else changes)
+environments/ati/install/db-admin-secret.sh registry-db-admin <reach the registry primary VM>   # once per server
+environments/ati/install/db-admin-secret.sh commons-db-admin  <reach the commons-db VM>
+DIFF=1 environments/ati/install/ati-platform.sh   # what 0.5.0 changes: only the router's objects
+environments/ati/install/ati-platform.sh          # ati-platform 0.5.0: router + its setup Job (role + function on both servers)
 environments/ati/install/db-router-check.sh       # Commons' users through the router -> the commons-db address
 environments/ati/install/farmer-secrets.sh
 DRY=1 environments/ati/install/farmer.sh          # server dry run: kinds and names only
@@ -122,12 +153,11 @@ environments/ati/install/farmer.sh
 CHECK_FARMER=1 environments/ati/install/db-router-check.sh   # farmer_registry_user -> the registry primary's address
 ```
 
-`db-router-auth.sh` must run before ati-platform 0.4.0: the router pods mount its Secret. A Rancher upgrade of
-ati-platform to 0.4.0 with the stored values does **not** add the router (its settings are new in
-`values/ati-platform.yaml`); use the script.
+A Rancher upgrade of ati-platform to 0.5.0 with the stored values does **not** add the router (its settings are new
+in `values/ati-platform.yaml`); use the script the first time. Later router changes can go either way (RANCHER.md).
 
 ## Later registries
 
 Add their databases to `dbRouter.databases` (e.g. `livestock_registry: registry`) in
 [values/ati-platform.yaml](values/ati-platform.yaml) and re-run `install/ati-platform.sh`: a values change, no new chart
-version. Their values files follow `farmer.yaml`.
+version, no step on the servers. Their values files follow `farmer.yaml`.

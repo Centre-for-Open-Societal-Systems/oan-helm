@@ -28,25 +28,54 @@ commonsAliases:
   enabled: false
   namespace: commons
 
-# PostgreSQL router (templates/db-router.yaml): one host name for databases on different servers, chosen by database
-# name. Clients sign in with their own user; the router looks it up on that database's server (role authUser,
-# created with Secret authSecretName by install/db-router-auth.sh).
+# PostgreSQL router (templates/db-router*.yaml): PgBouncer, one host name for databases on different servers, chosen by
+# database name. Clients sign in with their own user; the router looks it up on that database's server. Every setting
+# is a value below; the chart also makes the router's sign-in role on each server (Job <name>-setup).
 dbRouter:
   enabled: false
   namespace: db-proxy
   name: db-router
-  # edoburu/pgbouncer 1.25.2 (multi-arch index digest)
+  # edoburu/pgbouncer 1.25.2 (multi-arch index digest); it also has psql, which the setup Job uses
   image: docker.io/edoburu/pgbouncer:v1.25.2-p0@sha256:7d7a27d9e90985cab5cf42256f5c13a3120baa4b055b69df37beb272b89b2340
   replicas: 2
-  authUser: pgbouncer_auth
-  authSecretName: db-router-auth
-  servers: {}       # name -> {host, port}
-  databases: {}     # database name -> server name
-  maxClientConn: 2000
-  serverConnectionsPerUserAndDatabase: 100
+  # The router signs in to each server as this role to look users up. The chart makes the role, its lookup function
+  # and its password (Secret <secretName>, generated on the first install and kept) itself: Job <name>-setup, after
+  # every install and upgrade.
+  auth:
+    user: pgbouncer_auth
+    secretName: db-router-auth
+  # PostgreSQL servers, by a short name:
+  #   <server>: {host: <name>, port: 5432, adminSecret: <Secret in `namespace`, key postgres-password>}
+  # adminSecret: that server's `postgres` password, for the setup Job only (install/db-admin-secret.sh makes it).
+  servers: {}
+  # Database name -> server. Short form `<db>: <server>`, or long form with PgBouncer per-database settings:
+  #   <db>: {server: <server>, pool_mode: transaction, pool_size: 20, max_db_connections: 40}
+  # A database not listed here is refused.
+  databases: {}
+  # PgBouncer's [pgbouncer] settings, under PgBouncer's own names (https://www.pgbouncer.org/config.html). Any key
+  # can be added; `<key>: null` in the environment's values removes a default. The chart sets listen_addr,
+  # listen_port, unix_socket_dir, auth_type, auth_file and auth_query itself (they are not settable).
+  pgbouncer:
+    # session: a client keeps its server connection for the whole session, so everything a direct connection can do
+    # works (prepared statements, SET, advisory locks, LISTEN): the router routes, it does not pool. A database can
+    # use transaction pooling instead through its own pool_mode (long form above).
+    pool_mode: session
+    max_client_conn: 2000
+    default_pool_size: 100
+    ignore_startup_parameters: extra_float_digits,options
+    server_login_retry: 2
+    log_connections: 0
+    log_disconnections: 0
+    stats_period: 300
   resources:
     requests: {cpu: 50m, memory: 32Mi}
     limits: {memory: 256Mi}
+  setup:
+    enabled: true
+    # how long Helm waits for the setup Job is Helm's own --timeout
+    resources:
+      requests: {cpu: 10m, memory: 16Mi}
+      limits: {memory: 64Mi}
 
 # The environment's domain, shared with every other release (environments/ati/values/domain.yaml).
 global:

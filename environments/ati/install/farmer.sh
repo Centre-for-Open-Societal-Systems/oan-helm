@@ -45,7 +45,7 @@ for s in registry-db-admin commons-keycloak master-data-db-user awe-db-user comm
 done
 [ -z "$missing" ] || die "missing Secrets in $ns:$missing (install/farmer-secrets.sh; commons-minio and ecr-creds come from commons-services and ati-platform)"
 ready=$($KUBECTL -n db-proxy get deploy db-router -o jsonpath='{.status.readyReplicas}' 2>/dev/null || true)
-[ "${ready:-0}" -ge 1 ] || die "the database router db-proxy/db-router is not ready (ati-platform >= 0.4.0, install/db-router-auth.sh)"
+[ "${ready:-0}" -ge 1 ] || die "the database router db-proxy/db-router is not ready (ati-platform >= 0.5.0, FARMER.md)"
 echo "   Secrets present; db-router ready ($ready)"
 
 if [ -n "${REMOTE:-}" ]; then

@@ -2,9 +2,10 @@
 
 Platform glue for ATI's `oan-cluster`: Services for the PostgreSQL and Garage VMs, the HAProxy proxy in front of them,
 the Commons names the OpenG2P charts expect, the private-ECR pull-secret refresher, the web entry (Istio Gateway +
-Traefik Ingress for `*.<baseDomain>`), the PostgreSQL router `db-proxy/db-router` (one name for databases on the
-registry and Commons servers; its sign-in Secret comes from `install/db-router-auth.sh`) and the Roles commons-services
-needs in the registry namespaces.
+Traefik Ingress for `*.<baseDomain>`), the PostgreSQL router `db-proxy/db-router` (PgBouncer: one name for databases on
+the registry and Commons servers; every setting is under `dbRouter` in the values, and each server's admin password must
+be in a Secret in `db-proxy`, made by `install/db-admin-secret.sh`) and the Roles commons-services needs in the registry
+namespaces.
 
 **Release `ati-platform`, namespace `infra`.** Values: `environments/ati/values/domain.yaml` followed by
 `environments/ati/values/ati-platform.yaml` in the `suresh2692/oan-helm` repository, branch `ati-onprem`. The chart's
