@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### openg2p-cropsown-registry 1.0.0-develop.320 (develop)
+
+- fix(crop): flag a record whose Farmer link does not match its Farmer (#327) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9c52d89c545d)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-02
+
 ### openg2p-farmer-registry 1.0.2-develop.10 (develop)
 
 - Roll up crops, livestock and farm inputs by farmer in the reporting views (#374) (Centre-for-Open-Societal-Systems/farmer-registry@be9901ad1128)
