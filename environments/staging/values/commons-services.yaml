@@ -267,13 +267,16 @@ openg2p-consent-manager:
         rewriteUri: /
       gateway:
         enabled: false
-  - enabled: false
+  - enabled: true
     nameOverride: cm-bene-api
     apiAudience: beneficiary
     authEnabled: 'true'
     signingKeyMounted: false
     hostname: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
     openapiRootPath: /api/consent-manager-bene
+    envVars:
+      CONSENT_MANAGER_AUTH_ISSUER: https://esignet.qa.oanstaging.com
+      CONSENT_MANAGER_AUTH_JWKS_URL: https://esignet.qa.oanstaging.com/.well-known/jwks.json
     istio:
       enabled: true
       virtualservice:
@@ -289,7 +292,7 @@ openg2p-consent-manager:
   global:
     consentManagerHostname: consent-manager.qa.oanstaging.com
     consentManagerPartnerHostname: consent-manager-partner.qa.oanstaging.com
-    consentManagerBeneHostname: ''
+    consentManagerBeneHostname: consent-manager-bene.qa.oanstaging.com
   consentManagerApi:
     image:
       pullPolicy: Always
