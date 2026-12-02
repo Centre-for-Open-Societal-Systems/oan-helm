@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-farmer-app-service 0.0.1-develop.13 (develop)
+
+- Merge pull request #18 from arnavam/fix/seed-upstreams-to-db (Centre-for-Open-Societal-Systems/oan_farmer_app_service@e045ec047361)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-02
+
 ### oan-identitygovernance-ui 0.0.0-develop.4 (develop)
 
 - Merge pull request #3 from arnavam/fix/pnpm-lockfile (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@a0c99d70a0ae)
