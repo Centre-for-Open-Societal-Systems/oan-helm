@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-identitygovernance-ui 0.0.0-develop.4 (develop)
+
+- Merge pull request #3 from arnavam/fix/pnpm-lockfile (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@a0c99d70a0ae)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+## 2026-12-02
+
 ### oan-da-services 0.0.11-develop.99 (develop)
 
 - Merge pull request #144 from snehaldeshpandeoas-rgb/feat/password-reset-otp (Centre-for-Open-Societal-Systems/oan_da_app_services@8969f3b0e24f)
