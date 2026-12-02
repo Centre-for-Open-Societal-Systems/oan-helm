@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-identitygovernance-ui 0.0.0-develop.5 (develop)
+
+- Merge pull request #4 from meghamishra0708/feat/initial-ui (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@094ded43e719)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+## 2026-12-02
+
 ### oan-farmer-app-service 0.0.1-staging.6 (staging)
 
 - Merge pull request #18 from arnavam/fix/seed-upstreams-to-db (Centre-for-Open-Societal-Systems/oan_farmer_app_service@e045ec047361)
