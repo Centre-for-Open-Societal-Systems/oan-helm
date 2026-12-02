@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.136
+
+<!-- source-commit: 82d67106be4ae2f3d720fb31112c7f9c4f4fa6b6 version: 0.0.1-develop.136 -->
+Published 2026-12-02. Archive SHA-256 `4fd0d06d8e03f5b584da6e649f34c7fe9e253848da1461e779a8bc9e128dcea7`.
+
+- Change: Merge pull request #178 from arnavam/fix/registry-profile-sync-and-assisted-overrides
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@82d67106be4a](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/82d67106be4ae2f3d720fb31112c7f9c4f4fa6b6)
+- Changes since 0.0.1-develop.135: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/3d49515880cc96eeee6fb9ff3d494c7172e685b0...82d67106be4ae2f3d720fb31112c7f9c4f4fa6b6
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.136.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.135
 
 <!-- source-commit: 3d49515880cc96eeee6fb9ff3d494c7172e685b0 version: 0.0.1-develop.135 -->

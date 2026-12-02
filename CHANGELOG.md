@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-02
 
+### oan-grievance-gateway 0.0.1-develop.136 (develop)
+
+- Merge pull request #178 from arnavam/fix/registry-profile-sync-and-assisted-overrides (Centre-for-Open-Societal-Systems/oan_grievance_service@82d67106be4a)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.136 (develop)
+
+- Merge pull request #178 from arnavam/fix/registry-profile-sync-and-assisted-overrides (Centre-for-Open-Societal-Systems/oan_grievance_service@82d67106be4a)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-02
+
 ### oan-identitygovernance-ui 0.0.0-develop.3 (develop)
 
 - Merge pull request #3 from arnavam/fix/pnpm-lockfile (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@a0c99d70a0ae)
