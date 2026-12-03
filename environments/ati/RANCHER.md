@@ -35,16 +35,35 @@ can serve the old index for a few minutes).
 |---|---|---|
 | **ati-platform: Upgrade** to a newer chart version (Installed Apps → ns `infra` → `ati-platform` → ⋮ → Upgrade → version → keep the values → Upgrade) | **Yes** | The form starts from the release's stored values, which already include `global.baseDomain` and everything in `values/ati-platform.yaml`. Checked for 0.3.0 → 0.3.1 → 0.3.2: identical objects (0.3.2 changes only the readme Rancher shows) |
 | ati-platform: Upgrade **to 0.6.x** (the database router, and HAProxy to PgBouncer on the VMs) | **No: use the script** | The router's settings (`dbRouter`) and the HAProxy target ports (`proxy.postgres.port`, `proxy.commonsDb.port`: 6432) are new in `values/ati-platform.yaml`; the stored values don't have them, so a Rancher upgrade adds no router and keeps HAProxy on PostgreSQL's 5432. `install/ati-platform.sh`, in the order of PGBOUNCER.md "Install" (PgBouncer on the VMs first). 0.4.0, 0.5.0 and 0.6.0 were never installed as such: skip them (0.6.1 = 0.6.0 + the setup Job fix) |
-| ati-platform: Upgrade **to 0.7.0** (Service `db-proxy/service-db` for .205) | **Only with the values pasted in**; prefer the script | 0.7.0 adds the list `proxy.servers` and service-db needs a `vms` entry: neither is in the stored values, so a plain Upgrade installs 0.7.0 with nothing new. `install/ati-platform.sh` (DB-SETUP.md, "service-db") |
+| ati-platform: Upgrade **to 0.7.0** (Service `db-proxy/service-db` for .205) | **Done 2026-12-03 in Rancher (revision 7)**, by adding lines only | 0.7.0 adds the list `proxy.servers` and service-db needs a `vms` entry: neither was in the stored values, so a plain Upgrade would install 0.7.0 with nothing new. Done in Edit YAML by adding the `vms` entry and replacing `proxy.servers: []` (two failed tries first, nothing applied: see "Edit YAML" below). Checked after: the release's 56 objects are identical to the render of the git files |
 | ati-platform: a **router or HAProxy change** once 0.6.x is installed (a database, a server, a PgBouncer setting of the router, a port) | **Yes**, or the script | Edit `dbRouter` / `proxy` in the form (Edit YAML) **and** in `values/ati-platform.yaml` (git), Upgrade with the same version. The pods roll one at a time; the setup Job re-runs. PgBouncer **on the VMs** is not in Helm: `hosts/pg/pgbouncer/apply.sh` (PGBOUNCER.md) |
-| ati-platform: **uninstall + install** (a "reinstall") | **Only with the values pasted in**; prefer Upgrade | Every object is kept on uninstall (`resource-policy: keep`) and still carries Helm's owner labels, so an install with the **same** release name `ati-platform` in `infra` takes them over (checked 2026-12-01, Helm 3.22.1; another release name fails "exists and cannot be imported"). But the install form starts from the chart's defaults, which install nothing useful (no VMs, no web entry, no domain): paste `values/domain.yaml` + `values/ati-platform.yaml` into Edit YAML first, or use `install/ati-platform.sh` |
+| ati-platform: **uninstall + install** (a "reinstall") | **Only with the values pasted in**; prefer Upgrade | Every object is kept on uninstall (`resource-policy: keep`) and still carries Helm's owner labels, so an install with the **same** release name `ati-platform` in `infra` takes them over (checked 2026-12-01, Helm 3.22.1; another release name fails "exists and cannot be imported"). But the install form starts from the chart's defaults, which install nothing useful (no VMs, no web entry, no domain), and replacing its text with the files fails (see "Edit YAML" below): use `install/ati-platform.sh` |
 | commons / commons-services: **uninstall + install** | **No, never** | Their generated Secrets (Keycloak admin, Redis, Kafka cluster ID, ODK, keymanager, ...) have no keep policy: uninstall deletes them and a new install makes new random ones that no longer match what is kept (Kafka's volume `data-commons-kafka-controller-0` has the old cluster ID; the databases on commons-db keep their data). Use Upgrade |
 | **commons: Upgrade** (same version or newer) | Yes, with the stored values | Same archive as the pin. Values: stored ones = `domain.yaml` + `values/commons-base.yaml` as installed |
 | **commons-services: Upgrade** | **Not as is, today** | (1) its stored values still say `master-data.geoSeed.load.geo: true` (the first install's); git now says `false`, and reloading the geography stops the upgrade: change it in the form, or use the script; (2) set **Timeout ≥ 1800 s** (Rancher's default 600 s; the install took ~10 min plus its jobs); (3) delete the failed Job `commons-services-master-data-iam-register-1` first; (4) until ATI's DNS + certificate exist the IAM registrations fail again (COMMONS.md) |
-| Any install from scratch in Rancher | **No** (needs care) | The form starts from chart defaults: paste `values/domain.yaml` + the release's values file into the YAML view; Secrets from `install/commons-secrets.sh` must exist first |
+| Any install from scratch in Rancher | **No: use the install scripts** | The form starts from chart defaults, and replacing its text with the values files fails (see "Edit YAML" below). Secrets from `install/commons-secrets.sh` must exist first |
 
-**Rule:** change values in the files here first, then apply them (script, or paste into Rancher's form). A value
+**Rule:** change values in the files here first, then apply them (script, or the same edit in Rancher's form). A value
 changed only in Rancher is not in git, and the next scripted install reverts it.
+
+### Edit YAML: add or change lines, never delete them
+
+Rancher's Edit YAML shows the chart's defaults merged with the release's stored values. **Every line deleted there is
+sent to Helm as `null`, and Helm then deletes that setting, default included.** Found on 2026-12-03 (ati-platform 0.7.0):
+the editor's text was replaced with `values/domain.yaml` + `values/ati-platform.yaml`, which leave the defaults out;
+Rancher sent 23 settings as `null` (`dbRouter.namespace`, `ecr.schedule`, `ingress.ingressClassName`, the Commons
+HAProxy ports, ...) and the upgrade failed while rendering ("wrong type for value ... got interface {}"). A plain
+`helm upgrade -f <file>` (the scripts) treats a missing setting as "use the default", so the files are right as they
+are; only Rancher's form differs. The values Rancher sent are in Secret `cattle-system/helm-operation-<id>` (key
+`values-<chart>-<version>.yaml`; the operation is listed by `kubectl -n <release namespace> get operations.catalog.cattle.io`).
+
+- Add lines, or change a value in place; check the form's diff before Upgrade: **any red line that is not a value you
+  meant to change = stop**.
+- Indentation decides where a block lands: a list entry's `-` must be in the same column as its neighbours' `-`
+  (one column deeper and it becomes part of the entry above; the second 0.7.0 try put the VM under commons-db's
+  `ports` and the chart refused it: "VM service-db is not in vms"). A one-line entry (`- {name: ..., ip: ...}`) is
+  easiest to line up.
+- A failed render applies nothing (no new revision); the chart's own checks refuse most wrong values the same way.
 
 ## Changing the domain
 

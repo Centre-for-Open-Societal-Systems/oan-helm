@@ -129,6 +129,19 @@ The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-re
 3. ATI's ECR key can pull `eoan/farmer-registry/*` (Commons' images from the same registry already pull).
 4. Worker disks: 36-56 % used with Commons only; the farmer images add several GB per node. Ask ATI to enlarge them.
 
+### Checked 2026-12-03 (Secrets made, dry run passed, install not run)
+
+| Item | State |
+|---|---|
+| Chart pin | `openg2p-farmer-registry` 1.0.2-staging.5 downloaded, sha256 matches `farmer-registry.chart` |
+| Secrets (`install/farmer-secrets.sh`) | **done**: the 7 copies in `farmer` (key names and lengths printed only); `commons-minio` and `ecr-creds` were already there |
+| `DRY=1 install/farmer.sh` | **passed**: the API server accepted all 41 objects (6 Deployments, 1 StatefulSet, 7 Jobs, 1 CronJob, 4 VirtualServices on `istio-system/oan`, ...); nothing applied |
+| Database path | router `db-proxy/db-router` 2/2 ready |
+| Private images | ATI's ECR key (`farmer/ecr-creds`) gets every farmer image's manifest by digest: 6 of 6 HTTP 200 |
+| **DNS + certificate** (item 1) | **missing**: no record for `*.oan.ati.gov.et` on the nodes; Traefik still serves its default certificate. The install would end `failed` (IAM registration, token calls) |
+| **Worker disk** (item 4) | **blocking**: worker .108 (`oan-cluster-worker-jtzsx-856cz`) 92 % of 28 GiB used, kubelet "failed to free sufficient space by deleting unused images" (all in use: MOSIP artifactory-server 2.2 GB, Enketo, Kafka, Rancher agent). A farmer pod placed there tips the node into DiskPressure, which evicts pods (Commons too). Other workers 48-76 %. ATI to enlarge all 5 worker disks |
+| Helper images on moving tags | the chart's defaults: `jbergknoff/postgresql-client:latest` (wait-for-database init container of staff API, partner API, Celery worker and beat, db-seed, id-generator) and `openg2p/postgres-init:develop` (the id-generator database Job). Overridable by values (`postgresCheckerInit.image`, `idgenerator.postgres-init.image`); to pin by digest in `values/farmer.yaml` before the install |
+
 ## Install order (step 1 done 2026-12-02; the farmer steps not run yet)
 
 `CP` runs a command on a control-plane node; the command after the Secret name reaches the server's VM.

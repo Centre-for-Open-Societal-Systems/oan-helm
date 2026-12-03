@@ -33,7 +33,7 @@ other way in.
 | 5432 `pg_rw` | `registry-db:5432` | the registry VM answering `/primary` (.204), port `proxy.postgres.port` |
 | 5433 `pg_ro` | `registry-db:5433`, `registry-db-read:5432/5433` | the VM answering `/replica` (.203); the primary while no replica is healthy |
 | 15432 `commons_rw` / 15433 `commons_ro` | `commons-db:5432` / `:5433` | commons-db (.206), port `proxy.commonsDb.port` |
-| 25432 `srv_service_db_rw` / 25433 `srv_service_db_ro` (0.7.0, prepared) | `service-db:5432` / `:5433` | service-db (.205), PgBouncer 6432; one entry of `proxy.servers` (any further server: its own entry and ports) |
+| 25432 `srv_service_db_rw` / 25433 `srv_service_db_ro` (0.7.0, installed 2026-12-03) | `service-db:5432` / `:5433` | service-db (.205), PgBouncer 6432; one entry of `proxy.servers` (any further server: its own entry and ports) |
 | 3900, 9000 `garage_s3` | `garage:3900`, `:9000` | the 4 Garage VMs, health-checked |
 
 `proxy.postgres.port` and `proxy.commonsDb.port` are **6432** (PgBouncer). ati-platform **0.6.0** made them values

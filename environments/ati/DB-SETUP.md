@@ -137,7 +137,7 @@ on .204 / .203 / .206 above, as one idempotent script, so a rebuild or a setting
 | PgBouncer | 1.22.0 from [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/), the same files as on the other three ([PGBOUNCER.md](PGBOUNCER.md)) |
 | Access | ufw: SSH; PgBouncer **6432** and the role check **8008** from the 5 workers only. **5432 is never opened** to the network (no worker lines in `pg_hba.conf`): the state the other VMs reached with `close-direct` |
 | Used by | namespace **a2c** (A2C, not installed yet); more namespaces later. Each app gets its own database and user on this server |
-| In the cluster | **prepared** in ati-platform **0.7.0** (not installed): Service **`db-proxy/service-db`** (**5432 read-write, 5433 read-only**: the same server, no replica) -> HAProxy on the caller's node -> PgBouncer :6432 on .205; Service `infra/service-db` -> 10.1.165.205 (from `vms`). Apps in any namespace set their database host to **`service-db.db-proxy.svc.cluster.local`**; a new namespace needs no change here. Values: `vms` + `proxy.servers` in `values/ati-platform.yaml` |
+| In the cluster | **installed 2026-12-03** with ati-platform **0.7.0** (revision 7): Service **`db-proxy/service-db`** (**5432 read-write, 5433 read-only**: the same server, no replica) -> HAProxy on the caller's node -> PgBouncer :6432 on .205; Service `infra/service-db` -> 10.1.165.205 (from `vms`). Apps in any namespace set their database host to **`service-db.db-proxy.svc.cluster.local`**; a new namespace needs no change here. Values: `vms` + `proxy.servers` in `values/ati-platform.yaml` |
 
 ### Install (done 2026-12-03, 08:50-08:53 UTC; the same commands for a rebuild or a settings change)
 
@@ -156,7 +156,7 @@ hosts/pg/pgbouncer/apply.sh status   <reach .205>
 | `pgbouncer/apply.sh install` | PgBouncer 1.22.0-1build4, held; sign-in through 6432 (TLS, SCRAM) as `postgres`, PostgreSQL sees 127.0.0.1; role check `/primary` **200** (`pooler: up`), `/replica` 503; ufw 6432 from the 5 workers, 5432 from none; no worker line in `pg_hba.conf` |
 | Reachability (TCP) | from a pod on a worker: 6432 open, 8008 open, **5432 closed**; from a control-plane node (.113) and oan-sandbox-01 (.208): 6432, 8008, 5432 all closed (SSH only) |
 
-### Cluster side: ati-platform 0.7.0 (prepared 2026-12-03, not installed)
+### Cluster side: ati-platform 0.7.0 (installed 2026-12-03, revision 7)
 
 The chart's new list `proxy.servers`: one entry per further PostgreSQL server, each with its own HAProxy ports and
 Service `db-proxy/<name>`. The registry and Commons paths are untouched: 0.7.0 with an empty list renders exactly like
@@ -172,15 +172,18 @@ not in `vms`, or a VM port it doesn't list.
 | `DIFF=1 install/ati-platform.sh` against the cluster | 3 new objects (the Services and EndpointSlice above), 2 changed (ConfigMap `haproxy-config`, DaemonSet `haproxy`); the rest only old `last-applied` annotations and the offline router password, as at every upgrade |
 
 Effect of the upgrade: the HAProxy pods restart one worker at a time (config checksum), so open database connections
-through each worker's HAProxy are closed once and the apps reconnect (as at the 0.6.1 upgrade). Then:
+through each worker's HAProxy are closed once and the apps reconnect (as at the 0.6.1 upgrade).
 
-```sh
-install/ati-platform.sh     # REMOTE/HELM as in install/ati-platform.sh's header
-# check: HAProxy stats srv_service_db_primary/service-db UP on all 5 pods; pg_isready -h service-db.db-proxy -p 5432
-```
+Installed 2026-12-03 11:07 UTC from Rancher (Upgrade, Edit YAML: the `vms` entry and `proxy.servers` added; RANCHER.md,
+"Edit YAML"). The next scripted run (`install/ati-platform.sh`) gives the same result from the files.
 
-Rancher's Upgrade button with the stored values would install 0.7.0 **without** service-db (the stored values have
-neither the `vms` entry nor `proxy.servers`): use the script, or paste both into Edit YAML.
+| Check after the install | Result |
+|---|---|
+| release objects (`helm get manifest` + `get hooks`) vs `helm template` of the git files | 56 = 56, identical (apart from the router password an offline render makes up) |
+| DaemonSet `db-proxy/haproxy` | 5/5 updated and ready |
+| HAProxy stats on each of the 5 pods | `srv_service_db_primary/service-db` **UP** |
+| `service-db.db-proxy` 5432 and 5433 (TCP + PostgreSQL SSLRequest, from .113) | answered by PgBouncer on .205 |
+| Service `infra/service-db` | EndpointSlice -> 10.1.165.205 |
 
 ### The script
 
