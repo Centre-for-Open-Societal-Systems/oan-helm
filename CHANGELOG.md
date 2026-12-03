@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-da-services 0.0.11-develop.103 (develop)
+
+- Merge pull request #147 from pushkar-srivastava-oan/feat/DA-459-grievance-create-time-evidence (Centre-for-Open-Societal-Systems/oan_da_app_services@0622bbb6c3bc)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.103 (develop)
+
+- Merge pull request #147 from pushkar-srivastava-oan/feat/DA-459-grievance-create-time-evidence (Centre-for-Open-Societal-Systems/oan_da_app_services@0622bbb6c3bc)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-03
+
 ### oan-da-app-ui 0.0.1-develop.90 (develop)
 
 - Merge pull request #122 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@6ae62f6134b6)
