@@ -121,6 +121,62 @@ no replica (one can be added later with `pg_basebackup`, as for registry-db-rep)
 Rancher installs working). Registry values must also set `global.postgresqlHost` to it instead of the chart default
 `commons-postgresql` (which is now Commons' server).
 
+## service-db (10.1.165.205): prepared 2026-12-03, not installed
+
+A **single read-write server**: PostgreSQL and PgBouncer on the same VM, no replica (one can be added later with
+`pg_basebackup`, as for registry-db-rep). Set up from this repository by **`hosts/pg/apply.sh`**: the steps done by hand
+on .204 / .203 / .206 above, as one idempotent script, so a rebuild or a settings change is the same command.
+
+| | |
+|---|---|
+| VM | `oan-service-db-01` (cloud-init's own name, kept), Ubuntu 24.04.4, **16 vCPU / 62 GiB** (= registry-db-pri), 15 GB root + **2 × 300 GB** (vdb, vdc: blank) |
+| Disk | vdb + vdc -> LVM `vg_pgdata/lv_pgdata` (~600 GB) XFS at `/var/lib/postgresql` (`disks.sh`, run by the script) |
+| PostgreSQL | **16.15** (`postgresql-16` 16.15-0ubuntu0.24.04.1, the same build as the other three), held; cluster `16/main`, `cluster_name` **service-db**, C.UTF-8, data checksums on; settings [50-openg2p-service-db.conf](hosts/pg/50-openg2p-service-db.conf) = registry-db-pri's (same VM size: 300 connections, 16 GB shared_buffers, 44 GB cache, 16 workers, jit off, lz4 WAL, pg_stat_statements) |
+| Kernel | [60-openg2p-postgresql-service-db.conf](hosts/pg/60-openg2p-postgresql-service-db.conf): 8,650 huge pages, overcommit 2/80, swappiness 10 |
+| `postgres` password | generated on the VM, `/root/.openg2p/postgres-password` (root, 600); PostgreSQL gets only the SCRAM verifier |
+| PgBouncer | 1.22.0 from [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/), the same files as on the other three ([PGBOUNCER.md](PGBOUNCER.md)) |
+| Access | ufw: SSH; PgBouncer **6432** and the role check **8008** from the 5 workers only. **5432 is never opened** to the network (no worker lines in `pg_hba.conf`): the state the other VMs reached with `close-direct` |
+| In the cluster | **not yet**: which apps use it decides the names (a `vms` entry -> Service `infra/service-db`, an HAProxy entry, a `db-proxy` Service, router entries in `values/ati-platform.yaml`) |
+
+### Install (after review)
+
+```sh
+cd environments/ati
+hosts/pg/apply.sh service-db check   <reach .205>   # read-only: what is there, what install would do
+hosts/pg/apply.sh service-db install <reach .205>   # volume, PostgreSQL, settings, password, role check, ufw
+hosts/pg/pgbouncer/apply.sh install  <reach .205>   # PgBouncer :6432 (role check /primary then 200)
+hosts/pg/pgbouncer/apply.sh status   <reach .205>
+```
+
+`check` on 2026-12-03: both disks blank, nothing installed, `postgresql-16` 16.15-0ubuntu0.24.04.1 available, every
+tool the script uses present.
+
+### The script
+
+| File | What |
+|---|---|
+| [hosts/pg/servers](hosts/pg/servers) | one line per server the script manages: name, address, data disks. Only `service-db`: the three VMs set up by hand are not listed, so it never runs there |
+| [hosts/pg/apply.sh](hosts/pg/apply.sh) | `apply.sh <server> check\|install <command that reaches the VM>`: sends the files below, runs `install.sh` there as root, removes them |
+| [hosts/pg/install.sh](hosts/pg/install.sh) | on the VM: data volume -> packages (pinned 16.15, held) -> cluster (checksums) -> settings + kernel -> start -> password -> role check -> ufw; then a summary |
+
+Safety built in: it stops on any VM that doesn't have the server's address (`servers`), and before creating the
+volume unless every listed disk is blank. A new settings file is first read by PostgreSQL itself (`postgres -C`): if
+invalid, the previous file is put back and nothing changes (an invalid file would otherwise stop PostgreSQL at its next
+restart). Huge pages are checked against what PostgreSQL needs before its first start (stops if too few). A changed
+setting is reloaded; one that needs a restart waits for `RESTART=1`. The password is generated once and never
+replaced or printed.
+
+**Tested 2026-12-03** (Docker, Ubuntu 24.04 with systemd, arm64; the real scripts, run as a sudo user the way they run
+over SSH; test sizes 128 MB): fresh `check`; `install` with too few huge pages (stopped before PostgreSQL started,
+kernel untouched); full `install` (16.15 held, checksums on, huge pages in use, SCRAM sign-in over TCP, ufw 22 + 8008 x 5,
+no 5432 rule, no worker `pg_hba` line); a second `install` (no change, no restart); a reload setting (applied, no
+restart); a restart setting (waits, then `RESTART=1` restarts); an invalid value (refused, previous file back,
+PostgreSQL untouched); a wrong VM (refused); no data volume + missing disks (refused before any package);
+`pgbouncer/apply.sh install` on top (sign-in through 6432, role check `/primary` 200 with `pooler: up`, ufw 6432 x 5);
+a container restart (PostgreSQL, PgBouncer, role check, ufw all back). Found and fixed while testing: PostgreSQL
+reports a restart-only change as "could not be applied", which the first version took for an error; an invalid
+value was only noticed after it had been installed.
+
 ## Still to do
 
 | # | Item | Needs |
@@ -143,3 +199,5 @@ Rancher installs working). Registry values must also set `global.postgresqlHost`
 | `hosts/pg/pg-role-check.py`, `.service` | `/usr/local/bin/pg-role-check`, `/etc/systemd/system/pg-role-check.service` (all three VMs; updated by `hosts/pg/pgbouncer/apply.sh`) |
 | `hosts/pg/pgbouncer/` | `/etc/pgbouncer/` and a systemd drop-in on all three VMs, by its `apply.sh` ([PGBOUNCER.md](PGBOUNCER.md)) |
 | `hosts/pg/scram-verifier.py` | `/usr/local/sbin/pg-scram-verifier` (both, root 700) |
+| `hosts/pg/servers`, `apply.sh`, `install.sh` | sets up a server listed in `servers` (service-db) from the files here; see "service-db" |
+| `hosts/pg/50-openg2p-service-db.conf`, `60-openg2p-postgresql-service-db.conf` | on service-db, the same places as above (by `install.sh`) |
