@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-grievance-ui 0.0.1-develop.81 (develop)
+
+- Merge pull request #111 from dhruvbhatt701/fix/STG-532-da-lock-type-channel (Centre-for-Open-Societal-Systems/oan_grievance_ui@0c8c9414520e)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+### openg2p-livestock-registry 1.0.0-develop.239 (develop)
+
+- Share Livestock identifier validation rules (#275) (Centre-for-Open-Societal-Systems/livestock-registry@a45cf6d1d192)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-03
+
 ### openg2p-commons-services 1.0.0-dev.63
 
 Previous version: 1.0.0-dev.62.

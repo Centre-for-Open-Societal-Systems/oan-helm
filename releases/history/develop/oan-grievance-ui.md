@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.81
+
+<!-- source-commit: 0c8c9414520e95381ea99f4be8f0b23800532f41 version: 0.0.1-develop.81 -->
+Published 2026-12-03. Archive SHA-256 `aca0e81d3fe5f8f0ee95f735d0f623c417c5a7f8b402ebc93fcc3a80be3dfe30`.
+
+- Change: Merge pull request #111 from dhruvbhatt701/fix/STG-532-da-lock-type-channel
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@0c8c9414520e](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/0c8c9414520e95381ea99f4be8f0b23800532f41)
+- Changes since 0.0.1-develop.80: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/983818100090fcf60b91ae0131ea02bc8da72e10...0c8c9414520e95381ea99f4be8f0b23800532f41
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.81@sha256:763479dfefd03fc70bb12332a6c2b89d55b8efb69ff5c6907d3ab8e15c94171a` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.81.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.80
 
 <!-- source-commit: 983818100090fcf60b91ae0131ea02bc8da72e10 version: 0.0.1-develop.80 -->
