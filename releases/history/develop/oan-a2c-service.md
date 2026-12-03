@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.62
+
+<!-- source-commit: 88c587977a79155661f30abbc103e57fe8b78660 version: 0.0.1-develop.62 -->
+Published 2026-12-03. Archive SHA-256 `ce9dce68f6c4e2bc795e98a3e2011920ac83b9c3336fd6b5e9f7b84f8b044522`.
+
+- Change: Merge pull request #182 from arnavam/feat/mds-geo-sync
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@88c587977a79](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/88c587977a79155661f30abbc103e57fe8b78660)
+- Changes since 0.0.1-develop.61: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/64bc2edb2a53233180663f43b6788648df8d0e10...88c587977a79155661f30abbc103e57fe8b78660
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.62` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.62.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.61
 
 <!-- source-commit: 64bc2edb2a53233180663f43b6788648df8d0e10 version: 0.0.1-develop.61 -->

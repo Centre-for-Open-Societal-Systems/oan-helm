@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-a2c-service 0.0.1-develop.62 (develop)
+
+- Merge pull request #182 from arnavam/feat/mds-geo-sync (Centre-for-Open-Societal-Systems/oan_a2c@88c587977a79)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-03
+
 ### oan-da-app-ui 0.0.1-staging.9 (staging)
 
 - Merge pull request #124 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@d313f426df30)
