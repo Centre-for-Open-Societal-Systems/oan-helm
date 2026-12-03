@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-identitygovernance-gateway 0.0.0-staging.10 (staging)
+
+- Merge pull request #29 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@a7fee8a57f9b)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.10 (staging)
+
+- Merge pull request #29 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@a7fee8a57f9b)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
+## 2026-12-03
+
 ### oan-identitygovernance-gateway 0.0.0-develop.12 (develop)
 
 - Merge pull request #28 from arnavam/fix/helm-chart-lock (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@6bd227947379)
