@@ -27,7 +27,7 @@ ATI-specific differences kept here.
 | Rancher: repository `ati-helm` (ati-platform chart), what Rancher upgrades can and cannot do | `ati-platform` **0.7.0 deployed** (revision 7, 2026-12-03, from Rancher; adds `db-proxy/service-db`). In Rancher's Edit YAML only add or change lines: a deleted line is sent as `null` and removes the chart's default | [RANCHER.md](RANCHER.md) |
 | Database router `db-proxy/db-router` (PgBouncer, session mode): one name for the registry and Commons servers, chosen by database name; every setting in `values/ati-platform.yaml` (`dbRouter`), its sign-in role made by the chart | **installed 2026-12-02** (ati-platform 0.6.1; behind it HAProxy + the VMs' PgBouncer); checked with Commons' users | [FARMER.md](FARMER.md#database) |
 | PostgreSQL 16.15 + PgBouncer on **service-db** (.205), single read-write server, from `hosts/pg/apply.sh` (servers, install.sh) | **installed 2026-12-03** (599.7 GB volume; 6432/8008 from the workers only). For namespace **a2c** (A2C) and later services; cluster name **`service-db.db-proxy`** (5432 RW / 5433 RO), installed with ati-platform 0.7.0 | [DB-SETUP.md](DB-SETUP.md) |
-| Farmer registry (`openg2p-farmer-registry` 1.0.2-staging.5) | **Secrets made, server dry run passed 2026-12-03; not installed**: waits for ATI's DNS + certificate and larger worker disks (.108 at 92 %) | [FARMER.md](FARMER.md); background: [STAGING-TO-ATI-CONFIG.md](STAGING-TO-ATI-CONFIG.md) |
+| Farmer registry (`openg2p-farmer-registry` 1.0.2-staging.5) | **Secrets made, server dry run passed 2026-12-03; not installed**: waits for ATI's DNS + certificate; worker disks rebalanced 2026-12-03 (.108 92 % -> 51 %) but 30 GB is too small long term (sizing: 200 GB) | [FARMER.md](FARMER.md); background: [STAGING-TO-ATI-CONFIG.md](STAGING-TO-ATI-CONFIG.md) |
 
 **`ati-platform`** (release in `infra`, `install/ati-platform.sh`) holds everything the environment adds to the cluster
 besides Istio: Services for the VMs, the HAProxy proxy (PostgreSQL + Garage S3), the Commons names `commons-postgresql`
@@ -43,7 +43,7 @@ database or object store. Secrets stay outside Helm: `infra/ecr-refresh-aws` (EC
 | Address | Host | Role |
 |---|---|---|
 | .107, .112, .113 | oan-cluster-master-* | RKE2 control plane + etcd (8 vCPU / 12 GB). `kubectl`/`helm` run on .113 |
-| .105, .108, .109, .110, .111 | oan-cluster-worker-* | RKE2 workers (32 vCPU / 64 GB, ~28.5 GB disk each) |
+| .105, .108, .109, .110, .111 | oan-cluster-worker-* | RKE2 workers (32 vCPU / 64 GB, ~28.5 GB disk each: each node's own disk holds the OS, every image it runs and logs; sizing sheet asked 200 GB) |
 | .204 | registry-db-pri | PostgreSQL 16 primary, PgBouncer :6432, role check :8008 |
 | .203 | registry-db-rep | PostgreSQL 16 hot standby, PgBouncer :6432, role check :8008 |
 | .206 | oan-common-db-01 (commons-db) | PostgreSQL 16 for Commons, single read-write server, PgBouncer :6432, role check :8008 |
