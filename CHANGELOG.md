@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-da-services 0.0.11-develop.102 (develop)
+
+- Merge pull request #152 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@a06c59dbf0c9)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.102 (develop)
+
+- Merge pull request #152 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@a06c59dbf0c9)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-03
+
 ### oan-identitygovernance-ui 0.0.0-staging.6 (staging)
 
 - Merge pull request #5 from arnavam/feat/enable-role-revoke-by-default (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@ddabff1ebf94)
