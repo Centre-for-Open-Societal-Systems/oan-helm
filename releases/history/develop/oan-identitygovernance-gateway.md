@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.11
+
+<!-- source-commit: 6bd227947379baa3307127a01a7dea53b38f70b4 version: 0.0.0-develop.11 -->
+Published 2026-12-03. Archive SHA-256 `5d9d54b2af88de7d7ced0c640e11e0f4c8b49246d0aad0dfca15ed90efca4013`.
+
+- Change: Merge pull request #28 from arnavam/fix/helm-chart-lock
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@6bd227947379](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/6bd227947379baa3307127a01a7dea53b38f70b4)
+- Changes since 0.0.0-develop.4: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/cf7f15f9fc177df9c70b0776e465deaca9cac75d...6bd227947379baa3307127a01a7dea53b38f70b4
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.11.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.4
 
 <!-- source-commit: cf7f15f9fc177df9c70b0776e465deaca9cac75d version: 0.0.0-develop.4 -->
