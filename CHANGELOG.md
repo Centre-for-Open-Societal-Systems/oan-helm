@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-da-services 0.0.11-develop.101 (develop)
+
+- Merge pull request #148 from pushkar-srivastava-oan/DA-462-populate-my-teams-api-with-check-in-and-check-out-data (Centre-for-Open-Societal-Systems/oan_da_app_services@d000ee8bb1eb)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.101 (develop)
+
+- Merge pull request #148 from pushkar-srivastava-oan/DA-462-populate-my-teams-api-with-check-in-and-check-out-data (Centre-for-Open-Societal-Systems/oan_da_app_services@d000ee8bb1eb)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-03
+
 ### oan-campaigns-ui 0.0.0-develop.9 (develop)
 
 - Merge pull request #7 from arnavam/feat/auth-via-backend (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@f104889bcf82)

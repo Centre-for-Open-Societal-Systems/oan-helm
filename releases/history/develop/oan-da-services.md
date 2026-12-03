@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.101
+
+<!-- source-commit: d000ee8bb1eb1113995736691d2a66402b8875e6 version: 0.0.11-develop.101 -->
+Published 2026-12-03. Archive SHA-256 `c80ec13d8e855bad90cb3e1a51ef8ccc953336f911360a654f2d49da2f69a95b`.
+
+- Change: Merge pull request #148 from pushkar-srivastava-oan/DA-462-populate-my-teams-api-with-check-in-and-check-out-data
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@d000ee8bb1eb](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/d000ee8bb1eb1113995736691d2a66402b8875e6)
+- Changes since 0.0.11-develop.100: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/b0c29fde42989dea3c38203f03181dea56295dc6...d000ee8bb1eb1113995736691d2a66402b8875e6
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.101` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.101.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.100
 
 <!-- source-commit: b0c29fde42989dea3c38203f03181dea56295dc6 version: 0.0.11-develop.100 -->
