@@ -1,4 +1,4 @@
-# Farmer registry on oan-cluster (prepared 2026-12-01, not installed)
+# Farmer registry on oan-cluster (installed 2026-12-03; its install hooks wait for DNS + certificate)
 
 Release `farmer-registry`, namespace `farmer`. Both names are fixed: the database and user names come from the release
 name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
@@ -11,6 +11,25 @@ name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
 | [install/farmer-secrets.sh](install/farmer-secrets.sh) | the Secrets the chart reads but does not create |
 | [install/db-admin-secret.sh](install/db-admin-secret.sh), [install/db-check.sh](install/db-check.sh) | each database server's admin password as a Secret in `db-proxy` (for the router's setup Job); an end-to-end check of the database paths (HAProxy, PgBouncer, the router) |
 | `ati-platform` **0.6.1** | adds the database router `db-proxy/db-router`, configured entirely from `dbRouter` in [values/ati-platform.yaml](values/ati-platform.yaml), and sends HAProxy's PostgreSQL traffic to PgBouncer on the VMs ([PGBOUNCER.md](PGBOUNCER.md)) |
+
+## Install result (2026-12-03)
+
+`install/farmer.sh`, twice; Helm status **failed** both times, at the first install hook, as expected without ATI's DNS.
+
+| Item | Result |
+|---|---|
+| Revision 1 (11:39 UTC) | failed: post-install hook `registry-iam-register-1` (gets a token from `https://keycloak.oan.ati.gov.et`; from a farmer pod that name gives "Name does not resolve", every in-cluster name resolves) |
+| Done before the hook | database `farmer_registry` on registry-db-pri (86 tables; `farmer_registry_user` signs in through `registry-db.db-proxy`) and `farmer_registry_idgenerator`; farmer's Keycloak client in the staff realm (keycloak-init, in-cluster address; Secret `farmer-registry-staff-portal`); Secrets `farmer-registry`, `-idgenerator`, `-awe-callback-hmac` |
+| Celery beat | **OOMKilled** at start: the chart's `CELERY_OPTS` set no `--concurrency`, so Celery started one process per CPU (32 on ATI's workers) under a 1536Mi limit; the worker idled with 33 processes (it ran out of memory under load on openg2p-test). Fixed in `values/farmer.yaml`: `--concurrency=4` for both, the worker with the options proven on openg2p-test |
+| Revision 2 (11:58 UTC) | applies the Celery fix; failed at the same hook (`registry-iam-register-2`). Celery beat 0 restarts, 467 MiB; worker 355 MiB |
+| Running | staff API, staff UI, partner API, Celery worker + beat, id-generator, Redis: all ready, 0 restarts; spread over 4 workers |
+| Not run yet (Helm stops at a failed hook) | `db-seed` (farmer's master-data widgets, AWE callback), `sanity`, `fr-reporting-views`. CronJob `fr-reporting-views-refresh` (hourly) runs and finds no views yet ("nothing to do") |
+| Helper images | pinned by digest in `values/farmer.yaml` (the digests `latest` / `develop` had on 2026-12-03); db-seed's own `postgresql-client:latest` is written into the chart's template, not a value (upstream to fix) |
+
+**To finish**, after ATI's DNS record and publicly trusted certificate for `*.oan.ati.gov.et` (and the Commons IAM
+registrations, COMMONS.md): run `install/farmer.sh` again. Every hook has `before-hook-creation` and the hook Job's
+name carries the revision, so nothing has to be deleted first; the hooks run in order: IAM registration (5), db-seed
+(10), sanity (25), reporting views (45).
 
 ## Chart
 
@@ -129,7 +148,7 @@ The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-re
 3. ATI's ECR key can pull `eoan/farmer-registry/*` (Commons' images from the same registry already pull).
 4. Worker disks: 36-56 % used with Commons only; the farmer images add several GB per node. Ask ATI to enlarge them.
 
-### Checked 2026-12-03 (Secrets made, dry run passed, install not run)
+### Checked 2026-12-03, before the install
 
 | Item | State |
 |---|---|
@@ -142,7 +161,7 @@ The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-re
 | **Worker disk** (item 4) | **eased, still too small**: worker .108 was at 92 % of 28 GiB (kubelet could not free images: all in use). Cause: on 2026-12-02 ~09:00 UTC workers .109, .110 and .105 rebooted together; their Commons pods were recreated on .108 and .111 and Kubernetes never moves running pods back. **Rebalanced 2026-12-03**: .108 cordoned, its 12 Commons Deployments restarted (all moved to .109/.110, all ready, no volumes involved), uncordoned; kubelet then removed the unused images. After: .108 51 %, .109 65 %, .110 58 %, .105 48 %, .111 76 %. Farmer's own images are small (0.8 GB download, about 2 GB on disk). The 30 GB worker disks stay too small for every app (sizing sheet: 200 GB per worker; 100 GB minimum): ATI to enlarge them |
 | Helper images on moving tags | the chart's defaults: `jbergknoff/postgresql-client:latest` (wait-for-database init container of staff API, partner API, Celery worker and beat, db-seed, id-generator) and `openg2p/postgres-init:develop` (the id-generator database Job). Overridable by values (`postgresCheckerInit.image`, `idgenerator.postgres-init.image`); to pin by digest in `values/farmer.yaml` before the install |
 
-## Install order (step 1 done 2026-12-02; the farmer steps not run yet)
+## Install order (step 1 done 2026-12-02; the farmer steps run 2026-12-03, see "Install result")
 
 `CP` runs a command on a control-plane node; the command after the Secret name reaches the server's VM.
 
