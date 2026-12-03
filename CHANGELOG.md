@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-sandbox 1.0.0-develop.61 (develop)
+
+- Merge pull request #30 from pavanns/feat/publish-chart-oan-helm (Centre-for-Open-Societal-Systems/sandbox-platform@bb8b4bdb5328)
+- Images and rollback: [releases/history/develop/oan-sandbox.md](releases/history/develop/oan-sandbox.md)
+
+## 2026-12-03
+
 ### oan-da-services 0.0.11-develop.101 (develop)
 
 - Merge pull request #148 from pushkar-srivastava-oan/DA-462-populate-my-teams-api-with-check-in-and-check-out-data (Centre-for-Open-Societal-Systems/oan_da_app_services@d000ee8bb1eb)
