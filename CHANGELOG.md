@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-da-app-ui 0.0.1-develop.92 (develop)
+
+- Merge pull request #123 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@aff36ae97187)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-03
+
 ### oan-da-app-ui 0.0.1-develop.91 (develop)
 
 - Merge pull request #121 from Nikky-05/feat/my-farmers-area-filters (Centre-for-Open-Societal-Systems/oan_da_app_ui@7c77127bdd64)
