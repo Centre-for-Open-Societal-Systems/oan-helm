@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.9
+
+<!-- source-commit: f104889bcf828f1920d6127919f8d440ac24a0c4 version: 0.0.0-develop.9 -->
+Published 2026-12-03. Archive SHA-256 `73e54f177032aaaca7a36ac48b7296c97f319b11af35c619ed46e76c4c40f9ea`.
+
+- Change: Merge pull request #7 from arnavam/feat/auth-via-backend
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@f104889bcf82](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_ui/commit/f104889bcf828f1920d6127919f8d440ac24a0c4)
+- Changes since 0.0.0-develop.8: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_ui/compare/f104889bcf828f1920d6127919f8d440ac24a0c4...f104889bcf828f1920d6127919f8d440ac24a0c4
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-ui:0.0.0-develop.9@sha256:78d112411361591c60590e9f7c9149418b58ac7d6cb46d4c08817d8e93723e46` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-ui-0.0.0-develop.9.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.8
 
 <!-- source-commit: f104889bcf828f1920d6127919f8d440ac24a0c4 version: 0.0.0-develop.8 -->
