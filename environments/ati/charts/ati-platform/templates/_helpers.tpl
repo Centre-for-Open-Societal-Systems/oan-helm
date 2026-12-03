@@ -15,12 +15,32 @@ helm.sh/resource-policy: keep
 {{- $uses = append $uses (list "proxy.commonsDb" $p.commonsDb.server $p.commonsDb.port) -}}
 {{- if $p.commonsDb.replica }}{{ $uses = append $uses (list "proxy.commonsDb" $p.commonsDb.replica $p.commonsDb.port) }}{{ end -}}
 {{- end -}}
+{{- range $p.servers -}}
+{{- $uses = append $uses (list (printf "proxy.servers %s" .name) .server .port) -}}
+{{- if .replica }}{{ $uses = append $uses (list (printf "proxy.servers %s" .name) .replica .port) }}{{ end -}}
+{{- end -}}
 {{- range $uses -}}
 {{- $what := index . 0 }}{{ $name := index . 1 }}{{ $port := index . 2 -}}
 {{- if not (hasKey $vms $name) }}{{ fail (printf "%s: VM %q is not in vms" $what $name) }}{{ end -}}
 {{- $found := false -}}
 {{- range (get $vms $name).ports }}{{ if eq (int .port) (int $port) }}{{ $found = true }}{{ end }}{{ end -}}
 {{- if not $found }}{{ fail (printf "%s.port %v: VM %s does not list that port in vms[].ports" $what $port $name) }}{{ end -}}
+{{- end -}}
+{{- end -}}
+{{- /* proxy.servers: names and HAProxy ports must not clash with each other or with the fixed ones */ -}}
+{{- $names := list "registry-db" "registry-db-read" "commons-db" "garage" "haproxy-metrics" "db-router" -}}
+{{- $ports := list 5432 5433 3900 9000 8404 -}}
+{{- if $p.commonsDb.enabled }}{{ $ports = concat $ports (list (int $p.commonsDb.rwPort) (int $p.commonsDb.roPort)) }}{{ end -}}
+{{- range $p.servers -}}
+{{- if not (regexMatch "^[a-z]([a-z0-9-]{0,40}[a-z0-9])?$" (toString .name)) -}}
+{{- fail (printf "proxy.servers: name %q: lower-case letters, digits and - only" (toString .name)) -}}
+{{- end -}}
+{{- if has .name $names }}{{ fail (printf "proxy.servers: name %q is taken (another Service in the proxy namespace)" .name) }}{{ end -}}
+{{- $names = append $names .name -}}
+{{- if not (and .server .port .rwPort .roPort) }}{{ fail (printf "proxy.servers %s needs server, port, rwPort and roPort" .name) }}{{ end -}}
+{{- range list .rwPort .roPort -}}
+{{- if has (int .) $ports }}{{ fail (printf "proxy.servers: HAProxy port %v is used twice (or is a fixed one)" .) }}{{ end -}}
+{{- $ports = append $ports (int .) -}}
 {{- end -}}
 {{- end -}}
 {{- end -}}

@@ -9,7 +9,7 @@ metadata:
   labels: {app.kubernetes.io/name: haproxy, app.kubernetes.io/part-of: db-proxy}
   annotations:
     {{- include "ati.keep" . | nindent 4 }}
-    field.cattle.io/description: "HAProxy config (values proxy) — PostgreSQL :5432 read-write (primary), :5433 read-only (replica, primary as fallback), each to port {{ $p.postgres.port }} on the chosen VM{{ if $p.commonsDb.enabled }}; Commons :{{ $p.commonsDb.rwPort }}/:{{ $p.commonsDb.roPort }} to port {{ $p.commonsDb.port }}{{ end }}{{ if $p.garage.enabled }}; Garage S3 :3900/:9000{{ end }}; :8404 stats + /metrics"
+    field.cattle.io/description: "HAProxy config (values proxy) — PostgreSQL :5432 read-write (primary), :5433 read-only (replica, primary as fallback), each to port {{ $p.postgres.port }} on the chosen VM{{ if $p.commonsDb.enabled }}; Commons :{{ $p.commonsDb.rwPort }}/:{{ $p.commonsDb.roPort }} to port {{ $p.commonsDb.port }}{{ end }}{{ range $p.servers }}; {{ .name }} :{{ .rwPort }}/:{{ .roPort }} to port {{ .port }}{{ end }}{{ if $p.garage.enabled }}; Garage S3 :3900/:9000{{ end }}; :8404 stats + /metrics"
 data:
   haproxy.cfg: |
     global
@@ -111,6 +111,43 @@ data:
       http-check expect status 200
       default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
       server {{ $c.replica }} {{ $c.replica }}.{{ $infra }}.svc.cluster.local:{{ $c.port }} check port 8008
+      {{- end }}
+    {{- end }}
+    {{- range $p.servers }}
+    {{- $id := printf "srv_%s" (.name | replace "-" "_") }}
+
+    # {{ .name }}: {{ .description | default "PostgreSQL" }}. Server {{ .server }}{{ if .replica }}, replica {{ .replica }}{{ end }}.
+    # Service db-proxy/{{ .name }} maps 5432 -> {{ .rwPort }} (read-write) and 5433 -> {{ .roPort }} (read-only: {{ if .replica }}the replica, the primary while it is unhealthy{{ else }}the same server, no replica{{ end }}),
+    # each to port {{ .port }} on the VM (values proxy.servers).
+    frontend {{ $id }}_rw
+      bind :{{ .rwPort }}
+      default_backend {{ $id }}_primary
+
+    frontend {{ $id }}_ro
+      bind :{{ .roPort }}
+      {{- if .replica }}
+      use_backend {{ $id }}_replica if { nbsrv({{ $id }}_replica) gt 0 }
+      {{- end }}
+      default_backend {{ $id }}_primary
+
+    backend {{ $id }}_primary
+      balance first
+      option httpchk
+      http-check send meth GET uri /primary
+      http-check expect status 200
+      default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
+      server {{ .server }} {{ .server }}.{{ $infra }}.svc.cluster.local:{{ .port }} check port 8008
+      {{- if .replica }}
+      server {{ .replica }} {{ .replica }}.{{ $infra }}.svc.cluster.local:{{ .port }} check port 8008
+
+    backend {{ $id }}_replica
+      balance first
+      option httpchk
+      http-check send meth GET uri /replica
+      http-check expect status 200
+      default-server inter 2s fall 3 rise 2 on-marked-down shutdown-sessions
+      server {{ .replica }} {{ .replica }}.{{ $infra }}.svc.cluster.local:{{ .port }} check port 8008
+      server {{ .server }} {{ .server }}.{{ $infra }}.svc.cluster.local:{{ .port }} check port 8008
       {{- end }}
     {{- end }}
     {{- if $p.garage.enabled }}

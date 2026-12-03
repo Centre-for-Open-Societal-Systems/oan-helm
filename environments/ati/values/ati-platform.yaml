@@ -18,6 +18,11 @@ vms:
     description: "commons-db VM 10.1.165.206 (oan-common-db-01): PgBouncer :6432 -> PostgreSQL 16 for Commons (single read-write server) :5432, role check :8008 (DB-SETUP.md, PGBOUNCER.md)"
     labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: commons-db}
     ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}, {name: tcp-pgbouncer, port: 6432}]
+  - name: service-db
+    ip: 10.1.165.205
+    description: "service-db VM 10.1.165.205 (oan-service-db-01): PgBouncer :6432 -> PostgreSQL 16 for A2C and the services after it (single read-write server) :5432, role check :8008 (DB-SETUP.md, PGBOUNCER.md)"
+    labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: service-db}
+    ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}, {name: tcp-pgbouncer, port: 6432}]
   - name: garage-1
     ip: 10.1.165.199
     description: "garage-1 VM 10.1.165.199: Garage v2.2.0 S3 :3900, admin/health :3903 (GARAGE.md)"
@@ -52,6 +57,16 @@ proxy:
     enabled: true
     server: commons-db   # single read-write server (no replica)
     port: 6432
+  # More servers, each its own Service db-proxy/<name> (5432 read-write, 5433 read-only), for any namespace: apps set
+  # their database host to <name>.db-proxy.svc.cluster.local. A new namespace using an existing server needs nothing here.
+  servers:
+    - name: service-db   # A2C (namespace a2c) now; more namespaces later
+      server: service-db
+      replica: ""        # single read-write server
+      port: 6432         # PgBouncer on the VM
+      rwPort: 25432      # HAProxy container ports
+      roPort: 25433
+      description: "Services PostgreSQL (A2C and later services)"
   garage:
     enabled: true
     nodes: [garage-1, garage-2, garage-3, garage-4]

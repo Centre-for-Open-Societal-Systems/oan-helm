@@ -24,6 +24,16 @@ proxy:
     port: 5432                 # on the VM, as proxy.postgres.port
     rwPort: 15432               # HAProxy container ports (5432/5433 are the registry DB's)
     roPort: 15433
+  # More PostgreSQL servers (any namespace connects to them): each gets its own HAProxy ports and Service
+  # db-proxy/<name> with 5432 read-write and 5433 read-only. Per entry:
+  #   name         the Service in db-proxy (lower-case letters, digits, -)
+  #   server       the VM, from vms; replica: a second VM that streams from it ("" = single server: read-only goes to
+  #                the server too)
+  #   port         on the VM: 6432 = PgBouncer, 5432 = PostgreSQL itself (the VM must list it in vms[].ports)
+  #   rwPort, roPort  HAProxy's own container ports for it: unique, not 5432/5433/3900/9000/8404 or commonsDb's
+  #   description  shown in Rancher
+  # e.g. - {name: service-db, server: service-db, replica: "", port: 6432, rwPort: 25432, roPort: 25433, description: "..."}
+  servers: []
   garage:
     enabled: false
     nodes: []                     # names from vms, each exposing s3 3900 + admin 3903
