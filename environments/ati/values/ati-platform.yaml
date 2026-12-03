@@ -1,0 +1,119 @@
+# ati-platform (environments/ati/charts/ati-platform) for oan-cluster. Release ati-platform, namespace infra.
+# Install/upgrade: environments/ati/install/ati-platform.sh. No secrets here (Rancher shows these values).
+
+# VMs outside Kubernetes: the ONLY place their IPs live.
+vms:
+  - name: registry-db-pri
+    ip: 10.1.165.204
+    description: "registry-db-pri VM 10.1.165.204: PgBouncer :6432 -> PostgreSQL 16 primary :5432, role check :8008 (DB-SETUP.md, PGBOUNCER.md)"
+    labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: registry-db-pri}
+    ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}, {name: tcp-pgbouncer, port: 6432}]
+  - name: registry-db-rep
+    ip: 10.1.165.203
+    description: "registry-db-rep VM 10.1.165.203: PgBouncer :6432 -> PostgreSQL 16 hot standby :5432, role check :8008 (DB-SETUP.md, PGBOUNCER.md)"
+    labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: registry-db-rep}
+    ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}, {name: tcp-pgbouncer, port: 6432}]
+  - name: commons-db
+    ip: 10.1.165.206
+    description: "commons-db VM 10.1.165.206 (oan-common-db-01): PgBouncer :6432 -> PostgreSQL 16 for Commons (single read-write server) :5432, role check :8008 (DB-SETUP.md, PGBOUNCER.md)"
+    labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: commons-db}
+    ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}, {name: tcp-pgbouncer, port: 6432}]
+  - name: service-db
+    ip: 10.1.165.205
+    description: "service-db VM 10.1.165.205 (oan-service-db-01): PgBouncer :6432 -> PostgreSQL 16 for A2C and the services after it (single read-write server) :5432, role check :8008 (DB-SETUP.md, PGBOUNCER.md)"
+    labels: {app.kubernetes.io/name: postgresql, openg2p.org/external: "true", openg2p.org/host: service-db}
+    ports: [{name: tcp-postgres, port: 5432}, {name: http-role, port: 8008}, {name: tcp-pgbouncer, port: 6432}]
+  - name: garage-1
+    ip: 10.1.165.199
+    description: "garage-1 VM 10.1.165.199: Garage v2.2.0 S3 :3900, admin/health :3903 (GARAGE.md)"
+    labels: {app.kubernetes.io/name: garage, openg2p.org/external: "true", openg2p.org/host: garage-1}
+    ports: [{name: http-s3, port: 3900}, {name: http-admin, port: 3903}]
+  - name: garage-2
+    ip: 10.1.165.200
+    description: "garage-2 VM 10.1.165.200: Garage v2.2.0 S3 :3900, admin/health :3903"
+    labels: {app.kubernetes.io/name: garage, openg2p.org/external: "true", openg2p.org/host: garage-2}
+    ports: [{name: http-s3, port: 3900}, {name: http-admin, port: 3903}]
+  - name: garage-3
+    ip: 10.1.165.201
+    description: "garage-3 VM 10.1.165.201: Garage v2.2.0 S3 :3900, admin/health :3903"
+    labels: {app.kubernetes.io/name: garage, openg2p.org/external: "true", openg2p.org/host: garage-3}
+    ports: [{name: http-s3, port: 3900}, {name: http-admin, port: 3903}]
+  - name: garage-4
+    ip: 10.1.165.202
+    description: "garage-4 VM 10.1.165.202: Garage v2.2.0 S3 :3900, admin/health :3903"
+    labels: {app.kubernetes.io/name: garage, openg2p.org/external: "true", openg2p.org/host: garage-4}
+    ports: [{name: http-s3, port: 3900}, {name: http-admin, port: 3903}]
+
+# HAProxy (DaemonSet db-proxy/haproxy, one pod per worker; config = ConfigMap db-proxy/haproxy-config, rendered from
+# this block). Every PostgreSQL connection from the cluster goes: Service db-proxy/registry-db or commons-db -> the
+# HAProxy pod on the caller's node -> the VM its role check (:8008) picks -> `port` on that VM.
+#   port 6432: PgBouncer on the VM (pools; hosts/pg/pgbouncer, PGBOUNCER.md), which passes on to PostgreSQL there.
+#   port 5432: PostgreSQL directly (the way back, PGBOUNCER.md "Undo"; needs direct access open on the VMs).
+proxy:
+  namespace: db-proxy
+  image: docker.io/library/haproxy:3.2.25
+  postgres: {primary: registry-db-pri, replica: registry-db-rep, port: 6432}
+  commonsDb:
+    enabled: true
+    server: commons-db   # single read-write server (no replica)
+    port: 6432
+  # More servers, each its own Service db-proxy/<name> (5432 read-write, 5433 read-only), for any namespace: apps set
+  # their database host to <name>.db-proxy.svc.cluster.local. A new namespace using an existing server needs nothing here.
+  servers:
+    - name: service-db   # A2C (namespace a2c) now; more namespaces later
+      server: service-db
+      replica: ""        # single read-write server
+      port: 6432         # PgBouncer on the VM
+      rwPort: 25432      # HAProxy container ports
+      roPort: 25433
+      description: "Services PostgreSQL (A2C and later services)"
+  garage:
+    enabled: true
+    nodes: [garage-1, garage-2, garage-3, garage-4]
+
+# PostgreSQL router db-proxy/db-router:5432 (FARMER.md, "Database"): PgBouncer that picks the server by database name.
+# The registries' global.postgresqlHost names it, because their db-seed reaches the registry DB, master_data and awe
+# through that one setting. It only routes (session mode, no pooling); behind it the path is the same as every app's:
+# HAProxy (each server's failover handling) -> PgBouncer on the VM (pooling) -> PostgreSQL.
+# Every router setting is here; the chart's defaults and the full list are in charts/ati-platform/values.yaml (dbRouter).
+#   - a new registry: add its databases under `databases`, then install/ati-platform.sh (or Rancher Upgrade)
+#   - a new server: add it under `servers` with its adminSecret (install/db-admin-secret.sh makes the Secret)
+#   - a PgBouncer setting: under `pgbouncer` (PgBouncer's own names), or per database in the long form
+#     (e.g. `farmer_registry: {server: registry, pool_mode: transaction, pool_size: 40}`)
+dbRouter:
+  enabled: true
+  servers:
+    registry: {host: registry-db.db-proxy.svc.cluster.local, port: 5432, adminSecret: registry-db-admin}   # registry-db primary
+    commons: {host: commons-db.db-proxy.svc.cluster.local, port: 5432, adminSecret: commons-db-admin}       # commons-db
+  databases:
+    farmer_registry: registry
+    farmer_registry_idgenerator: registry
+    master_data: commons
+    awe: commons
+    audit_manager: commons
+  pgbouncer: {}   # the chart's defaults (session mode, 2000 clients, 100 server connections per user and database)
+
+# commons/commons-postgresql(+ -read) -> db-proxy/commons-db (commons-db VM);
+# commons/commons-garage:3900 and commons/commons-minio:9000 -> db-proxy/garage (Garage VMs)
+commonsAliases:
+  enabled: true
+  namespace: commons
+
+# Web entry for *.<baseDomain> (values/domain.yaml, passed first by install/ati-platform.sh): Istio Gateway
+# istio-system/oan (every chart's `gateway:` names it) and a Traefik Ingress (ATI's IngressClass traefik,
+# LoadBalancer 10.1.165.53) -> istio-ingressgateway:80 (ClusterIP). HTTPS ends at Traefik with the certificate in
+# Secret istio-system/<tlsSecretName>, which install/tls-secret.sh creates and renews (never in git; COMMONS.md).
+ingress:
+  enabled: true
+  gatewayName: oan
+  tlsSecretName: oan-tls
+
+# Roles for commons-services' credentials sync (copies Secret commons-minio into the registry namespaces).
+objectStoreCredentialsRbac:
+  enabled: true
+  namespaces: [farmer, crop, live, da-registry]
+
+ecr:
+  enabled: true
+  registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
+  namespaces: [farmer, crop, live, da-registry, commons]

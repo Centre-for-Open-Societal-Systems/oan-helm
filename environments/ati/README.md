@@ -1,0 +1,62 @@
+# ATI on-prem environment (`oan-cluster`)
+
+OAN's registries and Commons on ATI's own infrastructure: a Rancher-managed RKE2 cluster on Harvester, with PostgreSQL
+and object storage on separate VMs. Built to match `environments/staging` (same charts, same pinned versions) with the
+ATI-specific differences kept here.
+
+**Rules for this environment**
+
+- Everything in Kubernetes is a **plain Helm release with a pinned chart version** (`helm upgrade --install`), visible in
+  Rancher → Installed Apps. No controller (RKE2 `HelmChart`, Fleet, Argo) owns a release, so nothing changes unless
+  someone runs the install again with a new version or values.
+- **No secret in git.** Secrets are created on the cluster or the VMs from files kept outside git, and are never printed.
+- VM packages are pinned (`apt-mark hold`), so unattended upgrades can't restart a database or object store.
+- VM hostnames are set with `hosts/set-hostname.sh`, which stops cloud-init from resetting them at boot.
+
+## Status (2026-12-03)
+
+| Component | State | Where |
+|---|---|---|
+| PostgreSQL 16 for the registries: primary + streaming replica (VMs .204 / .203), PgBouncer, role check; for Commons: commons-db (.206), single server | **done** | [DB-SETUP.md](DB-SETUP.md), [hosts/pg/](hosts/pg/) |
+| Database path in the cluster: `infra` Services → VMs, HAProxy `db-proxy` (5432 RW / 5433 RO) | **done** | Helm release `ati-platform`: [charts/ati-platform](charts/ati-platform/) + [values/ati-platform.yaml](values/ati-platform.yaml) |
+| **Every** connection through HAProxy → **PgBouncer on each PostgreSQL VM** (.204, .203, .206; .205 too) → PostgreSQL; direct 5432 closed | **installed 2026-12-02** (ati-platform 0.6.1 rev 5 + [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/)) | [PGBOUNCER.md](PGBOUNCER.md) |
+| Private ECR pulls: CronJob refreshes `ecr-creds` in farmer, crop, live, da-registry, commons | **done** | [ECR-PULL.md](ECR-PULL.md), release `ati-platform` |
+| Istio 1.31.4, ingress gateway only, **ClusterIP** behind ATI's Traefik (router for the charts' routes; no service mesh) | **done**; Traefik Ingress + Gateway for `*.oan.ati.gov.et` installed; certificate Secret `istio-system/oan-tls` installed 2026-12-02 with ATI's `*.ati.gov.et` certificate, which does not cover `*.oan.ati.gov.et` (OAN hosts still get Traefik's default certificate): waits on a `*.oan.ati.gov.et` certificate | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [install/tls-secret.sh](install/tls-secret.sh), [values/istio/](values/istio/) |
+| Garage object store on 4 VMs (.199–.202), replacing MinIO | **done** except the public S3 route (needs the domain): 4-node cluster, 3 copies, **1.9 TB usable**, 9 buckets + 2 keys; S3 for pods via `commons-garage:3900` / `commons-minio:9000`; Secret `commons/commons-minio` | [GARAGE.md](GARAGE.md) |
+| Commons (`openg2p-commons-base` 2.3.4 + `commons-services` 1.0.0-dev.58) on `*.oan.ati.gov.et`, core + ODK | **installed 2026-12-01**: all workloads ready, geography loaded; IAM registrations wait for ATI DNS + certificate (`commons-services` Helm status failed until re-run) | [COMMONS.md](COMMONS.md) |
+| Rancher: repository `ati-helm` (ati-platform chart), what Rancher upgrades can and cannot do | `ati-platform` **0.7.0 deployed** (revision 7, 2026-12-03, from Rancher; adds `db-proxy/service-db`). In Rancher's Edit YAML only add or change lines: a deleted line is sent as `null` and removes the chart's default | [RANCHER.md](RANCHER.md) |
+| Database router `db-proxy/db-router` (PgBouncer, session mode): one name for the registry and Commons servers, chosen by database name; every setting in `values/ati-platform.yaml` (`dbRouter`), its sign-in role made by the chart | **installed 2026-12-02** (ati-platform 0.6.1; behind it HAProxy + the VMs' PgBouncer); checked with Commons' users | [FARMER.md](FARMER.md#database) |
+| PostgreSQL 16.15 + PgBouncer on **service-db** (.205), single read-write server, from `hosts/pg/apply.sh` (servers, install.sh) | **installed 2026-12-03** (599.7 GB volume; 6432/8008 from the workers only). For namespace **a2c** (A2C) and later services; cluster name **`service-db.db-proxy`** (5432 RW / 5433 RO), installed with ati-platform 0.7.0 | [DB-SETUP.md](DB-SETUP.md) |
+| Farmer registry (`openg2p-farmer-registry` 1.0.2-staging.5) | **installed 2026-12-03** (revision 2, Helm status failed at the IAM registration hook: no DNS yet): databases, Keycloak client and all 7 workloads up; db-seed, sanity and reporting views run after ATI's DNS + certificate (re-run `install/farmer.sh`). Worker disks rebalanced (.108 92 % -> 51 %) but 30 GB is too small long term (sizing: 200 GB) | [FARMER.md](FARMER.md); background: [STAGING-TO-ATI-CONFIG.md](STAGING-TO-ATI-CONFIG.md) |
+
+**`ati-platform`** (release in `infra`, `install/ati-platform.sh`) holds everything the environment adds to the cluster
+besides Istio: Services for the VMs, the HAProxy proxy (PostgreSQL + Garage S3), the Commons names `commons-postgresql`
+/ `commons-garage` / `commons-minio`, the ECR refresher, and (0.3.0, prepared) the web entry (Istio Gateway + Traefik
+Ingress `istio-system/oan`) and the credentials-sync Roles. It adopted the objects first applied with `kubectl`
+(`--take-ownership`, 2026-11-30). Every object is `helm.sh/resource-policy: keep`, so an uninstall can't cut the
+database or object store. Secrets stay outside Helm: `infra/ecr-refresh-aws` (ECR-PULL.md), `commons/commons-minio`
+(GARAGE.md), the Commons Secrets of `install/commons-secrets.sh` (COMMONS.md) and the web certificate
+`istio-system/oan-tls` of `install/tls-secret.sh` (ISTIO.md).
+
+## Address map (10.1.165.0/24)
+
+| Address | Host | Role |
+|---|---|---|
+| .107, .112, .113 | oan-cluster-master-* | RKE2 control plane + etcd (8 vCPU / 12 GB). `kubectl`/`helm` run on .113 |
+| .105, .108, .109, .110, .111 | oan-cluster-worker-* | RKE2 workers (32 vCPU / 64 GB, ~28.5 GB disk each: each node's own disk holds the OS, every image it runs and logs; sizing sheet asked 200 GB) |
+| .204 | registry-db-pri | PostgreSQL 16 primary, PgBouncer :6432, role check :8008 |
+| .203 | registry-db-rep | PostgreSQL 16 hot standby, PgBouncer :6432, role check :8008 |
+| .206 | oan-common-db-01 (commons-db) | PostgreSQL 16 for Commons, single read-write server, PgBouncer :6432, role check :8008 |
+| .205 | oan-service-db-01 (service-db) | PostgreSQL 16 (its apps not decided yet), single read-write server, PgBouncer :6432, role check :8008 ([DB-SETUP.md](DB-SETUP.md), "service-db") |
+| .199, .200, .201, .202 | garage-1 … garage-4 | Garage object store cluster (4 vCPU / 16 GB, 60 GiB meta + 1.41 TiB data each), see [GARAGE.md](GARAGE.md) |
+| .208 | oan-sandbox-01 | admin / jump host on the same network |
+
+## Cluster facts
+
+| | |
+|---|---|
+| Kubernetes | RKE2 v1.35.10 (Rancher-provisioned on Harvester), Calico, containerd 2.2 |
+| Storage | StorageClass `harvester` only (default) |
+| Ingress | Front door: RKE2's **Traefik** (IngressClass `traefik`, LoadBalancer 10.1.165.53), which ends HTTPS and forwards to the Istio gateway (ClusterIP), which routes by the charts' VirtualServices. Traefik's CRDs include the Kubernetes Gateway API, so use `gateways.networking.istio.io` with kubectl |
+| Not installed | cert-manager, Prometheus operator |
+| App namespaces | commons, farmer, crop, live, da-registry, a2c (created by ATI in Rancher, each in its own Rancher project); infra, db-proxy, istio-system (this environment) |

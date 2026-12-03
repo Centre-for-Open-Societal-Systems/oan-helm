@@ -1,0 +1,9 @@
+# Addresses allowed to reach PgBouncer (:6432) on the PostgreSQL VMs: the oan-cluster workers, where the HAProxy pods
+# run (PostgreSQL sees pod traffic from the worker's own address: Calico SNAT). install.sh turns each line into a
+# pgbouncer_hba.conf line and a ufw rule for 6432; close-direct / open-direct use the same list for 5432.
+# One IPv4 address per line. A new worker: add it here and run apply.sh for each PostgreSQL VM.
+10.1.165.105
+10.1.165.108
+10.1.165.109
+10.1.165.110
+10.1.165.111
