@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### openg2p-commons-services 1.0.0-dev.62
+
+Previous version: 1.0.0-dev.61.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.10 (b785c4c)
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.9 (b2ae347)
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.8 (6a0f9fe)
+- fix(commons-services): keep cm-bene-api disabled in base chart values (3183675)
+- feat(commons-services): enable cm-bene-api with eSignet JWT auth (e254ed7)
+
+## 2026-12-03
+
 ### oan-sandbox 1.0.0-develop.61 (develop)
 
 - Merge pull request #30 from pavanns/feat/publish-chart-oan-helm (Centre-for-Open-Societal-Systems/sandbox-platform@bb8b4bdb5328)
