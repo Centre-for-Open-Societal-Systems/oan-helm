@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-campaigns-ui 0.0.0-develop.8 (develop)
+
+- Merge pull request #7 from arnavam/feat/auth-via-backend (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@f104889bcf82)
+- Images and rollback: [releases/history/develop/oan-campaigns-ui.md](releases/history/develop/oan-campaigns-ui.md)
+
+## 2026-12-03
+
 ### oan-identitygovernance-gateway 0.0.0-develop.11 (develop)
 
 - Merge pull request #28 from arnavam/fix/helm-chart-lock (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@6bd227947379)
