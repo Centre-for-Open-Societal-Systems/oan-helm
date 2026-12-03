@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-da-app-ui 0.0.1-develop.90 (develop)
+
+- Merge pull request #122 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@6ae62f6134b6)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-03
+
 ### oan-grievance-ui 0.0.1-develop.81 (develop)
 
 - Merge pull request #111 from dhruvbhatt701/fix/STG-532-da-lock-type-channel (Centre-for-Open-Societal-Systems/oan_grievance_ui@0c8c9414520e)
