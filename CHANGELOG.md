@@ -10,6 +10,15 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### openg2p-commons-services 1.0.0-dev.63
+
+Previous version: 1.0.0-dev.62.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.12 (3537331c)
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.11 (beb100e1)
+
+## 2026-12-03
+
 ### oan-da-services 0.0.11-develop.102 (develop)
 
 - Merge pull request #152 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@a06c59dbf0c9)
