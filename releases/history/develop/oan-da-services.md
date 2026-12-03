@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.106
+
+<!-- source-commit: b4b3d9594243fd627a436f19aed81ab8051d74ec version: 0.0.11-develop.106 -->
+Published 2026-12-03. Archive SHA-256 `f5329d5b8cbe360d99aa9375732e182bf316fa1ffc06162b67f1a713a9600f34`.
+
+- Change: Merge pull request #85 from Nikky-05/fix/livestock-save
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@b4b3d9594243](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/b4b3d9594243fd627a436f19aed81ab8051d74ec)
+- Changes since 0.0.11-develop.103: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/0622bbb6c3bc5a4370806eed9c13c74da9a1284b...b4b3d9594243fd627a436f19aed81ab8051d74ec
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.106` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.106.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.103
 
 <!-- source-commit: 0622bbb6c3bc5a4370806eed9c13c74da9a1284b version: 0.0.11-develop.103 -->

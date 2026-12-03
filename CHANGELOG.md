@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-da-services 0.0.11-develop.106 (develop)
+
+- Merge pull request #85 from Nikky-05/fix/livestock-save (Centre-for-Open-Societal-Systems/oan_da_app_services@b4b3d9594243)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.106 (develop)
+
+- Merge pull request #85 from Nikky-05/fix/livestock-save (Centre-for-Open-Societal-Systems/oan_da_app_services@b4b3d9594243)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-03
+
 ### oan-da-services 0.0.11-develop.103 (develop)
 
 - Merge pull request #147 from pushkar-srivastava-oan/feat/DA-459-grievance-create-time-evidence (Centre-for-Open-Societal-Systems/oan_da_app_services@0622bbb6c3bc)
