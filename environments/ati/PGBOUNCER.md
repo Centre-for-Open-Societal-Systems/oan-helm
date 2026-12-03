@@ -43,8 +43,8 @@ forwards only the listed ports).
 
 ## PgBouncer (on every PostgreSQL VM)
 
-PgBouncer 1.22.0 (Ubuntu 24.04's package, pinned and held) on **registry-db-pri (.204), registry-db-rep (.203) and
-commons-db (.206)**, all with the **same files** from [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/). Like PostgreSQL and
+PgBouncer 1.22.0 (Ubuntu 24.04's package, pinned and held) on **registry-db-pri (.204), registry-db-rep (.203),
+commons-db (.206) and service-db (.205, since 2026-12-03, DB-SETUP.md)**, all with the **same files** from [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/). Like PostgreSQL and
 Garage, a VM program installed from this repository by a script (VMs are not Kubernetes, so not Helm); the script is
 idempotent and every setting is in the files.
 

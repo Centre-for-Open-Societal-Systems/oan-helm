@@ -121,7 +121,7 @@ no replica (one can be added later with `pg_basebackup`, as for registry-db-rep)
 Rancher installs working). Registry values must also set `global.postgresqlHost` to it instead of the chart default
 `commons-postgresql` (which is now Commons' server).
 
-## service-db (10.1.165.205): prepared 2026-12-03, not installed
+## service-db (10.1.165.205): installed 2026-12-03
 
 A **single read-write server**: PostgreSQL and PgBouncer on the same VM, no replica (one can be added later with
 `pg_basebackup`, as for registry-db-rep). Set up from this repository by **`hosts/pg/apply.sh`**: the steps done by hand
@@ -136,9 +136,9 @@ on .204 / .203 / .206 above, as one idempotent script, so a rebuild or a setting
 | `postgres` password | generated on the VM, `/root/.openg2p/postgres-password` (root, 600); PostgreSQL gets only the SCRAM verifier |
 | PgBouncer | 1.22.0 from [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/), the same files as on the other three ([PGBOUNCER.md](PGBOUNCER.md)) |
 | Access | ufw: SSH; PgBouncer **6432** and the role check **8008** from the 5 workers only. **5432 is never opened** to the network (no worker lines in `pg_hba.conf`): the state the other VMs reached with `close-direct` |
-| In the cluster | **not yet**: which apps use it decides the names (a `vms` entry -> Service `infra/service-db`, an HAProxy entry, a `db-proxy` Service, router entries in `values/ati-platform.yaml`) |
+| In the cluster | **not yet** (nothing in the cluster uses it): which apps use it decides the names (a `vms` entry -> Service `infra/service-db`, an HAProxy entry, a `db-proxy` Service, router entries in `values/ati-platform.yaml`) |
 
-### Install (after review)
+### Install (done 2026-12-03, 08:50-08:53 UTC; the same commands for a rebuild or a settings change)
 
 ```sh
 cd environments/ati
@@ -148,8 +148,12 @@ hosts/pg/pgbouncer/apply.sh install  <reach .205>   # PgBouncer :6432 (role chec
 hosts/pg/pgbouncer/apply.sh status   <reach .205>
 ```
 
-`check` on 2026-12-03: both disks blank, nothing installed, `postgresql-16` 16.15-0ubuntu0.24.04.1 available, every
-tool the script uses present.
+| Step | Result |
+|---|---|
+| `check` (before) | both disks blank, nothing installed, `postgresql-16` 16.15-0ubuntu0.24.04.1 available, every tool the script uses present |
+| `apply.sh service-db install` | volume `vg_pgdata/lv_pgdata` **599.7 GB** XFS at `/var/lib/postgresql`; `postgresql-16` / `-client-16` 16.15-0ubuntu0.24.04.1 + `postgresql-common` 257build1.1, held; cluster `16/main` C.UTF-8, data checksums on, `cluster_name` service-db; huge pages 8,650 reserved, 8,393 needed and in use; overcommit 2, swappiness 10; `postgres` password set (SCRAM verifier only), TCP sign-in OK with TLS; role check enabled; ufw on: 22, 8008 from the 5 workers; 0 errors in the log |
+| `pgbouncer/apply.sh install` | PgBouncer 1.22.0-1build4, held; sign-in through 6432 (TLS, SCRAM) as `postgres`, PostgreSQL sees 127.0.0.1; role check `/primary` **200** (`pooler: up`), `/replica` 503; ufw 6432 from the 5 workers, 5432 from none; no worker line in `pg_hba.conf` |
+| Reachability (TCP) | from a pod on a worker: 6432 open, 8008 open, **5432 closed**; from a control-plane node (.113) and oan-sandbox-01 (.208): 6432, 8008, 5432 all closed (SSH only) |
 
 ### The script
 

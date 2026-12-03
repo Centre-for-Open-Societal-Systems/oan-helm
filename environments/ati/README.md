@@ -19,14 +19,14 @@ ATI-specific differences kept here.
 |---|---|---|
 | PostgreSQL 16 for the registries: primary + streaming replica (VMs .204 / .203), PgBouncer, role check; for Commons: commons-db (.206), single server | **done** | [DB-SETUP.md](DB-SETUP.md), [hosts/pg/](hosts/pg/) |
 | Database path in the cluster: `infra` Services → VMs, HAProxy `db-proxy` (5432 RW / 5433 RO) | **done** | Helm release `ati-platform`: [charts/ati-platform](charts/ati-platform/) + [values/ati-platform.yaml](values/ati-platform.yaml) |
-| **Every** connection through HAProxy → **PgBouncer on each PostgreSQL VM** (.204, .203, .206) → PostgreSQL; direct 5432 closed | **installed 2026-12-02** (ati-platform 0.6.1 rev 5 + [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/)) | [PGBOUNCER.md](PGBOUNCER.md) |
+| **Every** connection through HAProxy → **PgBouncer on each PostgreSQL VM** (.204, .203, .206; .205 too) → PostgreSQL; direct 5432 closed | **installed 2026-12-02** (ati-platform 0.6.1 rev 5 + [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/)) | [PGBOUNCER.md](PGBOUNCER.md) |
 | Private ECR pulls: CronJob refreshes `ecr-creds` in farmer, crop, live, da-registry, commons | **done** | [ECR-PULL.md](ECR-PULL.md), release `ati-platform` |
 | Istio 1.31.4, ingress gateway only, **ClusterIP** behind ATI's Traefik (router for the charts' routes; no service mesh) | **done**; Traefik Ingress + Gateway for `*.oan.ati.gov.et` installed; certificate Secret `istio-system/oan-tls` installed 2026-12-02 with ATI's `*.ati.gov.et` certificate, which does not cover `*.oan.ati.gov.et` (OAN hosts still get Traefik's default certificate): waits on a `*.oan.ati.gov.et` certificate | [ISTIO.md](ISTIO.md), [install/istio.sh](install/istio.sh), [install/tls-secret.sh](install/tls-secret.sh), [values/istio/](values/istio/) |
 | Garage object store on 4 VMs (.199–.202), replacing MinIO | **done** except the public S3 route (needs the domain): 4-node cluster, 3 copies, **1.9 TB usable**, 9 buckets + 2 keys; S3 for pods via `commons-garage:3900` / `commons-minio:9000`; Secret `commons/commons-minio` | [GARAGE.md](GARAGE.md) |
 | Commons (`openg2p-commons-base` 2.3.4 + `commons-services` 1.0.0-dev.58) on `*.oan.ati.gov.et`, core + ODK | **installed 2026-12-01**: all workloads ready, geography loaded; IAM registrations wait for ATI DNS + certificate (`commons-services` Helm status failed until re-run) | [COMMONS.md](COMMONS.md) |
 | Rancher: repository `ati-helm` (ati-platform chart), what Rancher upgrades can and cannot do | `ati-platform` **0.6.1 deployed** (revision 5) | [RANCHER.md](RANCHER.md) |
 | Database router `db-proxy/db-router` (PgBouncer, session mode): one name for the registry and Commons servers, chosen by database name; every setting in `values/ati-platform.yaml` (`dbRouter`), its sign-in role made by the chart | **installed 2026-12-02** (ati-platform 0.6.1; behind it HAProxy + the VMs' PgBouncer); checked with Commons' users | [FARMER.md](FARMER.md#database) |
-| PostgreSQL 16.15 + PgBouncer on **service-db** (.205), single read-write server, from `hosts/pg/apply.sh` (servers, install.sh) | **prepared 2026-12-03**, tested in Docker; not installed; cluster side waits for which apps use it | [DB-SETUP.md](DB-SETUP.md) |
+| PostgreSQL 16.15 + PgBouncer on **service-db** (.205), single read-write server, from `hosts/pg/apply.sh` (servers, install.sh) | **installed 2026-12-03** (599.7 GB volume; 6432/8008 from the workers only); cluster side waits for which apps use it | [DB-SETUP.md](DB-SETUP.md) |
 | Farmer registry (`openg2p-farmer-registry` 1.0.2-staging.5) | **prepared**: values, Secrets and install scripts, render-checked; waits for review, ATI's DNS + certificate | [FARMER.md](FARMER.md); background: [STAGING-TO-ATI-CONFIG.md](STAGING-TO-ATI-CONFIG.md) |
 
 **`ati-platform`** (release in `infra`, `install/ati-platform.sh`) holds everything the environment adds to the cluster
@@ -47,7 +47,7 @@ database or object store. Secrets stay outside Helm: `infra/ecr-refresh-aws` (EC
 | .204 | registry-db-pri | PostgreSQL 16 primary, PgBouncer :6432, role check :8008 |
 | .203 | registry-db-rep | PostgreSQL 16 hot standby, PgBouncer :6432, role check :8008 |
 | .206 | oan-common-db-01 (commons-db) | PostgreSQL 16 for Commons, single read-write server, PgBouncer :6432, role check :8008 |
-| .205 | oan-service-db-01 (service-db) | PostgreSQL 16 + PgBouncer :6432, single read-write server, role check :8008: **prepared**, not installed ([DB-SETUP.md](DB-SETUP.md), "service-db") |
+| .205 | oan-service-db-01 (service-db) | PostgreSQL 16 for (not decided yet), single read-write server, PgBouncer :6432, role check :8008 ([DB-SETUP.md](DB-SETUP.md), "service-db") |
 | .199, .200, .201, .202 | garage-1 … garage-4 | Garage object store cluster (4 vCPU / 16 GB, 60 GiB meta + 1.41 TiB data each), see [GARAGE.md](GARAGE.md) |
 | .208 | oan-sandbox-01 | admin / jump host on the same network |
 
