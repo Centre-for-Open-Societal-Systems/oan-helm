@@ -68,16 +68,24 @@ registry:
     istio:
       virtualservice:
         gateway: istio-system/oan
+  # Celery: the chart's CELERY_OPTS set no --concurrency, so Celery starts one process per CPU of the node: 32 on ATI's
+  # workers. The beat pod (1536Mi limit) was OOM-killed at start (2026-12-03); the worker (2560Mi) idles with 33
+  # processes and ran out of memory under load on openg2p-test. Same options as the chart plus a fixed process count.
+  # Worker: the options proven on openg2p-test 2026-11-18 (0 OOM kills, peak 767 MB per pod at 1M farmers;
+  # --max-tasks-per-child=1 avoids the tasks' "attached to a different loop" errors).
   celeryWorker:
     postgresCheckerInit:
       image: *pgClient
     envVars:
+      CELERY_OPTS: "worker -Q registry_worker_queue --loglevel=info --concurrency=4 --prefetch-multiplier=1 --max-tasks-per-child=1 --max-memory-per-child=1500000 --soft-time-limit=600 --time-limit=660"
       REGISTRY_CELERY_WORKERS_DB_HOSTNAME: '{{ .Values.global.registryDBHost }}'
       COMMON_DB_HOSTNAME: '{{ .Values.global.postgresqlHost }}'
   celeryBeat:
     postgresCheckerInit:
       image: *pgClient
     envVars:
+      # The beat pod also runs the producer tasks (queue `celery`): a few short tasks every 20-30 s.
+      CELERY_OPTS: "worker --beat -Q celery --loglevel=info --schedule=/tmp/celery-beat-schedule.db --concurrency=4"
       REGISTRY_CELERY_BEAT_DB_HOSTNAME: '{{ .Values.global.registryDBHost }}'
       COMMON_DB_HOSTNAME: '{{ .Values.global.postgresqlHost }}'
   staffUi:
