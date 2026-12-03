@@ -42,7 +42,17 @@ registry:
   # databases it is used for. Master-data settings keep the chart's commons-postgresql (commons-db).
   # `gateway:`: the platform chart does not evaluate templates there, so the 5 routes (staffUi, staffApi, partnerApi,
   # beneApi, idgenerator) name ATI's Gateway directly (ati-platform's istio-system/oan, behind ATI's Traefik).
+  # Helper images: the chart's defaults use moving tags (jbergknoff/postgresql-client:latest for the wait-for-database
+  # init containers; openg2p/postgres-init:develop for the id-generator's database Job). Pinned here to the digest each
+  # tag pointed at on 2026-12-03 (the same images an unpinned install would get today, but they can no longer change).
+  # The digest is written once (&pgClient) and reused (*pgClient). Not a value, so not pinned: db-seed's own copy of
+  # postgresql-client:latest is written into the chart's db-seed Job template (upstream chart to fix).
   staffApi:
+    postgresCheckerInit:
+      image: &pgClient
+        repository: jbergknoff/postgresql-client
+        tag: "latest@sha256:45e175ebb700cfd46e23a610477c3576550055ef40c394e663623946a5eced39"
+        pullPolicy: IfNotPresent
     envVars:
       REGISTRY_STAFF_PORTAL_API_DB_HOSTNAME: '{{ .Values.global.registryDBHost }}'
       COMMON_DB_HOSTNAME: '{{ .Values.global.postgresqlHost }}'
@@ -50,6 +60,8 @@ registry:
       virtualservice:
         gateway: istio-system/oan
   partnerApi:
+    postgresCheckerInit:
+      image: *pgClient
     envVars:
       REGISTRY_PARTNER_API_DB_HOSTNAME: '{{ .Values.global.registryDBHost }}'
       COMMON_DB_HOSTNAME: '{{ .Values.global.postgresqlHost }}'
@@ -57,10 +69,14 @@ registry:
       virtualservice:
         gateway: istio-system/oan
   celeryWorker:
+    postgresCheckerInit:
+      image: *pgClient
     envVars:
       REGISTRY_CELERY_WORKERS_DB_HOSTNAME: '{{ .Values.global.registryDBHost }}'
       COMMON_DB_HOSTNAME: '{{ .Values.global.postgresqlHost }}'
   celeryBeat:
+    postgresCheckerInit:
+      image: *pgClient
     envVars:
       REGISTRY_CELERY_BEAT_DB_HOSTNAME: '{{ .Values.global.registryDBHost }}'
       COMMON_DB_HOSTNAME: '{{ .Values.global.postgresqlHost }}'
@@ -72,15 +88,23 @@ registry:
       virtualservice:
         gateway: istio-system/oan
   beneApi:
+    postgresCheckerInit:
+      image: *pgClient
     istio:
       virtualservice:
         gateway: istio-system/oan
   idgenerator:
     idGenerator:
+      postgresCheckerInit:
+        image: *pgClient
       istio:
         virtualservice:
           gateway: istio-system/oan
     postgres-init:
+      image:
+        repository: openg2p/postgres-init
+        tag: "develop@sha256:9c2892d74d34383c9c27aa153ddd03247871b9ecf5e1910573c2b5dd0463bd09"   # develop on 2026-12-03
+        pullPolicy: IfNotPresent
       postgresql:
         host: '{{ .Values.global.registryDBHost }}'
         existingSecret: registry-db-admin
