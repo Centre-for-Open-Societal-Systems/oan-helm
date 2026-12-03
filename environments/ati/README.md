@@ -47,7 +47,7 @@ database or object store. Secrets stay outside Helm: `infra/ecr-refresh-aws` (EC
 | .204 | registry-db-pri | PostgreSQL 16 primary, PgBouncer :6432, role check :8008 |
 | .203 | registry-db-rep | PostgreSQL 16 hot standby, PgBouncer :6432, role check :8008 |
 | .206 | oan-common-db-01 (commons-db) | PostgreSQL 16 for Commons, single read-write server, PgBouncer :6432, role check :8008 |
-| .205 | oan-service-db-01 (service-db) | PostgreSQL 16 for (not decided yet), single read-write server, PgBouncer :6432, role check :8008 ([DB-SETUP.md](DB-SETUP.md), "service-db") |
+| .205 | oan-service-db-01 (service-db) | PostgreSQL 16 (its apps not decided yet), single read-write server, PgBouncer :6432, role check :8008 ([DB-SETUP.md](DB-SETUP.md), "service-db") |
 | .199, .200, .201, .202 | garage-1 … garage-4 | Garage object store cluster (4 vCPU / 16 GB, 60 GiB meta + 1.41 TiB data each), see [GARAGE.md](GARAGE.md) |
 | .208 | oan-sandbox-01 | admin / jump host on the same network |
 
