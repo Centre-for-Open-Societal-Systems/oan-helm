@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-03
 
+### oan-grievance-gateway 0.0.1-develop.138 (develop)
+
+- Merge pull request #181 from arnavam/feat/staging-attachment-storage-secret (Centre-for-Open-Societal-Systems/oan_grievance_service@4e14b8d672d6)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.138 (develop)
+
+- Merge pull request #181 from arnavam/feat/staging-attachment-storage-secret (Centre-for-Open-Societal-Systems/oan_grievance_service@4e14b8d672d6)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-03
+
 ### oan-grievance-ui 0.0.1-staging.11 (staging)
 
 - Merge pull request #109 from dhruvbhatt701/fix/STG-529-user-management-ui (Centre-for-Open-Societal-Systems/oan_grievance_ui@983818100090)

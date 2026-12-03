@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.138
+
+<!-- source-commit: 4e14b8d672d6855c15dab20154859dc865287537 version: 0.0.1-develop.138 -->
+Published 2026-12-03. Archive SHA-256 `c2bb5afffb1246867a29dea831cc24791b89eb105471e805c250956500b3607b`.
+
+- Change: Merge pull request #181 from arnavam/feat/staging-attachment-storage-secret
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@4e14b8d672d6](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/4e14b8d672d6855c15dab20154859dc865287537)
+- Changes since 0.0.1-develop.136: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/82d67106be4ae2f3d720fb31112c7f9c4f4fa6b6...4e14b8d672d6855c15dab20154859dc865287537
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-develop.138` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-service-0.0.1-develop.138.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.136
 
 <!-- source-commit: 82d67106be4ae2f3d720fb31112c7f9c4f4fa6b6 version: 0.0.1-develop.136 -->
