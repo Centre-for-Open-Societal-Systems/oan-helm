@@ -8,6 +8,96 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-04
+
+### openg2p-da-registry 1.0.1-develop.4 (develop)
+
+- Merge pull request #93 from yash7473/feat/keycloak-set-password-email (Centre-for-Open-Societal-Systems/da-registry@edacb8f8f3dd)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-03
+
+### oan-da-services 0.0.11-staging.17 (staging)
+
+- Merge pull request #159 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@30029525d673)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.17 (staging)
+
+- Merge pull request #159 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@30029525d673)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-03
+
+### oan-da-services 0.0.11-develop.109 (develop)
+
+- Merge pull request #158 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@1e07cffb9488)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.109 (develop)
+
+- Merge pull request #158 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@1e07cffb9488)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-03
+
+### oan-a2c-service 0.0.1-develop.62 (develop)
+
+- Merge pull request #182 from arnavam/feat/mds-geo-sync (Centre-for-Open-Societal-Systems/oan_a2c@88c587977a79)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-03
+
+### oan-da-app-ui 0.0.1-staging.9 (staging)
+
+- Merge pull request #124 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@d313f426df30)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-03
+
+### oan-da-app-ui 0.0.1-develop.92 (develop)
+
+- Merge pull request #123 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@aff36ae97187)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-03
+
+### oan-da-app-ui 0.0.1-develop.91 (develop)
+
+- Merge pull request #121 from Nikky-05/feat/my-farmers-area-filters (Centre-for-Open-Societal-Systems/oan_da_app_ui@7c77127bdd64)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-03
+
+### oan-da-services 0.0.11-develop.106 (develop)
+
+- Merge pull request #85 from Nikky-05/fix/livestock-save (Centre-for-Open-Societal-Systems/oan_da_app_services@b4b3d9594243)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.106 (develop)
+
+- Merge pull request #85 from Nikky-05/fix/livestock-save (Centre-for-Open-Societal-Systems/oan_da_app_services@b4b3d9594243)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-03
+
+### oan-da-services 0.0.11-develop.103 (develop)
+
+- Merge pull request #147 from pushkar-srivastava-oan/feat/DA-459-grievance-create-time-evidence (Centre-for-Open-Societal-Systems/oan_da_app_services@0622bbb6c3bc)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.103 (develop)
+
+- Merge pull request #147 from pushkar-srivastava-oan/feat/DA-459-grievance-create-time-evidence (Centre-for-Open-Societal-Systems/oan_da_app_services@0622bbb6c3bc)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-03
+
+### oan-da-app-ui 0.0.1-develop.90 (develop)
+
+- Merge pull request #122 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@6ae62f6134b6)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
 ## 2026-12-03
 
 ### oan-grievance-ui 0.0.1-develop.81 (develop)
