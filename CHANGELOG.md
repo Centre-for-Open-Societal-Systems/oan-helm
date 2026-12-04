@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-a2c-gateway 0.0.1-develop.65 (develop)
+
+- Merge pull request #187 from arnavam/feat/loan-documents-in-full-profile (Centre-for-Open-Societal-Systems/oan_a2c@515cd0a804e6)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.65 (develop)
+
+- Merge pull request #187 from arnavam/feat/loan-documents-in-full-profile (Centre-for-Open-Societal-Systems/oan_a2c@515cd0a804e6)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-04
+
 ### oan-a2c-gateway 0.0.1-staging.16 (staging)
 
 - Merge pull request #186 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@97afcc3b02d6)
