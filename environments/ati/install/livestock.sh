@@ -44,9 +44,11 @@ for s in registry-db-admin commons-keycloak master-data-db-user awe-db-user comm
   $KUBECTL -n $ns get secret "$s" >/dev/null 2>&1 || missing="$missing $s"
 done
 [ -z "$missing" ] || die "missing Secrets in $ns:$missing (install/livestock-secrets.sh; commons-minio and ecr-creds come from commons-services and ati-platform)"
+$KUBECTL -n $ns get service commons-services-awe >/dev/null 2>&1 \
+  || die "missing Service $ns/commons-services-awe (the db-seed hook waits for it; install/livestock-secrets.sh makes it)"
 ready=$($KUBECTL -n db-proxy get deploy db-router -o jsonpath='{.status.readyReplicas}' 2>/dev/null || true)
 [ "${ready:-0}" -ge 1 ] || die "the database router db-proxy/db-router is not ready (ati-platform >= 0.5.0, FARMER.md)"
-echo "   Secrets present; db-router ready ($ready)"
+echo "   Secrets and alias present; db-router ready ($ready)"
 
 if [ -n "${REMOTE:-}" ]; then
   target="/tmp/$chart-$version.tgz" domain=/tmp/ati-domain.yaml
