@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.66
+
+<!-- source-commit: fe0682b778ee2a00926bfc53248a382383a36a13 version: 0.0.1-develop.66 -->
+Published 2026-12-04. Archive SHA-256 `82ed346b4d868dc807c8f0775d32be80110384c0895023a8c57e88983e89f2a1`.
+
+- Change: Merge pull request #188 from arnavam/feat/backfill-registry-farmer-id
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@fe0682b778ee](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/fe0682b778ee2a00926bfc53248a382383a36a13)
+- Changes since 0.0.1-develop.65: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/515cd0a804e6574fe6b6f6567d9e332ebfe80c29...fe0682b778ee2a00926bfc53248a382383a36a13
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.66` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.66.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.65
 
 <!-- source-commit: 515cd0a804e6574fe6b6f6567d9e332ebfe80c29 version: 0.0.1-develop.65 -->

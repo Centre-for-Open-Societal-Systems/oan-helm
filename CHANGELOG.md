@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-a2c-service 0.0.1-develop.66 (develop)
+
+- Merge pull request #188 from arnavam/feat/backfill-registry-farmer-id (Centre-for-Open-Societal-Systems/oan_a2c@fe0682b778ee)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-04
+
 ### oan-da-app-ui 0.0.1-develop.93 (develop)
 
 - Merge pull request #125 from Nikky-05/feat/profile-code-labels (Centre-for-Open-Societal-Systems/oan_da_app_ui@48e796871976)
