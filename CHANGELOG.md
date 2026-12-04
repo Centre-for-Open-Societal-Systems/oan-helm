@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-campaigns-ui 0.0.0-staging.2 (staging)
+
+- Merge pull request #7 from arnavam/feat/auth-via-backend (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@f104889bcf82)
+- Images and rollback: [releases/history/staging/oan-campaigns-ui.md](releases/history/staging/oan-campaigns-ui.md)
+
+## 2026-12-04
+
 ### openg2p-da-registry 1.0.1-develop.4 (develop)
 
 - Merge pull request #93 from yash7473/feat/keycloak-set-password-email (Centre-for-Open-Societal-Systems/da-registry@edacb8f8f3dd)
