@@ -1,10 +1,12 @@
 # ATI (oan-cluster) values for release `commons` (chart openg2p-commons-base, pinned in ../commons-base.chart).
 # A FRESH install: values/domain.yaml + these values + the chart's defaults are everything the release gets (no saved
 # values, no --reuse-values). No secrets here: Rancher shows release values. Install: install/commons.sh base
-# (COMMONS.md), which passes values/domain.yaml first.
+# (COMMONS.md), which passes values/domain.yaml first, then values/hosts/commons-base.yaml.
 #
-# Hosts: none here. The chart derives every host from global.baseDomain (values/domain.yaml): keycloak.<baseDomain>
-# (also Keycloak's KC_HOSTNAME, so the token issuer), kafka.<baseDomain>, garage.<baseDomain>.
+# Hosts: none here. Every web address is <name>-oan.<baseDomain> (values/domain.yaml), from
+# values/hosts/commons-base.yaml: keycloak-oan (also Keycloak's KC_HOSTNAME, so the token issuer), kafka-oan. The
+# chart's own Keycloak Gateway/route stay keycloak.<baseDomain> (fixed in its templates): keycloak-oan is routed by
+# ati-platform (ingress.routes).
 #
 # What differs from staging (environments/staging/values/commons-base.yaml):
 # - Traefik (10.1.165.53) -> Istio Gateway istio-system/oan (ati-platform chart);

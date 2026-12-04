@@ -67,23 +67,28 @@ are; only Rancher's form differs. The values Rancher sent are in Secret `cattle-
 
 ## Changing the domain
 
+Since 2026-12-04 the web addresses are `<name>-oan.<domain>` ([HOSTS.md](HOSTS.md)): besides `global.baseDomain`, each
+release's stored values hold its `values/hosts/<release>.yaml` overrides (`<name>-oan.{{ .Values.global.baseDomain }}`).
+A new domain is still one edit (`global.baseDomain`); a new naming (`hostSuffix`) means regenerating `values/hosts/`
+with `tools/hosts-values.rb`, so do it with the scripts, not in Rancher.
+
 Every release keeps its **own copy** of `global.baseDomain` (the scripts pass `values/domain.yaml` to each one), and
-Rancher has no values shared between releases. Each release derives all its hosts from that one key (its stored values
-hold no other domain text), so a change of `global.baseDomain` in one release's Edit YAML re-renders that whole release:
+Rancher has no values shared between releases. A change of `global.baseDomain` in one release's Edit YAML re-renders
+that whole release:
 
 | Release | What carries the domain (2026-12-01) |
 |---|---|
 | `ati-platform` | Istio Gateway `oan` and the Traefik Ingress: which hosts are let in |
-| `commons` | Keycloak (its public hostname, so the token issuer), 2 VirtualServices, 2 ConfigMaps, a Gateway |
+| `commons` | Keycloak (its public hostname, so the token issuer), 2 VirtualServices, 2 ConfigMaps, a Gateway (the chart's own Keycloak route: `keycloak.<domain>`, fixed; `keycloak-oan` is ati-platform's `ingress.routes`) |
 | `commons-services` | 15 VirtualServices, 11 Deployments, 10 ConfigMaps, 2 Secrets, a CronJob, Job `master-data-iam-register-1` |
-| registries (later) | their hosts, and the Keycloak issuer they accept |
+| `farmer-registry` (and later registries) | their hosts, and the Keycloak issuer they accept |
 
 Changed in one release only, the hosts no longer match (the Gateway lets in `*.<new>` while the VirtualServices still
 route `*.<old>`, or the reverse): everything answers 404 or login fails. To change it:
 
-1. First: DNS `*.<new>` → the Traefik address, a certificate for `*.<new>` in the TLS Secret, new `ingress.tlsSecretName`
-   if the Secret's name changes.
-2. Change `values/domain.yaml` (nothing else), commit, push.
+1. First: DNS for each `<name>-oan.<new>` → the Traefik address, a certificate for `*.<new>` in the TLS Secret, new
+   `ingress.tlsSecretName` if the Secret's name changes.
+2. Change `values/domain.yaml` (nothing else; `values/hosts/` follows the domain by itself), commit, push.
 3. `install/ati-platform.sh`, `install/commons.sh base`, `install/commons.sh services`, then each registry: one edit,
    every release. Delete Job `commons-services-master-data-iam-register-1` before the services step (a Job's pod spec
    can't be changed; Helm fails on it).

@@ -9,8 +9,8 @@ description: >-
   Roles commons-services needs. Environment-specific; values in
   environments/ati/values/ati-platform.yaml. Secrets are never part of this chart.
 type: application
-version: 0.7.0
-appVersion: "2026.12.03"
+version: 0.8.0
+appVersion: "2026.12.04"
 annotations:
   oan.org/environment: ati
   # Rancher (Apps → Charts, repository ati-helm): display name and the release name/namespace it offers.

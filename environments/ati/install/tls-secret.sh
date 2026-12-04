@@ -14,8 +14,9 @@
 # The certificate file as delivered is fine: Windows line endings are removed and the certificates are put in the order
 # clients need (the server certificate, then its issuer, then that one's issuer ...), leaving out a self-signed root
 # (clients have their own). Checks, each stops the script: the key has no passphrase and matches a certificate in the
-# file; not expired; the chain verifies against the node's public CAs; and the certificate covers keycloak.<domain>
-# (any <name>.<domain>: a wildcard covers one label only, so *.<domain> is needed, not *.<parent of domain>).
+# file; not expired; the chain verifies against the node's public CAs; and the certificate covers
+# keycloak<suffix>.<domain> (values/domain.yaml: every OAN name is one label under the domain, so *.<domain> covers
+# them all; a wildcard covers one label only).
 # NAME_MISMATCH_OK=1 installs a certificate that fails only that last check (browsers and pods will refuse it).
 #
 # After the first run: ati-platform must name the Secret (ingress.tlsSecretName, then install/ati-platform.sh).
@@ -27,6 +28,7 @@ set -eu
 cd "$(dirname "$0")/.."
 
 domain=$(awk '/^ *baseDomain:/{print $2; exit}' values/domain.yaml)
+suffix=$(awk '/^ *hostSuffix:/{v=$2; gsub(/"/, "", v); print v; exit}' values/domain.yaml)
 ingress_value() { # key file: <key> inside the top-level ingress: block
   awk -v k="$1" '/^ingress:/{i=1; next} i && /^[^ #]/{i=0} i && $1==k":"{v=$2; gsub(/"/,"",v); print v; exit}' "$2"
 }
@@ -37,10 +39,10 @@ ns=$(ingress_value namespace values/ati-platform.yaml)
 [ -n "$name" ] || { echo "set ingress.tlsSecretName in values/ati-platform.yaml first" >&2; exit 1; }
 echo "Secret $ns/$name for *.$domain"
 
-# Runs on CP as root. Arguments: namespace name domain check mismatch_ok. Input: two lines, base64 of the
+# Runs on CP as root. Arguments: namespace name domain check mismatch_ok suffix. Input: two lines, base64 of the
 # certificate file and of the key file.
 remote='set -eu
-ns=$1 name=$2 domain=$3 check=$4 mismatch_ok=$5
+ns=$1 name=$2 domain=$3 check=$4 mismatch_ok=$5 suffix=$6
 K="/var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml"
 CAS=/etc/ssl/certs/ca-certificates.crt
 umask 077
@@ -90,9 +92,9 @@ openssl x509 -in "$leaf" -noout -checkend 2592000 >/dev/null || echo "WARNING: t
 if [ -s "$d/rest.pem" ]; then v=$(openssl verify -CAfile $CAS -untrusted "$d/rest.pem" "$leaf" 2>&1 | tail -1)
 else v=$(openssl verify -CAfile $CAS "$leaf" 2>&1 | tail -1); fi
 case $v in *": OK") echo "check: chain verifies against the node public CAs";; *) fail "the chain does not verify: $v";; esac
-host=keycloak.$domain
+host=keycloak$suffix.$domain
 if openssl x509 -in "$leaf" -noout -checkhost "$host" | grep -q "does match"; then
-  echo "check: covers $host (and every <name>.$domain)"
+  echo "check: covers $host (and every <name>$suffix.$domain)"
 else
   msg="the certificate does not cover $host or any other <name>.$domain, so browsers and the pods HTTPS clients will refuse it (a wildcard covers one label only: *.$domain is needed)."
   [ "$mismatch_ok" = 1 ] || fail "$msg Set NAME_MISMATCH_OK=1 to install it anyway."
@@ -116,4 +118,4 @@ case " $used" in *"=$name "*) echo "in use by Ingress: ${used% }";;
 
 q=$(printf '%s\n' "$remote" | sed "s/'/'\\\\''/g")
 $SRC "base64 -w0 < '$CERT' && echo && base64 -w0 < '$KEY' && echo" \
-  | $CP "sudo sh -c '$q' tls-secret '$ns' '$name' '$domain' '${CHECK:-0}' '${NAME_MISMATCH_OK:-0}'"
+  | $CP "sudo sh -c '$q' tls-secret '$ns' '$name' '$domain' '${CHECK:-0}' '${NAME_MISMATCH_OK:-0}' '$suffix'"

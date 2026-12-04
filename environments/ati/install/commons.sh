@@ -6,10 +6,12 @@
 #   services -> release commons-services  chart openg2p-commons-services: environments/ati/commons-services.chart
 #               ("<version>"), the archive repository/openg2p-commons-services-<version>.tgz in this repository,
 #               checked against repository/SHA256SUMS.
-# Values: environments/ati/values/domain.yaml (the environment's one domain setting) first, then
-# values/commons-base.yaml / commons-services.yaml (passed on stdin). No secret values: the
-# charts generate their own passwords on the first install and keep them on upgrades; Secrets they need but do not
-# create come from install/commons-secrets.sh.
+# Values: environments/ati/values/domain.yaml (the environment's one domain setting) first, then the release's web
+# addresses (values/hosts/commons-base.yaml / commons-services.yaml), then values/commons-base.yaml /
+# commons-services.yaml (passed on stdin). Before Helm changes anything, install/hosts-check.sh checks the rendered
+# release: every web address <name>-oan.<domain> (values/domain.yaml). No secret values: the charts generate their own
+# passwords on the first install and keep them on upgrades; Secrets they need but do not create come from
+# install/commons-secrets.sh.
 #
 # Usage (from the repository root):
 #   environments/ati/install/commons.sh base|services          # local helm, KUBECONFIG -> oan-cluster
@@ -32,7 +34,10 @@ die() { echo "$*" >&2; exit 1; }
 
 case "$what" in
   base)
-    release=commons chart=openg2p-commons-base values=values/commons-base.yaml
+    release=commons chart=openg2p-commons-base values=values/commons-base.yaml hosts=values/hosts/commons-base.yaml
+    # The chart's own Keycloak Gateway + route are fixed in its templates as keycloak.<domain>; keycloak-oan is routed
+    # by ati-platform (ingress.routes).
+    allow=keycloak
     read -r version want < commons-base.chart || true
     [ -n "${version:-}" ] && [ -n "${want:-}" ] || die "commons-base.chart must be '<version> <sha256>'"
     archive="$tmp/$chart-$version.tgz"
@@ -40,6 +45,7 @@ case "$what" in
     ;;
   services)
     release=commons-services chart=openg2p-commons-services values=values/commons-services.yaml
+    hosts=values/hosts/commons-services.yaml allow=
     version=$(tr -d '[:space:]' < commons-services.chart)
     archive="$root/repository/$chart-$version.tgz"
     want=$(awk -v n="$chart-$version.tgz" '$2 == n {print $1}' "$root/repository/SHA256SUMS")
@@ -53,19 +59,22 @@ echo "== $release: $chart $version (sha256 ok), values $values"
 echo "   domain: $(awk '/baseDomain:/{print $2}' values/domain.yaml) (values/domain.yaml)"
 
 if [ -n "${REMOTE:-}" ]; then
-  target="/tmp/$chart-$version.tgz" domain=/tmp/ati-domain.yaml
+  target="/tmp/$chart-$version.tgz" domain=/tmp/ati-domain.yaml hostsf=/tmp/ati-hosts-$release.yaml
   $REMOTE "cat > $target" < "$archive"
   $REMOTE "cat > $domain" < values/domain.yaml
+  $REMOTE "cat > $hostsf" < "$hosts"
 else
-  target=$archive domain=values/domain.yaml
+  target=$archive domain=values/domain.yaml hostsf=$hosts
 fi
+
+$HELM template "$release" "$target" -n "$ns" -f "$domain" -f "$hostsf" -f - < "$values" | install/hosts-check.sh $allow
 
 if [ "${DRY:-0}" = 1 ]; then
   # Only kinds and names are printed (and --hide-secret keeps Secret data out of the output in any case).
-  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f - --dry-run=server --hide-secret < "$values" \
+  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f "$hostsf" -f - --dry-run=server --hide-secret < "$values" \
     | awk '/^kind: /{k=$2} /^  name: /{if(k){print k, $2; k=""}}' | sort | uniq -c | sort -k2
 else
-  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f - --wait --timeout "${HELM_TIMEOUT:-30m}" < "$values"
+  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f "$hostsf" -f - --wait --timeout "${HELM_TIMEOUT:-30m}" < "$values"
   $HELM status "$release" -n "$ns" | head -6
 fi
-[ -n "${REMOTE:-}" ] && $REMOTE "rm -f $target $domain" || true
+[ -n "${REMOTE:-}" ] && $REMOTE "rm -f $target $domain $hostsf" || true

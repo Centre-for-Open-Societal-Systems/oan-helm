@@ -103,10 +103,17 @@ commonsAliases:
 # istio-system/oan (every chart's `gateway:` names it) and a Traefik Ingress (ATI's IngressClass traefik,
 # LoadBalancer 10.1.165.53) -> istio-ingressgateway:80 (ClusterIP). HTTPS ends at Traefik with the certificate in
 # Secret istio-system/<tlsSecretName>, which install/tls-secret.sh creates and renews (never in git; COMMONS.md).
+# Only names DNS sends to 10.1.165.53 arrive here: the OAN names, <name>-oan.<baseDomain>.
 ingress:
   enabled: true
   gatewayName: oan
   tlsSecretName: oan-tls
+  routes:
+  - host: keycloak-oan
+    namespace: commons
+    service: commons-keycloak
+    port: 80
+    why: "openg2p-commons-base fixes its own Keycloak route as keycloak.<domain> (chart template); OAN's name is keycloak-oan (values/hosts/commons-base.yaml)."
 
 # Roles for commons-services' credentials sync (copies Secret commons-minio into the registry namespaces).
 objectStoreCredentialsRbac:

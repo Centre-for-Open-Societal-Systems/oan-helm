@@ -46,4 +46,29 @@ spec:
               service:
                 name: {{ $i.istioService }}
                 port: {number: {{ $i.istioPort }}}
+{{- /* Extra routes through the same Gateway, for hosts a chart cannot be given by values (its template fixes the name). */ -}}
+{{- range $i.routes }}
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: {{ $i.gatewayName }}-{{ required "ingress.routes[].host is required" .host }}
+  namespace: {{ $i.namespace }}
+  annotations:
+    {{- include "ati.keep" $ | nindent 4 }}
+    field.cattle.io/description: "https://{{ .host }}.{{ $i.domain }} -> {{ .service }}.{{ .namespace }}:{{ .port }}. {{ .why | default "" }}"
+spec:
+  gateways: [{{ $i.namespace }}/{{ $i.gatewayName }}]
+  hosts: ['{{ .host }}.{{ $i.domain }}']
+  http:
+    - route:
+        - destination:
+            host: {{ required "ingress.routes[].service is required" .service }}.{{ required "ingress.routes[].namespace is required" .namespace }}.svc.cluster.local
+            port: {number: {{ required "ingress.routes[].port is required" .port }}}
+      headers:
+        request:
+          set:
+            # HTTPS ends at Traefik; the services build their own links from this.
+            x-forwarded-proto: https
+{{- end }}
 {{- end }}
