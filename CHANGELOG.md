@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### openg2p-livestock-registry 1.0.0-develop.240 (develop)
+
+- Merge pull request #276 from Megha-799/develop (Centre-for-Open-Societal-Systems/livestock-registry@8ed682939ea6)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-04
+
 ### openg2p-cropsown-registry 1.0.0-develop.322 (develop)
 
 - Merge pull request #325 from Amen-Zelealem/feat/ifarm-datashare-sync (Centre-for-Open-Societal-Systems/cropsown-regsitry@db7063adc396)
