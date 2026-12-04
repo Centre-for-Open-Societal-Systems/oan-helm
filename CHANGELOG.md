@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-04
+
+### openg2p-da-registry 1.0.1-develop.4 (develop)
+
+- Merge pull request #93 from yash7473/feat/keycloak-set-password-email (Centre-for-Open-Societal-Systems/da-registry@edacb8f8f3dd)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
 ## 2026-12-03
 
 ### oan-da-services 0.0.11-staging.17 (staging)
