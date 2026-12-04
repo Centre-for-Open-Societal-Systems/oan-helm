@@ -2,6 +2,36 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.11
+
+<!-- source-commit: 63553818cc2801fe10d0fb92f0209736991edf4e version: 0.0.1-staging.11 -->
+Published 2026-12-01. Archive SHA-256 `08b1d4e6eebdb1858e9fea1209cdfdb29c5430efb1bd61d32270658037d452dd`.
+
+- Change: Merge pull request #179 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@63553818cc28](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/63553818cc2801fe10d0fb92f0209736991edf4e)
+- Changes since 0.0.1-staging.10: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/9f4883384a60d3e0262102c398f26f86974ef477...63553818cc2801fe10d0fb92f0209736991edf4e
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.11.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.10
+
+<!-- source-commit: 9f4883384a60d3e0262102c398f26f86974ef477 version: 0.0.1-staging.10 -->
+Published 2026-11-30. Archive SHA-256 `e99345a7820ddb4e6a0fcc3ce07fd8689715983e67280ba2a5b0c62a47ecd18f`.
+
+- Change: Merge pull request #176 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@9f4883384a60](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/9f4883384a60d3e0262102c398f26f86974ef477)
+- Changes since 0.0.1-staging.9: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/b6ef3ff75e23964a3307ccf4615b0095ca9f11e1...9f4883384a60d3e0262102c398f26f86974ef477
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.10.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.9
 
 <!-- source-commit: b6ef3ff75e23964a3307ccf4615b0095ca9f11e1 version: 0.0.1-staging.9 -->

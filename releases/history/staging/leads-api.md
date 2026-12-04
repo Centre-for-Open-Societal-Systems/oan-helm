@@ -1,0 +1,22 @@
+# leads-api: staging history
+
+Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
+
+## 0.1.0-staging.6
+
+<!-- source-commit: 2f7c5923c568d2b2626773d6d80f920dd77d4787 version: 0.1.0-staging.6 -->
+Published 2026-12-01. Archive SHA-256 `49ca2b1d0570708440e3d01c1937367027c0625b2c20c4b7f9c53fce5f609350`.
+
+- Change: Merge pull request #38 from pavanns/promote/develop-to-staging
+- Source: [Centre-for-Open-Societal-Systems/leads-api@2f7c5923c568](https://github.com/Centre-for-Open-Societal-Systems/leads-api/commit/2f7c5923c568d2b2626773d6d80f920dd77d4787)
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/leads-api/leads-api:0.1.0-staging.6@sha256:02b91d4213f971b3f8994c95d6efb8dc0949b20900cfe2b5126227352ea74685` |
+
+Return to this version:
+
+```sh
+helm upgrade leads-api https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/leads-api-0.1.0-staging.6.tgz -n leads --reset-values -f helm/environments/staging/leads-api.yaml --wait --timeout 15m
+```
+

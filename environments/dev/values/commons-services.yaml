@@ -54,11 +54,28 @@ master-data:
     # ids, so loading it fails on the unique level mnemonic and stops every
     # upgrade at this hook. Replacing the geography is the separate fresh
     # geography cutover, not a side effect of an upgrade.
+    # Code lists are off too: the COSS mds extensions (openg2p-data
+    # scripts/mds-extensions) and client data edit the pack lists in place, and
+    # a re-load on upgrade re-publishes the pack versions over those changes.
     load:
       geo: false
-      codelists: true
+      codelists: false
       samples: false
   masterDataUi:
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at c45ce464194a.
+    # The chart pins an upstream digest; digest wins over tag, so both are set here.
+    image:
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
+      tag: c45ce464194a
+      digest: sha256:a11fc61a25f31f1d557ddf83e8d6d74b8380ad16f9174a736a72c1a81a3c7122
+      pullSecrets:
+      - ecr-pull-secret
+    # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
+    # imagePullSecrets line (a '-}}' trims the newline). An explicit affinity skips that branch;
+    # this one places no constraint.
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution: []
     iamPublicUrl: https://staff-iam.development.oanstaging.com
     envVars:
       COOKIE_DOMAIN: .development.oanstaging.com
@@ -66,6 +83,33 @@ master-data:
       virtualservice:
         gateway: istio-system/development
   masterDataAPI:
+    # Upstream master-data-api 0.0.0-develop.130, mirrored unchanged to ECR by the mds build; the UI above is built on the same upstream commit.
+    # The chart pins an upstream digest; digest wins over tag, so both are set here.
+    image:
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-api
+      tag: 0fbeb56c62d1
+      digest: sha256:e896dad3724d4a6e05add5c9a01310c0bef3cf5e2b9cbe7742a71970b9397770
+      pullSecrets:
+      - ecr-pull-secret
+    # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
+    # imagePullSecrets line (a '-}}' trims the newline). An explicit affinity skips that branch;
+    # this one places no constraint.
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution: []
+    # Settings upstream added with develop.130 (token refresh through the staff-portal client).
+    envVars:
+      MASTER_DATA_API_AUTH_OIDC_CLIENT_ID: staff-portal
+      # Same idle window as the Keycloak staff realm ssoSessionIdleTimeout.
+      MASTER_DATA_API_AUTH_REFRESH_TOKEN_TTL_SECONDS: "1800"
+      MASTER_DATA_API_AUTH_COOKIE_MAX_AGE: "1800"
+      MASTER_DATA_API_AUTH_COOKIE_SET_EXPIRES: "true"
+    envVarsFrom:
+      MASTER_DATA_API_AUTH_OIDC_CLIENT_SECRET:
+        secretKeyRef:
+          name: staff-portal
+          key: client_secret
+          optional: true
     hostname: master-data.development.oanstaging.com
     istio:
       virtualservice:
@@ -185,7 +229,7 @@ openg2p-consent-manager:
   global:
     consentManagerHostname: consent-manager.development.oanstaging.com
     consentManagerPartnerHostname: consent-manager-partner.development.oanstaging.com
-    consentManagerBeneHostname: ''
+    consentManagerBeneHostname: consent-manager-bene.development.oanstaging.com
   consentManagerApi:
     envVars:
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1). An empty endpoint URL
@@ -242,7 +286,10 @@ openg2p-consent-manager:
       signingKeyMounted: true
     - apiAudience: beneficiary
       authEnabled: 'true'
-      enabled: false
+      enabled: true
+      envVars:
+        CONSENT_MANAGER_AUTH_ISSUER: https://esignet.development.oanstaging.com
+        CONSENT_MANAGER_AUTH_JWKS_URL: https://esignet.development.oanstaging.com/.well-known/jwks.json
       hostname: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
       istio:
         enabled: true

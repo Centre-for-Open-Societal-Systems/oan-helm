@@ -24,10 +24,11 @@ the steps in "Switching the cluster" below run.
 | File | What |
 |---|---|
 | [`values/domain.yaml`](values/domain.yaml) | `global.baseDomain: ati.gov.et`, `global.hostSuffix: "-oan"`: the only place. Passed first to every release |
-| [`values/hosts/`](values/hosts/) `commons-base.yaml`, `commons-services.yaml`, `farmer.yaml` | per release: every chart value that holds a web address, as `<name>-oan.{{ .Values.global.baseDomain }}`. Written by the tool below from the pinned chart's own defaults; only values that change what the release renders. Passed after `domain.yaml`, before the release's values |
+| [`values/hosts/`](values/hosts/) `commons-base.yaml`, `commons-services.yaml`, `farmer.yaml`, `crop.yaml`, `livestock.yaml`, `da.yaml` | per release: every chart value that holds a web address, as `<name>-oan.{{ .Values.global.baseDomain }}`. Written by the tool below from the pinned chart's own defaults; only values that change what the release renders. Passed after `domain.yaml`, before the release's values |
 | [`tools/hosts-values.rb`](tools/hosts-values.rb) | writes a `values/hosts/` file (local `helm template` only, no cluster): `ruby tools/hosts-values.rb <chart archive> <release> <namespace> <values file> > values/hosts/<file>` |
 | [`install/hosts-check.sh`](install/hosts-check.sh) | run by `install/commons.sh` and `install/farmer.sh` before Helm changes anything: renders the release and **stops** if any web address under the domain is not `<name>-oan` (prints only the names) |
 | `values/commons-services.yaml`, `values/farmer.yaml` | the few web addresses those files set themselves (Garage route and S3 endpoint, IAM staff UI client URLs, farmer image policy), written `garage-oan.{{ .Values.global.baseDomain }}` etc. |
+| `values/crop.yaml`, `values/livestock.yaml`, `values/da.yaml` | these spell out every web address themselves, as `<name>-oan.{{ .Values.global.baseDomain }}`; so their `values/hosts/` files are empty (`{}`) for the pinned chart versions, kept so a new chart version is checked and filled the same way |
 | `values/ati-platform.yaml` | `ingress.routes`: the `keycloak-oan` route |
 
 Proof (2026-12-04, local renders of the pinned charts, before vs after): in `commons`, `commons-services` and
@@ -49,6 +50,15 @@ script, as in `install/farmer.sh`). If it is forgotten, the install script stops
 
 20 names. The DNS request for ATI is these, as A records → 10.1.165.53.
 
+The crop, livestock and DA registries (install scripts and values from the `ati-release` branch) use, once
+installed: `crop-registry`, `staff-crop`, `partner-crop`, `idgenerator-crop`; `livestock-registry`, `staff-livestock`,
+`partner-livestock`, `idgenerator-livestock`; `da-registry`, `staff-da`, `partner-da`, `idgenerator-da` (each
+`-oan.ati.gov.et`). Add them to the DNS request when they are installed.
+
+A2C (`install/a2c.sh`) does not use `global.baseDomain` and has no public route: `a2c-service.oan.ati.gov.et` in
+`values/oan-a2c-service.yaml` is the Frappe site's name (the site created in its database; nginx picks the site by
+it), left as it is. Renaming it means renaming the Frappe site, so decide it with A2C's owners.
+
 ## Switching the cluster (not done yet)
 
 From the repository root, with the usual `REMOTE`/`HELM` (and `KUBECTL` for farmer) for a control-plane node. Nothing
@@ -64,7 +74,7 @@ on the VMs changes (Garage and PostgreSQL know no web address).
    Commons service gets the new names; the client-setup Jobs run again; the issuer-sync and public-client-URL hooks
    run again. Helm status stays `failed` (IAM registrations) until DNS.
 4. `environments/ati/install/farmer.sh`: farmer's routes, links and Keycloak client. Status stays `failed` (IAM
-   registration hook) until DNS.
+   registration hook) until DNS. The same for `crop.sh`, `livestock.sh`, `da.sh` where those registries are installed.
 5. After ATI's DNS records: run 3 (deleting that Job first again if it failed) and 4 again: the IAM registrations,
    db-seed, sanity and reporting-views hooks run; both releases end `deployed`.
 

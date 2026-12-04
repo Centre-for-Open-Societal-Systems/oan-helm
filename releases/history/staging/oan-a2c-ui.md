@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.7
+
+<!-- source-commit: 1519c172d2e0ffbf781c36e21a8a07412a2c6e9e version: 0.0.1-staging.7 -->
+Published 2026-11-30. Archive SHA-256 `51ec60242bf93ceeefb2432d367dff098a4c903d32dbf423e408a94dc171b153`.
+
+- Change: Merge pull request #130 from arnavam/feat/bank-application-consent-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@1519c172d2e0](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/1519c172d2e0ffbf781c36e21a8a07412a2c6e9e)
+- Changes since 0.0.1-staging.6: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/fd83edd090e980de40ceeaaeddf1e491d82ae761...1519c172d2e0ffbf781c36e21a8a07412a2c6e9e
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.7@sha256:cd313576619916dc90ce84c346a9c91836cc989bae6bcfc01f6928267024d554` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.7.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.6
 
 <!-- source-commit: fd83edd090e980de40ceeaaeddf1e491d82ae761 version: 0.0.1-staging.6 -->

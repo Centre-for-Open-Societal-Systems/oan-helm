@@ -88,6 +88,12 @@ dbRouter:
   databases:
     farmer_registry: registry
     farmer_registry_idgenerator: registry
+    cropsown_registry: registry
+    cropsown_registry_idgenerator: registry
+    livestock_registry: registry
+    livestock_registry_idgenerator: registry
+    da_registry: registry
+    da_registry_idgenerator: registry
     master_data: commons
     awe: commons
     audit_manager: commons
@@ -123,4 +129,4 @@ objectStoreCredentialsRbac:
 ecr:
   enabled: true
   registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
-  namespaces: [farmer, crop, live, da-registry, commons]
+  namespaces: [farmer, crop, live, da-registry, commons, a2c]

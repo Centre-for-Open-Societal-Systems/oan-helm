@@ -2,6 +2,36 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.10
+
+<!-- source-commit: a3e30dab151c0af1a2f9ef4d7d4f0441cea340d0 version: 0.0.1-develop.10 -->
+Published 2026-12-01. Archive SHA-256 `3d7608742276cccb77342669f84e1fbce8024ab18aabb0655336fc51d826c6df`.
+
+- Change: Merge pull request #15 from arnavam/fix/seed-settings-defaults
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@a3e30dab151c](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/a3e30dab151c0af1a2f9ef4d7d4f0441cea340d0)
+- Changes since 0.0.1-develop.8: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/3bbf4b8807bdfde8edf90baecb2da41a47f24805...a3e30dab151c0af1a2f9ef4d7d4f0441cea340d0
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-gateway-0.0.1-develop.10.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.8
+
+<!-- source-commit: 3bbf4b8807bdfde8edf90baecb2da41a47f24805 version: 0.0.1-develop.8 -->
+Published 2026-11-30. Archive SHA-256 `8892afc0f6cecb6b1dbdc7d891a6853d417a350b39a064b32c55d235297f7c4a`.
+
+- Change: Merge pull request #14 from arnavam/feat/marketplace-price-sync
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@3bbf4b8807bd](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/3bbf4b8807bdfde8edf90baecb2da41a47f24805)
+- Changes since 0.0.1-develop.7: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/0d60d8a363221a1d79740e767adef93eb7e30447...3bbf4b8807bdfde8edf90baecb2da41a47f24805
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-gateway-0.0.1-develop.8.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.7
 
 <!-- source-commit: 0d60d8a363221a1d79740e767adef93eb7e30447 version: 0.0.1-develop.7 -->

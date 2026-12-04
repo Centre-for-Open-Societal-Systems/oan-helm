@@ -2,6 +2,196 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.81
+
+<!-- source-commit: 0c8c9414520e95381ea99f4be8f0b23800532f41 version: 0.0.1-develop.81 -->
+Published 2026-12-03. Archive SHA-256 `aca0e81d3fe5f8f0ee95f735d0f623c417c5a7f8b402ebc93fcc3a80be3dfe30`.
+
+- Change: Merge pull request #111 from dhruvbhatt701/fix/STG-532-da-lock-type-channel
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@0c8c9414520e](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/0c8c9414520e95381ea99f4be8f0b23800532f41)
+- Changes since 0.0.1-develop.80: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/983818100090fcf60b91ae0131ea02bc8da72e10...0c8c9414520e95381ea99f4be8f0b23800532f41
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.81@sha256:763479dfefd03fc70bb12332a6c2b89d55b8efb69ff5c6907d3ab8e15c94171a` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.81.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.80
+
+<!-- source-commit: 983818100090fcf60b91ae0131ea02bc8da72e10 version: 0.0.1-develop.80 -->
+Published 2026-12-02. Archive SHA-256 `89e3e19bf7d8862896f2ac2b1af17addf83380b4b285b8c8d0bb210aead39111`.
+
+- Change: Merge pull request #109 from dhruvbhatt701/fix/STG-529-user-management-ui
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@983818100090](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/983818100090fcf60b91ae0131ea02bc8da72e10)
+- Changes since 0.0.1-develop.79: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/3158c912e2680ef3c15539f0c0a46e556fb77569...983818100090fcf60b91ae0131ea02bc8da72e10
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.80@sha256:371d8db4c893348e96ec521d5d6fc5f40cecb9e9a2c9871807c43f9d71029652` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.80.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.79
+
+<!-- source-commit: 3158c912e2680ef3c15539f0c0a46e556fb77569 version: 0.0.1-develop.79 -->
+Published 2026-12-02. Archive SHA-256 `d4e6217f0ce75cc595089e07683d15b325be20243d922d30e4ff3a2cda0bafb0`.
+
+- Change: Merge pull request #108 from dhruvbhatt701/feature/STG-528-voice-note-sensitive-guest-link
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@3158c912e268](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/3158c912e2680ef3c15539f0c0a46e556fb77569)
+- Changes since 0.0.1-develop.78: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/b297aba3f44461e63f4c57dbe5bc552ca964363c...3158c912e2680ef3c15539f0c0a46e556fb77569
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.79@sha256:3f1cad2000e0aa4fc505d128b05ac1bff0754e6afb2bf638526504ab06e9915c` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.79.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.78
+
+<!-- source-commit: b297aba3f44461e63f4c57dbe5bc552ca964363c version: 0.0.1-develop.78 -->
+Published 2026-12-02. Archive SHA-256 `16648adc0cb96344badbade5652f3da04dd281c26c99fa08ed009359576d442d`.
+
+- Change: Merge pull request #107 from arnavam/ci/dynamic-aws-account-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@b297aba3f444](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/b297aba3f44461e63f4c57dbe5bc552ca964363c)
+- Changes since 0.0.1-develop.77: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/a42e8975ba4ba9eeda74ac0de239f5ae13268ef7...b297aba3f44461e63f4c57dbe5bc552ca964363c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.78@sha256:58ab8950b24ff6f6aaa01dc3dd9ce604f8d36e12cae31476b27e22f6704a9f42` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.78.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.77
+
+<!-- source-commit: a42e8975ba4ba9eeda74ac0de239f5ae13268ef7 version: 0.0.1-develop.77 -->
+Published 2026-11-30. Archive SHA-256 `6405431a92c13cfae5ef815ab29ee2adacd053d6ccceb1fd8543105cbf06f0a0`.
+
+- Change: Merge pull request #104 from arnavam/fix/assisted-grievance-links-farmer
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@a42e8975ba4b](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/a42e8975ba4ba9eeda74ac0de239f5ae13268ef7)
+- Changes since 0.0.1-develop.76: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/5c19f59ad651689ea2bf1a695ab2b7fbcb6c90d8...a42e8975ba4ba9eeda74ac0de239f5ae13268ef7
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.77@sha256:af68124e1b3ac7ef65234f14293c10def08f54a1809c03d920e71abf260f2677` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.77.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.76
+
+<!-- source-commit: 5c19f59ad651689ea2bf1a695ab2b7fbcb6c90d8 version: 0.0.1-develop.76 -->
+Published 2026-11-30. Archive SHA-256 `bc3f4464f894d27fb9211916e3caceac76a9ad554c75357659f38f9011fc858b`.
+
+- Change: Merge pull request #105 from apoorvanengineer-cpu/fix/farmer-one-page-for-all-farmers
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@5c19f59ad651](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/5c19f59ad651689ea2bf1a695ab2b7fbcb6c90d8)
+- Changes since 0.0.1-develop.75: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/5c19f59ad651689ea2bf1a695ab2b7fbcb6c90d8...5c19f59ad651689ea2bf1a695ab2b7fbcb6c90d8
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.76@sha256:89bbff16cd1887b583aea97d7d5421e3722967c73e0425c492c2d97795f17171` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.76.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.75
+
+<!-- source-commit: 5c19f59ad651689ea2bf1a695ab2b7fbcb6c90d8 version: 0.0.1-develop.75 -->
+Published 2026-11-30. Archive SHA-256 `4f0173f65573edbae51309f027c86128dbf1af430910e8319b18ad63abd1c6a5`.
+
+- Change: Merge pull request #105 from apoorvanengineer-cpu/fix/farmer-one-page-for-all-farmers
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@5c19f59ad651](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/5c19f59ad651689ea2bf1a695ab2b7fbcb6c90d8)
+- Changes since 0.0.1-develop.74: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/54dfa97f2f027f2dd4fa9fa43cd576f218ff8bfc...5c19f59ad651689ea2bf1a695ab2b7fbcb6c90d8
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.75@sha256:817814241eed68097f3ddf10ea70db12112a2603ec13e1da0ec63d90734c338b` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.75.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.74
+
+<!-- source-commit: 54dfa97f2f027f2dd4fa9fa43cd576f218ff8bfc version: 0.0.1-develop.74 -->
+Published 2026-11-30. Archive SHA-256 `ab0165291d4f7add2bc2e5dcd87517be5f0823a903e44c4c4d4451076128a535`.
+
+- Change: Merge pull request #103 from apoorvanengineer-cpu/fix/officer-edit-scroll-templates-flags
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@54dfa97f2f02](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/54dfa97f2f027f2dd4fa9fa43cd576f218ff8bfc)
+- Changes since 0.0.1-develop.73: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/296d9429ff9559c7c168a53eb3d2d70a500d60b9...54dfa97f2f027f2dd4fa9fa43cd576f218ff8bfc
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.74@sha256:db3a1eb95929a91d53cfc0cdf1197acf9c786f56c66735b848c65aed8ff2265d` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.74.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.73
+
+<!-- source-commit: 296d9429ff9559c7c168a53eb3d2d70a500d60b9 version: 0.0.1-develop.73 -->
+Published 2026-11-30. Archive SHA-256 `84f683af0647e3df70d507e52881b7d4d705297dbaeb5c01641e96329d8e34e0`.
+
+- Change: Merge pull request #102 from arnavam/fix/reassignment-approver-match
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@296d9429ff95](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/296d9429ff9559c7c168a53eb3d2d70a500d60b9)
+- Changes since 0.0.1-develop.72: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/49a7f19994f0987f45ea9e4d87f94a39013f428a...296d9429ff9559c7c168a53eb3d2d70a500d60b9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.73@sha256:2fb20719511497025fb1759ad865992ff4a6eee75660901571d8b15646f2c8e5` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.73.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.72
+
+<!-- source-commit: 49a7f19994f0987f45ea9e4d87f94a39013f428a version: 0.0.1-develop.72 -->
+Published 2026-11-30. Archive SHA-256 `c9f4f7999cc95c70ade5f1e4092016298c4dcadf4939d3ad70bfe86d615eea7c`.
+
+- Change: Merge pull request #101 from dhruvbhatt701/fix/STG-518-guest-link-path
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@49a7f19994f0](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/49a7f19994f0987f45ea9e4d87f94a39013f428a)
+- Changes since 0.0.1-develop.71: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/e435f6e6663c5fb6ae1026470ed484a9bceb5692...49a7f19994f0987f45ea9e4d87f94a39013f428a
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.72@sha256:c3e0953f3e0c9d01cff4ae81d81bbe859f26289c38603b48a0417299d8f62088` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.72.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.71
 
 <!-- source-commit: e435f6e6663c5fb6ae1026470ed484a9bceb5692 version: 0.0.1-develop.71 -->

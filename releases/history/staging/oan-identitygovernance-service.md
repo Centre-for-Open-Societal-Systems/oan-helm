@@ -1,0 +1,41 @@
+# oan-identitygovernance-service: staging history
+
+Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
+
+## 0.0.0-staging.10
+
+<!-- source-commit: a7fee8a57f9b93999819d64730685fb82c8b5665 version: 0.0.0-staging.10 -->
+Published 2026-12-03. Archive SHA-256 `65b99fb7cd12a9c461b097837833f4a676fe6add780340c23e2d15136748b133`.
+
+- Change: Merge pull request #29 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@a7fee8a57f9b](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/a7fee8a57f9b93999819d64730685fb82c8b5665)
+- Changes since 0.0.0-staging.9: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/a7fee8a57f9b93999819d64730685fb82c8b5665...a7fee8a57f9b93999819d64730685fb82c8b5665
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-staging.10` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-service-0.0.0-staging.10.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-staging.9
+
+<!-- source-commit: a7fee8a57f9b93999819d64730685fb82c8b5665 version: 0.0.0-staging.9 -->
+Published 2026-12-03. Archive SHA-256 `9182b1bbb809cad4cd0157d77dfecff448602f40429e97a4ecbca1db89e66033`.
+
+- Change: Merge pull request #29 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@a7fee8a57f9b](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/a7fee8a57f9b93999819d64730685fb82c8b5665)
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-staging.9` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-service-0.0.0-staging.9.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+

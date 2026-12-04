@@ -60,6 +60,10 @@ def hit?(node)
   end
 end
 
+def to_values_yaml(h)
+  h.empty? ? "{}\n" : h.to_yaml(line_width: -1).sub(/\A---\n/, "")
+end
+
 def leaves(h, path = [], acc = [])
   h.each { |k, v| v.is_a?(Hash) ? leaves(v, path + [k], acc) : acc << (path + [k]) }
   acc
@@ -122,7 +126,7 @@ walk.call(eff, [])
 
 tmp = Dir.mktmpdir
 render = lambda do |ov|
-  File.write(File.join(tmp, 'hosts.yaml'), ov.to_yaml)
+  File.write(File.join(tmp, 'hosts.yaml'), to_values_yaml(ov))
   out, err, st = Open3.capture3('helm', 'template', release, dir, '-n', namespace, '-f', domain_file,
                                 '-f', File.join(tmp, 'hosts.yaml'), '-f', values_file)
   abort "helm template failed: #{err}" unless st.success?
@@ -162,4 +166,4 @@ puts <<~HEAD
   # own defaults; re-run it after a chart version or hostSuffix change, do not edit by hand. Only values that change
   # what the chart renders. The install script passes this file after values/domain.yaml, before #{values_file}.
 HEAD
-puts overrides.to_yaml(line_width: -1).sub(/\A---\n/, '')
+puts to_values_yaml(overrides)

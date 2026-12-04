@@ -2,6 +2,101 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.61
+
+<!-- source-commit: 64bc2edb2a53233180663f43b6788648df8d0e10 version: 0.0.1-develop.61 -->
+Published 2026-12-02. Archive SHA-256 `494f74dcd4a8ff56649137ede69282125dd04a8e34b589d7005c5cca91506884`.
+
+- Change: Merge pull request #180 from arnavam/fix/ensure-messaging-app-installed
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@64bc2edb2a53](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/64bc2edb2a53233180663f43b6788648df8d0e10)
+- Changes since 0.0.1-develop.58: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/5816bb9cf99bc751da1facee3e40a4b4f1681d22...64bc2edb2a53233180663f43b6788648df8d0e10
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.61` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.61.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.58
+
+<!-- source-commit: 5816bb9cf99bc751da1facee3e40a4b4f1681d22 version: 0.0.1-develop.58 -->
+Published 2026-12-01. Archive SHA-256 `bebb1da061ed6886d5e876a09a74b535234e2a8f31f6d6d8a8f204780cb978ec`.
+
+- Change: Merge pull request #178 from arnavam/revert/bank-consent-scope
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@5816bb9cf99b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/5816bb9cf99bc751da1facee3e40a4b4f1681d22)
+- Changes since 0.0.1-develop.57: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/db043b6fc6ea96700cf714059211bfa827199745...5816bb9cf99bc751da1facee3e40a4b4f1681d22
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.58` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.58.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.57
+
+<!-- source-commit: db043b6fc6ea96700cf714059211bfa827199745 version: 0.0.1-develop.57 -->
+Published 2026-11-30. Archive SHA-256 `439f5366c21fdfe3422ed19efe319f1794634d1b82a4f4716c680c7761661fe6`.
+
+- Change: Merge pull request #177 from arnavam/fix/chart-partner-id
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@db043b6fc6ea](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/db043b6fc6ea96700cf714059211bfa827199745)
+- Changes since 0.0.1-develop.56: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/6732d94838b4763b20545e099bb693c7548f2c9a...db043b6fc6ea96700cf714059211bfa827199745
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.57` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.57.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.56
+
+<!-- source-commit: 6732d94838b4763b20545e099bb693c7548f2c9a version: 0.0.1-develop.56 -->
+Published 2026-11-30. Archive SHA-256 `39f152060410416e3c386a202937f602278512b77f32aef5f4387086468dbe63`.
+
+- Change: Merge pull request #175 from arnavam/feat/bank-application-consent-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@6732d94838b4](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/6732d94838b4763b20545e099bb693c7548f2c9a)
+- Changes since 0.0.1-develop.55: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/6732d94838b4763b20545e099bb693c7548f2c9a...6732d94838b4763b20545e099bb693c7548f2c9a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.56` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.56.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.55
+
+<!-- source-commit: 6732d94838b4763b20545e099bb693c7548f2c9a version: 0.0.1-develop.55 -->
+Published 2026-11-30. Archive SHA-256 `14d64904d9f02e97d4a0352bfdd350141a678d6afa7239c5db7ad9d9b8607330`.
+
+- Change: Merge pull request #175 from arnavam/feat/bank-application-consent-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@6732d94838b4](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/6732d94838b4763b20545e099bb693c7548f2c9a)
+- Changes since 0.0.1-develop.54: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/f56aa765a6b096b8ddd07896f796e8cdf7de447c...6732d94838b4763b20545e099bb693c7548f2c9a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.55` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.55.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.54
 
 <!-- source-commit: f56aa765a6b096b8ddd07896f796e8cdf7de447c version: 0.0.1-develop.54 -->

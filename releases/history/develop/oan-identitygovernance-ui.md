@@ -1,0 +1,117 @@
+# oan-identitygovernance-ui: develop history
+
+Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
+
+## 0.0.0-develop.8
+
+<!-- source-commit: ddabff1ebf94e61b083c73f2caffbe5300876dd9 version: 0.0.0-develop.8 -->
+Published 2026-12-03. Archive SHA-256 `faf73b8b453988285c1e58f540fb2fc8a6168824fe2a96735a7ed32adf0d9490`.
+
+- Change: Merge pull request #5 from arnavam/feat/enable-role-revoke-by-default
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@ddabff1ebf94](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/ddabff1ebf94e61b083c73f2caffbe5300876dd9)
+- Changes since 0.0.0-develop.7: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/ddabff1ebf94e61b083c73f2caffbe5300876dd9...ddabff1ebf94e61b083c73f2caffbe5300876dd9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.8@sha256:a4df9c6c74901864ecb5c5410efea7d064b5d5679e9e319e9773add2bc443816` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.8.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.7
+
+<!-- source-commit: ddabff1ebf94e61b083c73f2caffbe5300876dd9 version: 0.0.0-develop.7 -->
+Published 2026-12-02. Archive SHA-256 `4301e711289ba4aebdf702b451c6f40dd255908bb96e4ae8f987c2a476cf6c14`.
+
+- Change: Merge pull request #5 from arnavam/feat/enable-role-revoke-by-default
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@ddabff1ebf94](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/ddabff1ebf94e61b083c73f2caffbe5300876dd9)
+- Changes since 0.0.0-develop.6: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/094ded43e719940c0de4b484d61e0b467d177713...ddabff1ebf94e61b083c73f2caffbe5300876dd9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.7@sha256:cc1ac18da784f92bda18ac99dd9c8a7bae9a5f1d6061a70b21eff2ab49b457b3` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.7.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.6
+
+<!-- source-commit: 094ded43e719940c0de4b484d61e0b467d177713 version: 0.0.0-develop.6 -->
+Published 2026-12-02. Archive SHA-256 `aaaae3b41370208516a2afd18802c2b2a3806ba01f15bb215900c22c876186e9`.
+
+- Change: Merge pull request #4 from meghamishra0708/feat/initial-ui
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@094ded43e719](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/094ded43e719940c0de4b484d61e0b467d177713)
+- Changes since 0.0.0-develop.5: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/094ded43e719940c0de4b484d61e0b467d177713...094ded43e719940c0de4b484d61e0b467d177713
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.6@sha256:c334556c39c513f776b3d8eb6f4c96d401545f16b9f16970d05e698ea35994d1` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.6.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.5
+
+<!-- source-commit: 094ded43e719940c0de4b484d61e0b467d177713 version: 0.0.0-develop.5 -->
+Published 2026-12-02. Archive SHA-256 `4d704fcf93d356eaada6a74ea3769334106d927fba7364137719bd2732b594e4`.
+
+- Change: Merge pull request #4 from meghamishra0708/feat/initial-ui
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@094ded43e719](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/094ded43e719940c0de4b484d61e0b467d177713)
+- Changes since 0.0.0-develop.4: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/a0c99d70a0ae2f86446b92b83d9831f8c9382351...094ded43e719940c0de4b484d61e0b467d177713
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.5@sha256:012f31c272f5d408fcf0f6cb0f7e08d835f87c583966c8fc23bdfac54484e3c9` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.5.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.4
+
+<!-- source-commit: a0c99d70a0ae2f86446b92b83d9831f8c9382351 version: 0.0.0-develop.4 -->
+Published 2026-12-02. Archive SHA-256 `aadd3936b46f0b53427401c55ce9cfab38d7ae2146df93d3efe0f1f63acaa145`.
+
+- Change: Merge pull request #3 from arnavam/fix/pnpm-lockfile
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@a0c99d70a0ae](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/a0c99d70a0ae2f86446b92b83d9831f8c9382351)
+- Changes since 0.0.0-develop.3: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/a0c99d70a0ae2f86446b92b83d9831f8c9382351...a0c99d70a0ae2f86446b92b83d9831f8c9382351
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.4@sha256:2c2d6621d1c4aa5d7b8f7430d88710b014d71677382c64cd4b07a113df461099` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.4.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.3
+
+<!-- source-commit: a0c99d70a0ae2f86446b92b83d9831f8c9382351 version: 0.0.0-develop.3 -->
+Published 2026-12-02. Archive SHA-256 `15ce36430cf1a7fa30e17c943101e41bfa5e766be08d9d0cc09d9d5e38138fce`.
+
+- Change: Merge pull request #3 from arnavam/fix/pnpm-lockfile
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@a0c99d70a0ae](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/a0c99d70a0ae2f86446b92b83d9831f8c9382351)
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.3@sha256:5149fffb4ebcbe898e6c681dd2149acdd6f4ffbe7296ef4a57972b0470e6eae4` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.3.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
