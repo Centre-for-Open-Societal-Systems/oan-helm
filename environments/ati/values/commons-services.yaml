@@ -90,6 +90,11 @@ keymanager:
   metrics:
     serviceMonitor:
       enabled: false
+  # Its keys live on a ReadWriteOnce volume (Harvester, one node at a time). A rolling update starts the new pod first;
+  # on another node it waits for ever for the volume the old pod still holds (2026-12-04: Helm timed out after 30 min
+  # on this). Recreate stops the old pod first; the chart's own note on updateStrategy says the same.
+  updateStrategy:
+    type: Recreate
 
 openg2p-iam-service:
   global:
