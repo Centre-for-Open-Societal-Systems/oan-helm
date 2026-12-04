@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### openg2p-da-registry 1.0.0-dev.24
+
+Previous version: 1.0.0-dev.23.
+
+- DA registry: ID generator issues IDs of type staff, for the Staff register (#327) (a82be656)
+
+## 2026-12-04
+
 ### oan-a2c-ui 0.0.1-develop.21 (develop)
 
 - Merge pull request #135 from dhruvbhatt701/fix/A2C-560-nextjs-upgrade (Centre-for-Open-Societal-Systems/oan_a2c_ui@5cde7ba31c6f)
