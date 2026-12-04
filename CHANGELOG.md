@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-campaigns-ui 0.0.0-develop.11 (develop)
+
+- Merge pull request #9 from arnavam/fix/staging-single-replica (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@c6a121655ed3)
+- Images and rollback: [releases/history/develop/oan-campaigns-ui.md](releases/history/develop/oan-campaigns-ui.md)
+
+### openg2p-cropsown-registry 1.0.0-develop.323 (develop)
+
+- Return to the Crop Sown Registry when an intake form is cancelled (#332) (Centre-for-Open-Societal-Systems/cropsown-regsitry@62b278a6887a)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-04
+
 ### openg2p-commons-services 1.0.0-dev.65
 
 Previous version: 1.0.0-dev.64.
