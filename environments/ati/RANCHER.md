@@ -40,7 +40,7 @@ can serve the old index for a few minutes).
 | ati-platform: **uninstall + install** (a "reinstall") | **Only with the values pasted in**; prefer Upgrade | Every object is kept on uninstall (`resource-policy: keep`) and still carries Helm's owner labels, so an install with the **same** release name `ati-platform` in `infra` takes them over (checked 2026-12-01, Helm 3.22.1; another release name fails "exists and cannot be imported"). But the install form starts from the chart's defaults, which install nothing useful (no VMs, no web entry, no domain), and replacing its text with the files fails (see "Edit YAML" below): use `install/ati-platform.sh` |
 | commons / commons-services: **uninstall + install** | **No, never** | Their generated Secrets (Keycloak admin, Redis, Kafka cluster ID, ODK, keymanager, ...) have no keep policy: uninstall deletes them and a new install makes new random ones that no longer match what is kept (Kafka's volume `data-commons-kafka-controller-0` has the old cluster ID; the databases on commons-db keep their data). Use Upgrade |
 | **commons: Upgrade** (same version or newer) | Yes, with the stored values | Same archive as the pin. Values: stored ones = `domain.yaml` + `values/commons-base.yaml` as installed |
-| **commons-services: Upgrade** | **Not as is, today** | (1) its stored values still say `master-data.geoSeed.load.geo: true` (the first install's); git now says `false`, and reloading the geography stops the upgrade: change it in the form, or use the script; (2) set **Timeout ≥ 1800 s** (Rancher's default 600 s; the install took ~10 min plus its jobs); (3) delete the failed Job `commons-services-master-data-iam-register-1` first; (4) until ATI's DNS + certificate exist the IAM registrations fail again (COMMONS.md) |
+| **commons-services: Upgrade** | **Not as is, today** | (1) since 2026-12-04 its stored values hold the `values/hosts/commons-services.yaml` names and `keymanager.updateStrategy: Recreate` (revision 3, by the script): keep them; (2) set **Timeout ≥ 1800 s** (Rancher's default 600 s; the install took ~10 min plus its jobs); (3) nothing to delete first (the IAM registration Job's name carries the revision); (4) until ATI's DNS records exist the IAM registrations fail again (COMMONS.md, HOSTS.md) |
 | Any install from scratch in Rancher | **No: use the install scripts** | The form starts from chart defaults, and replacing its text with the values files fails (see "Edit YAML" below). Secrets from `install/commons-secrets.sh` must exist first |
 
 **Rule:** change values in the files here first, then apply them (script, or the same edit in Rancher's form). A value
@@ -80,7 +80,7 @@ that whole release:
 |---|---|
 | `ati-platform` | Istio Gateway `oan` and the Traefik Ingress: which hosts are let in |
 | `commons` | Keycloak (its public hostname, so the token issuer), 2 VirtualServices, 2 ConfigMaps, a Gateway (the chart's own Keycloak route: `keycloak.<domain>`, fixed; `keycloak-oan` is ati-platform's `ingress.routes`) |
-| `commons-services` | 15 VirtualServices, 11 Deployments, 10 ConfigMaps, 2 Secrets, a CronJob, Job `master-data-iam-register-1` |
+| `commons-services` | 15 VirtualServices, 11 Deployments, 10 ConfigMaps, 2 Secrets, a CronJob, Job `master-data-iam-register-<revision>` |
 | `farmer-registry` (and later registries) | their hosts, and the Keycloak issuer they accept |
 
 Changed in one release only, the hosts no longer match (the Gateway lets in `*.<new>` while the VirtualServices still
@@ -90,8 +90,7 @@ route `*.<old>`, or the reverse): everything answers 404 or login fails. To chan
    `ingress.tlsSecretName` if the Secret's name changes.
 2. Change `values/domain.yaml` (nothing else; `values/hosts/` follows the domain by itself), commit, push.
 3. `install/ati-platform.sh`, `install/commons.sh base`, `install/commons.sh services`, then each registry: one edit,
-   every release. Delete Job `commons-services-master-data-iam-register-1` before the services step (a Job's pod spec
-   can't be changed; Helm fails on it).
+   every release (the IAM registration Job's name carries the release revision, so nothing has to be deleted).
 4. After: users log in again (tokens from the old address stop working); check the Keycloak client redirect URIs
    (`keycloakPublicClientUrls`) and the IAM registrations ran.
 

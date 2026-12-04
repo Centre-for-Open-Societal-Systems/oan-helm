@@ -21,8 +21,8 @@ internal address), so once ATI adds the OAN names → 10.1.165.53 there, pods re
 **Since 2026-12-04 the names are `<name>-oan.ati.gov.et`** (covered by ATI's installed `*.ati.gov.et` certificate):
 [HOSTS.md](HOSTS.md) has the names, the files and the steps to switch the cluster.
 
-**To finish** (after the switch to the `-oan` names and ATI's DNS records, HOSTS.md): delete the failed regular Job `commons-services-master-data-iam-register-1` (same name next time, so Helm
-would not re-create it), then run `install/commons.sh services` again. The upgrade re-runs every after-install job.
+**To finish** (after the switch to the `-oan` names and ATI's DNS records, HOSTS.md): run `install/commons.sh services` again (nothing to delete: the IAM registration Job's name carries the release
+revision, so each upgrade makes a new one; checked 2026-12-04, `...-register-3`). The upgrade re-runs every after-install job.
 `master-data.geoSeed.load.geo` is already `false` for that run.
 
 | File | What |

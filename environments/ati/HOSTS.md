@@ -6,8 +6,13 @@ ATI's `*.ati.gov.et` certificate covers it. That certificate is already in Secre
 2026-12-02, [ISTIO.md](ISTIO.md)); `*.oan.ati.gov.et` would have needed a new certificate, because a wildcard covers
 exactly one label.
 
-**State:** in git (ati-platform 0.8.0 published), **not installed**: the cluster still serves the `.oan.` names until
-the steps in "Switching the cluster" below run.
+**State (2026-12-04 13:10 UTC): switched on the cluster** for ati-platform (0.8.0, revision 11), `commons`
+(revision 2), `commons-services` (revision 3) and `farmer-registry` (revision 3); crop, livestock and DA not yet (still
+`.oan.` names, which Traefik no longer lets in). Checked through Traefik with the certificate verified: Keycloak
+`https://keycloak-oan.ati.gov.et/realms/staff` 200 (issuer `https://keycloak-oan.ati.gov.et/realms/staff`), staff
+portal and farmer portal 307 to login. Logins still fail (farmer `/api/login` 500, `ENOTFOUND staff-iam-oan.ati.gov.et`)
+and `commons-services` / `farmer-registry` stay `failed` at their IAM registration hooks until ATI's DNS records exist;
+then step 5.
 
 ## What follows from it
 
@@ -59,7 +64,7 @@ A2C (`install/a2c.sh`) does not use `global.baseDomain` and has no public route:
 `values/oan-a2c-service.yaml` is the Frappe site's name (the site created in its database; nginx picks the site by
 it), left as it is. Renaming it means renaming the Frappe site, so decide it with A2C's owners.
 
-## Switching the cluster (not done yet)
+## Switching the cluster (done 2026-12-04 for ati-platform, Commons and farmer)
 
 From the repository root, with the usual `REMOTE`/`HELM` (and `KUBECTL` for farmer) for a control-plane node. Nothing
 on the VMs changes (Garage and PostgreSQL know no web address).
@@ -69,13 +74,13 @@ on the VMs changes (Garage and PostgreSQL know no web address).
 2. `environments/ati/install/commons.sh base`: Keycloak's public name (`KC_HOSTNAME`, so the token issuer) becomes
    `keycloak-oan.ati.gov.et` (Keycloak restarts); its client-setup Job runs again (its name carries a hash of the
    new redirect URIs) and writes them.
-3. Delete Job `commons/commons-services-master-data-iam-register-1` (a regular Job that holds a web address in its
-   pod spec; Helm cannot change a Job's pod spec), then `environments/ati/install/commons.sh services`: every
+3. `environments/ati/install/commons.sh services` (nothing to delete first: the IAM registration Job's name carries the
+   release revision, `...-register-3`, so each upgrade makes a new one): every
    Commons service gets the new names; the client-setup Jobs run again; the issuer-sync and public-client-URL hooks
    run again. Helm status stays `failed` (IAM registrations) until DNS.
 4. `environments/ati/install/farmer.sh`: farmer's routes, links and Keycloak client. Status stays `failed` (IAM
    registration hook) until DNS. The same for `crop.sh`, `livestock.sh`, `da.sh` where those registries are installed.
-5. After ATI's DNS records: run 3 (deleting that Job first again if it failed) and 4 again: the IAM registrations,
+5. After ATI's DNS records: run 3 and 4 again: the IAM registrations,
    db-seed, sanity and reporting-views hooks run; both releases end `deployed`.
 
 Checks after step 4 (before DNS, from a control-plane node, forcing the address):
@@ -87,3 +92,8 @@ Optional: run `install/tls-secret.sh` again with the same certificate files, onl
 (it still says `*.oan.ati.gov.et`).
 
 Users log in again after the switch (tokens carry the old issuer).
+
+On 2026-12-04 step 3 first hit Helm's 30 min timeout: the keymanager's rolling update started the new pod on another
+worker while the old pod held its ReadWriteOnce volume. Fixed in values (`keymanager.updateStrategy: Recreate`); the live
+Deployment was switched to Recreate once with `kubectl patch` (`$retainKeys`, the same value), because Helm's own patch
+from RollingUpdate to Recreate is refused while the old `rollingUpdate` settings stay. Later upgrades need nothing.
