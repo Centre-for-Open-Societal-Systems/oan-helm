@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### openg2p-commons-services 1.0.0-dev.64
+
+Previous version: 1.0.0-dev.63.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.13 (f377bf6f)
+
+## 2026-12-04
+
 ### oan-campaigns-ui 0.0.0-staging.2 (staging)
 
 - Merge pull request #7 from arnavam/feat/auth-via-backend (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@f104889bcf82)
