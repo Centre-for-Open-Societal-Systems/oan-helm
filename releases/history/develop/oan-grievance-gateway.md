@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.139
+
+<!-- source-commit: 95e53579071dda0e3955bf2255f8c992ffa454ef version: 0.0.1-develop.139 -->
+Published 2026-12-04. Archive SHA-256 `6b146c3620dfa1fcad9acc1a446dcf006daaccb985a1fdea39c80a451ba35493`.
+
+- Change: Merge pull request #183 from arnavam/feat/split-seed-master-demo
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@95e53579071d](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/95e53579071dda0e3955bf2255f8c992ffa454ef)
+- Changes since 0.0.1-develop.138: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/4e14b8d672d6855c15dab20154859dc865287537...95e53579071dda0e3955bf2255f8c992ffa454ef
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.139.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.138
 
 <!-- source-commit: 4e14b8d672d6855c15dab20154859dc865287537 version: 0.0.1-develop.138 -->

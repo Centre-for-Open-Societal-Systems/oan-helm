@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-grievance-gateway 0.0.1-develop.139 (develop)
+
+- Merge pull request #183 from arnavam/feat/split-seed-master-demo (Centre-for-Open-Societal-Systems/oan_grievance_service@95e53579071d)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.139 (develop)
+
+- Merge pull request #183 from arnavam/feat/split-seed-master-demo (Centre-for-Open-Societal-Systems/oan_grievance_service@95e53579071d)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-04
+
 ### oan-da-services 0.0.11-develop.110 (develop)
 
 - Merge pull request #155 from snehaldeshpandeoas-rgb/feat/my-team-from-hierarchy (Centre-for-Open-Societal-Systems/oan_da_app_services@41f9c977ea76)
