@@ -10,6 +10,15 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### openg2p-commons-services 1.0.0-dev.65
+
+Previous version: 1.0.0-dev.64.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.15 (3855e64c)
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.14 (aa85785c)
+
+## 2026-12-04
+
 ### openg2p-da-registry 1.0.0-dev.24
 
 Previous version: 1.0.0-dev.23.
