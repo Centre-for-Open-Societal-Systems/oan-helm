@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### leads-api 0.1.0-develop.7 (develop)
+
+- Merge pull request #39 from pavanns/fix/staging-a2c-webhook (Centre-for-Open-Societal-Systems/leads-api@9d214df08b17)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+## 2026-12-04
+
 ### oan-a2c-service 0.0.1-develop.64 (develop)
 
 - Merge pull request #184 from arnavam/feat/split-seed-master-demo (Centre-for-Open-Societal-Systems/oan_a2c@050670f95b4f)
