@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-a2c-ui 0.0.1-develop.21 (develop)
+
+- Merge pull request #135 from dhruvbhatt701/fix/A2C-560-nextjs-upgrade (Centre-for-Open-Societal-Systems/oan_a2c_ui@5cde7ba31c6f)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-04
+
 ### oan-a2c-service 0.0.1-develop.66 (develop)
 
 - Merge pull request #188 from arnavam/feat/backfill-registry-farmer-id (Centre-for-Open-Societal-Systems/oan_a2c@fe0682b778ee)
