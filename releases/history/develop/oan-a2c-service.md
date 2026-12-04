@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.64
+
+<!-- source-commit: 050670f95b4ff4801f95ad5d71c99a085acf03ad version: 0.0.1-develop.64 -->
+Published 2026-12-04. Archive SHA-256 `ad2f7202319903544d107e0bad50d0e933d4a5b4929db09604b23056ab23bb67`.
+
+- Change: Merge pull request #184 from arnavam/feat/split-seed-master-demo
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@050670f95b4f](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/050670f95b4ff4801f95ad5d71c99a085acf03ad)
+- Changes since 0.0.1-develop.62: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/88c587977a79155661f30abbc103e57fe8b78660...050670f95b4ff4801f95ad5d71c99a085acf03ad
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.64` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.64.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.62
 
 <!-- source-commit: 88c587977a79155661f30abbc103e57fe8b78660 version: 0.0.1-develop.62 -->

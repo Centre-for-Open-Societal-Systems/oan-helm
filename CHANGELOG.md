@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-a2c-service 0.0.1-develop.64 (develop)
+
+- Merge pull request #184 from arnavam/feat/split-seed-master-demo (Centre-for-Open-Societal-Systems/oan_a2c@050670f95b4f)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-04
+
 ### oan-grievance-gateway 0.0.1-develop.139 (develop)
 
 - Merge pull request #183 from arnavam/feat/split-seed-master-demo (Centre-for-Open-Societal-Systems/oan_grievance_service@95e53579071d)
