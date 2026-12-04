@@ -46,6 +46,15 @@ data:
          field.cattle.io/description='Copy of $c, made by $by (not Helm): re-run it when the source changes. See environments/ati/values/crop.yaml.' >/dev/null"
 done
 
+# Alias commons-services-awe -> commons/commons-services-awe: the registry chart's db-seed hook waits for
+# http://commons-services-awe:80/v1/awe/health (a hard-coded short name; STAGING-TO-ATI-CONFIG.md §5.7). The DA chart
+# makes its own (commonsServiceAliases); this one has no such setting.
+echo "== Service commons-services-awe (alias of commons/commons-services-awe)"
+printf '%s\n' 'apiVersion: v1' 'kind: Service' 'metadata:' '  name: commons-services-awe' "  namespace: $NS" \
+  '  annotations:' "    field.cattle.io/description: 'Alias of commons/commons-services-awe for the db-seed hook, made by $by (not Helm).'" \
+  'spec:' '  type: ExternalName' '  externalName: commons-services-awe.commons.svc.cluster.local' \
+  | $CP "$KUBECTL apply --server-side --field-manager=ati-crop-secrets -f - >/dev/null"
+
 # Key names and value lengths only.
 names=$(for c in $COPIES; do printf '%s ' "${c#*/}"; done)
 $CP "for s in $names; do
