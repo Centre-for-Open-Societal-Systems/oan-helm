@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-da-app-ui 0.0.1-develop.93 (develop)
+
+- Merge pull request #125 from Nikky-05/feat/profile-code-labels (Centre-for-Open-Societal-Systems/oan_da_app_ui@48e796871976)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-04
+
 ### oan-a2c-gateway 0.0.1-develop.65 (develop)
 
 - Merge pull request #187 from arnavam/feat/loan-documents-in-full-profile (Centre-for-Open-Societal-Systems/oan_a2c@515cd0a804e6)

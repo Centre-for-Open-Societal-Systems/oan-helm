@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.93
+
+<!-- source-commit: 48e796871976adebfa992142c8f4457d2813d119 version: 0.0.1-develop.93 -->
+Published 2026-12-04. Archive SHA-256 `899861d6d7f9ae9c8442e6e6c20ffb66c4a8532be3c21a9ab7fd35b76ee5dd9d`.
+
+- Change: Merge pull request #125 from Nikky-05/feat/profile-code-labels
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@48e796871976](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/48e796871976adebfa992142c8f4457d2813d119)
+- Changes since 0.0.1-develop.92: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/aff36ae97187041ea7ac49100098568a70894056...48e796871976adebfa992142c8f4457d2813d119
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.93` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.93.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.92
 
 <!-- source-commit: aff36ae97187041ea7ac49100098568a70894056 version: 0.0.1-develop.92 -->
