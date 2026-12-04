@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-a2c-gateway 0.0.1-staging.16 (staging)
+
+- Merge pull request #186 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@97afcc3b02d6)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.16 (staging)
+
+- Merge pull request #186 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@97afcc3b02d6)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-04
+
 ### oan-identitygovernance-gateway 0.0.0-develop.13 (develop)
 
 - Merge pull request #30 from arnavam/chore/rename-deploy-helm-script (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@ef8bc81a0809)
