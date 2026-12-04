@@ -108,6 +108,10 @@ ingress:
   istioService: istio-ingressgateway
   istioPort: 80
   tlsSecretName: ""
+  # Extra routes on the Gateway, one VirtualService each (<namespace>/<gatewayName>-<host>), for a host a chart cannot
+  # be given by values: host (first label; the route answers <host>.<global.baseDomain>), namespace, service and port
+  # of the target, why (shown in Rancher). Requests get x-forwarded-proto: https.
+  routes: []
 
 # Roles in the registry namespaces for commons-services' credentials sync (copies Secret commons-minio).
 objectStoreCredentialsRbac:

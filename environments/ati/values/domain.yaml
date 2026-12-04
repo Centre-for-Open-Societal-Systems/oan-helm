@@ -1,11 +1,19 @@
-# The ATI domain: the ONLY place it is set. Every web address is <name>.<baseDomain> (keycloak.<baseDomain>,
-# staff-portal.<baseDomain>, garage.<baseDomain>, ...) and the login cookie domain is .<baseDomain>.
+# The ATI domain and how OAN's web addresses are named: the ONLY place they are set.
 #
-# The install scripts pass this file FIRST to every release (ati-platform, commons, commons-services, and the
-# registries later); no other values file names the domain. The charts derive their hosts from global.baseDomain,
-# and the few settings they don't derive are written as '{{ .Values.global.baseDomain }}' templates.
+# Every OAN web address is <name><hostSuffix>.<baseDomain>: keycloak-oan.ati.gov.et, staff-portal-oan.ati.gov.et,
+# farmer-registry-oan.ati.gov.et, ... One label under ati.gov.et, so ATI's *.ati.gov.et certificate covers each of
+# them (a wildcard covers exactly one label: *.ati.gov.et does not cover keycloak.oan.ati.gov.et). The login cookie
+# domain is .<baseDomain> (.ati.gov.et): the only parent domain the OAN names share.
 #
-# Changing it after an install also needs: a certificate for the new name, DNS, and Keycloak's client redirect URIs
-# (keycloakPublicClientUrls) re-applied; users' tokens issued under the old name stop working.
+# The charts write each host as <name>.<baseDomain>. values/hosts/<release>.yaml gives each one its <name><hostSuffix>
+# name; tools/hosts-values.rb writes those files from the pinned chart. hostSuffix itself is read by that tool and the
+# install scripts (which refuse a render that still has a <name>.<baseDomain> host); no chart uses it.
+#
+# The install scripts pass this file FIRST to every release (ati-platform, commons, commons-services, the registries),
+# then values/hosts/<release>.yaml, then the release's own values. No other file names the domain.
+#
+# Changing either after an install: RANCHER.md, "Changing the domain" (DNS, certificate, every release, Keycloak
+# redirect URIs); users' tokens issued under the old names stop working.
 global:
-  baseDomain: oan.ati.gov.et
+  baseDomain: ati.gov.et
+  hostSuffix: "-oan"

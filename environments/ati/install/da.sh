@@ -3,8 +3,10 @@
 #   release da-registry, namespace da-registry, chart openg2p-da-registry: environments/ati/da-registry.chart
 #   ("<version> <sha256>"), downloaded from oan-helm's staging channel (repository/staging/, the Rancher repository
 #   oan-staging) and checked against that sha256 (a channel never replaces a version; the hash decides anyway).
-# Values: environments/ati/values/domain.yaml (the environment's one domain setting) first, then values/da.yaml
-# (passed on stdin). No secret values: the chart generates the DA database passwords on the first install and keeps
+# Values: environments/ati/values/domain.yaml (the environment's one domain setting) first, then the release's web
+# addresses (values/hosts/da.yaml), then values/da.yaml (passed on stdin). Before Helm changes anything,
+# install/hosts-check.sh checks the rendered release: every web address <name>-oan.<domain> (values/domain.yaml). No
+# secret values: the chart generates the DA database passwords on the first install and keeps
 # them; the Secrets it needs but does not create come from install/da-secrets.sh.
 #
 # Usage (from the repository root):
@@ -22,7 +24,7 @@ set -eu
 cd "$(dirname "$0")/.."                       # environments/ati
 HELM=${HELM:-helm}
 KUBECTL=${KUBECTL:-kubectl}
-release=da-registry ns=da-registry chart=openg2p-da-registry values=values/da.yaml
+release=da-registry ns=da-registry chart=openg2p-da-registry values=values/da.yaml hosts=values/hosts/da.yaml
 channel=${OAN_HELM_CHANNEL:-https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging}
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
@@ -49,19 +51,22 @@ ready=$($KUBECTL -n db-proxy get deploy db-router -o jsonpath='{.status.readyRep
 echo "   Secrets present; db-router ready ($ready)"
 
 if [ -n "${REMOTE:-}" ]; then
-  target="/tmp/$chart-$version.tgz" domain=/tmp/ati-domain.yaml
+  target="/tmp/$chart-$version.tgz" domain=/tmp/ati-domain.yaml hostsf=/tmp/ati-hosts-$release.yaml
   $REMOTE "cat > $target" < "$archive"
   $REMOTE "cat > $domain" < values/domain.yaml
+  $REMOTE "cat > $hostsf" < "$hosts"
 else
-  target=$archive domain=values/domain.yaml
+  target=$archive domain=values/domain.yaml hostsf=$hosts
 fi
+
+$HELM template "$release" "$target" -n "$ns" -f "$domain" -f "$hostsf" -f - < "$values" | install/hosts-check.sh
 
 if [ "${DRY:-0}" = 1 ]; then
   # Only kinds and names are printed (and --hide-secret keeps Secret data out of the output in any case).
-  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f - --dry-run=server --hide-secret < "$values" \
+  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f "$hostsf" -f - --dry-run=server --hide-secret < "$values" \
     | awk '/^kind: /{k=$2} /^  name: /{if(k){print k, $2; k=""}}' | sort | uniq -c | sort -k2
 else
-  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f - --wait --timeout "${HELM_TIMEOUT:-30m}" < "$values"
+  $HELM upgrade --install "$release" "$target" -n "$ns" -f "$domain" -f "$hostsf" -f - --wait --timeout "${HELM_TIMEOUT:-30m}" < "$values"
   $HELM status "$release" -n "$ns" | head -6
 fi
-[ -n "${REMOTE:-}" ] && $REMOTE "rm -f $target $domain" || true
+[ -n "${REMOTE:-}" ] && $REMOTE "rm -f $target $domain $hostsf" || true

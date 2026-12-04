@@ -26,8 +26,9 @@ name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
 | Not run yet (Helm stops at a failed hook) | `db-seed` (farmer's master-data widgets, AWE callback), `sanity`, `fr-reporting-views`. CronJob `fr-reporting-views-refresh` (hourly) runs and finds no views yet ("nothing to do") |
 | Helper images | pinned by digest in `values/farmer.yaml` (the digests `latest` / `develop` had on 2026-12-03); db-seed's own `postgresql-client:latest` is written into the chart's template, not a value (upstream to fix) |
 
-**To finish**, after ATI's DNS record and publicly trusted certificate for `*.oan.ati.gov.et` (and the Commons IAM
-registrations, COMMONS.md): run `install/farmer.sh` again. Every hook has `before-hook-creation` and the hook Job's
+**To finish**: switch the cluster to the `<name>-oan.ati.gov.et` names, then after ATI's DNS records (and the Commons
+IAM registrations) run `install/farmer.sh` again ([HOSTS.md](HOSTS.md), "Switching the cluster"; the certificate is
+already in place for those names). Every hook has `before-hook-creation` and the hook Job's
 name carries the revision, so nothing has to be deleted first; the hooks run in order: IAM registration (5), db-seed
 (10), sanity (25), reporting views (45).
 
@@ -39,20 +40,22 @@ From oan-helm's **staging channel** (`repository/staging/`, Rancher repository `
 
 ## Values ([values/farmer.yaml](values/farmer.yaml))
 
-Every web address follows `global.baseDomain`. The chart writes them as `...{{ .Values.global.baseDomain }}...` and
-evaluates them when it renders (`common.tplvalues.render`, i.e. `tpl`), so Rancher's values view shows the template text
-while the pods get `https://keycloak.oan.ati.gov.et` etc. `farmer.yaml` sets only what the chart cannot work out:
+Every web address follows `global.baseDomain`. The chart writes them as `<name>.{{ .Values.global.baseDomain }}` and
+evaluates them when it renders (`common.tplvalues.render`, i.e. `tpl`); [values/hosts/farmer.yaml](values/hosts/farmer.yaml)
+(generated, [HOSTS.md](HOSTS.md)) makes each one `<name>-oan.<domain>`, so the pods get
+`https://keycloak-oan.ati.gov.et` etc. `farmer.yaml` sets only what the chart cannot work out:
 
 | Setting | Chart default (New Dev) | ATI |
 |---|---|---|
 | `gateway:` of the 5 routes (staffUi, staffApi, partnerApi, beneApi, idgenerator) | `istio-system/development` (not templated) | `istio-system/oan` |
-| `global.minioHost`, staff UI `CSP_SRC_IMG` | `minio-farmer.<domain>` | `garage.<domain>` (Garage; buckets `default`, `documents`, `templates` exist) |
+| `global.minioHost`, staff UI `CSP_SRC_IMG` | `minio-farmer.<domain>` | `garage-oan.<domain>` (Garage; buckets `default`, `documents`, `templates` exist) |
 | `analytics.dashboards.enabled` | true | false (no Superset on ATI; same as dev and staging) |
 | `sampleApproverPassword.enabled` | true | false (no sample users) |
 | database hosts | `commons-postgresql` everywhere | see Database |
 
 Render check (domain.yaml + farmer.yaml, `helm lint` clean): 42 objects; routes `farmer-registry.`, `staff-farmer.`,
-`partner-farmer.`, `idgenerator-farmer.oan.ati.gov.et` on `istio-system/oan`; no `development`, `minio-farmer`,
+`partner-farmer.`, `idgenerator-farmer.oan.ati.gov.et` on `istio-system/oan` (2026-12-04: `farmer-registry-oan.`, ...
+`.ati.gov.et`, HOSTS.md); no `development`, `minio-farmer`,
 Superset or unevaluated template left.
 
 ## Database
@@ -140,8 +143,9 @@ The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-re
 
 ## Before the install
 
-1. **ATI's DNS + public certificate for `*.oan.ati.gov.et`** (as for Commons). The farmer services fetch tokens from
-   `https://keycloak.oan.ati.gov.et/...` and use `https://garage.oan.ati.gov.et` as their S3 endpoint; the
+1. **ATI's DNS + public certificate** (as for Commons; since 2026-12-04 the names are `<name>-oan.ati.gov.et`, which
+   ATI's installed `*.ati.gov.et` certificate covers, so only DNS remains: HOSTS.md). The farmer services fetch
+   tokens from `https://keycloak-oan.ati.gov.et/...` and use `https://garage-oan.ati.gov.et` as their S3 endpoint; the
    IAM registration after the install needs it too. Without it the install ends `failed` and the registry does not
    work.
 2. The Commons IAM registrations re-run after that (COMMONS.md, "To finish").

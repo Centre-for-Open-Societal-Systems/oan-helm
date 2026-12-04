@@ -31,7 +31,7 @@ port 80 refuses connections; that is expected.
 Istio is used **only as the HTTP router between ATI's Traefik and the apps** (north-south traffic):
 
 ```
-user / phone → DNS *.oan.ati.gov.et → Traefik (LoadBalancer 10.1.165.53, HTTPS ends, ATI's certificate)
+user / phone → DNS <name>-oan.ati.gov.et → Traefik (LoadBalancer 10.1.165.53, HTTPS ends, ATI's certificate)
              → istio-ingressgateway:80 (ClusterIP) → app Service chosen by hostname/path
 ```
 
@@ -102,6 +102,10 @@ A wildcard covers exactly one label (RFC 6125 §6.4.3; CA/Browser Forum rules): 
 **`*.oan.ati.gov.et`** (its own, or added to ATI's as an extra name); then run `install/tls-secret.sh` again with
 the new files (no other change). Until then every OAN host behaves as before: Traefik's default certificate.
 
+**2026-12-04: the OAN names became `<name>-oan.ati.gov.et`** ([HOSTS.md](HOSTS.md)), one label under `ati.gov.et`, so
+this certificate covers them (`-checkhost keycloak-oan.ati.gov.et` matches): no new certificate needed. Takes effect
+when the cluster is switched (HOSTS.md).
+
 To remove the trial certificate: `tlsSecretName: ""`, `install/ati-platform.sh`, then delete Secret
 `istio-system/oan-tls`.
 
@@ -109,7 +113,7 @@ To remove the trial certificate: `tlsSecretName: ""`, `install/ati-platform.sh`,
 
 | Item | Needs |
 |---|---|
-| Front door (agreed with ATI 2026-12-01): RKE2's Traefik, IngressClass `traefik`, Service `kube-system/rke2-traefik` LoadBalancer **10.1.165.53**. We add one Ingress (class `traefik`, host `*.oan.ati.gov.et`, namespace `istio-system`) → `istio-ingressgateway:80`, in the `ati-platform` chart | ATI: certificate for **`*.oan.ati.gov.et`** (from a **public** CA: pods call the public names and only trust public CAs; the `*.ati.gov.et` wildcard installed on 2026-12-02 does not cover a second label, see "Certificate" above), confirm 10.1.165.53 is fixed |
-| The Istio Gateway for `*.oan.ati.gov.et` on 8080 (openg2p-test's `test/internal` equivalent), which every chart's `gateway:` values point at | in `ati-platform`, with the Ingress |
-| DNS: `*.oan.ati.gov.et` → 10.1.165.53 in ATI's internal DNS (also used by the nodes, so pods resolve it), public DNS if phones/users outside need access | ATI |
+| Front door (agreed with ATI 2026-12-01): RKE2's Traefik, IngressClass `traefik`, Service `kube-system/rke2-traefik` LoadBalancer **10.1.165.53**. We add one Ingress (class `traefik`, host `*.<domain>`, namespace `istio-system`) → `istio-ingressgateway:80`, in the `ati-platform` chart | certificate: ATI's `*.ati.gov.et` (public CA, installed) covers the `<name>-oan.ati.gov.et` names (HOSTS.md); ATI: confirm 10.1.165.53 is fixed |
+| The Istio Gateway for `*.<domain>` on 8080 (openg2p-test's `test/internal` equivalent), which every chart's `gateway:` values point at | in `ati-platform`, with the Ingress |
+| DNS: the 20 `<name>-oan.ati.gov.et` names (HOSTS.md) → 10.1.165.53 in ATI's internal DNS (also used by the nodes, so pods resolve them), public DNS if phones/users outside need access | ATI |
 | Traefik's settings (ATI's cluster config): entrypoint read timeout (Traefik 3 default 60 s, too short for large uploads), body size, forwarded headers | check with ATI |
