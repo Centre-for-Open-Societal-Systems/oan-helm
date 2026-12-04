@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-da-services 0.0.11-develop.110 (develop)
+
+- Merge pull request #155 from snehaldeshpandeoas-rgb/feat/my-team-from-hierarchy (Centre-for-Open-Societal-Systems/oan_da_app_services@41f9c977ea76)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.110 (develop)
+
+- Merge pull request #155 from snehaldeshpandeoas-rgb/feat/my-team-from-hierarchy (Centre-for-Open-Societal-Systems/oan_da_app_services@41f9c977ea76)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-04
+
 ### openg2p-livestock-registry 1.0.0-develop.240 (develop)
 
 - Merge pull request #276 from Megha-799/develop (Centre-for-Open-Societal-Systems/livestock-registry@8ed682939ea6)
