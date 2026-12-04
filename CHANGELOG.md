@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### openg2p-cropsown-registry 1.0.0-develop.322 (develop)
+
+- Merge pull request #325 from Amen-Zelealem/feat/ifarm-datashare-sync (Centre-for-Open-Societal-Systems/cropsown-regsitry@db7063adc396)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-04
+
 ### openg2p-commons-services 1.0.0-dev.64
 
 Previous version: 1.0.0-dev.63.
