@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-04
 
+### oan-identitygovernance-gateway 0.0.0-develop.13 (develop)
+
+- Merge pull request #30 from arnavam/chore/rename-deploy-helm-script (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@ef8bc81a0809)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.13 (develop)
+
+- Merge pull request #30 from arnavam/chore/rename-deploy-helm-script (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@ef8bc81a0809)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-04
+
 ### leads-api 0.1.0-develop.9 (develop)
 
 - Merge pull request #41 from pavanns/fix/telephony-build-missing (Centre-for-Open-Societal-Systems/leads-api@5b85fedd1dd6)
