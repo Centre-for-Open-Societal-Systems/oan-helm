@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-05
+
+### oan-a2c-service 0.0.1-develop.67 (develop)
+
+- Merge pull request #189 from arnavam/feat/seed-packs-selector (Centre-for-Open-Societal-Systems/oan_a2c@11e3b9d6256b)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
 ## 2026-12-04
 
 ### oan-campaigns-ui 0.0.0-develop.11 (develop)
