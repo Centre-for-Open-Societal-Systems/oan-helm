@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-05
 
+### oan-da-services 0.0.11-develop.119 (develop)
+
+- Merge pull request #168 from pavanns/ci/build-on-agent-services-dev (Centre-for-Open-Societal-Systems/oan_da_app_services@2e7593a30286)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-05
+
 ### oan-da-app-ui 0.0.1-develop.95 (develop)
 
 - Merge pull request #126 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@5bae11bf5b95)
