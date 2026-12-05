@@ -1,4 +1,4 @@
-# Commons on oan-cluster (installed 2026-12-01; IAM registrations wait for DNS + certificate)
+# Commons on oan-cluster (installed 2026-12-01; IAM registrations done 2026-12-05, after ATI's DNS)
 
 OpenG2P Commons for ATI: release **`commons`** (`openg2p-commons-base` 2.3.4) and release **`commons-services`**
 (`openg2p-commons-services` 1.0.0-dev.58), namespace `commons`, both plain pinned Helm releases from this repository.

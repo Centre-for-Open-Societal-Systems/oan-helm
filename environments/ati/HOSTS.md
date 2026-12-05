@@ -6,13 +6,13 @@ ATI's `*.ati.gov.et` certificate covers it. That certificate is already in Secre
 2026-12-02, [ISTIO.md](ISTIO.md)); `*.oan.ati.gov.et` would have needed a new certificate, because a wildcard covers
 exactly one label.
 
-**State (2026-12-04 13:10 UTC): switched on the cluster** for ati-platform (0.8.0, revision 11), `commons`
-(revision 2), `commons-services` (revision 3) and `farmer-registry` (revision 3); crop, livestock and DA not yet (still
-`.oan.` names, which Traefik no longer lets in). Checked through Traefik with the certificate verified: Keycloak
-`https://keycloak-oan.ati.gov.et/realms/staff` 200 (issuer `https://keycloak-oan.ati.gov.et/realms/staff`), staff
-portal and farmer portal 307 to login. Logins still fail (farmer `/api/login` 500, `ENOTFOUND staff-iam-oan.ati.gov.et`)
-and `commons-services` / `farmer-registry` stay `failed` at their IAM registration hooks until ATI's DNS records exist;
-then step 5.
+**State (2026-12-05 10:51 UTC):** **switched**: ati-platform 0.8.0 (revision 11), Commons and the farmer registry on
+2026-12-04; crop, livestock and DA on 2026-12-05. The cluster serves only the `<name>-oan` names; ATI's certificate
+verifies on them. **ATI's DNS has all 32 names** (checked 2026-12-05 on 10.1.10.30/.35/.40 and from the pods).
+Step 5 done for Commons and farmer: `commons-services` revision 4 and `farmer-registry` revision 4 are `deployed`,
+every hook ran, and Keycloak opens its login form for the farmer portal, AWE and the consent manager. Crop, livestock
+and DA are still Helm status `failed` at their IAM registration hooks (their run at 07:36 UTC came before DNS): step 5
+for them is `install/crop.sh`, `install/livestock.sh`, `install/da.sh` again.
 
 ## What follows from it
 
@@ -45,26 +45,24 @@ only `*.oan.ati.gov.et` → `*.ati.gov.et` and the new `keycloak-oan` route.
 **New chart version or a new registry:** run the tool for it (and add the `-f values/hosts/<file>` to its install
 script, as in `install/farmer.sh`). If it is forgotten, the install script stops and lists the names.
 
-## The names (in the cluster now: Commons and the farmer registry)
+## The names (all in the cluster)
 
 | Release | Names (each `<name>-oan.ati.gov.et`) |
 |---|---|
 | `commons` | `keycloak`, `kafka` |
 | `commons-services` | `staff-iam`, `agent-iam`, `iam-staff-ui`, `staff-portal`, `awe`, `master-data`, `master-data-ui`, `consent-manager`, `consent-manager-partner`, `partner-management`, `partner-management-partner-api`, `auditmanager`, `odk-central`, `garage` |
 | `farmer-registry` | `farmer-registry`, `staff-farmer`, `partner-farmer`, `idgenerator-farmer` |
+| `cropsown-registry` | `crop-registry`, `staff-crop`, `partner-crop`, `idgenerator-crop` |
+| `livestock-registry` | `livestock-registry`, `staff-livestock`, `partner-livestock`, `idgenerator-livestock` |
+| `da-registry` | `da-registry`, `staff-da`, `partner-da`, `idgenerator-da` |
 
-20 names. The DNS request for ATI is these, as A records → 10.1.165.53.
-
-The crop, livestock and DA registries (install scripts and values from the `ati-release` branch) use, once
-installed: `crop-registry`, `staff-crop`, `partner-crop`, `idgenerator-crop`; `livestock-registry`, `staff-livestock`,
-`partner-livestock`, `idgenerator-livestock`; `da-registry`, `staff-da`, `partner-da`, `idgenerator-da` (each
-`-oan.ati.gov.et`). Add them to the DNS request when they are installed.
+32 names. The DNS request for ATI is these, as A records → 10.1.165.53.
 
 A2C (`install/a2c.sh`) does not use `global.baseDomain` and has no public route: `a2c-service.oan.ati.gov.et` in
 `values/oan-a2c-service.yaml` is the Frappe site's name (the site created in its database; nginx picks the site by
 it), left as it is. Renaming it means renaming the Frappe site, so decide it with A2C's owners.
 
-## Switching the cluster (done 2026-12-04 for ati-platform, Commons and farmer)
+## Switching the cluster (done 2026-12-04/05; kept for reference and for step 5)
 
 From the repository root, with the usual `REMOTE`/`HELM` (and `KUBECTL` for farmer) for a control-plane node. Nothing
 on the VMs changes (Garage and PostgreSQL know no web address).
@@ -81,7 +79,16 @@ on the VMs changes (Garage and PostgreSQL know no web address).
 4. `environments/ati/install/farmer.sh`: farmer's routes, links and Keycloak client. Status stays `failed` (IAM
    registration hook) until DNS. The same for `crop.sh`, `livestock.sh`, `da.sh` where those registries are installed.
 5. After ATI's DNS records: run 3 and 4 again: the IAM registrations,
-   db-seed, sanity and reporting-views hooks run; both releases end `deployed`.
+   db-seed, sanity and reporting-views hooks run; both releases end `deployed` (Commons and farmer: done
+   2026-12-05, revision 4).
+
+Until step 5, two things lag behind besides the IAM registrations. `commons-services` runs its after-upgrade Jobs
+in order and stops at the first failure: the IAM registrations (20) failed without DNS, so
+`keycloak-public-client-urls` (30: writes the `-oan` return addresses into Keycloak's staff clients) and
+`configmap-change-pod-rollout` (40: restarts pods whose ConfigMap changed) did not run. So Keycloak refused the AWE
+and consent manager UIs' `-oan` return addresses (`Invalid parameter: redirect_uri`), and those two UIs kept serving
+the old Keycloak address: their `config.json` is a `subPath` mount, read only when the pod starts. Both cleared with
+the successful run.
 
 Checks after step 4 (before DNS, from a control-plane node, forcing the address):
 `curl -s --resolve keycloak-oan.ati.gov.et:443:10.1.165.53 https://keycloak-oan.ati.gov.et/realms/staff` answers
