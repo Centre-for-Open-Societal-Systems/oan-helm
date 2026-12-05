@@ -6,8 +6,11 @@ ATI's `*.ati.gov.et` certificate covers it. That certificate is already in Secre
 2026-12-02, [ISTIO.md](ISTIO.md)); `*.oan.ati.gov.et` would have needed a new certificate, because a wildcard covers
 exactly one label.
 
-**State:** in git (ati-platform 0.8.0 published), **not installed**: the cluster still serves the `.oan.` names until
-the steps in "Switching the cluster" below run.
+**State:** **switched**: ati-platform 0.8.0 (revision 11), Commons and the farmer registry on 2026-12-04; crop,
+livestock and DA on 2026-12-05. The cluster serves only the `<name>-oan` names; ATI's certificate verifies on them
+(checked through Traefik 10.1.165.53 with the address forced). **Waiting on ATI's DNS** (the 32 names below): until
+then the pods cannot resolve `keycloak-oan.ati.gov.et`, so the IAM registration hooks fail and every release except
+ati-platform and `commons` stays Helm status `failed`.
 
 ## What follows from it
 
@@ -40,26 +43,24 @@ only `*.oan.ati.gov.et` → `*.ati.gov.et` and the new `keycloak-oan` route.
 **New chart version or a new registry:** run the tool for it (and add the `-f values/hosts/<file>` to its install
 script, as in `install/farmer.sh`). If it is forgotten, the install script stops and lists the names.
 
-## The names (in the cluster now: Commons and the farmer registry)
+## The names (all in the cluster)
 
 | Release | Names (each `<name>-oan.ati.gov.et`) |
 |---|---|
 | `commons` | `keycloak`, `kafka` |
 | `commons-services` | `staff-iam`, `agent-iam`, `iam-staff-ui`, `staff-portal`, `awe`, `master-data`, `master-data-ui`, `consent-manager`, `consent-manager-partner`, `partner-management`, `partner-management-partner-api`, `auditmanager`, `odk-central`, `garage` |
 | `farmer-registry` | `farmer-registry`, `staff-farmer`, `partner-farmer`, `idgenerator-farmer` |
+| `cropsown-registry` | `crop-registry`, `staff-crop`, `partner-crop`, `idgenerator-crop` |
+| `livestock-registry` | `livestock-registry`, `staff-livestock`, `partner-livestock`, `idgenerator-livestock` |
+| `da-registry` | `da-registry`, `staff-da`, `partner-da`, `idgenerator-da` |
 
-20 names. The DNS request for ATI is these, as A records → 10.1.165.53.
-
-The crop, livestock and DA registries (install scripts and values from the `ati-release` branch) use, once
-installed: `crop-registry`, `staff-crop`, `partner-crop`, `idgenerator-crop`; `livestock-registry`, `staff-livestock`,
-`partner-livestock`, `idgenerator-livestock`; `da-registry`, `staff-da`, `partner-da`, `idgenerator-da` (each
-`-oan.ati.gov.et`). Add them to the DNS request when they are installed.
+32 names. The DNS request for ATI is these, as A records → 10.1.165.53.
 
 A2C (`install/a2c.sh`) does not use `global.baseDomain` and has no public route: `a2c-service.oan.ati.gov.et` in
 `values/oan-a2c-service.yaml` is the Frappe site's name (the site created in its database; nginx picks the site by
 it), left as it is. Renaming it means renaming the Frappe site, so decide it with A2C's owners.
 
-## Switching the cluster (not done yet)
+## Switching the cluster (done 2026-12-04/05; kept for reference and for step 5)
 
 From the repository root, with the usual `REMOTE`/`HELM` (and `KUBECTL` for farmer) for a control-plane node. Nothing
 on the VMs changes (Garage and PostgreSQL know no web address).

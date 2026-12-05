@@ -26,7 +26,7 @@ name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
 | Not run yet (Helm stops at a failed hook) | `db-seed` (farmer's master-data widgets, AWE callback), `sanity`, `fr-reporting-views`. CronJob `fr-reporting-views-refresh` (hourly) runs and finds no views yet ("nothing to do") |
 | Helper images | pinned by digest in `values/farmer.yaml` (the digests `latest` / `develop` had on 2026-12-03); db-seed's own `postgresql-client:latest` is written into the chart's template, not a value (upstream to fix) |
 
-**To finish**: switch the cluster to the `<name>-oan.ati.gov.et` names, then after ATI's DNS records (and the Commons
+**To finish** (the cluster serves the `<name>-oan.ati.gov.et` names since revision 3, 2026-12-04): after ATI's DNS records (and the Commons
 IAM registrations) run `install/farmer.sh` again ([HOSTS.md](HOSTS.md), "Switching the cluster"; the certificate is
 already in place for those names). Every hook has `before-hook-creation` and the hook Job's
 name carries the revision, so nothing has to be deleted first; the hooks run in order: IAM registration (5), db-seed
