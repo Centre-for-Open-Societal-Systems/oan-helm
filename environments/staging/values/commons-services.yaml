@@ -77,9 +77,12 @@ master-data:
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
       tag: 1.0.0-develop.67@sha256:6b19f317d26577a5bfab8ca42a269f61f7734ad34baaff0644709c89f19596a8
+    # Code lists are off, as on New Dev (rev 87): the COSS mds extensions (openg2p-data
+    # scripts/mds-extensions) and client data edit the pack lists in place, and a re-load on
+    # upgrade re-publishes the pack versions over those changes.
     load:
       geo: false
-      codelists: true
+      codelists: false
       samples: true
   masterDataUi:
     # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides.
