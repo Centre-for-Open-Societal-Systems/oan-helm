@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-05
 
+### oan-da-app-ui 0.0.1-develop.94 (develop)
+
+- Merge pull request #125 from Nikky-05/feat/profile-code-labels (Centre-for-Open-Societal-Systems/oan_da_app_ui@48e796871976)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-05
+
 ### oan-da-services 0.0.11-develop.118 (develop)
 
 - Merge pull request #167 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@d75bc1aaa4cd)
