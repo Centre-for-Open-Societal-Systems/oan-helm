@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-05
 
+### frappe-service 0.0.0-develop.55 (develop)
+
+- No description recorded. (unknown source@unknown)
+- Images and rollback: [releases/history/develop/frappe-service.md](releases/history/develop/frappe-service.md)
+
+## 2026-12-05
+
 ### oan-a2c-service 0.0.1-develop.67 (develop)
 
 - Merge pull request #189 from arnavam/feat/seed-packs-selector (Centre-for-Open-Societal-Systems/oan_a2c@11e3b9d6256b)
