@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-05
 
+### oan-da-services 0.0.11-develop.118 (develop)
+
+- Merge pull request #167 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@d75bc1aaa4cd)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-05
+
 ### oan-da-services 0.0.11-develop.114 (develop)
 
 - Merge pull request #165 from VSV-Coders/feat/api_verify (Centre-for-Open-Societal-Systems/oan_da_app_services@bf21202fc48b)

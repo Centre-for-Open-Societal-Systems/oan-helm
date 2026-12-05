@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.118
+
+<!-- source-commit: d75bc1aaa4cdaaf4474ddcd0bfaa82c076c5f182 version: 0.0.11-develop.118 -->
+Published 2026-12-05. Archive SHA-256 `7fed44a253bc6b22b5257182c830c027a81759bc3e5d4c1ee04fc134d6a3ffcb`.
+
+- Change: Merge pull request #167 from VSV-Coders/feat/api_verify
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@d75bc1aaa4cd](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/d75bc1aaa4cdaaf4474ddcd0bfaa82c076c5f182)
+- Changes since 0.0.11-develop.114: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/bf21202fc48b04d11d25a17a51f46bcd9f3aa3d8...d75bc1aaa4cdaaf4474ddcd0bfaa82c076c5f182
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.118` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.118.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.114
 
 <!-- source-commit: bf21202fc48b04d11d25a17a51f46bcd9f3aa3d8 version: 0.0.11-develop.114 -->
