@@ -266,6 +266,26 @@ openg2p-consent-manager:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
       tag: 0.0.0-develop.7@sha256:87fda6df8a2597d670b9a13ac48b46b9112b50b72b25f24b4eb6ff17e705fd7e
+  # The registry OTP lookup signs in as the consent-manager client's service account, which needs
+  # the registry's Data Validator role (register:view, no export). keycloak-init only looks the
+  # registry client up: if it does not exist yet (registry installed later) it logs a warning and
+  # skips the grant, so upgrade this release once the registry is up. Helm replaces a list whole,
+  # so the chart's two users are restated here, unchanged apart from the extra mapping.
+  keycloak-init:
+    realms:
+      '{{ tpl .Values.global.keycloakRealm $ }}':
+        users:
+          - username: admin
+            clientRoleMappings:
+              consent-manager:
+                - CONSENT_MANAGER_ADMIN
+                - CONSENT_MANAGER_APPROVER
+          - username: service-account-consent-manager
+            clientRoleMappings:
+              consent-manager:
+                - CONSENT_MANAGER_ADMIN
+              farmer-registry-staff-portal:
+                - Data Validator
   ui:
     istio:
       virtualservice:
