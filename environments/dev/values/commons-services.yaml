@@ -218,6 +218,12 @@ partner-management:
       virtualservice:
         gateway: istio-system/development
   staffPortalApi:
+    # The Agri Stack composite's use cases, in the same namespace (release agri-composite;
+    # environments/dev/values/agri-composite.yaml).
+    catalogueSources:
+      - kind: use_cases
+        label: Agri Stack Composite
+        url: http://agri-composite-api/composite/v1/use-cases
     istio:
       virtualservice:
         gateway: istio-system/development

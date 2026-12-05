@@ -78,7 +78,7 @@ dependencies:
 - condition: partner-management.enabled
   name: partner-management
   repository: https://openg2p.github.io/openg2p-helm
-  version: 1.0.2
+  version: 0.0.0-develop.38
 - condition: openg2p-consent-manager.enabled
   name: openg2p-consent-manager
   repository: https://openg2p.github.io/openg2p-helm
