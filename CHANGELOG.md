@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### oan-da-app-ui 0.0.1-staging.10 (staging)
+
+- Merge pull request #129 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@8c55710e5fe2)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+### oan-da-services 0.0.11-staging.18 (staging)
+
+- Merge pull request #170 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@7d17266d1d02)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.18 (staging)
+
+- Merge pull request #170 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@7d17266d1d02)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-06
+
 ### oan-da-app-ui 0.0.1-develop.96 (develop)
 
 - Merge pull request #128 from pavanns/ci/services-dev-only (Centre-for-Open-Societal-Systems/oan_da_app_ui@8953edc6a52b)
