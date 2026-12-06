@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### openg2p-farmer-registry 1.0.2-develop.13 (develop)
+
+- Merge pull request #379 from asmitonweb/fix/household-head-is-farmer (Centre-for-Open-Societal-Systems/farmer-registry@c7056fc0af26)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-06
+
 ### openg2p-livestock-registry 1.0.0-develop.242 (develop)
 
 - Merge pull request #279 from asmitonweb/docs/delivery-standard (Centre-for-Open-Societal-Systems/livestock-registry@d5d554dd2fd9)
