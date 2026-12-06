@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### openg2p-cropsown-registry 1.0.0-develop.329 (develop)
+
+- Merge pull request #344 from asmitonweb/dashboard-master-data-values (Centre-for-Open-Societal-Systems/cropsown-regsitry@7035717da41f)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-06
+
 ### openg2p-livestock-registry 1.0.0-develop.244 (develop)
 
 - Merge pull request #281 from asmitonweb/fix/dashboard-master-data-values (Centre-for-Open-Societal-Systems/livestock-registry@5e349e49198d)
