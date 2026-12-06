@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### openg2p-farmer-registry 1.0.2-develop.17 (develop)
+
+- Merge pull request #383 from asmitonweb/dci-omit-unknown-geo (Centre-for-Open-Societal-Systems/farmer-registry@985ae48e1db8)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-06
+
 ### oan-da-services 0.0.11-develop.121 (develop)
 
 - feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164) (Centre-for-Open-Societal-Systems/oan_da_app_services@afe71d19be40)
