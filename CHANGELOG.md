@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### openg2p-da-registry 1.0.1-develop.5 (develop)
+
+- Merge pull request #94 from asmitonweb/ci/G2R-602-release-version-bot (Centre-for-Open-Societal-Systems/da-registry@b4c3aaeefd30)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-06
+
 ### openg2p-farmer-registry 1.0.2-develop.11 (develop)
 
 - Merge pull request #376 from asmitonweb/fix/age-from-birth-date (Centre-for-Open-Societal-Systems/farmer-registry@cd51a862434b)
