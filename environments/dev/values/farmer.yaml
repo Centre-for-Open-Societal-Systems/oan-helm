@@ -172,6 +172,11 @@ registrantAuth:
   enabled: true
   esignetBaseUrl: https://esignet.development.oanstaging.com
   callbackUrl: https://staff-farmer.development.oanstaging.com/registrant-auth/callback
+  # Sign-in methods eSignet offers on "Verify with Fayda": a one-time code sent
+  # to the person's registered phone or email first, the PIN second. The mock
+  # identity system accepts the code 111111 and sends nothing; a real Fayda
+  # eSignet sends it.
+  acrValues: ['mosip:idp:acr:generated-code', 'mosip:idp:acr:static-code']
 
 # ECR pull secret created and refreshed by this release. The pods run as the
 # namespace default ServiceAccount, which the release patches to use the secret
