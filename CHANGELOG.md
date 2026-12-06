@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### oan-da-app-ui 0.0.1-develop.96 (develop)
+
+- Merge pull request #128 from pavanns/ci/services-dev-only (Centre-for-Open-Societal-Systems/oan_da_app_ui@8953edc6a52b)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-06
+
 ### openg2p-da-registry 1.0.1-develop.5 (develop)
 
 - Merge pull request #94 from asmitonweb/ci/G2R-602-release-version-bot (Centre-for-Open-Societal-Systems/da-registry@b4c3aaeefd30)
