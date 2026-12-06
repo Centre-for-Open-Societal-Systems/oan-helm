@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### openg2p-da-registry 1.0.1-develop.6 (develop)
+
+- Merge pull request #95 from asmitonweb/docs/delivery-standard (Centre-for-Open-Societal-Systems/da-registry@c7ed73bc789f)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-06
+
 ### oan-da-app-ui 0.0.1-staging.10 (staging)
 
 - Merge pull request #129 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@8c55710e5fe2)
