@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### openg2p-livestock-registry 1.0.0-develop.243 (develop)
+
+- Merge pull request #280 from asmitonweb/fix/schema-compat-single-statements (Centre-for-Open-Societal-Systems/livestock-registry@57535ce9a511)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-06
+
 ### oan-da-services 0.0.11-develop.120 (develop)
 
 - feat(storage): dual-mode visit evidence via Frappe File or Garage (DA-471) (#162) (Centre-for-Open-Societal-Systems/oan_da_app_services@348577ba81da)
