@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-06
+
+### openg2p-farmer-registry 1.0.2-develop.11 (develop)
+
+- Merge pull request #376 from asmitonweb/fix/age-from-birth-date (Centre-for-Open-Societal-Systems/farmer-registry@cd51a862434b)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
 ## 2026-12-05
 
 ### oan-da-services 0.0.11-develop.119 (develop)
