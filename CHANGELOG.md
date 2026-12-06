@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### openg2p-farmer-registry 1.0.2-develop.12 (develop)
+
+- Merge pull request #377 from asmitonweb/docs/delivery-standard (Centre-for-Open-Societal-Systems/farmer-registry@726e865390b8)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-06
+
 ### openg2p-da-registry 1.0.1-develop.6 (develop)
 
 - Merge pull request #95 from asmitonweb/docs/delivery-standard (Centre-for-Open-Societal-Systems/da-registry@c7ed73bc789f)
