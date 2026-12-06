@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.120
+
+<!-- source-commit: 348577ba81da5c49ad224e7fa4bfd60d37390b53 version: 0.0.11-develop.120 -->
+Published 2026-12-06. Archive SHA-256 `2513bf9409eb616f6251c412535072e1dac6fe60661f44c45ffb84a1d78f39a6`.
+
+- Change: feat(storage): dual-mode visit evidence via Frappe File or Garage (DA-471) (#162)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@348577ba81da](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/348577ba81da5c49ad224e7fa4bfd60d37390b53)
+- Changes since 0.0.11-develop.119: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/2e7593a3028610bab625fb9ff4ba263f02118cb7...348577ba81da5c49ad224e7fa4bfd60d37390b53
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.120` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.120.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.119
 
 <!-- source-commit: 2e7593a3028610bab625fb9ff4ba263f02118cb7 version: 0.0.11-develop.119 -->

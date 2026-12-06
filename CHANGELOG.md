@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### oan-da-services 0.0.11-develop.120 (develop)
+
+- feat(storage): dual-mode visit evidence via Frappe File or Garage (DA-471) (#162) (Centre-for-Open-Societal-Systems/oan_da_app_services@348577ba81da)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.120 (develop)
+
+- feat(storage): dual-mode visit evidence via Frappe File or Garage (DA-471) (#162) (Centre-for-Open-Societal-Systems/oan_da_app_services@348577ba81da)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-06
+
 ### openg2p-cropsown-registry 1.0.0-develop.328 (develop)
 
 - Merge pull request #342 from asmitonweb/fix/messages-ethiopian-dates (Centre-for-Open-Societal-Systems/cropsown-regsitry@ec3026438117)
