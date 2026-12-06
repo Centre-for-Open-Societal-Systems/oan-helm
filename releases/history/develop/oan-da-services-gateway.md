@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.121
+
+<!-- source-commit: afe71d19be406bb233951a800d4de27d7508a603 version: 0.0.11-develop.121 -->
+Published 2026-12-06. Archive SHA-256 `1c073de7849d2614a77d2109d68f88faf386bea8d3b8ede8669386b165fac78f`.
+
+- Change: feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@afe71d19be40](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/afe71d19be406bb233951a800d4de27d7508a603)
+- Changes since 0.0.11-develop.120: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/348577ba81da5c49ad224e7fa4bfd60d37390b53...afe71d19be406bb233951a800d4de27d7508a603
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.121.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.120
 
 <!-- source-commit: 348577ba81da5c49ad224e7fa4bfd60d37390b53 version: 0.0.11-develop.120 -->

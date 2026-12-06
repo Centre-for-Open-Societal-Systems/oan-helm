@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-06
 
+### oan-da-services 0.0.11-develop.121 (develop)
+
+- feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164) (Centre-for-Open-Societal-Systems/oan_da_app_services@afe71d19be40)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.121 (develop)
+
+- feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164) (Centre-for-Open-Societal-Systems/oan_da_app_services@afe71d19be40)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-06
+
 ### openg2p-cropsown-registry 1.0.0-develop.330 (develop)
 
 - Merge pull request #345 from asmitonweb/consent-fan-only (Centre-for-Open-Societal-Systems/cropsown-regsitry@b971a6bcb2a5)
