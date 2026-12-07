@@ -53,6 +53,7 @@ script, as in `install/farmer.sh`). If it is forgotten, the install script stops
 | `cropsown-registry` | `crop-registry`, `staff-crop`, `partner-crop`, `idgenerator-crop` |
 | `livestock-registry` | `livestock-registry`, `staff-livestock`, `partner-livestock`, `idgenerator-livestock` |
 | `da-registry` | `da-registry`, `staff-da`, `partner-da`, `idgenerator-da` |
+| `grievance`, `grievance-gateway`, `grievance-ui` | `grievance-service`, `grievance-service-desk`, `grievance` (through APISIX, [GRIEVANCE.md](GRIEVANCE.md); not in the 32 below, requested separately) |
 
 32 names. The DNS request for ATI is these, as A records → 10.1.165.53.
 

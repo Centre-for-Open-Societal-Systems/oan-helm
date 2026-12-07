@@ -61,4 +61,4 @@ database or object store. Secrets stay outside Helm: `infra/ecr-refresh-aws` (EC
 | Storage | StorageClass `harvester` only (default) |
 | Ingress | Front door: RKE2's **Traefik** (IngressClass `traefik`, LoadBalancer 10.1.165.53), which ends HTTPS and forwards to the Istio gateway (ClusterIP), which routes by the charts' VirtualServices. Traefik's CRDs include the Kubernetes Gateway API, so use `gateways.networking.istio.io` with kubectl |
 | Not installed | cert-manager, Prometheus operator |
-| App namespaces | commons, farmer, crop, live, da-registry, a2c (created by ATI in Rancher, each in its own Rancher project); infra, db-proxy, istio-system (this environment) |
+| App namespaces | commons, farmer, crop, live, da-registry, a2c, grievance (created by ATI in Rancher, each in its own Rancher project); infra, db-proxy, istio-system (this environment) |
