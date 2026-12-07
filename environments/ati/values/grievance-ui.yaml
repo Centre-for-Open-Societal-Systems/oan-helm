@@ -5,6 +5,11 @@
 ui:
   imagePullSecrets:
   - name: ecr-creds
+  # The chart's tag ("0.0.1-staging.11@sha256:371d8db4...") is also written to the app.kubernetes.io/version label,
+  # which Kubernetes rejects (over 63 characters, '@' and ':' not allowed). The plain tag is the same image (ECR,
+  # 2026-12-07: sha256:371d8db4c893...); the repository's tags are mutable. Drop this once the chart is fixed.
+  image:
+    tag: "0.0.1-staging.11"
   env:
     API_PATH_PREFIX: ""
     AUTH_API_BASE_URL: https://grievance-service-oan.ati.gov.et
