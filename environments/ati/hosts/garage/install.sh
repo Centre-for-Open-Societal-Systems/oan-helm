@@ -10,7 +10,6 @@ VERSION=v2.2.0
 SHA256=ec761bb996e8453e86fe68ccc1cf222c73bb1ef05ae0b540bd4827e7d1931aab
 URL=https://garagehq.deuxfleurs.fr/_releases/$VERSION/x86_64-unknown-linux-musl/garage
 GARAGE_IPS="10.1.165.199 10.1.165.200 10.1.165.201 10.1.165.202"
-WORKERS="10.1.165.105 10.1.165.108 10.1.165.109 10.1.165.110 10.1.165.111"
 
 mountpoint -q /var/lib/garage/meta && mountpoint -q /var/lib/garage/data || { echo "Garage volumes not mounted: run disks.sh first"; exit 1; }
 
@@ -32,13 +31,11 @@ chown root:garage /etc/garage.toml.new; chmod 640 /etc/garage.toml.new; mv /etc/
 install -o root -g root -m 644 garage.service /etc/systemd/system/garage.service
 systemctl daemon-reload
 
-# firewall: SSH; RPC only between the Garage VMs; S3 + admin/health only from the Kubernetes workers (HAProxy there)
+# firewall: SSH; RPC only between the Garage VMs. S3 + admin/health only from the Kubernetes workers (HAProxy there):
+# hosts/workers-firewall.sh garage apply <cmd>, from the one worker list hosts/pg/pgbouncer/clients (DB-SETUP.md,
+# "Worker addresses"); until then the workers can't reach Garage.
 ufw allow 22/tcp comment 'SSH' >/dev/null
 for g in $GARAGE_IPS; do [ "$g" = "$IP" ] || ufw allow from "$g" to any port 3901 proto tcp comment 'Garage RPC from Garage node' >/dev/null; done
-for w in $WORKERS; do
-  ufw allow from "$w" to any port 3900 proto tcp comment 'Garage S3 from oan-cluster worker' >/dev/null
-  ufw allow from "$w" to any port 3903 proto tcp comment 'Garage health/metrics from oan-cluster worker' >/dev/null
-done
 ufw --force enable >/dev/null
 
 if [ -s /etc/garage/rpc_secret ] && [ -s /etc/garage/admin_token ] && [ -s /etc/garage/metrics_token ]; then

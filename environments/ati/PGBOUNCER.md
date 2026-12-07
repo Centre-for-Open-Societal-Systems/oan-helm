@@ -53,7 +53,7 @@ idempotent and every setting is in the files.
 |---|---|
 | [pgbouncer.ini](hosts/pg/pgbouncer/pgbouncer.ini) | every setting (below) |
 | [pgbouncer_hba.conf](hosts/pg/pgbouncer/pgbouncer_hba.conf) | who may connect: the Kubernetes workers (lines added from `clients`) and the VM itself; the admin console only over the local socket |
-| [clients](hosts/pg/pgbouncer/clients) | the 5 worker addresses: pgbouncer_hba lines, ufw 6432 rules, and what `close-direct` closes on 5432 |
+| [clients](hosts/pg/pgbouncer/clients) | the oan-cluster worker addresses, the one list for every VM outside Kubernetes: pgbouncer_hba lines, ufw 6432 rules, what `close-direct` closes on 5432; ufw 8008 and Garage through `hosts/workers-firewall.sh` |
 | [pgbouncer.service.conf](hosts/pg/pgbouncer/pgbouncer.service.conf) | systemd drop-in: start after PostgreSQL, restart on failure, 8192 file descriptors |
 | [install.sh](hosts/pg/pgbouncer/install.sh) | runs on the VM as root: `install`, `status`, `close-direct`, `open-direct` |
 | [apply.sh](hosts/pg/pgbouncer/apply.sh) | sends the files to one VM and runs `install.sh` there |
@@ -91,7 +91,7 @@ pgbouncer` (`SHOW POOLS;`, `SHOW CLIENTS;`). Log: `/var/log/postgresql/pgbouncer
 **To change anything:** edit the file here, then `apply.sh install <reach the VM>` for each PostgreSQL VM. The script
 first starts the new configuration on a spare local port and stops if it doesn't start cleanly (nothing changed);
 then it reloads PgBouncer (no connection dropped), or restarts it when a setting changed that PgBouncer only reads at
-start (it asks PgBouncer which: `SHOW CONFIG`). A new worker: add it to `clients` and apply to each VM.
+start (it asks PgBouncer which: `SHOW CONFIG`). New workers (Rancher replaced them): DB-SETUP.md, "Worker addresses".
 
 ## Install (done 2026-12-02, see "Installed"; the same steps for a rebuild)
 

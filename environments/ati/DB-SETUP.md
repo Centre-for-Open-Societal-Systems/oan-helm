@@ -82,7 +82,27 @@ files, environment variables or logs.
 
 ## Cluster side (oan-cluster), 2026-11-30
 
-Workers: **10.1.165.105, .108, .109, .110, .111** (32 vCPU / 64 GB each). Control plane: .107, .112, .113.
+Workers: **10.1.165.117, .118, .121, .123, .124** (`oan-cluster-worker-t4rlh-*`, 222 GB disks) and control plane
+**.114, .120, .122** (`oan-cluster-master-pj6xc-*`) since 2026-12-07, when Rancher replaced every machine (new VMs, new
+addresses). Until then: workers .105, .108–.111 (`jtzsx-*`, 32 vCPU / 64 GB, 29 GB disks), control plane .107, .112, .113.
+
+### Worker addresses (when Rancher replaces the workers)
+
+The VMs outside Kubernetes (PostgreSQL .203–.206, Garage .199–.202) let in only the workers, by address, from one list:
+[`hosts/pg/pgbouncer/clients`](hosts/pg/pgbouncer/clients). Rancher gives replacement workers new addresses (a change to
+the machine pool, e.g. its disk size or cloud-init, replaces them all), and then every database and Garage is
+unreachable from the cluster: Keycloak stops with `Failed to obtain JDBC connection`, the registries fail, Garage
+answers 503 (2026-12-07). The new addresses: `kubectl get nodes -o wide`. Then, with a login to each VM:
+
+1. put the new worker addresses in `clients` (and commit);
+2. each PostgreSQL VM: `hosts/pg/pgbouncer/apply.sh install <cmd>` (PgBouncer allow list, reload only);
+3. each PostgreSQL VM: `hosts/workers-firewall.sh pg check <cmd>`, then `apply` (ufw 6432 and 8008);
+4. each Garage VM: `hosts/workers-firewall.sh garage check <cmd>`, then `apply` (ufw 3900 and 3903).
+
+`check` lists what `apply` adds and removes: it adds rules for the listed addresses and removes the worker rules of
+addresses no longer listed (they go back to the subnet DHCP, to other VMs); other rules are never touched. Pods in
+crash-loop back-off come back by themselves within 5 minutes. New workers also need the NFS client for ReadWriteMany
+volumes (`nfs-common`: in the worker pool cloud-init in Rancher, FARMER-APP.md).
 
 | What | Where | Detail |
 |---|---|---|
@@ -91,7 +111,7 @@ Workers: **10.1.165.105, .108, .109, .110, .111** (32 vCPU / 64 GB each). Contro
 | HAProxy | release `ati-platform` (`charts/ati-platform/templates/proxy*.yaml`) → namespace `db-proxy` | DaemonSet `haproxy` (haproxy:3.2.25), one pod per worker; ConfigMap `haproxy-config` |
 | **What apps use** | `registry-db.db-proxy.svc.cluster.local` | **5432** read-write (primary) · **5433** read-only (replica). `registry-db-read` = read-only on 5432 and 5433. From ati-platform 0.6.0 HAProxy sends both to PgBouncer :6432 on the VM ([PGBOUNCER.md](PGBOUNCER.md)); the old `:6432` entry is gone |
 
-First applied with `kubectl` (2026-11-30), then adopted by the Helm release `ati-platform` (`install/ati-platform.sh`). `kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.113): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1). Visible in Rancher under Service
+First applied with `kubectl` (2026-11-30), then adopted by the Helm release `ati-platform` (`install/ati-platform.sh`). `kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.114): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1). Visible in Rancher under Service
 Discovery and Workloads, namespaces `infra` and `db-proxy` (not in a Rancher project yet).
 
 Verified: on all 5 HAProxy pods the role checks put `registry-db-pri` UP for read-write and PgBouncer and

@@ -1,9 +1,16 @@
-# Addresses allowed to reach PgBouncer (:6432) on the PostgreSQL VMs: the oan-cluster workers, where the HAProxy pods
-# run (PostgreSQL sees pod traffic from the worker's own address: Calico SNAT). install.sh turns each line into a
-# pgbouncer_hba.conf line and a ufw rule for 6432; close-direct / open-direct use the same list for 5432.
-# One IPv4 address per line. A new worker: add it here and run apply.sh for each PostgreSQL VM.
-10.1.165.105
-10.1.165.108
-10.1.165.109
-10.1.165.110
-10.1.165.111
+# THE list of oan-cluster worker addresses: the only machines allowed to reach the VMs outside Kubernetes. The pods
+# reach the PostgreSQL VMs (HAProxy) and the Garage VMs (HAProxy) from their worker's own address (Calico SNAT).
+# Used by:
+#   hosts/pg/pgbouncer/install.sh   pgbouncer_hba.conf lines and ufw 6432 on the PostgreSQL VMs
+#   hosts/pg/install.sh             ufw 8008 (role check) on a PostgreSQL VM it installs
+#   hosts/workers-firewall.sh       ufw on the PostgreSQL VMs (6432, 8008) and the Garage VMs (3900, 3903): adds the
+#                                   rules for these addresses and removes worker rules for addresses no longer here
+# One IPv4 address per line. When Rancher replaces the workers (new VMs, new addresses: it did on 2026-12-07), put the
+# new addresses here, then run for every PostgreSQL VM `hosts/pg/pgbouncer/apply.sh install <cmd>` and for every
+# PostgreSQL and Garage VM `hosts/workers-firewall.sh <pg|garage> apply <cmd>` (DB-SETUP.md, "Worker addresses").
+# oan-cluster-worker-t4rlh-* (since 2026-12-07; before: .105, .108-.111)
+10.1.165.117
+10.1.165.118
+10.1.165.121
+10.1.165.123
+10.1.165.124
