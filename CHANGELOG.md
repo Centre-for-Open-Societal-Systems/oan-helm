@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-da-services 0.0.11-develop.122 (develop)
+
+- feat(visits): Garage-only evidence with list and view APIs (DA-460) (#151) (Centre-for-Open-Societal-Systems/oan_da_app_services@163c30564177)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.122 (develop)
+
+- feat(visits): Garage-only evidence with list and view APIs (DA-460) (#151) (Centre-for-Open-Societal-Systems/oan_da_app_services@163c30564177)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-07
+
 ### oan-da-services 0.0.11-staging.19 (staging)
 
 - feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164) (Centre-for-Open-Societal-Systems/oan_da_app_services pass-through (DA-345) (#164)'@7bdb304afc8c)

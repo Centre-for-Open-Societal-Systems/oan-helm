@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.122
+
+<!-- source-commit: 163c3056417707767810cb5c4c9a15ab893792fd version: 0.0.11-develop.122 -->
+Published 2026-12-07. Archive SHA-256 `429a4e13c344b491805eaa3a32761c2c7948824d77557793805bb8a54e7f7520`.
+
+- Change: feat(visits): Garage-only evidence with list and view APIs (DA-460) (#151)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@163c30564177](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/163c3056417707767810cb5c4c9a15ab893792fd)
+- Changes since 0.0.11-develop.121: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/afe71d19be406bb233951a800d4de27d7508a603...163c3056417707767810cb5c4c9a15ab893792fd
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.122.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.121
 
 <!-- source-commit: afe71d19be406bb233951a800d4de27d7508a603 version: 0.0.11-develop.121 -->
