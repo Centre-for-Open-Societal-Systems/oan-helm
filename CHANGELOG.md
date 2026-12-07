@@ -8,6 +8,15 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-07
+
+### openg2p-commons-services 1.0.0-dev.66
+
+Previous version: 1.0.0-dev.65.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.17 (0dfa7383)
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.16 (1f9c015f)
+
 ## 2026-12-06
 
 ### openg2p-cropsown-registry 1.0.0-develop.331 (develop)
