@@ -51,7 +51,7 @@ grep -Eq "^cluster_name = '$server'" "$settings" || fail "$settings: cluster_nam
 grep -E '^listen_addresses = ' "$settings" | grep -qF "$addr" || fail "$settings: listen_addresses does not name $addr"
 clients=$(sed 's/#.*//' clients | tr -s ' \t' '\n\n' | grep -v '^$' || true)
 [ -n "$clients" ] || fail "clients: no addresses"
-for c in $clients; do echo "$c" | grep -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}$' || fail "clients: not an IPv4 address: $c"; done
+for c in $clients; do echo "$c" | grep -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}(/[0-9]{1,2})?$' || fail "clients: not an IPv4 address or range: $c"; done
 
 # --- helpers ---
 pg() { (cd / && runuser -u postgres -- psql -XAtq -d postgres "$@"); }   # local socket, peer

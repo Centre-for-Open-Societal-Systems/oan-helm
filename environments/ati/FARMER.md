@@ -1,4 +1,4 @@
-# Farmer registry on oan-cluster (installed 2026-12-03; its install hooks wait for DNS + certificate)
+# Farmer registry on oan-cluster (installed 2026-12-03; every install hook done 2026-12-05, revision 4)
 
 Release `farmer-registry`, namespace `farmer`. Both names are fixed: the database and user names come from the release
 name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
@@ -23,11 +23,11 @@ name (`farmer_registry`, `farmer_registry_user`, `farmer_registry_idgenerator`).
 | Celery beat | **OOMKilled** at start: the chart's `CELERY_OPTS` set no `--concurrency`, so Celery started one process per CPU (32 on ATI's workers) under a 1536Mi limit; the worker idled with 33 processes (it ran out of memory under load on openg2p-test). Fixed in `values/farmer.yaml`: `--concurrency=4` for both, the worker with the options proven on openg2p-test |
 | Revision 2 (11:58 UTC) | applies the Celery fix; failed at the same hook (`registry-iam-register-2`). Celery beat 0 restarts, 467 MiB; worker 355 MiB |
 | Running | staff API, staff UI, partner API, Celery worker + beat, id-generator, Redis: all ready, 0 restarts; spread over 4 workers |
-| Not run yet (Helm stops at a failed hook) | `db-seed` (farmer's master-data widgets, AWE callback), `sanity`, `fr-reporting-views`. CronJob `fr-reporting-views-refresh` (hourly) runs and finds no views yet ("nothing to do") |
+| Install hooks | done 2026-12-05 (revision 4, `deployed`): IAM registration, `db-seed` (farmer's master-data widgets, AWE callback), `sanity`, `fr-reporting-views`. CronJob `fr-reporting-views-refresh` (hourly) refreshes the views |
 | Helper images | pinned by digest in `values/farmer.yaml` (the digests `latest` / `develop` had on 2026-12-03); db-seed's own `postgresql-client:latest` is written into the chart's template, not a value (upstream to fix) |
 
-**To finish** (the cluster serves the `<name>-oan.ati.gov.et` names since revision 3, 2026-12-04): after ATI's DNS records (and the Commons
-IAM registrations) run `install/farmer.sh` again ([HOSTS.md](HOSTS.md), "Switching the cluster"; the certificate is
+**Finished 2026-12-05** (the cluster serves the `<name>-oan.ati.gov.et` names since revision 3, 2026-12-04): after ATI's DNS records (and the Commons
+IAM registrations) `install/farmer.sh` ran again (revision 4, `deployed`) ([HOSTS.md](HOSTS.md), "Switching the cluster"; the certificate is
 already in place for those names). Every hook has `before-hook-creation` and the hook Job's
 name carries the revision, so nothing has to be deleted first; the hooks run in order: IAM registration (5), db-seed
 (10), sanity (25), reporting views (45).
