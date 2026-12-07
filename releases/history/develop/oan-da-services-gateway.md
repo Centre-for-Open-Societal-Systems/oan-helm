@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.123
+
+<!-- source-commit: b366e9026a3bd60db924840404ae0f048fd0104a version: 0.0.11-develop.123 -->
+Published 2026-12-07. Archive SHA-256 `3e41d5b86f61127bea829f5b8c87defaafdc0d542b0bcc6ff77992856d224b19`.
+
+- Change: feat(farmers): Garage-only farmer visit documents list and view (DA-463) (#150)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@b366e9026a3b](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/b366e9026a3bd60db924840404ae0f048fd0104a)
+- Changes since 0.0.11-develop.122: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/163c3056417707767810cb5c4c9a15ab893792fd...b366e9026a3bd60db924840404ae0f048fd0104a
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.123.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.122
 
 <!-- source-commit: 163c3056417707767810cb5c4c9a15ab893792fd version: 0.0.11-develop.122 -->
