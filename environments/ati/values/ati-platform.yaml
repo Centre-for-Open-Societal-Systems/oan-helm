@@ -120,6 +120,23 @@ ingress:
     service: commons-keycloak
     port: 80
     why: "openg2p-commons-base fixes its own Keycloak route as keycloak.<domain> (chart template); OAN's name is keycloak-oan (values/hosts/commons-base.yaml)."
+  # Grievance (GRIEVANCE.md): its charts route through APISIX (ApisixRoute, Ingress class apisix), which has no address
+  # of its own here; these send its three names to APISIX, which picks the route by Host.
+  - host: grievance-service-oan
+    namespace: api6-gateway
+    service: apisix-gateway
+    port: 80
+    why: "Grievance API and socket.io: APISIX routes of release grievance-gateway (values/grievance-gateway.yaml)."
+  - host: grievance-service-desk-oan
+    namespace: api6-gateway
+    service: apisix-gateway
+    port: 80
+    why: "Grievance Frappe desk: APISIX route of release grievance-gateway (desk.host)."
+  - host: grievance-oan
+    namespace: api6-gateway
+    service: apisix-gateway
+    port: 80
+    why: "Grievance UI: Ingress class apisix of release grievance-ui (values/grievance-ui.yaml)."
 
 # Roles for commons-services' credentials sync (copies Secret commons-minio into the registry namespaces).
 objectStoreCredentialsRbac:
@@ -129,4 +146,4 @@ objectStoreCredentialsRbac:
 ecr:
   enabled: true
   registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
-  namespaces: [farmer, crop, live, da-registry, commons, a2c]
+  namespaces: [farmer, crop, live, da-registry, commons, a2c, grievance]
