@@ -35,7 +35,7 @@ and it was never printed.
 
 ## Operating it
 
-`kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.113): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1).
+`kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.114): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1).
 
 ```sh
 # refresh now (e.g. after rotating the key)

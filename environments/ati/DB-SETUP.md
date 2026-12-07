@@ -82,7 +82,7 @@ files, environment variables or logs.
 
 ## Cluster side (oan-cluster), 2026-11-30
 
-Workers: **10.1.165.105, .108, .109, .110, .111** (32 vCPU / 64 GB each). Control plane: .107, .112, .113.
+Workers: **10.1.165.117, .118, .121, .123, .124** (32 vCPU / 64 GB each). Control plane: .114, .120, .122. (Rebuilt 2026-12-07; before: workers .105, .108-.111, control plane .107, .112, .113. A rebuild changes them: update `hosts/pg/pgbouncer/clients` and `hosts/garage/install.sh`, then apply on every PostgreSQL and Garage VM.)
 
 | What | Where | Detail |
 |---|---|---|
