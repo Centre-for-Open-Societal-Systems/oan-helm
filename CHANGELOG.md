@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-a2c-service 0.0.1-develop.70 (develop)
+
+- Merge pull request #194 from dhruvbhatt701/fix/A2C-576-reactivated-bank-products (Centre-for-Open-Societal-Systems/oan_a2c@9ce920e622d6)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-07
+
 ### openg2p-livestock-registry 1.0.0-develop.245 (develop)
 
 - Use the Gen1 Master Data codes for six farmer lists and livestock disease (openg2p-data #94) (#277) (Centre-for-Open-Societal-Systems/livestock-registry@7a5c5b4325d8)
