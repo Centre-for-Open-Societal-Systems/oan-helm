@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-da-services 0.0.11-staging.19 (staging)
+
+- feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164) (Centre-for-Open-Societal-Systems/oan_da_app_services pass-through (DA-345) (#164)'@7bdb304afc8c)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.19 (staging)
+
+- feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164) (Centre-for-Open-Societal-Systems/oan_da_app_services@7bdb304afc8c)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-07
+
 ### oan-a2c-gateway 0.0.1-staging.17 (staging)
 
 - Merge pull request #195 from arnavam/promote/develop-through-2026-12-05 (Centre-for-Open-Societal-Systems/oan_a2c@943d64f94ed7)
