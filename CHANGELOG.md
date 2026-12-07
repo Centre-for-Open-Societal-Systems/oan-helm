@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-da-services 0.0.11-develop.124 (develop)
+
+- feat(assignments): POST creates Proposed rows; an Effective row moves the DA's hierarchy node (#174) (Centre-for-Open-Societal-Systems/oan_da_app_services@79e077f28f7f)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.124 (develop)
+
+- feat(assignments): POST creates Proposed rows; an Effective row moves the DA's hierarchy node (#174) (Centre-for-Open-Societal-Systems/oan_da_app_services@79e077f28f7f)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-07
+
 ### oan-da-services 0.0.11-develop.123 (develop)
 
 - feat(farmers): Garage-only farmer visit documents list and view (DA-463) (#150) (Centre-for-Open-Societal-Systems/oan_da_app_services@b366e9026a3b)

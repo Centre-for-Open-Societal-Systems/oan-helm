@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.124
+
+<!-- source-commit: 79e077f28f7f0fc843b9dcadc6ec10e74bb5a132 version: 0.0.11-develop.124 -->
+Published 2026-12-07. Archive SHA-256 `9865dd3ca91bda444879524aa59b877c8dfc6be9f5b27d678c7cfded45d08205`.
+
+- Change: feat(assignments): POST creates Proposed rows; an Effective row moves the DA's hierarchy node (#174)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@79e077f28f7f](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/79e077f28f7f0fc843b9dcadc6ec10e74bb5a132)
+- Changes since 0.0.11-develop.123: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/b366e9026a3bd60db924840404ae0f048fd0104a...79e077f28f7f0fc843b9dcadc6ec10e74bb5a132
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.124` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.124.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.123
 
 <!-- source-commit: b366e9026a3bd60db924840404ae0f048fd0104a version: 0.0.11-develop.123 -->
