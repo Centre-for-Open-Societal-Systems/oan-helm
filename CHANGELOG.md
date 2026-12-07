@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-a2c-gateway 0.0.1-develop.69 (develop)
+
+- Merge pull request #192 from dhruvbhatt701/fix/A2C-561-single-credit-info (Centre-for-Open-Societal-Systems/oan_a2c@bcfec99ee98c)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.69 (develop)
+
+- Merge pull request #192 from dhruvbhatt701/fix/A2C-561-single-credit-info (Centre-for-Open-Societal-Systems/oan_a2c@bcfec99ee98c)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-07
+
 ### openg2p-commons-services 1.0.0-dev.67
 
 Previous version: 1.0.0-dev.66.
