@@ -10,7 +10,7 @@ VERSION=v2.2.0
 SHA256=ec761bb996e8453e86fe68ccc1cf222c73bb1ef05ae0b540bd4827e7d1931aab
 URL=https://garagehq.deuxfleurs.fr/_releases/$VERSION/x86_64-unknown-linux-musl/garage
 GARAGE_IPS="10.1.165.199 10.1.165.200 10.1.165.201 10.1.165.202"
-WORKERS="10.1.165.105 10.1.165.108 10.1.165.109 10.1.165.110 10.1.165.111"
+WORKERS="10.1.165.117 10.1.165.118 10.1.165.121 10.1.165.123 10.1.165.124"   # 2026-12-07 rebuild (were .105, .108-.111)
 
 mountpoint -q /var/lib/garage/meta && mountpoint -q /var/lib/garage/data || { echo "Garage volumes not mounted: run disks.sh first"; exit 1; }
 
