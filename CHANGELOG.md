@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### openg2p-livestock-registry 1.0.0-develop.245 (develop)
+
+- Use the Gen1 Master Data codes for six farmer lists and livestock disease (openg2p-data #94) (#277) (Centre-for-Open-Societal-Systems/livestock-registry@7a5c5b4325d8)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-07
+
 ### oan-a2c-gateway 0.0.1-develop.69 (develop)
 
 - Merge pull request #192 from dhruvbhatt701/fix/A2C-561-single-credit-info (Centre-for-Open-Societal-Systems/oan_a2c@bcfec99ee98c)
