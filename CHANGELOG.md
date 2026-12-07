@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-a2c-service 0.0.1-develop.68 (develop)
+
+- Merge pull request #191 from dhruvbhatt701/fix/A2C-577-invite-email-in-use (Centre-for-Open-Societal-Systems/oan_a2c@267ffcd0774a)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-07
+
 ### openg2p-da-registry 1.0.1-staging.2 (staging)
 
 - Merge pull request #95 from asmitonweb/docs/delivery-standard (Centre-for-Open-Societal-Systems/da-registry@c7ed73bc789f)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.68
+
+<!-- source-commit: 267ffcd0774af3faf0f6b8f53582514b385afe1f version: 0.0.1-develop.68 -->
+Published 2026-12-07. Archive SHA-256 `2fbea6318fd40c4a24876600a59a36c61eb0b4351b758ec00d3c0777495de1b4`.
+
+- Change: Merge pull request #191 from dhruvbhatt701/fix/A2C-577-invite-email-in-use
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@267ffcd0774a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/267ffcd0774af3faf0f6b8f53582514b385afe1f)
+- Changes since 0.0.1-develop.67: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/11e3b9d6256bfc7bec0e0e2d1b20a0d202589665...267ffcd0774af3faf0f6b8f53582514b385afe1f
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.68` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.68.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.67
 
 <!-- source-commit: 11e3b9d6256bfc7bec0e0e2d1b20a0d202589665 version: 0.0.1-develop.67 -->
