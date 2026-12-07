@@ -14,7 +14,7 @@ Secret infra/ecr-refresh-aws          CronJob infra/ecr-creds-refresh (every 8 h
 | Piece | Value |
 |---|---|
 | Home namespace | **`infra`** (CronJob, its ServiceAccount, the IAM key Secret) |
-| Target namespaces | `farmer`, `crop`, `live`, `da-registry`, `commons` (added 2026-11-30) (Role + RoleBinding `ecr-creds-writer` in each: secrets only, no ClusterRole) |
+| Target namespaces | `farmer`, `crop`, `live`, `da-registry`, `commons` (added 2026-11-30), `identitygovernance` (added 2026-12-07) (Role + RoleBinding `ecr-creds-writer` in each: secrets only, no ClusterRole) |
 | IAM user | **`OAN_ECR_READ`**: AWS-managed `AmazonEC2ContainerRegistryReadOnly`, `…PullOnly`, `AmazonElasticContainerRegistryPublicReadOnly`. One active key (2026-07-15), **shared with the ATI gen2 platform** (same platform secrets file, outside git) |
 | Schedule | `0 */8 * * *` (UTC), so a missed run still leaves a valid token |
 | Images | `amazon/aws-cli:2.36.43`, `alpine/k8s:1.35.10` (Docker Hub; the runbook's `bitnami/kubectl` tags no longer exist) |
