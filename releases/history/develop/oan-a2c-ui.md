@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.21
+
+<!-- source-commit: 5cde7ba31c6fcd41c2eae9b08146b7577d66b88f version: 0.0.1-develop.21 -->
+Published 2026-12-04. Archive SHA-256 `11fcd9e7f3acd3091ad768e5575be73542461cea2b09ca492080b34ad46b3e32`.
+
+- Change: Merge pull request #135 from dhruvbhatt701/fix/A2C-560-nextjs-upgrade
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@5cde7ba31c6f](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/5cde7ba31c6fcd41c2eae9b08146b7577d66b88f)
+- Changes since 0.0.1-develop.20: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1519c172d2e0ffbf781c36e21a8a07412a2c6e9e...5cde7ba31c6fcd41c2eae9b08146b7577d66b88f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.21@sha256:8237ef435246556c4570c2a0e3b21fed7ea4c9808fdc989f575c738242246c0d` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.21.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.20
 
 <!-- source-commit: 1519c172d2e0ffbf781c36e21a8a07412a2c6e9e version: 0.0.1-develop.20 -->

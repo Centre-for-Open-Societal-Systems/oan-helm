@@ -32,7 +32,7 @@ namespaces:
 
   # Shared PostgreSQL: the Frappe services, the sandbox API (database sandbox_db_oan) and leads-api (leads_db).
   frappe-common:
-    allowFrom: [a2c, grievance, da-app, farmer-app, sandbox, leads]
+    allowFrom: [a2c, grievance, da-app, farmer-app, sandbox, leads, campaigns]
 
   # The services, deployed by Jenkins: only APISIX routes to them.
   a2c:

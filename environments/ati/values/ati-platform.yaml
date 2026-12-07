@@ -151,6 +151,23 @@ ingress:
     service: farmer-app-frappe
     port: 8080
     why: "farmer app's Frappe desk (admin); nginx sends the site name farmer-app-service as Host."
+  # The DA services and DA app UI (DA-APP.md), as grievance: the API and UI names go to APISIX (releases
+  # da-services-gateway and da-app-ui), the Frappe desk straight to Frappe's nginx.
+  - host: da-services-oan
+    namespace: api6-gateway
+    service: apisix-gateway
+    port: 80
+    why: "DA services API: APISIX routes of release da-services-gateway (values/da-services-gateway.yaml)."
+  - host: da-services-desk-oan
+    namespace: da-app
+    service: da-services-frappe
+    port: 8080
+    why: "DA services Frappe desk, straight to Frappe's nginx: the gateway chart's desk route only answers HTTPS at APISIX, and HTTPS ends at Traefik here (desk.enabled false in values/da-services-gateway.yaml)."
+  - host: da-app-oan
+    namespace: api6-gateway
+    service: apisix-gateway
+    port: 80
+    why: "DA app UI: Ingress class apisix of release da-app-ui (values/da-app-ui.yaml)."
 
 # Roles for commons-services' credentials sync (copies Secret commons-minio into the registry namespaces).
 objectStoreCredentialsRbac:
@@ -160,4 +177,4 @@ objectStoreCredentialsRbac:
 ecr:
   enabled: true
   registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
-  namespaces: [farmer, crop, live, da-registry, commons, a2c, grievance, identitygovernance, farmer-app]
+  namespaces: [farmer, crop, live, da-registry, commons, a2c, grievance, identitygovernance, farmer-app, da-app]
