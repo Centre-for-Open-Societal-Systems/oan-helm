@@ -44,8 +44,8 @@ database or object store. Secrets stay outside Helm: `infra/ecr-refresh-aws` (EC
 
 | Address | Host | Role |
 |---|---|---|
-| .107, .112, .113 | oan-cluster-master-* | RKE2 control plane + etcd (8 vCPU / 12 GB). `kubectl`/`helm` run on .113 |
-| .105, .108, .109, .110, .111 | oan-cluster-worker-* | RKE2 workers (32 vCPU / 64 GB, ~28.5 GB disk each: each node's own disk holds the OS, every image it runs and logs; sizing sheet asked 200 GB) |
+| .114, .120, .122 | oan-cluster-master-* | RKE2 control plane + etcd (8 vCPU / 12 GB). `kubectl`/`helm` run on .113 |
+| .117, .118, .121, .123, .124 | oan-cluster-worker-* (rebuilt 2026-12-07; were .105, .108–.111) | RKE2 workers (32 vCPU / 64 GB, ~28.5 GB disk each: each node's own disk holds the OS, every image it runs and logs; sizing sheet asked 200 GB) |
 | .204 | registry-db-pri | PostgreSQL 16 primary, PgBouncer :6432, role check :8008 |
 | .203 | registry-db-rep | PostgreSQL 16 hot standby, PgBouncer :6432, role check :8008 |
 | .206 | oan-common-db-01 (commons-db) | PostgreSQL 16 for Commons, single read-write server, PgBouncer :6432, role check :8008 |

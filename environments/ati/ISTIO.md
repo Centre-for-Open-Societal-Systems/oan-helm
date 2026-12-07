@@ -57,7 +57,7 @@ GatewayClasses under Gateway.Networking are created by istiod automatically and 
 
 ## Operating it
 
-`kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.113): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1).
+`kubectl` / `helm` run on a control-plane node (e.g. 10.1.165.114): `sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml …`, `sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml …` (helm v3.22.1).
 
 - **Use full resource names.** Traefik's CRDs include the Kubernetes Gateway API, so `kubectl get gateway` means
   `gateways.gateway.networking.k8s.io`, **not** Istio's. Use `gateways.networking.istio.io` and
