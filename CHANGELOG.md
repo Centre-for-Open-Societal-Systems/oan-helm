@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-da-app-ui 0.0.1-staging.11 (staging)
+
+- Merge pull request #134 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@995e9f3bc22a)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-07
+
 ### oan-a2c-service 0.0.1-develop.70 (develop)
 
 - Merge pull request #194 from dhruvbhatt701/fix/A2C-576-reactivated-bank-products (Centre-for-Open-Societal-Systems/oan_a2c@9ce920e622d6)
