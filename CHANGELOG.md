@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### openg2p-commons-services 1.0.0-dev.67
+
+Previous version: 1.0.0-dev.66.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.2-develop.18 (9353e545)
+
+## 2026-12-07
+
 ### openg2p-cropsown-registry 1.0.0-develop.332 (develop)
 
 - iFarm datashare consumer: image, Jenkins build and k8s manifests (#331) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b418244ba51d)
