@@ -121,17 +121,17 @@ ingress:
     port: 80
     why: "openg2p-commons-base fixes its own Keycloak route as keycloak.<domain> (chart template); OAN's name is keycloak-oan (values/hosts/commons-base.yaml)."
   # Grievance (GRIEVANCE.md): its charts route through APISIX (ApisixRoute, Ingress class apisix), which has no address
-  # of its own here; these send its three names to APISIX, which picks the route by Host.
+  # of its own here; these send its API and UI names to APISIX, which picks the route by Host. The desk skips APISIX.
   - host: grievance-service-oan
     namespace: api6-gateway
     service: apisix-gateway
     port: 80
     why: "Grievance API and socket.io: APISIX routes of release grievance-gateway (values/grievance-gateway.yaml)."
   - host: grievance-service-desk-oan
-    namespace: api6-gateway
-    service: apisix-gateway
-    port: 80
-    why: "Grievance Frappe desk: APISIX route of release grievance-gateway (desk.host)."
+    namespace: grievance
+    service: grievance-frappe
+    port: 8080
+    why: "Grievance Frappe desk, straight to Frappe's nginx: the gateway chart's desk route only answers HTTPS at APISIX and redirects HTTP, which loops behind Traefik (desk.enabled false in values/grievance-gateway.yaml)."
   - host: grievance-oan
     namespace: api6-gateway
     service: apisix-gateway

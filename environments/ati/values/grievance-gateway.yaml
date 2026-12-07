@@ -64,9 +64,11 @@ realtimeAllowedOrigins:
 corsOriginRegexes:
   - https://grievance-oan\.ati\.gov\.et
 
-# The Frappe desk (/app) on its own host, as on develop. `allowlist` (CIDRs) restricts it, `enabled: false` removes it.
+# The Frappe desk (/app) on its own host, as on develop, but not through APISIX: the chart's desk route answers only
+# requests APISIX sees as HTTPS and redirects plain HTTP, and here HTTPS ends at Traefik, so every request looped (301
+# to itself). values/ati-platform.yaml routes grievance-service-desk-oan straight to grievance-frappe:8080 instead.
 desk:
-  enabled: true
+  enabled: false
   host: grievance-service-desk-oan.ati.gov.et
   serviceName: grievance-frappe
   port: 8080
