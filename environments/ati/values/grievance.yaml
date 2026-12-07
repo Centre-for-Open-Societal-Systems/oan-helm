@@ -45,6 +45,17 @@ frappe:
     worker:
       storageClass: harvester-rwx
 
+  # Redis holds only cache and job queues: no volume. New Harvester RWO volumes did not mount after the node rebuild
+  # (2026-12-07, "hot-plug volume ... is not ready"), and a lost queue is refilled by the scheduler.
+  redis-cache:
+    master:
+      persistence:
+        enabled: false
+  redis-queue:
+    master:
+      persistence:
+        enabled: false
+
   siteConfig:
     values:
       host_name: https://grievance-service-oan.ati.gov.et
