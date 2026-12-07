@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-campaigns-gateway 0.0.0-develop.22 (develop)
+
+- Merge pull request #20 from arnavam/ci/publish-charts-to-oan-helm (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@5b7fa7f9157e)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.22 (develop)
+
+- Merge pull request #20 from arnavam/ci/publish-charts-to-oan-helm (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@5b7fa7f9157e)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-07
+
 ### oan-grievance-gateway 0.0.1-develop.140 (develop)
 
 - Merge pull request #182 from arnavam/fix/mds-geo-sync-dedup (Centre-for-Open-Societal-Systems/oan_grievance_service@dc4b62af7435)
