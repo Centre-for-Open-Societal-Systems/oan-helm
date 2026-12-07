@@ -6,7 +6,7 @@ APISIX routes and its UI, installed as on the develop services cluster: three re
 | Release | Chart (staging channel, pinned) | Values | Web address |
 |---|---|---|---|
 | `grievance` | `oan-grievance-service` ([pin](oan-grievance-service.chart)) | [values/grievance.yaml](values/grievance.yaml), [values/hosts/grievance.yaml](values/hosts/grievance.yaml) | — (site name `grievance-service-oan.ati.gov.et`) |
-| `grievance-gateway` | `oan-grievance-gateway` ([pin](oan-grievance-gateway.chart)) | [values/grievance-gateway.yaml](values/grievance-gateway.yaml) | `grievance-service-oan` (API, socket.io), `grievance-service-desk-oan` (Frappe desk) |
+| `grievance-gateway` | `oan-grievance-gateway` ([pin](oan-grievance-gateway.chart)) | [values/grievance-gateway.yaml](values/grievance-gateway.yaml) | `grievance-service-oan` (API, socket.io) |
 | `grievance-ui` | `oan-grievance-ui` ([pin](oan-grievance-ui.chart)) | [values/grievance-ui.yaml](values/grievance-ui.yaml) | `grievance-oan` |
 
 Install: [install/grievance.sh](install/grievance.sh) (all three in order; `ONLY=<release>` for one, `DRY=1` for a
@@ -18,8 +18,14 @@ server-side dry run).
 browser -> ATI edge -> Traefik 10.1.165.53 (HTTPS ends, *.ati.gov.et certificate)
         -> Istio ingress gateway -> ati-platform route (values/ati-platform.yaml ingress.routes)
         -> api6-gateway/apisix-gateway:80 -> APISIX picks the route by Host (ApisixRoute / Ingress class apisix)
-        -> grievance-frappe-gunicorn :8000, grievance-frappe-socketio :9000, grievance-frappe (desk) :8080, grievance-ui :3000
+        -> grievance-frappe-gunicorn :8000, grievance-frappe-socketio :9000, grievance-ui :3000
+
+grievance-service-desk-oan (Frappe desk): ... -> Istio ingress gateway -> ati-platform route -> grievance-frappe :8080
 ```
+
+The desk skips APISIX: the gateway chart's desk route answers only requests that APISIX itself sees as HTTPS and
+redirects plain HTTP to HTTPS. HTTPS ends at Traefik here, so that redirect looped; `desk.enabled` is false in
+values/grievance-gateway.yaml and ati-platform routes the desk host straight to Frappe's nginx.
 
 APISIX (release `apisix` in `api6-gateway`) runs without host ports here and trusts `X-Forwarded-For` from the pod
 network, so the client address and rate limits work through Traefik and Istio. The three names need A records → 10.1.165.53
@@ -37,6 +43,8 @@ in ATI's DNS, like the other OAN names (HOSTS.md).
 | Seed (demo) data | on | off |
 | Login options | agent, staff, rbac, National ID (eSignet) | same, `-oan` names; National ID **disabled** (no eSignet on ATI) |
 | Browser origins | UI + localhost | UI only |
+| Desk route | APISIX (`desk`, HTTPS only) | Istio straight to `grievance-frappe:8080` |
+| Redis | volumes | no volumes (cache and queues only; Harvester RWO volumes did not mount after the 2026-12-07 rebuild) |
 
 ## Secrets
 
