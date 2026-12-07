@@ -69,6 +69,10 @@ The backend rows are written only when missing; edits in the desk (OAN Farmer Ap
   install that it sees farmers' addresses and not Traefik's or a node's, or every farmer shares one limit.
 - **Worker disks**: 29 GB, 77–88 % used on 2026-12-07; A2C pods were evicted on one worker for ephemeral storage. The
   app image goes onto every worker that runs one of its 7 Deployments (HPA 1–3 each).
-- **Redis** (cache and queue, from the frappe chart): `bitnamilegacy/redis` pinned by digest in the values file.
+- **Redis** (cache and queue, from the frappe chart): `bitnamilegacy/redis` pinned by digest in the values file, and
+  **no volume** (memory only, as grievance): new Harvester block volumes did not mount after the node rebuild
+  (2026-12-07, "The hot-plug volume ... is not ready", `ati-setup` note for ATI). A Redis restart drops queued background
+  jobs; the scheduler queues its jobs again. Turning a volume back on for an installed release: delete the two Redis
+  StatefulSets first (their volumeClaimTemplates cannot change), then `install/farmer-app.sh`.
 - **New chart version**: change the pin, re-run `ruby tools/hosts-values.rb <archive> farmer-app farmer-app
   values/oan-farmer-app-service.yaml > values/hosts/farmer-app.yaml`, then `install/farmer-app.sh`.

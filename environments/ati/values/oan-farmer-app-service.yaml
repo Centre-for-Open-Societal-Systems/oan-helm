@@ -52,9 +52,19 @@ frappe:
 
   # The chart's Redis (cache and queue) pulls bitnamilegacy/redis:7.0, a tag that can move: pinned to the digest A2C's
   # Redis runs on this cluster (2026-12-06).
+  # No volume (as grievance, upstream PR #352): Redis holds only cache and job queues, and new Harvester block volumes
+  # did not mount after the node rebuild (2026-12-07, "The hot-plug volume ... is not ready"). A Redis restart drops
+  # queued background jobs; the scheduler queues its jobs again. volumeClaimTemplates can't change in place: switching
+  # this on an installed release needs its two Redis StatefulSets (and PVCs) deleted first (FARMER-APP.md).
   redis-cache:
     image:
       digest: sha256:dbb0640d1e57c5ad6aee1b7b9a9c0ba5217ec8c274600f28f6cc9b5b43cd61bb
+    master:
+      persistence:
+        enabled: false
   redis-queue:
     image:
       digest: sha256:dbb0640d1e57c5ad6aee1b7b9a9c0ba5217ec8c274600f28f6cc9b5b43cd61bb
+    master:
+      persistence:
+        enabled: false
