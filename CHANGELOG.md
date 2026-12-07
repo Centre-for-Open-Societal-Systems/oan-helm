@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### openg2p-cropsown-registry 1.0.0-develop.332 (develop)
+
+- iFarm datashare consumer: image, Jenkins build and k8s manifests (#331) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b418244ba51d)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-07
+
 ### oan-da-app-ui 0.0.1-develop.97 (develop)
 
 - Merge pull request #130 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@716a820e1eea)
