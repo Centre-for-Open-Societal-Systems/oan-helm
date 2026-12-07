@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-07
 
+### oan-grievance-gateway 0.0.1-develop.140 (develop)
+
+- Merge pull request #182 from arnavam/fix/mds-geo-sync-dedup (Centre-for-Open-Societal-Systems/oan_grievance_service@dc4b62af7435)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.140 (develop)
+
+- Merge pull request #182 from arnavam/fix/mds-geo-sync-dedup (Centre-for-Open-Societal-Systems/oan_grievance_service@dc4b62af7435)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-07
+
 ### oan-da-app-ui 0.0.1-develop.98 (develop)
 
 - Merge pull request #135 from meghamishra0708/dev-megha (Centre-for-Open-Societal-Systems/oan_da_app_ui@962cc78e35cf)

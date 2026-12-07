@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.140
+
+<!-- source-commit: dc4b62af743531a7a77417879a7a30af138676d1 version: 0.0.1-develop.140 -->
+Published 2026-12-07. Archive SHA-256 `0bcbbf458fe6845793663160dd878fea160ebf940e6adff96248ce9765c7176b`.
+
+- Change: Merge pull request #182 from arnavam/fix/mds-geo-sync-dedup
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@dc4b62af7435](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/dc4b62af743531a7a77417879a7a30af138676d1)
+- Changes since 0.0.1-develop.139: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/95e53579071dda0e3955bf2255f8c992ffa454ef...dc4b62af743531a7a77417879a7a30af138676d1
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.140.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.139
 
 <!-- source-commit: 95e53579071dda0e3955bf2255f8c992ffa454ef version: 0.0.1-develop.139 -->
