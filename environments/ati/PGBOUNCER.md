@@ -53,7 +53,7 @@ idempotent and every setting is in the files.
 |---|---|
 | [pgbouncer.ini](hosts/pg/pgbouncer/pgbouncer.ini) | every setting (below) |
 | [pgbouncer_hba.conf](hosts/pg/pgbouncer/pgbouncer_hba.conf) | who may connect: the Kubernetes workers (lines added from `clients`) and the VM itself; the admin console only over the local socket |
-| [clients](hosts/pg/pgbouncer/clients) | the oan-cluster worker addresses, the one list for every VM outside Kubernetes: pgbouncer_hba lines, ufw 6432 rules, what `close-direct` closes on 5432; ufw 8008 and Garage through `hosts/workers-firewall.sh` |
+| [clients](hosts/pg/pgbouncer/clients) | what may connect from oan-cluster (the subnet 10.1.165.0/24 since 2026-12-07: worker addresses change), the one list for every VM outside Kubernetes: pgbouncer_hba lines, ufw 6432 rules, what `close-direct` closes on 5432; ufw 8008 and Garage through `hosts/workers-firewall.sh` |
 | [pgbouncer.service.conf](hosts/pg/pgbouncer/pgbouncer.service.conf) | systemd drop-in: start after PostgreSQL, restart on failure, 8192 file descriptors |
 | [install.sh](hosts/pg/pgbouncer/install.sh) | runs on the VM as root: `install`, `status`, `close-direct`, `open-direct` |
 | [apply.sh](hosts/pg/pgbouncer/apply.sh) | sends the files to one VM and runs `install.sh` there |

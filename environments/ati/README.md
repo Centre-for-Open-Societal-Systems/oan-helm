@@ -46,7 +46,7 @@ database or object store. Secrets stay outside Helm: `infra/ecr-refresh-aws` (EC
 | Address | Host | Role |
 |---|---|---|
 | .114, .120, .122 | oan-cluster-master-pj6xc-* | RKE2 control plane + etcd (8 vCPU / 12 GB, 57 GiB disk). `kubectl`/`helm` run on .114. Since 2026-12-07 (Rancher replaced every machine; before: .107, .112, .113) |
-| .117, .118, .121, .123, .124 | oan-cluster-worker-t4rlh-* | RKE2 workers (32 vCPU / 64 GB, 222 GiB disk each) since 2026-12-07 (before: .105, .108–.111 with ~28.5 GB disks). The DB and Garage VMs let them in by address: [DB-SETUP.md](DB-SETUP.md), "Worker addresses" |
+| .117, .118, .121, .123, .124 | oan-cluster-worker-t4rlh-* | RKE2 workers (32 vCPU / 64 GB, 222 GiB disk each) since 2026-12-07 (before: .105, .108–.111 with ~28.5 GB disks). The DB and Garage VMs let in the subnet 10.1.165.0/24, so new worker addresses need nothing: [DB-SETUP.md](DB-SETUP.md), "Worker addresses" |
 | .204 | registry-db-pri | PostgreSQL 16 primary, PgBouncer :6432, role check :8008 |
 | .203 | registry-db-rep | PostgreSQL 16 hot standby, PgBouncer :6432, role check :8008 |
 | .206 | oan-common-db-01 (commons-db) | PostgreSQL 16 for Commons, single read-write server, PgBouncer :6432, role check :8008 |

@@ -88,21 +88,26 @@ addresses). Until then: workers .105, .108–.111 (`jtzsx-*`, 32 vCPU / 64 GB, 2
 
 ### Worker addresses (when Rancher replaces the workers)
 
-The VMs outside Kubernetes (PostgreSQL .203–.206, Garage .199–.202) let in only the workers, by address, from one list:
-[`hosts/pg/pgbouncer/clients`](hosts/pg/pgbouncer/clients). Rancher gives replacement workers new addresses (a change to
-the machine pool, e.g. its disk size or cloud-init, replaces them all), and then every database and Garage is
-unreachable from the cluster: Keycloak stops with `Failed to obtain JDBC connection`, the registries fail, Garage
-answers 503 (2026-12-07). The new addresses: `kubectl get nodes -o wide`. Then, with a login to each VM:
+The VMs outside Kubernetes (PostgreSQL .203–.206, Garage .199–.202) let the cluster in from one list:
+[`hosts/pg/pgbouncer/clients`](hosts/pg/pgbouncer/clients). Rancher gives replacement workers new addresses (any change
+to the machine pool, e.g. its disk size or cloud-init, replaces them all). On 2026-12-07 the list held the 5 worker
+addresses, the new workers were shut out of every database and Garage, and everything stopped (Keycloak
+`Failed to obtain JDBC connection`, the registries, Garage 503). Since then the list is **ATI's server subnet
+`10.1.165.0/24`**, so replacements need nothing here. Every connection still needs its credentials (PostgreSQL
+passwords through PgBouncer, Garage S3 keys); PostgreSQL's 5432 stays closed. ATI's other clusters on the subnet can
+reach those ports. To tighten it to oan-cluster's own range once ATI gives one (a VLAN or a reserved DHCP range), or
+after any change to the list, with a login to each VM:
 
-1. put the new worker addresses in `clients` (and commit);
+1. change `clients` (and commit);
 2. each PostgreSQL VM: `hosts/pg/pgbouncer/apply.sh install <cmd>` (PgBouncer allow list, reload only);
 3. each PostgreSQL VM: `hosts/workers-firewall.sh pg check <cmd>`, then `apply` (ufw 6432 and 8008);
 4. each Garage VM: `hosts/workers-firewall.sh garage check <cmd>`, then `apply` (ufw 3900 and 3903).
 
-`check` lists what `apply` adds and removes: it adds rules for the listed addresses and removes the worker rules of
-addresses no longer listed (they go back to the subnet DHCP, to other VMs); other rules are never touched. Pods in
-crash-loop back-off come back by themselves within 5 minutes. New workers also need the NFS client for ReadWriteMany
-volumes (`nfs-common`: in the worker pool cloud-init in Rancher, FARMER-APP.md).
+`check` lists what `apply` adds and removes: it adds rules for the listed entries, and removes worker rules (comment
+with "worker", or the start of the port's comment, as the hand-made "PG role check for HAProxy") of entries no longer
+listed; other rules are never touched. Pods in crash-loop back-off come back by themselves within 5 minutes. New
+workers also need the NFS client for ReadWriteMany volumes (`nfs-common`: in the worker pool cloud-init in Rancher,
+FARMER-APP.md).
 
 | What | Where | Detail |
 |---|---|---|
