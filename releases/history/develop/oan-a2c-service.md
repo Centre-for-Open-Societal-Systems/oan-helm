@@ -2,6 +2,158 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.70
+
+<!-- source-commit: 9ce920e622d6e08d8c5496ed7c04f6f42b7ba894 version: 0.0.1-develop.70 -->
+Published 2026-12-07. Archive SHA-256 `a8894e690745dcd4496dfc65dac82c3785b7a33e345145604c9cc02bf62a309e`.
+
+- Change: Merge pull request #194 from dhruvbhatt701/fix/A2C-576-reactivated-bank-products
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@9ce920e622d6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/9ce920e622d6e08d8c5496ed7c04f6f42b7ba894)
+- Changes since 0.0.1-develop.69: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/bcfec99ee98cddd5d55a433e9efded9b0871844f...9ce920e622d6e08d8c5496ed7c04f6f42b7ba894
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.70` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.70.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.69
+
+<!-- source-commit: bcfec99ee98cddd5d55a433e9efded9b0871844f version: 0.0.1-develop.69 -->
+Published 2026-12-07. Archive SHA-256 `12e130b55783ca7ffae707b84cce150775bcceed385fe2721456a0c2e03eec97`.
+
+- Change: Merge pull request #192 from dhruvbhatt701/fix/A2C-561-single-credit-info
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@bcfec99ee98c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/bcfec99ee98cddd5d55a433e9efded9b0871844f)
+- Changes since 0.0.1-develop.68: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/267ffcd0774af3faf0f6b8f53582514b385afe1f...bcfec99ee98cddd5d55a433e9efded9b0871844f
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.69` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.69.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.68
+
+<!-- source-commit: 267ffcd0774af3faf0f6b8f53582514b385afe1f version: 0.0.1-develop.68 -->
+Published 2026-12-07. Archive SHA-256 `2fbea6318fd40c4a24876600a59a36c61eb0b4351b758ec00d3c0777495de1b4`.
+
+- Change: Merge pull request #191 from dhruvbhatt701/fix/A2C-577-invite-email-in-use
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@267ffcd0774a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/267ffcd0774af3faf0f6b8f53582514b385afe1f)
+- Changes since 0.0.1-develop.67: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/11e3b9d6256bfc7bec0e0e2d1b20a0d202589665...267ffcd0774af3faf0f6b8f53582514b385afe1f
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.68` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.68.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.67
+
+<!-- source-commit: 11e3b9d6256bfc7bec0e0e2d1b20a0d202589665 version: 0.0.1-develop.67 -->
+Published 2026-12-05. Archive SHA-256 `c2de6ec8cf70695aed6c2db729c9f7b136ce0f9d9d764cec34e4762aea59eedc`.
+
+- Change: Merge pull request #189 from arnavam/feat/seed-packs-selector
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@11e3b9d6256b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/11e3b9d6256bfc7bec0e0e2d1b20a0d202589665)
+- Changes since 0.0.1-develop.66: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/fe0682b778ee2a00926bfc53248a382383a36a13...11e3b9d6256bfc7bec0e0e2d1b20a0d202589665
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.67` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.67.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.66
+
+<!-- source-commit: fe0682b778ee2a00926bfc53248a382383a36a13 version: 0.0.1-develop.66 -->
+Published 2026-12-04. Archive SHA-256 `82ed346b4d868dc807c8f0775d32be80110384c0895023a8c57e88983e89f2a1`.
+
+- Change: Merge pull request #188 from arnavam/feat/backfill-registry-farmer-id
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@fe0682b778ee](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/fe0682b778ee2a00926bfc53248a382383a36a13)
+- Changes since 0.0.1-develop.65: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/515cd0a804e6574fe6b6f6567d9e332ebfe80c29...fe0682b778ee2a00926bfc53248a382383a36a13
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.66` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.66.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.65
+
+<!-- source-commit: 515cd0a804e6574fe6b6f6567d9e332ebfe80c29 version: 0.0.1-develop.65 -->
+Published 2026-12-04. Archive SHA-256 `a4bc55f1e5923c8a614534ed2d6197d373bc4be094b6d4741bb1fc783a282ed1`.
+
+- Change: Merge pull request #187 from arnavam/feat/loan-documents-in-full-profile
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@515cd0a804e6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/515cd0a804e6574fe6b6f6567d9e332ebfe80c29)
+- Changes since 0.0.1-develop.64: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/050670f95b4ff4801f95ad5d71c99a085acf03ad...515cd0a804e6574fe6b6f6567d9e332ebfe80c29
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.65` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.65.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.64
+
+<!-- source-commit: 050670f95b4ff4801f95ad5d71c99a085acf03ad version: 0.0.1-develop.64 -->
+Published 2026-12-04. Archive SHA-256 `ad2f7202319903544d107e0bad50d0e933d4a5b4929db09604b23056ab23bb67`.
+
+- Change: Merge pull request #184 from arnavam/feat/split-seed-master-demo
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@050670f95b4f](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/050670f95b4ff4801f95ad5d71c99a085acf03ad)
+- Changes since 0.0.1-develop.62: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/88c587977a79155661f30abbc103e57fe8b78660...050670f95b4ff4801f95ad5d71c99a085acf03ad
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.64` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.64.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.62
+
+<!-- source-commit: 88c587977a79155661f30abbc103e57fe8b78660 version: 0.0.1-develop.62 -->
+Published 2026-12-03. Archive SHA-256 `ce9dce68f6c4e2bc795e98a3e2011920ac83b9c3336fd6b5e9f7b84f8b044522`.
+
+- Change: Merge pull request #182 from arnavam/feat/mds-geo-sync
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@88c587977a79](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/88c587977a79155661f30abbc103e57fe8b78660)
+- Changes since 0.0.1-develop.61: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/64bc2edb2a53233180663f43b6788648df8d0e10...88c587977a79155661f30abbc103e57fe8b78660
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.62` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.62.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.61
 
 <!-- source-commit: 64bc2edb2a53233180663f43b6788648df8d0e10 version: 0.0.1-develop.61 -->

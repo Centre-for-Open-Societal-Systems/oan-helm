@@ -62,12 +62,12 @@ master-data:
       codelists: false
       samples: false
   masterDataUi:
-    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at c45ce464194a.
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at d1eb13ededad.
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
-      tag: c45ce464194a
-      digest: sha256:a11fc61a25f31f1d557ddf83e8d6d74b8380ad16f9174a736a72c1a81a3c7122
+      tag: d1eb13ededad
+      digest: sha256:68231228b06ef45efb46b75962f2e403fb815e37a25762309b5dd4f4b7c0835d
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
@@ -83,12 +83,14 @@ master-data:
       virtualservice:
         gateway: istio-system/development
   masterDataAPI:
-    # Upstream master-data-api 0.0.0-develop.130, mirrored unchanged to ECR by the mds build; the UI above is built on the same upstream commit.
+    # OAN master-data-api from mds develop at d1eb13ededad: upstream master-data-api 0.0.0-develop.130 plus the
+    # COSS API hook (sitecustomize.py at /opt/mds-hooks, PYTHONPATH set in the image; mds docker/api.Dockerfile).
+    # No ConfigMap or PYTHONPATH override is needed here; one would hide the image's hook.
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-api
-      tag: 0fbeb56c62d1
-      digest: sha256:e896dad3724d4a6e05add5c9a01310c0bef3cf5e2b9cbe7742a71970b9397770
+      tag: d1eb13ededad
+      digest: sha256:6540c025be67ba37c43b1eae085bc36519856377de05ba68921dea7960d62af3
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
@@ -243,7 +245,22 @@ openg2p-consent-manager:
       # credentials; the test number is in Secret consent-manager-otp-dev, key oan-phone-map.
       # Switch to 'false' to fall back to the bucket copy.
       CONSENT_MANAGER_SMS8028_ENABLED: 'true'
+      # The OTP goes to the phone registered for the farmer in the farmer registry, found with the
+      # staff search. The Consent Manager signs in with its own Keycloak client (client
+      # credentials); that client needs the Data Validator role in the registry's IAM.
+      CONSENT_MANAGER_OAN_PHONE_RESOLVER: registry
+      CONSENT_MANAGER_REGISTRY_LOOKUP_TOKEN_URL: '{{ tpl .Values.global.keycloakIssuerUrl $ }}/protocol/openid-connect/token'
+      CONSENT_MANAGER_REGISTRY_LOOKUP_CLIENT_ID: '{{ tpl .Values.global.consentManagerAuthClientId $ }}'
+      CONSENT_MANAGER_REGISTRY_LOOKUP_API_URL: http://farmer-registry-staff-portal-api.farmer.svc.cluster.local
+      # The farmer register's fixed ID, seeded by the farmer registry (05_registers.sql).
+      CONSENT_MANAGER_REGISTRY_LOOKUP_REGISTER_ID: a1a4d25a-1cd4-4356-abac-985a0b3c6bcd
       CONSENT_MANAGER_AWE_CALLBACK_URL: http://{{ .Release.Name }}-cm-api.{{ .Release.Namespace }}.svc.cluster.local/consent/v1/awe/webhooks/decision
+    # Not optional: a missing Secret keeps the pod from starting instead of failing the first OTP.
+    envVarsFrom:
+      CONSENT_MANAGER_REGISTRY_LOOKUP_CLIENT_SECRET:
+        secretKeyRef:
+          name: '{{ tpl .Values.global.consentManagerAuthClientId $ }}'
+          key: client_secret
     istio:
       virtualservice:
         gateway: istio-system/development
@@ -251,6 +268,26 @@ openg2p-consent-manager:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
       tag: 0.0.0-develop.7@sha256:87fda6df8a2597d670b9a13ac48b46b9112b50b72b25f24b4eb6ff17e705fd7e
+  # The registry OTP lookup signs in as the consent-manager client's service account, which needs
+  # the registry's Data Validator role (register:view, no export). keycloak-init only looks the
+  # registry client up: if it does not exist yet (registry installed later) it logs a warning and
+  # skips the grant, so upgrade this release once the registry is up. Helm replaces a list whole,
+  # so the chart's two users are restated here, unchanged apart from the extra mapping.
+  keycloak-init:
+    realms:
+      '{{ tpl .Values.global.keycloakRealm $ }}':
+        users:
+          - username: admin
+            clientRoleMappings:
+              consent-manager:
+                - CONSENT_MANAGER_ADMIN
+                - CONSENT_MANAGER_APPROVER
+          - username: service-account-consent-manager
+            clientRoleMappings:
+              consent-manager:
+                - CONSENT_MANAGER_ADMIN
+              farmer-registry-staff-portal:
+                - Data Validator
   ui:
     istio:
       virtualservice:
