@@ -137,6 +137,20 @@ ingress:
     service: apisix-gateway
     port: 80
     why: "Grievance UI: Ingress class apisix of release grievance-ui (values/grievance-ui.yaml)."
+  # The farmer app (FARMER-APP.md). Its API is routed by APISIX (release farmer-app-gateway: /v1/... and
+  # /<service>/<v>/... rewritten to Frappe's /api/...), so this name goes to ATI's APISIX, which picks the routes by host.
+  - host: farmer-app-service-oan
+    namespace: api6-gateway
+    service: apisix-gateway
+    port: 80
+    why: "farmer app API (mobile BFF): APISIX routes of release farmer-app-gateway, by host."
+  # Its Frappe desk (admin), straight to Frappe's nginx: the gateway chart's own desk route only answers HTTPS at APISIX,
+  # and HTTPS ends at Traefik here.
+  - host: farmer-app-service-desk-oan
+    namespace: farmer-app
+    service: farmer-app-frappe
+    port: 8080
+    why: "farmer app's Frappe desk (admin); nginx sends the site name farmer-app-service as Host."
 
 # Roles for commons-services' credentials sync (copies Secret commons-minio into the registry namespaces).
 objectStoreCredentialsRbac:
@@ -146,4 +160,4 @@ objectStoreCredentialsRbac:
 ecr:
   enabled: true
   registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
-  namespaces: [farmer, crop, live, da-registry, commons, a2c, grievance, identitygovernance]
+  namespaces: [farmer, crop, live, da-registry, commons, a2c, grievance, identitygovernance, farmer-app]

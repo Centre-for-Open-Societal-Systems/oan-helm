@@ -1,10 +1,15 @@
-# Addresses allowed to reach PgBouncer (:6432) on the PostgreSQL VMs: the oan-cluster workers, where the HAProxy pods
-# run (PostgreSQL sees pod traffic from the worker's own address: Calico SNAT). install.sh turns each line into a
-# pgbouncer_hba.conf line and a ufw rule for 6432; close-direct / open-direct use the same list for 5432.
-# One IPv4 address per line. A new worker: add it here and run apply.sh for each PostgreSQL VM.
-# 2026-12-07: workers rebuilt by Rancher with new addresses (were .105, .108-.111).
-10.1.165.117
-10.1.165.118
-10.1.165.121
-10.1.165.123
-10.1.165.124
+# THE list of what may reach the VMs outside Kubernetes from oan-cluster: the pods reach the PostgreSQL VMs and the
+# Garage VMs (through HAProxy) from their worker's own address (Calico SNAT). Addresses or ranges (a.b.c.d/nn).
+# Used by:
+#   hosts/pg/pgbouncer/install.sh   pgbouncer_hba.conf lines and ufw 6432 on the PostgreSQL VMs
+#   hosts/pg/install.sh             ufw 8008 (role check) on a PostgreSQL VM it installs
+#   hosts/workers-firewall.sh       ufw on the PostgreSQL VMs (6432, 8008) and the Garage VMs (3900, 3903): adds the
+#                                   rules for these entries and removes worker rules for entries no longer here
+# After a change: DB-SETUP.md, "Worker addresses".
+#
+# The workers' addresses change whenever Rancher replaces them (new VMs from the machine pool, new DHCP addresses: all
+# of them on 2026-12-07), so this is ATI's server subnet, not single addresses (decided 2026-12-07). Every connection
+# still needs its credentials (PostgreSQL passwords through PgBouncer, Garage S3 keys); PostgreSQL's 5432 stays closed.
+# ATI's other clusters on this subnet can reach these ports. Tighten to oan-cluster's own range when ATI gives the
+# cluster one (a VLAN or a reserved DHCP range): replace this line, then apply as above.
+10.1.165.0/24

@@ -25,8 +25,10 @@ admin() { runuser -u postgres -- psql -h /var/run/postgresql -p 6432 -U pgbounce
 clients=$(sed 's/#.*//' clients | tr -s ' \t' '\n\n' | grep -v '^$' || true)
 [ -n "$clients" ] || fail "clients: no addresses"
 for c in $clients; do
-  echo "$c" | grep -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}$' || fail "clients: not an IPv4 address: $c"
+  echo "$c" | grep -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}(/[0-9]{1,2})?$' || fail "clients: not an IPv4 address or range: $c"
 done
+# An address is one host (/32); a range (a.b.c.d/nn) is kept as it is.
+cidr() { case $1 in */*) echo "$1" ;; *) echo "$1/32" ;; esac; }
 ufw_on() { command -v ufw >/dev/null 2>&1 && ufw status | grep -q '^Status: active'; }
 # Number of the first ufw rule "ALLOW IN" for <port>/tcp (or <port>) from <address>, if any.
 ufw_rule() {
@@ -62,7 +64,7 @@ PY
   else
     echo "   ufw: not active"
   fi
-  echo "   pg_hba lines for clients: $(pg -c "select count(*) from pg_hba_file_rules where type = 'host' and address = any(string_to_array('$(echo $clients)', ' '))") open, $(grep -c '^#direct-closed# ' "$(pg -c 'show hba_file')" || true) closed by close-direct"
+  echo "   pg_hba lines for clients: $(pg -c "select count(*) from pg_hba_file_rules where type = 'host' and database = '{all}' and address::inet <<= any(string_to_array('$(echo $clients)', ' ')::inet[])") open, $(grep -c '^#direct-closed# ' "$(pg -c 'show hba_file')" || true) closed by close-direct"
   echo "   PostgreSQL client connections now, by database and user: through PgBouncer (127.0.0.1) / straight from the network / local socket"
   pg -F ' ' -c "select coalesce(datname, '-'), coalesce(usename, '-'),
       count(*) filter (where client_addr = '127.0.0.1'), count(*) filter (where client_addr <> '127.0.0.1'), count(*) filter (where client_addr is null)
@@ -158,7 +160,7 @@ SQL
   chgrp postgres "$new"; chmod 0750 "$new"
   cp pgbouncer.ini "$new/pgbouncer.ini"
   { cat pgbouncer_hba.conf
-    for c in $clients; do printf 'host    all                    all              %-16s scram-sha-256\n' "$c/32"; done
+    for c in $clients; do printf 'host    all                    all              %-16s scram-sha-256\n' "$(cidr "$c")"; done
   } > "$new/pgbouncer_hba.conf"
   # Only the admin console's user (trust, local socket only). Everyone else is looked up in PostgreSQL (auth_query).
   printf '"pgbouncer_admin" ""\n' > "$new/userlist.txt"
@@ -251,11 +253,11 @@ hba_change() { # close|open
   bak="$hba.bak-$(date +%Y%m%d-%H%M%S)"
   cp -p "$hba" "$bak"
   for c in $clients; do
-    re=$(printf %s "$c" | sed 's/\./\\./g')
+    re=$(cidr "$c" | sed 's/\./\./g')
     if [ "$1" = close ]; then
-      sed -i -E "s|^(host[[:space:]]+all[[:space:]]+all[[:space:]]+$re/32[[:space:]].*)$|#direct-closed# \1|" "$hba"
+      sed -i -E "s|^(host[[:space:]]+all[[:space:]]+all[[:space:]]+$re[[:space:]].*)$|#direct-closed# |" "$hba"
     else
-      sed -i -E "s|^#direct-closed# (host[[:space:]]+all[[:space:]]+all[[:space:]]+$re/32[[:space:]].*)$|\1|" "$hba"
+      sed -i -E "s|^#direct-closed# (host[[:space:]]+all[[:space:]]+all[[:space:]]+$re[[:space:]].*)$||" "$hba"
     fi
   done
   if [ "$(pg -c 'select count(*) from pg_hba_file_rules where error is not null')" != 0 ]; then
