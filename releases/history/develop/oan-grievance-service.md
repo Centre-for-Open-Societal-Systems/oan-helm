@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.142
+
+<!-- source-commit: 73f9f4b111506c2f9fc2d9de77d2b70665766898 version: 0.0.1-develop.142 -->
+Published 2026-12-08. Archive SHA-256 `f212fef0ae348b48f26c011747304ee454acd7cef3687eb981818ce321606a81`.
+
+- Change: Merge pull request #186 from dhruvbhatt701/fix/sensitive-single-pin
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@73f9f4b11150](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/73f9f4b111506c2f9fc2d9de77d2b70665766898)
+- Changes since 0.0.1-develop.141: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/806df31598de1ec1976bb49fa6d0669b32fe35d5...73f9f4b111506c2f9fc2d9de77d2b70665766898
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-develop.142` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-service-0.0.1-develop.142.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.141
 
 <!-- source-commit: 806df31598de1ec1976bb49fa6d0669b32fe35d5 version: 0.0.1-develop.141 -->

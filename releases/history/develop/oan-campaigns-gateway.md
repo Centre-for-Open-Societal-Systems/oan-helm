@@ -2,6 +2,36 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.24
+
+<!-- source-commit: df059b0d9aefe1886091ff7ff79c3f1ae1b788d4 version: 0.0.0-develop.24 -->
+Published 2026-12-08. Archive SHA-256 `d252cd9ffa64dc330e6bd9687ec352a1bc235516073535257313611db2f90267`.
+
+- Change: Merge pull request #24 from arnavam/ci/use-oan-helm-main
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4)
+- Changes since 0.0.0-develop.23: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/931303b82c4b86f9359112a7f1dd2c208bc0f43a...df059b0d9aefe1886091ff7ff79c3f1ae1b788d4
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.24.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.23
+
+<!-- source-commit: 931303b82c4b86f9359112a7f1dd2c208bc0f43a version: 0.0.0-develop.23 -->
+Published 2026-12-08. Archive SHA-256 `31b38dd030ffce00af4cb74fe5e9aa111d0ad89d9fbb32031a8d0c13b19bd7c0`.
+
+- Change: Merge pull request #22 from arnavam/ci/publish-gateway-chart-staging
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@931303b82c4b](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/931303b82c4b86f9359112a7f1dd2c208bc0f43a)
+- Changes since 0.0.0-develop.22: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/5b7fa7f9157eb64c0117dd74d809e281e1b12da4...931303b82c4b86f9359112a7f1dd2c208bc0f43a
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.23.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.22
 
 <!-- source-commit: 5b7fa7f9157eb64c0117dd74d809e281e1b12da4 version: 0.0.0-develop.22 -->

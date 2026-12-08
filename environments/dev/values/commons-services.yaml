@@ -272,7 +272,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.7@sha256:87fda6df8a2597d670b9a13ac48b46b9112b50b72b25f24b4eb6ff17e705fd7e
+      tag: 0.0.0-develop.1@sha256:79866784ab76f8b838fa4d28019a1a3672a4d55363a19e3021616f831ffc1c0d
   # The registry OTP lookup signs in as the consent-manager client's service account, which needs
   # the registry's Data Validator role (register:view, no export). keycloak-init only looks the
   # registry client up: if it does not exist yet (registry installed later) it logs a warning and
@@ -300,7 +300,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-ui-1.0.2
-      tag: 0.0.0-develop.7@sha256:496b23ccbdafcc6667cc891c36af45006fd6ccb5ded5cd2af03faaf39f77f50b
+      tag: 0.0.0-develop.1@sha256:04976008185366d222b371a21c08a02f22b614f2ec9543d613a46dbd8f4612dd
   extraApis:
     - apiAudience: partner
       authEnabled: 'false'
@@ -310,7 +310,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.7@sha256:87fda6df8a2597d670b9a13ac48b46b9112b50b72b25f24b4eb6ff17e705fd7e
+        tag: 0.0.0-develop.1@sha256:79866784ab76f8b838fa4d28019a1a3672a4d55363a19e3021616f831ffc1c0d
       istio:
         enabled: true
         gateway:
@@ -352,7 +352,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-sanity-1.0.2
-      tag: 0.0.0-develop.7@sha256:abb3307a1e15bbb53fe8328a3724eda6b2644663b5fe0cabf21be982a15970d7
+      tag: 0.0.0-develop.1@sha256:15489d965bee588ec6da68bd4f8cad146f3f9b6f3a3be775464b8bfd37069ef5
 keymanager:
   istio:
     virtualservice:
@@ -387,7 +387,7 @@ aggregationStaffGrant:
 consentPartnerPortal:
   enabled: true
   image:
-    digest: sha256:4e8d7be0391ddb5c9d688bdff994053cf0f6d1e5ef4348727df646fa64ff8116
+    digest: sha256:35a3a72e8616ad955d68c25ab4f4beee6eb41704787a348d18ef8998ff7f0420
     repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-partner-portal-1.0.2
 # Commons object store: Garage replaced MinIO (base chart 2.3.4, environments/dev/commons-base.chart). The public S3 host
 # keeps its old name, so registries and presigned URLs are unchanged; it now routes to Garage.

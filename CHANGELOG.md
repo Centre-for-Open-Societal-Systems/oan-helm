@@ -10,6 +10,104 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-campaigns-gateway 0.0.0-staging.7 (staging)
+
+- Merge pull request #25 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@2dfa3a3d4c52)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.7 (staging)
+
+- Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-08
+
+### oan-a2c-ui 0.0.1-develop.22 (develop)
+
+- Merge pull request #134 from arnavam/fix/staging-single-ui-pod (Centre-for-Open-Societal-Systems/oan_a2c_ui@1b3946b1f6a2)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-08
+
+### oan-a2c-gateway 0.0.1-develop.72 (develop)
+
+- Merge pull request #198 from dhruvbhatt701/fix/A2C-563-farmer-own-fayda-id (Centre-for-Open-Societal-Systems/oan_a2c@27fc379f3d60)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.72 (develop)
+
+- Merge pull request #198 from dhruvbhatt701/fix/A2C-563-farmer-own-fayda-id (Centre-for-Open-Societal-Systems/oan_a2c@27fc379f3d60)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-08
+
+### oan-campaigns-gateway 0.0.0-develop.24 (develop)
+
+- Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.24 (develop)
+
+- Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-08
+
+### openg2p-farmer-registry 1.0.2-develop.21 (develop)
+
+- Deploy: pin the partner API's DCI search settings so the new partner API pod starts (#390) (Centre-for-Open-Societal-Systems/farmer-registry@d9e23614ccf0)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-08
+
+### oan-grievance-ui 0.0.1-develop.83 (develop)
+
+- Merge pull request #113 from apoorvanengineer-cpu/fix/grievance-detail-main-ticket-and-review-popups (Centre-for-Open-Societal-Systems/oan_grievance_ui@d8ea9161e8da)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-08
+
+### oan-grievance-gateway 0.0.1-develop.142 (develop)
+
+- Merge pull request #186 from dhruvbhatt701/fix/sensitive-single-pin (Centre-for-Open-Societal-Systems/oan_grievance_service@73f9f4b11150)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.142 (develop)
+
+- Merge pull request #186 from dhruvbhatt701/fix/sensitive-single-pin (Centre-for-Open-Societal-Systems/oan_grievance_service@73f9f4b11150)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-08
+
+### leads-api 0.1.0-develop.10 (develop)
+
+- Merge pull request #42 from pavanns/feat/publish-leads-gateway-chart (Centre-for-Open-Societal-Systems/leads-api@5ac5f87a7ffa)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+### oan-leads-gateway 0.1.0-develop.10 (develop)
+
+- Merge pull request #42 from pavanns/feat/publish-leads-gateway-chart (Centre-for-Open-Societal-Systems/leads-api@5ac5f87a7ffa)
+- Images and rollback: [releases/history/develop/oan-leads-gateway.md](releases/history/develop/oan-leads-gateway.md)
+
+## 2026-12-08
+
+### oan-identitygovernance-ui 0.0.0-develop.10 (develop)
+
+- Merge pull request #7 from arnavam/feat/sso-login-through-rbac (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@24fd8de9f6ea)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+### oan-campaigns-gateway 0.0.0-develop.23 (develop)
+
+- Merge pull request #22 from arnavam/ci/publish-gateway-chart-staging (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@931303b82c4b)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.23 (develop)
+
+- Merge pull request #22 from arnavam/ci/publish-gateway-chart-staging (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@931303b82c4b)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-08
+
 ### oan-grievance-ui 0.0.1-develop.82 (develop)
 
 - Merge pull request #112 from arnavam/feat/permission-based-rbac (Centre-for-Open-Societal-Systems/oan_grievance_ui@ff3c97e0ef11)
