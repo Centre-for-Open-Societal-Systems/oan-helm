@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-grievance-ui 0.0.1-develop.82 (develop)
+
+- Merge pull request #112 from arnavam/feat/permission-based-rbac (Centre-for-Open-Societal-Systems/oan_grievance_ui@ff3c97e0ef11)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-08
+
 ### oan-identitygovernance-gateway 0.0.0-develop.15 (develop)
 
 - Merge pull request #31 from arnavam/feat/operator-keycloak-roles-and-sso-login (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1bcf959233a4)
