@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-campaigns-gateway 0.0.0-develop.24 (develop)
+
+- Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.24 (develop)
+
+- Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-08
+
 ### openg2p-farmer-registry 1.0.2-develop.21 (develop)
 
 - Deploy: pin the partner API's DCI search settings so the new partner API pod starts (#390) (Centre-for-Open-Societal-Systems/farmer-registry@d9e23614ccf0)
