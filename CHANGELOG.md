@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-campaigns-gateway 0.0.0-staging.7 (staging)
+
+- Merge pull request #25 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@2dfa3a3d4c52)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.7 (staging)
+
+- Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-08
+
 ### oan-a2c-ui 0.0.1-develop.22 (develop)
 
 - Merge pull request #134 from arnavam/fix/staging-single-ui-pod (Centre-for-Open-Societal-Systems/oan_a2c_ui@1b3946b1f6a2)
