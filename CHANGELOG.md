@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-campaigns-gateway 0.0.0-staging.8 (staging)
+
+- Merge pull request #25 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@2dfa3a3d4c52)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.8 (staging)
+
+- Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-08
+
 ### openg2p-farmer-registry 1.0.2-develop.24 (develop)
 
 - Remove the unused registry-connector image folder and tidy project metadata (#392) (Centre-for-Open-Societal-Systems/farmer-registry@cd0e71a7911d)
