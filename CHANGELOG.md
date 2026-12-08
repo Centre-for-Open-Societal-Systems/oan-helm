@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-da-registry 1.0.1-staging.3 (staging)
+
+- Remove unused schema_compat, pin local Keycloak, tighten extension metadata (#98) (Centre-for-Open-Societal-Systems/da-registry@94f5b473d7fc)
+- Images and rollback: [releases/history/staging/openg2p-da-registry.md](releases/history/staging/openg2p-da-registry.md)
+
+## 2026-12-08
+
 ### openg2p-livestock-registry 1.0.0-develop.5 (develop)
 
 - Install the seed image libraries past the base image's PEP 668 marker (#292) (Centre-for-Open-Societal-Systems/livestock-registry@c972c8171385)
