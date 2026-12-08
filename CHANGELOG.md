@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-grievance-gateway 0.0.1-develop.142 (develop)
+
+- Merge pull request #186 from dhruvbhatt701/fix/sensitive-single-pin (Centre-for-Open-Societal-Systems/oan_grievance_service@73f9f4b11150)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.142 (develop)
+
+- Merge pull request #186 from dhruvbhatt701/fix/sensitive-single-pin (Centre-for-Open-Societal-Systems/oan_grievance_service@73f9f4b11150)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-08
+
 ### leads-api 0.1.0-develop.10 (develop)
 
 - Merge pull request #42 from pavanns/feat/publish-leads-gateway-chart (Centre-for-Open-Societal-Systems/leads-api@5ac5f87a7ffa)
