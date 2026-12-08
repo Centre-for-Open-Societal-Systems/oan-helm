@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-farmer-registry 1.0.2-develop.24 (develop)
+
+- Remove the unused registry-connector image folder and tidy project metadata (#392) (Centre-for-Open-Societal-Systems/farmer-registry@cd0e71a7911d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-08
+
 ### openg2p-livestock-registry 1.0.0-develop.1 (develop)
 
 - Remove the deferred geographic approval code, seeds and tests (#286) (Centre-for-Open-Societal-Systems/livestock-registry@10ef54019267)
