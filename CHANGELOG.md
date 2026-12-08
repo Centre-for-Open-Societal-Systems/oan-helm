@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-a2c-service 0.0.1-develop.71 (develop)
+
+- Merge pull request #193 from dhruvbhatt701/fix/A2C-575-suspended-bank-products (Centre-for-Open-Societal-Systems/oan_a2c@3cbc47491b87)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-08
+
 ### oan-identitygovernance-ui 0.0.0-develop.9 (develop)
 
 - Merge pull request #7 from arnavam/feat/sso-login-through-rbac (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@24fd8de9f6ea)
