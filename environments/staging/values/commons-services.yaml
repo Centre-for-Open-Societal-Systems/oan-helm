@@ -77,9 +77,12 @@ master-data:
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
       tag: 1.0.0-develop.67@sha256:6b19f317d26577a5bfab8ca42a269f61f7734ad34baaff0644709c89f19596a8
+    # Code lists are off, as on New Dev (rev 87): the COSS mds extensions (openg2p-data
+    # scripts/mds-extensions) and client data edit the pack lists in place, and a re-load on
+    # upgrade re-publishes the pack versions over those changes.
     load:
       geo: false
-      codelists: true
+      codelists: false
       samples: true
   masterDataUi:
     # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides.
@@ -219,10 +222,13 @@ openg2p-audit-manager:
       virtualservice:
         gateway: istio-system/staging
 partner-management:
+  # The chart is 0.0.0-develop.38 (dev); staging stays on the 1.0.2 images until a release.
   global:
     staffPortalUiHostname: partner-management.qa.oanstaging.com
     partnerApiHostname: partner-management-partner-api.qa.oanstaging.com
   staffPortalUi:
+    image:
+      tag: "1.0.2"
     envVars:
       IAM_URL: https://staff-iam.qa.oanstaging.com
       KEYCLOAK_LOGOUT_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/logout
@@ -230,10 +236,14 @@ partner-management:
       virtualservice:
         gateway: istio-system/staging
   staffPortalApi:
+    image:
+      tag: "1.0.2"
     istio:
       virtualservice:
         gateway: istio-system/staging
   partnerApi:
+    image:
+      tag: "1.0.2"
     istio:
       virtualservice:
         gateway: istio-system/staging
