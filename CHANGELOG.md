@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-identitygovernance-ui 0.0.0-develop.10 (develop)
+
+- Merge pull request #7 from arnavam/feat/sso-login-through-rbac (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@24fd8de9f6ea)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+### oan-campaigns-gateway 0.0.0-develop.23 (develop)
+
+- Merge pull request #22 from arnavam/ci/publish-gateway-chart-staging (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@931303b82c4b)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.23 (develop)
+
+- Merge pull request #22 from arnavam/ci/publish-gateway-chart-staging (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@931303b82c4b)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-08
+
 ### oan-grievance-ui 0.0.1-develop.82 (develop)
 
 - Merge pull request #112 from arnavam/feat/permission-based-rbac (Centre-for-Open-Societal-Systems/oan_grievance_ui@ff3c97e0ef11)
