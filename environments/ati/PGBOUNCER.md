@@ -85,7 +85,10 @@ than PgBouncer's defaults are **refused**, not dropped: e.g. a `search_path` sen
 silently not applied (PostgreSQL 16). Exception: `search_path` is **ignored** (the database/role default applies),
 because Keycloak's JDBC driver sends `search_path=public` (= the default) and was refused at first (see "Installed").
 An app that needs another search_path gets it as a role setting (`ALTER ROLE <user> SET search_path = ...`), which works
-through PgBouncer. The router (registry jobs only) still refuses unknown parameters, including `options`. Admin console, on the VM: `sudo -u postgres psql -h /var/run/postgresql -p 6432 -U pgbouncer_admin
+through PgBouncer. Also **ignored** (2026-12-08): `options` (libpq's `PGOPTIONS`), because the livestock registry's
+`lr-schema-migrations` hook connects to `registry-db` with `-c client_min_messages=...` and was refused
+(`unsupported startup parameter in options: client_min_messages`; livestock revisions 3 and 4 failed on it). PgBouncer
+drops the whole parameter, so a client's `-c` setting is not applied: put one that matters in a role setting. The router (registry jobs only) still refuses unknown parameters, including `options`. Admin console, on the VM: `sudo -u postgres psql -h /var/run/postgresql -p 6432 -U pgbouncer_admin
 pgbouncer` (`SHOW POOLS;`, `SHOW CLIENTS;`). Log: `/var/log/postgresql/pgbouncer.log`.
 
 **To change anything:** edit the file here, then `apply.sh install <reach the VM>` for each PostgreSQL VM. The script
