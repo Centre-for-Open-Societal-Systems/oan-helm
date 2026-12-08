@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-farmer-registry 1.0.2-develop.21 (develop)
+
+- Deploy: pin the partner API's DCI search settings so the new partner API pod starts (#390) (Centre-for-Open-Societal-Systems/farmer-registry@d9e23614ccf0)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-08
+
 ### oan-grievance-ui 0.0.1-develop.83 (develop)
 
 - Merge pull request #113 from apoorvanengineer-cpu/fix/grievance-detail-main-ticket-and-review-popups (Centre-for-Open-Societal-Systems/oan_grievance_ui@d8ea9161e8da)
