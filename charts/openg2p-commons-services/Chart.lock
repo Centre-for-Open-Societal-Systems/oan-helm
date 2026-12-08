@@ -43,12 +43,15 @@ dependencies:
   version: 1.2.2
 - name: partner-management
   repository: https://openg2p.github.io/openg2p-helm
-  version: 1.0.2
+  version: 0.0.0-develop.38
 - name: openg2p-consent-manager
   repository: https://openg2p.github.io/openg2p-helm
   version: 1.0.2
+- name: openg2p-agri-composite
+  repository: https://openg2p.github.io/openg2p-helm
+  version: 0.0.0-develop.76
 - name: keycloak-init
   repository: https://openg2p.github.io/openg2p-helm
   version: 1.2.0
-digest: sha256:69350af343aff7e783d96cad9b691b97ea0898b00dd184f1b28c6c7bc3ca5a92
-generated: "2026-11-17T09:56:18.263554Z"
+digest: sha256:433bff0fcecafece2d83f9c00db6acb1ecd58af050b144c1f45bebc4a52320f6
+generated: "2026-12-07T15:44:29.355767+05:30"
