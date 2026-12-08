@@ -161,7 +161,7 @@ on .204 / .203 / .206 above, as one idempotent script, so a rebuild or a setting
 | `postgres` password | generated on the VM, `/root/.openg2p/postgres-password` (root, 600); PostgreSQL gets only the SCRAM verifier |
 | PgBouncer | 1.22.0 from [hosts/pg/pgbouncer/](hosts/pg/pgbouncer/), the same files as on the other three ([PGBOUNCER.md](PGBOUNCER.md)) |
 | Access | ufw: SSH; PgBouncer **6432** and the role check **8008** from the 5 workers only. **5432 is never opened** to the network (no worker lines in `pg_hba.conf`): the state the other VMs reached with `close-direct` |
-| Used by | namespace **a2c** (A2C, not installed yet); more namespaces later. Each app gets its own database and user on this server |
+| Used by | namespaces **a2c** (A2C), **grievance**, **farmer-app**, **da-app** (DA services). Each app gets its own database and user on this server |
 | In the cluster | **installed 2026-12-03** with ati-platform **0.7.0** (revision 7): Service **`db-proxy/service-db`** (**5432 read-write, 5433 read-only**: the same server, no replica) -> HAProxy on the caller's node -> PgBouncer :6432 on .205; Service `infra/service-db` -> 10.1.165.205 (from `vms`). Apps in any namespace set their database host to **`service-db.db-proxy.svc.cluster.local`**; a new namespace needs no change here. Values: `vms` + `proxy.servers` in `values/ati-platform.yaml` |
 
 ### Install (done 2026-12-03, 08:50-08:53 UTC; the same commands for a rebuild or a settings change)

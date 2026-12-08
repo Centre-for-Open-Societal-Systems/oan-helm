@@ -23,8 +23,8 @@ redis:
   host: apisix-redis-master.api6-gateway.svc.cluster.local
 
 # Attachment and export routes go to the grievance backend: a Service of this name in this namespace that reaches it
-# over TLS. There is no grievance service on ATI yet, so those routes (ApisixRoute files-v1) have no backend; the rest
-# work without them.
+# over TLS. Grievance is installed (2026-12-07) but this Service is not made yet, so those routes (ApisixRoute files-v1)
+# have no backend; the rest work without them.
 grievance:
   host: grievance-backend
   port: 443
