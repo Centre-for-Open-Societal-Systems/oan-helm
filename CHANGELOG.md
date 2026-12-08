@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-identitygovernance-ui 0.0.0-develop.9 (develop)
+
+- Merge pull request #7 from arnavam/feat/sso-login-through-rbac (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@24fd8de9f6ea)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+## 2026-12-08
+
 ### oan-identitygovernance-gateway 0.0.0-develop.14 (develop)
 
 - Merge pull request #31 from arnavam/feat/operator-keycloak-roles-and-sso-login (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1bcf959233a4)
