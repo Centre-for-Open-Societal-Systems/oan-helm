@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-cropsown-registry 1.0.0-develop.338 (develop)
+
+- Let an infestation row hold several disease types (#355) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a45834a7a1b4)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-08
+
 ### openg2p-farmer-registry 1.0.2-develop.22 (develop)
 
 - Add a PSUT field to the Farmer register (#391) (Centre-for-Open-Societal-Systems/farmer-registry@002562f96f6d)
