@@ -91,10 +91,8 @@ def app_version(config, root):
 
 
 def chart_version(config, root, env):
-    """<version of the app>-develop.<BUILD_NUMBER>, a version publish_chart.py puts in repository/develop/."""
-    if env["BRANCH_NAME"] != "develop":
-        raise ValueError("only develop packages the chart, not %s" % env["BRANCH_NAME"])
-    return "%s-develop.%s" % (app_version(config, root), env["BUILD_NUMBER"])
+    """<version of the app>-<BRANCH_NAME>.<BUILD_NUMBER>, a version publish_chart.py routes by branch."""
+    return "%s-%s.%s" % (app_version(config, root), env["BRANCH_NAME"], env["BUILD_NUMBER"])
 
 
 def annotations(config, env, release_name, overlay):
