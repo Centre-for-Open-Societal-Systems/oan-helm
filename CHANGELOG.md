@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-grievance-ui 0.0.1-develop.83 (develop)
+
+- Merge pull request #113 from apoorvanengineer-cpu/fix/grievance-detail-main-ticket-and-review-popups (Centre-for-Open-Societal-Systems/oan_grievance_ui@d8ea9161e8da)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-08
+
 ### oan-grievance-gateway 0.0.1-develop.142 (develop)
 
 - Merge pull request #186 from dhruvbhatt701/fix/sensitive-single-pin (Centre-for-Open-Societal-Systems/oan_grievance_service@73f9f4b11150)
