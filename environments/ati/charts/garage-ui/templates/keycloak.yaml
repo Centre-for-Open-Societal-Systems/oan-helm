@@ -1,11 +1,11 @@
-{{- /* The Garage UI's Keycloak client (values garageUi.oidc), made by a Job after every install and upgrade. The Job runs
-     in garageUi.oidc.setup.namespace, where Keycloak's admin Secret is (a pod can only mount Secrets of its own
-     namespace); it gets the client secret from a copy of the one in Secret <garageUi.namespace>/<garageUi.name>
-     (the same generated value, from the helper ati.garageUi.clientSecret). Script: files/garage-ui-keycloak.py. */ -}}
-{{- if and .Values.garageUi.enabled .Values.garageUi.oidc.setup.enabled }}
-{{- $g := .Values.garageUi }}
+{{- /* The Garage UI's Keycloak client (values oidc), made by a Job after every install and upgrade. The Job runs in
+     oidc.setup.namespace, where Keycloak's admin Secret is (a pod can only mount Secrets of its own namespace); it gets
+     the client secret from a copy of the one in Secret <release namespace>/<name> (the same generated value, from the
+     helper garageUi.clientSecret). Script: files/garage-ui-keycloak.py. */ -}}
+{{- if .Values.oidc.setup.enabled }}
+{{- $g := .Values }}
 {{- $s := $g.oidc.setup }}
-{{- $clientSecret := include "ati.garageUi.clientSecret" . }}
+{{- $clientSecret := include "garageUi.clientSecret" . }}
 apiVersion: v1
 kind: Secret
 metadata:
@@ -13,8 +13,8 @@ metadata:
   namespace: {{ $s.namespace }}
   labels: {app.kubernetes.io/name: {{ $g.name }}-keycloak}
   annotations:
-    {{- include "ati.keep" . | nindent 4 }}
-    field.cattle.io/description: "Copy of the Garage UI's Keycloak client secret (Secret {{ $g.namespace }}/{{ $g.name }}), for Job {{ $g.name }}-keycloak. Managed by ati-platform."
+    {{- include "garageUi.keep" . | nindent 4 }}
+    field.cattle.io/description: "Copy of the Garage UI's Keycloak client secret (Secret {{ .Release.Namespace }}/{{ $g.name }}), for Job {{ $g.name }}-keycloak. Managed by the garage-ui chart."
 type: Opaque
 data:
   client-secret: {{ $clientSecret | b64enc }}
@@ -26,8 +26,8 @@ metadata:
   namespace: {{ $s.namespace }}
   labels: {app.kubernetes.io/name: {{ $g.name }}-keycloak}
   annotations:
-    {{- include "ati.keep" . | nindent 4 }}
-    field.cattle.io/description: "Script of Job {{ $g.name }}-keycloak (ati-platform garageUi): makes or updates the Garage UI's Keycloak client, role, claim mapper and group."
+    {{- include "garageUi.keep" . | nindent 4 }}
+    field.cattle.io/description: "Script of Job {{ $g.name }}-keycloak (garage-ui chart): makes or updates the Garage UI's Keycloak client, role, claim mapper and group."
 data:
   garage-ui-keycloak.py: |
     {{- .Files.Get "files/garage-ui-keycloak.py" | nindent 4 }}
@@ -42,7 +42,7 @@ metadata:
     helm.sh/hook: post-install,post-upgrade
     # the previous run's Job (and its log) stays until the next install or upgrade
     helm.sh/hook-delete-policy: before-hook-creation
-    field.cattle.io/description: "Garage UI Keycloak client {{ $g.oidc.clientId }} in realm {{ $g.oidc.realm }} (role {{ $g.oidc.viewerRole }}{{ if $g.oidc.viewerGroup }}, group {{ $g.oidc.viewerGroup }}{{ end }}). Runs after every ati-platform install/upgrade."
+    field.cattle.io/description: "Garage UI Keycloak client {{ $g.oidc.clientId }} in realm {{ $g.oidc.realm }} (role {{ $g.oidc.viewerRole }}{{ if $g.oidc.viewerGroup }}, group {{ $g.oidc.viewerGroup }}{{ end }}). Runs after every garage-ui install/upgrade."
 spec:
   backoffLimit: 2
   activeDeadlineSeconds: 900
@@ -61,7 +61,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: keycloak
-          image: {{ required "garageUi.oidc.setup.image is required" $s.image }}
+          image: {{ required "oidc.setup.image is required" $s.image }}
           command: [python3, -I, /scripts/garage-ui-keycloak.py]
           env:
             - {name: PYTHONDONTWRITEBYTECODE, value: "1"}

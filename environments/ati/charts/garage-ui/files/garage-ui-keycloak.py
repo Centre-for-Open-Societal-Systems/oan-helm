@@ -1,5 +1,5 @@
-"""Make or update the Garage UI's Keycloak client (ati-platform garageUi, GARAGE-UI.md). Idempotent: run after every
-ati-platform install and upgrade by Job <garageUi.name>-keycloak.
+"""Make or update the Garage UI's Keycloak client (garage-ui chart, GARAGE-UI.md). Idempotent: run after every
+garage-ui install and upgrade by Job <name>-keycloak.
 
 In realm REALM: the confidential client CLIENT_ID with the secret from /run/client/client-secret (the chart generates
 and keeps it), the return address ROOT_URL/auth/oidc/callback and logout return ROOT_URL/login; its client role
@@ -87,8 +87,8 @@ def main():
     wanted = {
         "clientId": CLIENT_ID,
         "name": "Garage UI (read-only)",
-        "description": "Read-only Garage object store UI. Made by ati-platform (garageUi); changes here are "
-                       "overwritten at the next ati-platform upgrade.",
+        "description": "Read-only Garage object store UI. Made by the garage-ui chart; changes here are "
+                       "overwritten at its next upgrade.",
         "enabled": True,
         "protocol": "openid-connect",
         "publicClient": False,

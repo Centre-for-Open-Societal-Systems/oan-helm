@@ -60,7 +60,7 @@ script, as in `install/farmer.sh`). If it is forgotten, the install script stops
 
 32 names. The DNS request for ATI is these, as A records → 10.1.165.53 (all in ATI's DNS since 2026-12-05).
 
-The Garage UI (ati-platform 0.9.0, [GARAGE-UI.md](GARAGE-UI.md)) adds `garage-ui` (`garage-ui-oan.ati.gov.et`): one more
+The Garage UI (release `garage-ui`, [GARAGE-UI.md](GARAGE-UI.md)) adds `garage-ui` (`garage-ui-oan.ati.gov.et`): one more
 A record → 10.1.165.53, not requested yet.
 
 The farmer app backend (FARMER-APP.md, installed 2026-12-08) adds `farmer-app-service` (its API, routed by ati-platform

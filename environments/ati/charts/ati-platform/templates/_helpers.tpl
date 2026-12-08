@@ -100,54 +100,16 @@ helm.sh/resource-policy: keep
 {{- end -}}
 {{- end -}}
 
-{{- /* The Garage UI's Keycloak client secret: read back from Secret <garageUi.namespace>/<garageUi.name>; on the first
-     install generated once per render and shared by every template that needs it (garage-ui.yaml, garage-ui-keycloak.yaml). */ -}}
-{{- define "ati.garageUi.clientSecret" -}}
-{{- $g := .Values.garageUi -}}
-{{- $existing := lookup "v1" "Secret" $g.namespace $g.name -}}
-{{- if and $existing $existing.data (hasKey $existing.data "oidc-client-secret") -}}
-{{- index $existing.data "oidc-client-secret" | b64dec -}}
-{{- else -}}
-{{- if not (hasKey .Values "_garageUiClientSecret") }}{{ $_ := set .Values "_garageUiClientSecret" (randAlphaNum 40) }}{{ end -}}
-{{- get .Values "_garageUiClientSecret" -}}
-{{- end -}}
-{{- end -}}
-
-{{- /* Checks the garageUi values; renders nothing. Against a live cluster it also checks the Secrets made outside Helm,
-     so a missing one stops the install before anything is applied. */ -}}
-{{- define "ati.garageUi.validate" -}}
-{{- $g := .Values.garageUi -}}
-{{- if not .Values.global.baseDomain }}{{ fail "garageUi: global.baseDomain must be set (environments/ati/values/domain.yaml)" }}{{ end -}}
-{{- if not .Values.ingress.enabled }}{{ fail "garageUi needs ingress.enabled (its route uses the ingress Gateway)" }}{{ end -}}
-{{- range $what, $label := dict "garageUi.host" $g.host "garageUi.s3Host" $g.s3Host "garageUi.oidc.keycloakHost" $g.oidc.keycloakHost -}}
-{{- if not (regexMatch "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$" (toString $label)) -}}
-{{- fail (printf "%s %q: one DNS label (the address is <label>.<global.baseDomain>)" $what (toString $label)) -}}
-{{- end -}}
-{{- end -}}
-{{- if not $g.admin.vms }}{{ fail "garageUi.admin.vms: list the Garage VMs (names from vms) behind the admin API Service" }}{{ end -}}
+{{- /* Checks garageAdmin (the Garage admin API Service for the garage-ui chart); renders nothing. */ -}}
+{{- define "ati.garageAdmin.validate" -}}
+{{- $a := .Values.garageAdmin -}}
+{{- if not $a.vms }}{{ fail "garageAdmin.vms: list the Garage VMs (names from vms) behind the admin API Service" }}{{ end -}}
 {{- $vms := dict -}}
 {{- range .Values.vms }}{{ $_ := set $vms .name . }}{{ end -}}
-{{- range $g.admin.vms -}}
-{{- if not (hasKey $vms .) }}{{ fail (printf "garageUi.admin.vms: VM %q is not in vms" .) }}{{ end -}}
+{{- range $a.vms -}}
+{{- if not (hasKey $vms .) }}{{ fail (printf "garageAdmin.vms: VM %q is not in vms" .) }}{{ end -}}
 {{- $found := false -}}
-{{- range (get $vms .).ports }}{{ if eq (int .port) (int $g.admin.port) }}{{ $found = true }}{{ end }}{{ end -}}
-{{- if not $found }}{{ fail (printf "garageUi.admin.vms: VM %s does not list port %v in vms[].ports" . $g.admin.port) }}{{ end -}}
-{{- end -}}
-{{- $roleUsed := false -}}
-{{- range ($g.accessControl.teams | default list) }}{{ if has $g.oidc.viewerRole (.claim_values | default list) }}{{ $roleUsed = true }}{{ end }}{{ end -}}
-{{- if not $roleUsed -}}
-{{- fail (printf "garageUi.accessControl: no team has claim_values with the role %q (garageUi.oidc.viewerRole), so nobody could use the UI" $g.oidc.viewerRole) -}}
-{{- end -}}
-{{- if lookup "v1" "Namespace" "" "kube-system" -}}
-{{- $tok := lookup "v1" "Secret" $g.namespace $g.admin.tokenSecret -}}
-{{- if not (and $tok $tok.data (hasKey $tok.data "token")) -}}
-{{- fail (printf "garageUi: Secret %s/%s (key token) is missing: make it with install/garage-ui-token.sh" $g.namespace $g.admin.tokenSecret) -}}
-{{- end -}}
-{{- if $g.oidc.setup.enabled -}}
-{{- $adm := lookup "v1" "Secret" $g.oidc.setup.namespace $g.oidc.setup.adminSecret -}}
-{{- if not (and $adm $adm.data (hasKey $adm.data $g.oidc.setup.adminSecretKey)) -}}
-{{- fail (printf "garageUi.oidc.setup: Secret %s/%s (key %s, Keycloak's admin password) is missing" $g.oidc.setup.namespace $g.oidc.setup.adminSecret $g.oidc.setup.adminSecretKey) -}}
-{{- end -}}
-{{- end -}}
+{{- range (get $vms .).ports }}{{ if eq (int .port) (int $a.port) }}{{ $found = true }}{{ end }}{{ end -}}
+{{- if not $found }}{{ fail (printf "garageAdmin.vms: VM %s does not list port %v in vms[].ports" . $a.port) }}{{ end -}}
 {{- end -}}
 {{- end -}}

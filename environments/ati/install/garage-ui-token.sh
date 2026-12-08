@@ -1,7 +1,7 @@
 #!/bin/sh
 # The Garage UI's admin token (GARAGE-UI.md): a Garage admin API token limited to the read functions in SCOPE, created
-# on a Garage VM and written straight into Secret infra/garage-ui-admin-token (key `token`), which ati-platform's
-# garageUi mounts. The token goes VM -> pipe -> kubectl's standard input: never printed, never in a command line, an
+# on a Garage VM and written straight into Secret infra/garage-ui-admin-token (key `token`), which the garage-ui
+# release mounts. The token goes VM -> pipe -> kubectl's standard input: never printed, never in a command line, an
 # environment variable or a file outside the cluster. Garage keeps only its hash.
 #
 #   CP="ssh <control-plane node>" environments/ati/install/garage-ui-token.sh <command that runs a shell command on a Garage VM...>
@@ -9,12 +9,12 @@
 #   CP="ssh <cp>" environments/ati/install/garage-ui-token.sh ssh <garage-1>
 #
 # Nothing happens when the Secret already exists. ROTATE=1 makes a new token, replaces the Secret, restarts the UI and
-# deletes the UI's older tokens in Garage (any Garage VM sees every token). Run it before the first install of
-# ati-platform with garageUi on: the chart refuses to install while the Secret is missing.
+# deletes the UI's older tokens in Garage (any Garage VM sees every token). Run it after ati-platform (namespace
+# infra) and before the first install of the garage-ui chart, which refuses to install while the Secret is missing.
 #
 # SCOPE: what garage-ui v0.14.0 calls for a read-only view (cluster and node status, bucket list and details, key list).
 # GetKeyInfo is in it because v0.14.0 reads objects with a bucket's own S3 key, which it fetches through the admin API;
-# the UI's own permissions (values garageUi.accessControl) keep users to listing and reading. With garage-ui 0.15.0 (a
+# the UI's own permissions (values accessControl of the garage-ui chart) keep users to listing and reading. With garage-ui 0.15.0 (a
 # read-only S3 key of its own) drop GetKeyInfo here and run with ROTATE=1. Nothing in SCOPE can change the layout,
 # buckets, keys or tokens.
 set -eu
