@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-cropsown-registry 1.0.0-dev.24
+
+Previous version: 1.0.0-dev.23.
+
+- Supply Crop and Livestock Farmer lookup settings through Helm values (#363) (24e90b55)
+
+## 2026-12-08
+
 ### openg2p-cropsown-registry 1.0.0-develop.339 (develop)
 
 - Show a field's validation message as its sentence, not its key (#356) (Centre-for-Open-Societal-Systems/cropsown-regsitry@e0e9556aa29e)
