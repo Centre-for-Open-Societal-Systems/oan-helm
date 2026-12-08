@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-farmer-registry 1.0.2-develop.23 (develop)
+
+- Support multiple diseases in Farmer migration target records (#394) (Centre-for-Open-Societal-Systems/farmer-registry@78d7760a5fa4)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-08
+
 ### openg2p-livestock-registry 1.0.0-develop.247 (develop)
 
 - Let a health or vital event hold several disease types (#288) (Centre-for-Open-Societal-Systems/livestock-registry@0430fb03e493)
