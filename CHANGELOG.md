@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-livestock-registry 1.0.0-develop.246 (develop)
+
+- Correct the English Farmer ID message on databases seeded before 10-digit IDs (#284) (Centre-for-Open-Societal-Systems/livestock-registry@cb9c05b28105)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-08
+
 ### openg2p-cropsown-registry 1.0.0-develop.337 (develop)
 
 - Make Farmer the master register of Crop Sown; correct the Farmer ID message (#351) (Centre-for-Open-Societal-Systems/cropsown-regsitry@45e45d2443cc)
