@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-livestock-registry 1.0.0-develop.247 (develop)
+
+- Let a health or vital event hold several disease types (#288) (Centre-for-Open-Societal-Systems/livestock-registry@0430fb03e493)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-08
+
 ### openg2p-cropsown-registry 1.0.0-develop.338 (develop)
 
 - Let an infestation row hold several disease types (#355) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a45834a7a1b4)
