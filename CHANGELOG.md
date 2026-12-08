@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-08
+
+### frappe-service 0.0.0-develop.57 (develop)
+
+- No description recorded. (unknown source@unknown)
+- Images and rollback: [releases/history/develop/frappe-service.md](releases/history/develop/frappe-service.md)
+
 ## 2026-12-07
 
 ### oan-campaigns-gateway 0.0.0-develop.22 (develop)
