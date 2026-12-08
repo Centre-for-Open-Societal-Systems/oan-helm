@@ -99,3 +99,17 @@ helm.sh/resource-policy: keep
 {{- end -}}
 {{- end -}}
 {{- end -}}
+
+{{- /* Checks garageAdmin (the Garage admin API Service for the garage-ui chart); renders nothing. */ -}}
+{{- define "ati.garageAdmin.validate" -}}
+{{- $a := .Values.garageAdmin -}}
+{{- if not $a.vms }}{{ fail "garageAdmin.vms: list the Garage VMs (names from vms) behind the admin API Service" }}{{ end -}}
+{{- $vms := dict -}}
+{{- range .Values.vms }}{{ $_ := set $vms .name . }}{{ end -}}
+{{- range $a.vms -}}
+{{- if not (hasKey $vms .) }}{{ fail (printf "garageAdmin.vms: VM %q is not in vms" .) }}{{ end -}}
+{{- $found := false -}}
+{{- range (get $vms .).ports }}{{ if eq (int .port) (int $a.port) }}{{ $found = true }}{{ end }}{{ end -}}
+{{- if not $found }}{{ fail (printf "garageAdmin.vms: VM %s does not list port %v in vms[].ports" . $a.port) }}{{ end -}}
+{{- end -}}
+{{- end -}}

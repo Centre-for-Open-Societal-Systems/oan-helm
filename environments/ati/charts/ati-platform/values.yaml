@@ -129,3 +129,13 @@ ecr:
   schedule: "0 */8 * * *"
   awsCliImage: amazon/aws-cli:2.36.43
   kubectlImage: alpine/k8s:1.35.10
+
+# The Garage admin API (:port) as Service <namespace>/<serviceName>, an EndpointSlice to the Garage VMs named in vms
+# (each must list the port in vms[].ports). For the garage-ui chart (GARAGE-UI.md), which reads the cluster's state
+# through it with a token limited to read functions.
+garageAdmin:
+  enabled: false
+  namespace: infra
+  serviceName: garage-admin
+  port: 3903
+  vms: []

@@ -1,5 +1,7 @@
 # Garage object store on 4 VMs (plan, 2026-11-30, not started)
 
+Web view of the buckets for people (read-only, Keycloak login): [GARAGE-UI.md](GARAGE-UI.md).
+
 OpenG2P `openg2p-commons-base` 2.3.4 replaced MinIO with **Garage** (S3-compatible). On staging and New Dev Garage runs
 **inside** the cluster as the chart's StatefulSet `commons-garage` (one node, NFS volumes). On ATI it runs on **four
 dedicated VMs**, 10.1.165.199–.202, as one Garage cluster, and the cluster reaches it the way it reaches PostgreSQL.
