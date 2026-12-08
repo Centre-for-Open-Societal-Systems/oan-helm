@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-cropsown-registry 1.0.0-staging.1 (staging)
+
+- Start the sample loader test clock when the tests start (#359) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d1dbb09ae103)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-08
+
 ### openg2p-farmer-registry 1.0.2-staging.6 (staging)
 
 - Remove the unused registry-connector image folder and tidy project metadata (#392) (Centre-for-Open-Societal-Systems/farmer-registry@cd0e71a7911d)
