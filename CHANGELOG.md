@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-identitygovernance-gateway 0.0.0-develop.14 (develop)
+
+- Merge pull request #31 from arnavam/feat/operator-keycloak-roles-and-sso-login (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1bcf959233a4)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.14 (develop)
+
+- Merge pull request #31 from arnavam/feat/operator-keycloak-roles-and-sso-login (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1bcf959233a4)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-08
+
 ### oan-da-services 0.0.11-develop.125 (develop)
 
 - feat(assignments): supersede and notify when a Kebele assignment changes state (#177) (Centre-for-Open-Societal-Systems/oan_da_app_services@c53bc4b4c8f8)
