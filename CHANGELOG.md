@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-sandbox 1.0.0-staging.2 (staging)
+
+- Merge pull request #31 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/sandbox-platform@5c8b1ce93eda)
+- Images and rollback: [releases/history/staging/oan-sandbox.md](releases/history/staging/oan-sandbox.md)
+
+## 2026-12-08
+
 ### oan-grievance-gateway 0.0.1-develop.141 (develop)
 
 - Merge pull request #184 from arnavam/chore/seed-load-master-only (Centre-for-Open-Societal-Systems/oan_grievance_service@806df31598de)
