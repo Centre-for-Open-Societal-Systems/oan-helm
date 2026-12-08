@@ -447,8 +447,9 @@ openg2p-agri-composite:
         status: published
         title: Farmer profile
         description: >-
-          A farmer's identity and household from the Farmer Registry, with the farmer's crops from the
-          Crop Sown Registry and animals from the Livestock Registry, for a loan or subsidy decision.
+          Every section the Farmer, Crop Sown and Livestock registries share for a farmer: personal, household and
+          farm details, crop production and cluster records, and the animals with their health, breeding, vaccination
+          and vital events.
         policy: loan-origination
         purpose: credit-assessment
         consent:
@@ -461,14 +462,10 @@ openg2p-agri-composite:
           - id: farmer
             controller: farmer-registry
             requirement: mandatory
-            scopes: [farmer-registry.farmer_personal_details]
-            optional_scopes: [farmer-registry.family_details, farmer-registry.farm_details]
+            scopes: [farmer-registry.farmer_personal_details, farmer-registry.family_details, farmer-registry.farm_details]
             dci:
               reg_type: Farmer
               reg_record_type: spdci-extensions-dci:FarmerRecord
-              # An expression query on foundational_id (the Fayda FAN), as OpenG2P's loan-profile does. Not
-              # idtype-value: Composite 0.0.0-develop.76 reads query.value as an object and fails on idtype-value's
-              # string value (AttributeError in engine._call_source_inner).
               query_template: |
                 {"query_type": "expression",
                  "query": {"type": "expression",
@@ -480,12 +477,10 @@ openg2p-agri-composite:
             controller: cropsown-registry
             requirement: optional
             depends_on: [farmer]
-            scopes: [cropsown-registry.crop_sown_details]
+            scopes: [cropsown-registry.crop_sown_details, cropsown-registry.farm_details, cropsown-registry.crop_production_details, cropsown-registry.infestation_details, cropsown-registry.cluster_details]
             dci:
               reg_type: CropSown
               reg_record_type: spdci-extensions-dci:CropSownRecord
-              # Expression query (the Composite fails on idtype-value) on fayda_fan_id: the one Fayda column the
-              # registry allows in DCI searches (REGISTRY_PARTNER_API_DCI_ALLOWED_SEARCH_FIELDS; its UIN maps there).
               query_template: |
                 {"query_type": "expression",
                  "query": {"type": "expression",
@@ -497,12 +492,10 @@ openg2p-agri-composite:
             controller: livestock-registry
             requirement: optional
             depends_on: [farmer]
-            scopes: [livestock-registry.livestock_details]
+            scopes: [livestock-registry.livestock_details, livestock-registry.animal_details, livestock-registry.breeding_details, livestock-registry.health_event_details, livestock-registry.vaccination_details, livestock-registry.vital_event_details]
             dci:
               reg_type: Livestock
               reg_record_type: spdci-extensions-dci:LivestockRecord
-              # Expression query (the Composite fails on idtype-value) on fayda_fan_id: the one Fayda column the
-              # registry allows in DCI searches (REGISTRY_PARTNER_API_DCI_ALLOWED_SEARCH_FIELDS; its UIN maps there).
               query_template: |
                 {"query_type": "expression",
                  "query": {"type": "expression",
@@ -512,6 +505,7 @@ openg2p-agri-composite:
             retries: 0
         response:
           mapping:
+            farmer.record:      "$.sources.farmer.records[0]"
             farmer.identifiers: "$.sources.farmer.records[0].farmer_personal_details.member_identifier"
             farmer.name:        "$.sources.farmer.records[0].farmer_personal_details.demographic_info.name"
             farmer.sex:         "$.sources.farmer.records[0].farmer_personal_details.demographic_info.sex"
