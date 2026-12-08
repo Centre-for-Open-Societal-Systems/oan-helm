@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-a2c-gateway 0.0.1-develop.72 (develop)
+
+- Merge pull request #198 from dhruvbhatt701/fix/A2C-563-farmer-own-fayda-id (Centre-for-Open-Societal-Systems/oan_a2c@27fc379f3d60)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.72 (develop)
+
+- Merge pull request #198 from dhruvbhatt701/fix/A2C-563-farmer-own-fayda-id (Centre-for-Open-Societal-Systems/oan_a2c@27fc379f3d60)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-08
+
 ### oan-campaigns-gateway 0.0.0-develop.24 (develop)
 
 - Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)
