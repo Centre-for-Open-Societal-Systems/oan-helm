@@ -31,11 +31,12 @@ STAMPED = ("aggregation-staff-client-secret", "aggregation-staff-grant", "consen
 
 def render(values=None):
     command = [HELM, "template", RELEASE, str(CHART), "-n", "commons", "-f", str(VALUES)]
+    # The aggregation hooks are under test whether or not the dev overlay runs the Aggregation API.
+    values = {"aggregation-api": {"enabled": True}, **(values or {})}
     with tempfile.TemporaryDirectory() as tmp:
-        if values:
-            extra = Path(tmp) / "values.yaml"
-            extra.write_text(yaml.safe_dump(values), encoding="utf-8")
-            command += ["-f", str(extra)]
+        extra = Path(tmp) / "values.yaml"
+        extra.write_text(yaml.safe_dump(values), encoding="utf-8")
+        command += ["-f", str(extra)]
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", timeout=300)
     if result.returncode:
         raise AssertionError(result.stderr)

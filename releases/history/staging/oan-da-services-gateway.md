@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-staging.20
+
+<!-- source-commit: eded514b6b0968842199f7ed0bbf6af3ce470c2f version: 0.0.11-staging.20 -->
+Published 2026-12-08. Archive SHA-256 `4c55c200878ff35c98d9bedc41d4b49d30a591948140cf2072e41fb805b49a85`.
+
+- Change: feat(assignments): POST creates Proposed rows; an Effective row moves the DA's hierarchy node (#174)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@eded514b6b09](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/eded514b6b0968842199f7ed0bbf6af3ce470c2f)
+- Changes since 0.0.11-staging.19: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/7bdb304afc8c986383962016b96f10f54ad4a477...eded514b6b0968842199f7ed0bbf6af3ce470c2f
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.20.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-staging.19
 
 <!-- source-commit: 7bdb304afc8c986383962016b96f10f54ad4a477 version: 0.0.11-staging.19 -->

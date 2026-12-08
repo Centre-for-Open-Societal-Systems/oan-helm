@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.125
+
+<!-- source-commit: c53bc4b4c8f848d9a655a2b616b6e1dfaec1f441 version: 0.0.11-develop.125 -->
+Published 2026-12-08. Archive SHA-256 `41b6323ff4d4918d91f56634aab83e7e7a6554b1937c159b5fd89e22a464f1c4`.
+
+- Change: feat(assignments): supersede and notify when a Kebele assignment changes state (#177)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@c53bc4b4c8f8](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/c53bc4b4c8f848d9a655a2b616b6e1dfaec1f441)
+- Changes since 0.0.11-develop.124: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/79e077f28f7f0fc843b9dcadc6ec10e74bb5a132...c53bc4b4c8f848d9a655a2b616b6e1dfaec1f441
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.125` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.125.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.124
 
 <!-- source-commit: 79e077f28f7f0fc843b9dcadc6ec10e74bb5a132 version: 0.0.11-develop.124 -->

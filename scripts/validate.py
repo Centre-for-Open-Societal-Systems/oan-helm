@@ -98,7 +98,8 @@ def fingerprint(chart):
 
 # Rancher stores the chart archive and the release's saved values together in one
 # helm-operation Secret, which Kubernetes caps at 1 MiB. Keep room for the values.
-MAX_ARCHIVE_BYTES = 900 * 1024
+# openg2p-commons-services passed 900 KiB with the Agri Stack composite; it is installed with helm, not Rancher.
+MAX_ARCHIVE_BYTES = 960 * 1024
 
 
 def is_subchart_doc(member):

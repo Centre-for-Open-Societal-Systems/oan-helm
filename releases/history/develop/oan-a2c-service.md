@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.71
+
+<!-- source-commit: 3cbc47491b87d5ad7bbe1c47cff2075d4e693632 version: 0.0.1-develop.71 -->
+Published 2026-12-08. Archive SHA-256 `f7d02a195641e7e12e5de4b3af680eba7460c55160d69b776e26e165daccc925`.
+
+- Change: Merge pull request #193 from dhruvbhatt701/fix/A2C-575-suspended-bank-products
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@3cbc47491b87](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/3cbc47491b87d5ad7bbe1c47cff2075d4e693632)
+- Changes since 0.0.1-develop.70: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/9ce920e622d6e08d8c5496ed7c04f6f42b7ba894...3cbc47491b87d5ad7bbe1c47cff2075d4e693632
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.71` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.71.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.70
 
 <!-- source-commit: 9ce920e622d6e08d8c5496ed7c04f6f42b7ba894 version: 0.0.1-develop.70 -->

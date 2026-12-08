@@ -1,30 +1,32 @@
 # Latest version of every chart per channel; maintained by scripts/publish_channels.py.
 develop:
   frappe-common: 0.0.0-develop.47
-  frappe-service: 0.0.0-develop.55
+  frappe-service: 0.0.0-develop.57
   leads-api: 0.1.0-develop.9
   oan-a2c-gateway: 0.0.1-develop.69
-  oan-a2c-service: 0.0.1-develop.70
+  oan-a2c-service: 0.0.1-develop.71
   oan-a2c-ui: 0.0.1-develop.21
   oan-aggregation-api: 0.0.0-develop.20
+  oan-campaigns-gateway: 0.0.0-develop.22
+  oan-campaigns-service: 0.0.0-develop.22
   oan-campaigns-ui: 0.0.0-develop.11
-  oan-da-app-ui: 0.0.1-develop.98
-  oan-da-services: 0.0.11-develop.124
+  oan-da-app-ui: 0.0.1-develop.101
+  oan-da-services: 0.0.11-develop.125
   oan-da-services-gateway: 0.0.11-develop.124
   oan-farmer-app-gateway: 0.0.1-develop.10
   oan-farmer-app-service: 0.0.1-develop.13
-  oan-grievance-gateway: 0.0.1-develop.140
-  oan-grievance-service: 0.0.1-develop.140
-  oan-grievance-ui: 0.0.1-develop.81
-  oan-identitygovernance-gateway: 0.0.0-develop.13
-  oan-identitygovernance-service: 0.0.0-develop.13
-  oan-identitygovernance-ui: 0.0.0-develop.8
+  oan-grievance-gateway: 0.0.1-develop.141
+  oan-grievance-service: 0.0.1-develop.141
+  oan-grievance-ui: 0.0.1-develop.82
+  oan-identitygovernance-gateway: 0.0.0-develop.15
+  oan-identitygovernance-service: 0.0.0-develop.15
+  oan-identitygovernance-ui: 0.0.0-develop.9
   oan-reports-central: 0.0.0-develop.7
   oan-sandbox: 1.0.0-develop.61
-  openg2p-cropsown-registry: 1.0.0-develop.332
+  openg2p-cropsown-registry: 1.0.0-develop.337
   openg2p-da-registry: 1.0.1-develop.6
   openg2p-farmer-registry: 1.0.2-develop.17
-  openg2p-livestock-registry: 1.0.0-develop.245
+  openg2p-livestock-registry: 1.0.0-develop.246
   ui-service: 0.0.0-develop.47
 staging:
   leads-api: 0.1.0-staging.6
@@ -33,15 +35,16 @@ staging:
   oan-a2c-ui: 0.0.1-staging.7
   oan-campaigns-ui: 0.0.0-staging.2
   oan-da-app-ui: 0.0.1-staging.11
-  oan-da-services: 0.0.11-staging.19
-  oan-da-services-gateway: 0.0.11-staging.19
+  oan-da-services: 0.0.11-staging.20
+  oan-da-services-gateway: 0.0.11-staging.20
   oan-farmer-app-service: 0.0.1-staging.6
-  oan-grievance-gateway: 0.0.1-staging.21
-  oan-grievance-service: 0.0.1-staging.21
+  oan-grievance-gateway: 0.0.1-staging.27
+  oan-grievance-service: 0.0.1-staging.27
   oan-grievance-ui: 0.0.1-staging.11
   oan-identitygovernance-gateway: 0.0.0-staging.10
   oan-identitygovernance-service: 0.0.0-staging.10
   oan-identitygovernance-ui: 0.0.0-staging.6
+  oan-sandbox: 1.0.0-staging.2
   openg2p-cropsown-registry: 1.0.0-staging.60
   openg2p-da-registry: 1.0.1-staging.2
   openg2p-farmer-registry: 1.0.2-staging.5
