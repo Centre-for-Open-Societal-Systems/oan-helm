@@ -7,9 +7,10 @@ staff Keycloak login. It shows the buckets, their files and the cluster's health
 ([values/garage-ui.yaml](values/garage-ui.yaml); defaults and comments in `charts/garage-ui/values.yaml`). ati-platform
 keeps only the Service in front of the Garage VMs' admin API (values `garageAdmin`).
 
-**Installed 2026-12-08** inside ati-platform 0.9.0 (revision 16): Keycloak client, role, mapper and group made by the
-Job; the page and the login redirect answer through the ingress. **Moving to its own release** (below, "From
-ati-platform 0.9.0"): pending. Open: the DNS record `garage-ui-oan`, and the first users in `garage-ui-viewers`.
+**Installed 2026-12-08**: release `garage-ui` revision 1 (first installed inside ati-platform 0.9.0, moved to its own
+release the same day; ati-platform 0.10.0 revision 17 keeps Service `garage-admin`). Keycloak client, role, mapper and
+group made by the Job; the page and the login redirect answer through the ingress. Open: the DNS record
+`garage-ui-oan`, and the first users in `garage-ui-viewers`.
 
 `garage-oan.ati.gov.et` itself is Garage's S3 API (for apps and signed download links), not a web page: opened in a
 browser it answers `AccessDenied`. This UI is the page for people.
@@ -90,4 +91,8 @@ same objects, Secrets and Keycloak client.
    restart. The Job runs again and reports the client "updated", "secret matches".
 3. Check: `kubectl -n infra get deploy garage-ui -o jsonpath='{.metadata.annotations.meta\.helm\.sh/release-name}'`
    prints `garage-ui`.
+
+Done 2026-12-08: ati-platform revision 17 (it still lists every object of revision 15, plus `garage-admin`), then
+`garage-ui` revision 1, which owns the 7 UI objects; the Job reported "updated" and "secret matches"; the UI pod was
+not restarted.
 
