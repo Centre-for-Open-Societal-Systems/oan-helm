@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.101
+
+<!-- source-commit: e8605fc656d7819f1e1ebbbf777a9e67d1a84f46 version: 0.0.1-develop.101 -->
+Published 2026-12-08. Archive SHA-256 `7a79899381b613bcd3272a1b5fb514aec08666bf119329a2d60d9597222e3898`.
+
+- Change: Dashboards: Woreda and Kebele comparison from the APIs for Admin, Executive and Supervisor, without coverage, data quality and status, and no sample data on the Executive dashboard (#136)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@e8605fc656d7](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/e8605fc656d7819f1e1ebbbf777a9e67d1a84f46)
+- Changes since 0.0.1-develop.100: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/252e8af09c4baaae2d8f5f664ff0699d0f826b17...e8605fc656d7819f1e1ebbbf777a9e67d1a84f46
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.101` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.101.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.100
 
 <!-- source-commit: 252e8af09c4baaae2d8f5f664ff0699d0f826b17 version: 0.0.1-develop.100 -->

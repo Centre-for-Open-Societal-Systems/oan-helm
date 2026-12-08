@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-da-app-ui 0.0.1-develop.101 (develop)
+
+- Dashboards: Woreda and Kebele comparison from the APIs for Admin, Executive and Supervisor, without coverage, data quality and status, and no sample data on the Executive dashboard (#136) (Centre-for-Open-Societal-Systems/oan_da_app_ui@e8605fc656d7)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-08
+
 ### oan-da-app-ui 0.0.1-develop.100 (develop)
 
 - feat(hierarchy): Supervisors and teams from the DA Hierarchy, filtered by area (#133) (Centre-for-Open-Societal-Systems/oan_da_app_ui@252e8af09c4b)
