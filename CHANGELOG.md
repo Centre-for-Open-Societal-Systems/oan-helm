@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-grievance-gateway 0.0.1-develop.141 (develop)
+
+- Merge pull request #184 from arnavam/chore/seed-load-master-only (Centre-for-Open-Societal-Systems/oan_grievance_service@806df31598de)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.141 (develop)
+
+- Merge pull request #184 from arnavam/chore/seed-load-master-only (Centre-for-Open-Societal-Systems/oan_grievance_service@806df31598de)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-08
+
 ### frappe-service 0.0.0-develop.57 (develop)
 
 - No description recorded. (unknown source@unknown)
