@@ -8,7 +8,8 @@
 # Helm on another machine (e.g. a control-plane node): REMOTE runs a command there (the packaged chart is copied with
 # it), HELM is the helm command there. Values are passed on stdin.
 #   REMOTE="ssh <cp-node>" HELM="ssh <cp-node> sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml" environments/ati/install/ati-platform.sh
-# DIFF=1 only shows what would change (helm template | kubectl diff), nothing is applied; set KUBECTL like HELM.
+# DIFF=1 only shows what would change (helm template with the cluster's state | kubectl diff, hooks left out), nothing
+# is applied; set KUBECTL like HELM. Secret values show as ***.
 #
 # --take-ownership adopts objects first created with kubectl (manifests/*.yaml, 2026-11-30); harmless afterwards.
 set -eu
@@ -25,7 +26,7 @@ else
   chart=$pkg; domain=values/domain.yaml
 fi
 if [ "${DIFF:-0}" = 1 ]; then
-  helm template ati-platform "$pkg" -n infra -f values/domain.yaml -f values/ati-platform.yaml \
+  $HELM template ati-platform "$chart" -n infra -f "$domain" -f - --dry-run=server --no-hooks < values/ati-platform.yaml \
     | $KUBECTL diff --server-side --force-conflicts -f - || true
   exit 0
 fi

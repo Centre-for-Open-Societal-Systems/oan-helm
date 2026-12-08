@@ -1,4 +1,4 @@
-# Farmer app backend on oan-cluster (configured 2026-12-07; not installed: waits for working RWX storage)
+# Farmer app backend on oan-cluster (installed 2026-12-08)
 
 The farmer app's backend (mobile BFF, [oan_farmer_app_service](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service),
 a Frappe app with `oan_auth_service`): one API host in front of A2C, grievance and the consent manager, plus the
@@ -45,6 +45,12 @@ Frappe's `host_name` (for the links it builds); `install/farmer-app.sh` builds i
 5. **`DRY=1 environments/ati/install/farmer-app.sh`**, then without `DRY`. The script checks the namespace, both
    Secrets, `db-proxy/service-db`, the StorageClass and ATI's APISIX (`apisix-gateway`, `apisix-redis-master`,
    IngressClass `apisix`), then renders both releases through `install/hosts-check.sh`.
+   Then check the site really installed, not only that its Job is Complete: `bench --site farmer-app-service list-apps`
+   in a gunicorn pod lists frappe, oan_auth_service and oan_farmer_app_service. The frappe chart's create-site Job
+   takes the exit status of `tee`, not `bench`: an install that crashes (2026-12-07: the sites volume's NFS server went
+   away) counts as done, and its retry sees "already exists". Recovery is a reinstall from scratch: uninstall the
+   `farmer-app` release, delete PVC `farmer-app-frappe`, drop the site's database and user on service-db (the
+   `db_name` in its site_config.json), run the script again.
 6. **DNS**: the two names above.
 
 The chart generates and keeps (Helm `keep`) Secret `oan-farmer-app-service-admin` (Frappe Administrator password) and
@@ -56,7 +62,7 @@ The chart generates and keeps (Helm `keep`) Secret `oan-farmer-app-service-admin
 |---|---|---|
 | Farmer login | one option: National ID through eSignet (`bene-iam-oan`, issuer `esignet-oan`) | eSignet and the IAM beneficiary portal are OFF in Commons (decided 2026-11-30): no farmer login until one is decided |
 | Backend `a2c` | `https://a2c-service-oan.ati.gov.et` | A2C has no public route and its site is named `a2c-service.oan.ati.gov.et` |
-| Backend `grievance` (+ attachment routes) | `https://grievance-service-oan.ati.gov.et`; Service `grievance-backend` for the file routes | no grievance service on ATI |
+| Backend `grievance` (+ attachment routes) | `https://grievance-service-oan.ati.gov.et`; Service `grievance-backend` for the file routes | grievance is installed (2026-12-07), but `grievance-service-oan` has no DNS record yet: grievance calls through the farmer app answer 503 (2026-12-08). The file routes need a Service `grievance-backend` in `farmer-app` that reaches grievance over TLS: not made yet |
 | Backend `consent` | `https://consent-manager-bene-oan.ati.gov.et/api/consent-manager-bene` | the consent manager's beneficiary API is OFF on ATI |
 | Backend `marketplace` | `https://api.nmis.click/api` (outside ATI) | needs internet access from the cluster |
 
@@ -65,9 +71,15 @@ The backend rows are written only when missing; edits in the desk (OAN Farmer Ap
 ## Notes
 
 - **Rate limits** (APISIX `limit-count`, per client address, 60/min on most routes): ATI's APISIX takes the client
-  address from `X-Forwarded-For` sent by the pod network (`realIpFrom`/`trustedAddresses` 10.42.0.0/16). Check after the
-  install that it sees farmers' addresses and not Traefik's or a node's, or every farmer shares one limit.
-- **Worker disks**: 29 GB, 77–88 % used on 2026-12-07; A2C pods were evicted on one worker for ephemeral storage. The
+  address from `X-Forwarded-For` and trusts the pod network (`realIpFrom`/`trustedAddresses` 10.42.0.0/16).
+  **Checked 2026-12-08: it sees a node, not the client**, so every user of every APISIX route (farmer app, grievance, DA)
+  shares one limit. The ingress address 10.1.165.53 is a kube-vip address on a control-plane node, Traefik runs only on
+  the workers, and Service `kube-system/rke2-traefik` has `externalTrafficPolicy: Cluster`: kube-proxy on that node
+  replaces the client address with the node's pod-network address (10.42.x) before Traefik sees the request. The fix is
+  in ATI's cluster configuration: keep the client address up to Traefik (`externalTrafficPolicy: Local`, with the
+  kube-vip address only on nodes that run Traefik, or PROXY protocol from a load balancer), plus Traefik's
+  `forwardedHeaders.trustedIPs` for any proxy in front of 10.1.165.53.
+- **Worker disks**: 222 GiB each since Rancher rebuilt the workers on 2026-12-07 (were 29 GB, with evictions). The
   app image goes onto every worker that runs one of its 7 Deployments (HPA 1–3 each).
 - **Redis** (cache and queue, from the frappe chart): `bitnamilegacy/redis` pinned by digest in the values file, and
   **no volume** (memory only, as grievance): new Harvester block volumes did not mount after the node rebuild
