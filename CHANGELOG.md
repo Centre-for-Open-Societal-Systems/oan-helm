@@ -10,6 +10,41 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-cropsown-registry 1.0.0-develop.339 (develop)
+
+- Show a field's validation message as its sentence, not its key (#356) (Centre-for-Open-Societal-Systems/cropsown-regsitry@e0e9556aa29e)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-08
+
+### openg2p-farmer-registry 1.0.2-develop.23 (develop)
+
+- Support multiple diseases in Farmer migration target records (#394) (Centre-for-Open-Societal-Systems/farmer-registry@78d7760a5fa4)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-08
+
+### openg2p-livestock-registry 1.0.0-develop.247 (develop)
+
+- Let a health or vital event hold several disease types (#288) (Centre-for-Open-Societal-Systems/livestock-registry@0430fb03e493)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-08
+
+### openg2p-cropsown-registry 1.0.0-develop.338 (develop)
+
+- Let an infestation row hold several disease types (#355) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a45834a7a1b4)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-08
+
+### openg2p-farmer-registry 1.0.2-develop.22 (develop)
+
+- Add a PSUT field to the Farmer register (#391) (Centre-for-Open-Societal-Systems/farmer-registry@002562f96f6d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-08
+
 ### oan-campaigns-gateway 0.0.0-staging.7 (staging)
 
 - Merge pull request #25 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@2dfa3a3d4c52)
