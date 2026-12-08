@@ -10,6 +10,15 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-commons-services 1.0.0-dev.68
+
+Previous version: 1.0.0-dev.67.
+
+- feat(dev): bundle the Agri Stack composite in commons-services, pin staging PM to 1.0.2 (ea896201)
+- feat(dev): partner-management develop.38 and the Agri Stack composite (c8b4ca15)
+
+## 2026-12-08
+
 ### openg2p-cropsown-registry 1.0.0-develop.336 (develop)
 
 - Name two forage crops as the Gen1 pack does, and pin the merged openg2p-data (#349) (Centre-for-Open-Societal-Systems/cropsown-regsitry@630905c33386)
