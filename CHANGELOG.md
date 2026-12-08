@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### leads-api 0.1.0-develop.10 (develop)
+
+- Merge pull request #42 from pavanns/feat/publish-leads-gateway-chart (Centre-for-Open-Societal-Systems/leads-api@5ac5f87a7ffa)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+### oan-leads-gateway 0.1.0-develop.10 (develop)
+
+- Merge pull request #42 from pavanns/feat/publish-leads-gateway-chart (Centre-for-Open-Societal-Systems/leads-api@5ac5f87a7ffa)
+- Images and rollback: [releases/history/develop/oan-leads-gateway.md](releases/history/develop/oan-leads-gateway.md)
+
+## 2026-12-08
+
 ### oan-identitygovernance-ui 0.0.0-develop.10 (develop)
 
 - Merge pull request #7 from arnavam/feat/sso-login-through-rbac (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@24fd8de9f6ea)
