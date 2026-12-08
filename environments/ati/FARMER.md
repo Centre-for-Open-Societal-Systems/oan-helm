@@ -156,6 +156,29 @@ kubectl -n farmer get configmap farmer-registry-dci-signing-public -o jsonpath='
 
 Deleting the Secret makes the next run generate a new key, after which both pins must be updated.
 
+### Crop and livestock (the consumers)
+
+`farmerReference` is on in [values/crop.yaml](values/crop.yaml) and [values/livestock.yaml](values/livestock.yaml),
+pinned to the key above (generated 2026-12-08). Each registry's staff API, partner API, celery worker and celery beat
+mount three read-only sources at `/etc/farmer-reference/` and carry the `REGISTRY_FARMER_REFERENCE_*` settings:
+
+| Source | Crop | Livestock |
+|---|---|---|
+| ConfigMap (chart): record contract + the pinned key | `cropsown-registry-farmer-reference` | `livestock-registry-farmer-reference` |
+| Lookup key Secret (Ed25519, `private-key.pem`) | `crop-farmer-lookup-signing-ed25519` | `livestock-farmer-lookup-signing-ed25519` |
+| Lookup kid | `crop-lookup-ed25519-9e31e54b3e3adc20` | `livestock-lookup-ed25519-3a78da6a1e1d12c6` |
+| Partner Management sender | `Crop_sown_partner_internal` | `Live_stock_partner_internal` |
+| AWE client secret (chart) | `cropsown-registry-staff-portal` | `livestock-registry-staff-portal` |
+| Consent audience | `crop-registry` | `farmer-registry` |
+
+Before the registry upgrade:
+
+1. `CP="sh -c" KUBECTL=kubectl environments/ati/install/farmer-reference-key.sh crop` (and `live`): generates the lookup
+   key into its Secret if it is missing (never replaces one) and prints the public key and kid.
+2. Register that public key in Commons Partner Management (algorithm EdDSA, the kid above) under the sender, and
+   approve it. The farmer partner API refuses lookups from an unregistered sender.
+3. `install/crop.sh`, `install/livestock.sh`: the pods fail to start while the lookup key Secret is missing.
+
 ## Before the install
 
 1. **ATI's DNS + public certificate** (as for Commons; since 2026-12-04 the names are `<name>-oan.ati.gov.et`, which

@@ -8,7 +8,7 @@
 # databases (cropsown_registry, cropsown_registry_idgenerator) on registry-db and the commons ones (master_data, awe,
 # audit_manager) through the router db-router (ati-platform, both in db-proxy); the wait-for-database image pinned by
 # digest; ecrPullSecret off (ati-platform puts ecr-creds on the namespace's default ServiceAccount); the Farmer
-# reference off until ATI's farmer registry publishes its DCI signing key; the sample approver password off.
+# reference pinned to ATI's farmer DCI signing key; the sample approver password off.
 #
 # Values: values/domain.yaml FIRST, then values/hosts/crop.yaml, then this file. Every web address is
 # <name>-oan.<domain> (HOSTS.md), written here as '<name>-oan.{{ .Values.global.baseDomain }}' and in
@@ -103,7 +103,52 @@ registry:
       gateway:
         host: crop-registry-oan.{{ .Values.global.baseDomain }}
   staffApi:
+    # Farmer reference (chart README "Farmer reference"): the public files from the chart's ConfigMap (record contract,
+    # the farmer partner API's DCI signing public key), the Crop lookup key (Secret crop-farmer-lookup-signing-ed25519, registered in
+    # Partner Management as Crop_sown_partner_internal) and the AWE client secret (the chart's cropsown-registry-staff-portal), all
+    # read-only. The anchors repeat the same wiring on the partner API, celery worker and celery beat.
+    extraVolumes: &farmerReferenceVolumes
+      - name: farmer-reference
+        configMap:
+          name: cropsown-registry-farmer-reference
+      - name: farmer-reference-key
+        secret:
+          secretName: crop-farmer-lookup-signing-ed25519
+      - name: farmer-reference-awe
+        secret:
+          secretName: cropsown-registry-staff-portal
+    extraVolumeMounts: &farmerReferenceMounts
+      - name: farmer-reference
+        mountPath: /etc/farmer-reference/source
+        readOnly: true
+      - name: farmer-reference-key
+        mountPath: /etc/farmer-reference/lookup-signing-key
+        readOnly: true
+      - name: farmer-reference-awe
+        mountPath: /etc/farmer-reference/awe-client
+        readOnly: true
     envVars:
+      <<: &farmerReferenceEnv
+        REGISTRY_FARMER_REFERENCE_DCI_URL: http://farmer-registry-partner-api.farmer.svc.cluster.local/dci/sync/search
+        REGISTRY_FARMER_REFERENCE_SENDER_ID: Crop_sown_partner_internal
+        REGISTRY_FARMER_REFERENCE_SOURCE_ID: farmer-registry
+        REGISTRY_FARMER_REFERENCE_SIGNING_KEY_FILE: /etc/farmer-reference/lookup-signing-key/private-key.pem
+        REGISTRY_FARMER_REFERENCE_SIGNING_KID: crop-lookup-ed25519-9e31e54b3e3adc20
+        REGISTRY_FARMER_REFERENCE_SIGNING_ALGORITHM: EdDSA
+        REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY_FILE: /etc/farmer-reference/source/source-public-key.pem
+        REGISTRY_FARMER_REFERENCE_SOURCE_KID: farmer-registry-dci-rsa
+        REGISTRY_FARMER_REFERENCE_SOURCE_ALGORITHM: RS256
+        REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: crop-registry
+        REGISTRY_FARMER_REFERENCE_CONSENT_CONTROLLER: farmer-registry
+        REGISTRY_FARMER_REFERENCE_CONSENT_PURPOSE: registry_intake
+        REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer_personal_details,farmer_reference
+        REGISTRY_FARMER_REFERENCE_RECORD_CONTRACT_FILE: /etc/farmer-reference/source/record-contract.json
+        # Partner id stamped on the Farmer reference the lookup stages; the reference ingestion accepts only this value.
+        # Equal to REGISTRY_FARMER_REFERENCE_SENDER_ID.
+        REGISTRY_FARMER_REFERENCE_SOURCE_PARTNER_ID: Crop_sown_partner_internal
+        REGISTRY_FARMER_REFERENCE_AWE_TOKEN_URL: https://keycloak-oan.{{ .Values.global.baseDomain }}/realms/staff/protocol/openid-connect/token
+        REGISTRY_FARMER_REFERENCE_AWE_CLIENT_ID: cropsown-registry-staff-portal
+        REGISTRY_FARMER_REFERENCE_AWE_CLIENT_SECRET_FILE: /etc/farmer-reference/awe-client/client_secret
       REGISTRY_STAFF_PORTAL_API_AUTH_REDIS_URL: redis://commons-redis-master.commons.svc.cluster.local:6379/0
       REGISTRY_CORE_REGISTRANT_AUTH_REDIS_URL: redis://commons-redis-master.commons.svc.cluster.local:6379/0
       REGISTRY_STAFF_PORTAL_API_DB_HOSTNAME: registry-db.db-proxy.svc.cluster.local
@@ -134,7 +179,10 @@ registry:
         host: staff-crop-oan.{{ .Values.global.baseDomain }}
     postgresCheckerInit: *id001
   partnerApi:
+    extraVolumes: *farmerReferenceVolumes
+    extraVolumeMounts: *farmerReferenceMounts
     envVars:
+      <<: *farmerReferenceEnv
       REGISTRY_PARTNER_API_KEYMANAGER_API_BASE_URL: http://commons-services-keymanager.commons.svc.cluster.local/v1/keymanager
       REGISTRY_PARTNER_API_DB_HOSTNAME: registry-db.db-proxy.svc.cluster.local
       REGISTRY_PARTNER_API_MASTER_DATA_API_URL: http://commons-services-master-data-api.commons.svc.cluster.local
@@ -169,7 +217,10 @@ registry:
         host: partner-crop-oan.{{ .Values.global.baseDomain }}
     postgresCheckerInit: *id001
   celeryWorker:
+    extraVolumes: *farmerReferenceVolumes
+    extraVolumeMounts: *farmerReferenceMounts
     envVars:
+      <<: *farmerReferenceEnv
       REGISTRY_CELERY_WORKERS_DB_HOSTNAME: registry-db.db-proxy.svc.cluster.local
       REGISTRY_CELERY_WORKERS_MASTER_DATA_API_URL: http://commons-services-master-data-api.commons.svc.cluster.local
       REGISTRY_CELERY_WORKERS_MASTER_DATA_TOKEN_URL: https://keycloak-oan.{{ .Values.global.baseDomain }}/realms/staff/protocol/openid-connect/token
@@ -191,7 +242,10 @@ registry:
       REGISTRY_CELERY_WORKERS_AWE_CALLBACK_SECRET_ID: cropsown-registry
     postgresCheckerInit: *id001
   celeryBeat:
+    extraVolumes: *farmerReferenceVolumes
+    extraVolumeMounts: *farmerReferenceMounts
     envVars:
+      <<: *farmerReferenceEnv
       COMMON_DB_HOSTNAME: db-router.db-proxy.svc.cluster.local
       NOTIFICATION_ENABLED: 'false'
       NOTIFICATION_PROVIDER_URL: ''
@@ -225,8 +279,21 @@ dashboardApi:
     iamUrl: https://staff-iam-oan.{{ .Values.global.baseDomain }}
     audience: cropsown-registry-dashboard-api
     role: charts:read
+# Farmer reference: the farmer partner API's DCI response-signing public key (farmer-registry's dciSigning, ConfigMap
+# farmer/farmer-registry-dci-signing-public, kid farmer-registry-dci-rsa, generated 2026-12-08; FARMER.md) and the
+# record contract from the chart defaults.
 farmerReference:
-  enabled: false
+  enabled: true
+  sourcePublicKey: |
+    -----BEGIN PUBLIC KEY-----
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApEdnMDNyIWZL7ocQVHxJ
+    VJgvE7p3tALvgN+AlOhx7V7NzSyotRjCGZpx4cc44AXrfdBbmh01A7cAU7sB/HTd
+    RLpenSGXETcNHMvxQa5Z960KMYMUHOw3hJrNO7ec7dkZw2VbVkdMaJh6I7HH4AOy
+    v7BU56y6XowJTL3JwOiJo/3SmG4B6ZgcTQ1yACYEg+1UBB2roJO+ZU4836jWqNxt
+    +0a00aCh/wNvUey6dp0pk5J8B8o+lRITz/gWw2sH52r1zyCJsCYq1eh99sjzRbxN
+    y1EsY+AgiHoqYNvJF0eR4DW13wW2JSj7J9+eOj7C0M48ire2c5JMZiniJNVzwlSR
+    UQIDAQAB
+    -----END PUBLIC KEY-----
 ecrPullSecret:
   enabled: false
 sampleApproverPassword:

@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.72
+
+<!-- source-commit: 27fc379f3d604c236e0e7175fc5347acc48e4b8d version: 0.0.1-develop.72 -->
+Published 2026-12-08. Archive SHA-256 `2a304c7e7d5e67a2e80633cbd045d0ef0021d5b3955b2bb0c9cac4ae9e71ecf0`.
+
+- Change: Merge pull request #198 from dhruvbhatt701/fix/A2C-563-farmer-own-fayda-id
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@27fc379f3d60](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/27fc379f3d604c236e0e7175fc5347acc48e4b8d)
+- Changes since 0.0.1-develop.69: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/bcfec99ee98cddd5d55a433e9efded9b0871844f...27fc379f3d604c236e0e7175fc5347acc48e4b8d
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.72.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.69
 
 <!-- source-commit: bcfec99ee98cddd5d55a433e9efded9b0871844f version: 0.0.1-develop.69 -->

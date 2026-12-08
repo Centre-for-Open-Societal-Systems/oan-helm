@@ -24,13 +24,14 @@ class ChartVersionTests(unittest.TestCase):
         env = {"BRANCH_NAME": "develop", "BUILD_NUMBER": "57"}
         self.assertEqual(app_chart.chart_version(config, Path("."), env), "0.0.1-develop.57")
 
-    def test_any_other_branch_is_refused(self):
+    def test_branch_name_is_used_in_version(self):
         config = {"version": {"fixed": "0.0.1"}}
-        for branch in ["main", "feature/my-feature", "master", "release"]:
+        for branch in ["staging", "main", "release"]:
             with self.subTest(branch=branch):
-                with self.assertRaises(ValueError) as ctx:
-                    app_chart.chart_version(config, Path("."), {"BRANCH_NAME": branch, "BUILD_NUMBER": "1"})
-                self.assertIn("only develop packages the chart", str(ctx.exception))
+                self.assertEqual(
+                    app_chart.chart_version(config, Path("."), {"BRANCH_NAME": branch, "BUILD_NUMBER": "1"}),
+                    f"0.0.1-{branch}.1",
+                )
 
     def test_file_pattern_and_fixed_versions_both_work(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
