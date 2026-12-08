@@ -2,6 +2,63 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-staging.19
+
+<!-- source-commit: 7bdb304afc8c986383962016b96f10f54ad4a477 version: 0.0.11-staging.19 -->
+Published 2026-12-07. Archive SHA-256 `a3b85e658b038b217a05f05548ff881f86079514ee2f931d5e150a09c30023e2`.
+
+- Change: feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services pass-through (DA-345) (#164)'@7bdb304afc8c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services pass-through (DA-345) (#164)'/commit/7bdb304afc8c986383962016b96f10f54ad4a477)
+- Changes since 0.0.11-staging.18: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services pass-through (DA-345) (#164)'/compare/7d17266d1d02eedcce1bebe484d9c7eeb654c2cb...7bdb304afc8c986383962016b96f10f54ad4a477
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-staging.19` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-0.0.11-staging.19.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.18
+
+<!-- source-commit: 7d17266d1d02eedcce1bebe484d9c7eeb654c2cb version: 0.0.11-staging.18 -->
+Published 2026-12-06. Archive SHA-256 `4260ed027a987fe567a0161335058378324ab3d484f3e0176ecf093bbe3c520b`.
+
+- Change: Merge pull request #170 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@7d17266d1d02](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/7d17266d1d02eedcce1bebe484d9c7eeb654c2cb)
+- Changes since 0.0.11-staging.17: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/30029525d6732b6c19943f9ae2a9e72e68a42d00...7d17266d1d02eedcce1bebe484d9c7eeb654c2cb
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-staging.18` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-0.0.11-staging.18.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.17
+
+<!-- source-commit: 30029525d6732b6c19943f9ae2a9e72e68a42d00 version: 0.0.11-staging.17 -->
+Published 2026-12-03. Archive SHA-256 `dc8a54cbe556857c3866d5ec2993db3ed088a7944a5c4fcb2b7f3beb901a5cba`.
+
+- Change: Merge pull request #159 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@30029525d673](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/30029525d6732b6c19943f9ae2a9e72e68a42d00)
+- Changes since 0.0.11-staging.16: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/8da0800626dcac115b6fcc6d550d37b1ec1b8f50...30029525d6732b6c19943f9ae2a9e72e68a42d00
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-staging.17` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-0.0.11-staging.17.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-staging.16
 
 <!-- source-commit: 8da0800626dcac115b6fcc6d550d37b1ec1b8f50 version: 0.0.11-staging.16 -->

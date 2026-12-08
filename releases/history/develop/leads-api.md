@@ -2,6 +2,44 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.1.0-develop.9
+
+<!-- source-commit: 5b85fedd1dd617853b13d7b8f6bd127324ed7199 version: 0.1.0-develop.9 -->
+Published 2026-12-04. Archive SHA-256 `926002a88c88a7bc9c6b48b8f43bdf66629d8003b31b34e9102d9847c0a10d59`.
+
+- Change: Merge pull request #41 from pavanns/fix/telephony-build-missing
+- Source: [Centre-for-Open-Societal-Systems/leads-api@5b85fedd1dd6](https://github.com/Centre-for-Open-Societal-Systems/leads-api/commit/5b85fedd1dd617853b13d7b8f6bd127324ed7199)
+- Changes since 0.1.0-develop.7: https://github.com/Centre-for-Open-Societal-Systems/leads-api/compare/9d214df08b173e289a2341eca2c5586e7a1a15b7...5b85fedd1dd617853b13d7b8f6bd127324ed7199
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/leads-api/leads-api:0.1.0-develop.9-5b85fed@sha256:d830a612cc02342de518839112d9928615f7e554a39988949ddb90a9df7ee2ba` |
+
+Return to this version:
+
+```sh
+helm upgrade leads-api https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/leads-api-0.1.0-develop.9.tgz -n leads --reset-values -f helm/environments/dev/leads-api.yaml --wait --timeout 15m
+```
+
+## 0.1.0-develop.7
+
+<!-- source-commit: 9d214df08b173e289a2341eca2c5586e7a1a15b7 version: 0.1.0-develop.7 -->
+Published 2026-12-04. Archive SHA-256 `e959d1abb566e4a98b9d250bd006a4bfa2bbe4798651d62ab886eb3c0d75dee3`.
+
+- Change: Merge pull request #39 from pavanns/fix/staging-a2c-webhook
+- Source: [Centre-for-Open-Societal-Systems/leads-api@9d214df08b17](https://github.com/Centre-for-Open-Societal-Systems/leads-api/commit/9d214df08b173e289a2341eca2c5586e7a1a15b7)
+- Changes since 0.1.0-develop.6: https://github.com/Centre-for-Open-Societal-Systems/leads-api/compare/88894d0e90eb28fd2d7240fe07dab5111d0afa83...9d214df08b173e289a2341eca2c5586e7a1a15b7
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/leads-api/leads-api:0.1.0-develop.7-9d214df@sha256:4239bce3d37794ed2587eebd7cdfd4bb22756cd5daf8c0077a32c183697570d6` |
+
+Return to this version:
+
+```sh
+helm upgrade leads-api https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/leads-api-0.1.0-develop.7.tgz -n leads --reset-values -f helm/environments/dev/leads-api.yaml --wait --timeout 15m
+```
+
 ## 0.1.0-develop.6
 
 <!-- source-commit: 88894d0e90eb28fd2d7240fe07dab5111d0afa83 version: 0.1.0-develop.6 -->

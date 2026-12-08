@@ -2,6 +2,36 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.69
+
+<!-- source-commit: bcfec99ee98cddd5d55a433e9efded9b0871844f version: 0.0.1-develop.69 -->
+Published 2026-12-07. Archive SHA-256 `dc1ab328c18e31ef941093b27011f66b272c72ff7d2c33218a87b778321e08d0`.
+
+- Change: Merge pull request #192 from dhruvbhatt701/fix/A2C-561-single-credit-info
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@bcfec99ee98c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/bcfec99ee98cddd5d55a433e9efded9b0871844f)
+- Changes since 0.0.1-develop.65: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/515cd0a804e6574fe6b6f6567d9e332ebfe80c29...bcfec99ee98cddd5d55a433e9efded9b0871844f
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.69.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.65
+
+<!-- source-commit: 515cd0a804e6574fe6b6f6567d9e332ebfe80c29 version: 0.0.1-develop.65 -->
+Published 2026-12-04. Archive SHA-256 `71da50274f61c0cfa9615361ddc5d17590fed845575f9901b9aedae19b5add66`.
+
+- Change: Merge pull request #187 from arnavam/feat/loan-documents-in-full-profile
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@515cd0a804e6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/515cd0a804e6574fe6b6f6567d9e332ebfe80c29)
+- Changes since 0.0.1-develop.55: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/6732d94838b4763b20545e099bb693c7548f2c9a...515cd0a804e6574fe6b6f6567d9e332ebfe80c29
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.65.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.55
 
 <!-- source-commit: 6732d94838b4763b20545e099bb693c7548f2c9a version: 0.0.1-develop.55 -->
