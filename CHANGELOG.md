@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-farmer-registry 1.0.2-staging.6 (staging)
+
+- Remove the unused registry-connector image folder and tidy project metadata (#392) (Centre-for-Open-Societal-Systems/farmer-registry@cd0e71a7911d)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-08
+
 ### openg2p-da-registry 1.0.1-staging.3 (staging)
 
 - Remove unused schema_compat, pin local Keycloak, tighten extension metadata (#98) (Centre-for-Open-Societal-Systems/da-registry@94f5b473d7fc)
