@@ -744,6 +744,9 @@ partner-management:
       helm.sh/hook: null
       helm.sh/hook-weight: null
       helm.sh/hook-delete-policy: null
+# Agri Stack composite. Off by default; an environment enables it and supplies the registries and use cases.
+openg2p-agri-composite:
+  enabled: false
 openg2p-consent-manager:
   enabled: true
   global:
