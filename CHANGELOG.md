@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-cropsown-registry 1.0.0-develop.1 (develop)
+
+- Remove the deferred geographic approval code, seeds and tests (#353) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b75acfbb2c79)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-08
+
 ### openg2p-da-registry 1.0.1-develop.7 (develop)
 
 - Remove unused schema_compat, pin local Keycloak, tighten extension metadata (#98) (Centre-for-Open-Societal-Systems/da-registry@94f5b473d7fc)
