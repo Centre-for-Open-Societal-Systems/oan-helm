@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-livestock-registry 1.0.0-develop.1 (develop)
+
+- Remove the deferred geographic approval code, seeds and tests (#286) (Centre-for-Open-Societal-Systems/livestock-registry@10ef54019267)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-08
+
 ### openg2p-cropsown-registry 1.0.0-develop.1 (develop)
 
 - Remove the deferred geographic approval code, seeds and tests (#353) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b75acfbb2c79)
