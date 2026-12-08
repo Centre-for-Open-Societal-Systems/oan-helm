@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.100
+
+<!-- source-commit: 252e8af09c4baaae2d8f5f664ff0699d0f826b17 version: 0.0.1-develop.100 -->
+Published 2026-12-08. Archive SHA-256 `2a77822ab822d012e516e48c9af5e00de64bad3e6df58a80fe5e0507f70c0c83`.
+
+- Change: feat(hierarchy): Supervisors and teams from the DA Hierarchy, filtered by area (#133)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@252e8af09c4b](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/252e8af09c4baaae2d8f5f664ff0699d0f826b17)
+- Changes since 0.0.1-develop.99: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f...252e8af09c4baaae2d8f5f664ff0699d0f826b17
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.100` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.100.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.99
 
 <!-- source-commit: 160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f version: 0.0.1-develop.99 -->
