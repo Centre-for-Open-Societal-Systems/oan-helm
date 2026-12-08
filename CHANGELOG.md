@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-cropsown-registry 1.0.0-develop.337 (develop)
+
+- Make Farmer the master register of Crop Sown; correct the Farmer ID message (#351) (Centre-for-Open-Societal-Systems/cropsown-regsitry@45e45d2443cc)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-08
+
 ### openg2p-commons-services 1.0.0-dev.68
 
 Previous version: 1.0.0-dev.67.
