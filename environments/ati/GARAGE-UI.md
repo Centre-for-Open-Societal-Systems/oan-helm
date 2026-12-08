@@ -6,6 +6,10 @@ staff Keycloak login. It shows the buckets, their files and the cluster's health
 release (values `garageUi`, [values/ati-platform.yaml](values/ati-platform.yaml); defaults and comments in
 `charts/ati-platform/values.yaml`).
 
+**Installed 2026-12-08** (ati-platform 0.9.0, release revision 16): Keycloak client, role, mapper and group made by the
+Job; the page and the login redirect answer through the ingress. Open: the DNS record `garage-ui-oan`, and the first
+users in `garage-ui-viewers`.
+
 `garage-oan.ati.gov.et` itself is Garage's S3 API (for apps and signed download links), not a web page: opened in a
 browser it answers `AccessDenied`. This UI is the page for people.
 
@@ -41,10 +45,15 @@ certificate).
 
 ## Install
 
-From the repository root, with the usual `REMOTE` / `HELM` / `KUBECTL` for a control-plane node (README).
+From the repository root, with the usual `REMOTE` / `HELM` / `KUBECTL` for a control-plane node (README). On a new
+cluster, after Commons (the Job needs Keycloak and its admin Secret): until then keep `garageUi.enabled: false`.
 
 1. `CP="ssh <cp>" environments/ati/install/garage-ui-token.sh ssh <garage-1>`: the token Secret. ati-platform refuses
-   to install while it is missing.
+   to install while it is missing. By hand instead (as on 2026-12-08): on any Garage VM, with all four up
+   (`sudo garage -c /etc/garage.toml status`), `sudo garage -c /etc/garage.toml admin-token create --scope <SCOPE of
+   the script> --quiet garage-ui-<date>`; it prints the token once. In Rancher: Storage → Secrets → Create → Opaque,
+   namespace `infra`, name `garage-ui-admin-token`, key `token`, the token as the value (no space or line break).
+   Then clear the terminal. Check: `garage admin-token list` shows the name and its scope.
 2. `DIFF=1 environments/ati/install/ati-platform.sh`, then without `DIFF`. Only new objects (above); nothing that exists
    changes. **Not from Rancher's Upgrade form**: the release's stored values have no `garageUi`, so 0.9.0 would install
    without the UI.
