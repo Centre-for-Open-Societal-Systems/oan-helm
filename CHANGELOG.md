@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-farmer-registry 1.0.2-develop.22 (develop)
+
+- Add a PSUT field to the Farmer register (#391) (Centre-for-Open-Societal-Systems/farmer-registry@002562f96f6d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-08
+
 ### oan-campaigns-gateway 0.0.0-staging.7 (staging)
 
 - Merge pull request #25 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@2dfa3a3d4c52)
