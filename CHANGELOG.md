@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-grievance-gateway 0.0.1-staging.27 (staging)
+
+- Merge pull request #185 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@1e3d24fc7d42)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.27 (staging)
+
+- Merge pull request #185 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@1e3d24fc7d42)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-08
+
 ### oan-da-services 0.0.11-staging.20 (staging)
 
 - feat(assignments): POST creates Proposed rows; an Effective row moves the DA's hierarchy node (#174) (Centre-for-Open-Societal-Systems/oan_da_app_services row moves the DA''s hierarchy node (#174)'@eded514b6b09)
