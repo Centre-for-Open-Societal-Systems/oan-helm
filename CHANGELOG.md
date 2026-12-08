@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### openg2p-cropsown-registry 1.0.0-develop.336 (develop)
+
+- Name two forage crops as the Gen1 pack does, and pin the merged openg2p-data (#349) (Centre-for-Open-Societal-Systems/cropsown-regsitry@630905c33386)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-08
+
 ### oan-da-app-ui 0.0.1-develop.101 (develop)
 
 - Dashboards: Woreda and Kebele comparison from the APIs for Admin, Executive and Supervisor, without coverage, data quality and status, and no sample data on the Executive dashboard (#136) (Centre-for-Open-Societal-Systems/oan_da_app_ui@e8605fc656d7)
