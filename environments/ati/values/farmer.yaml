@@ -61,12 +61,30 @@ registry:
     istio:
       virtualservice:
         gateway: istio-system/oan
+  # DCI response signing (dciSigning below): the partner API signs its DCI search responses with the key the hook keeps
+  # in Secret farmer-registry-dci-signing, mounted read-only. Same wiring as farmer-registry's
+  # helm/environments/staging/farmer-dci-signing.yaml.
   partnerApi:
     postgresCheckerInit:
       image: *pgClient
+    extraVolumes:
+      - name: dci-signing
+        secret:
+          secretName: farmer-registry-dci-signing
+    extraVolumeMounts:
+      - name: dci-signing
+        mountPath: /etc/dci-signing
+        readOnly: true
     envVars:
       REGISTRY_PARTNER_API_DB_HOSTNAME: '{{ .Values.global.registryDBHost }}'
       COMMON_DB_HOSTNAME: '{{ .Values.global.postgresqlHost }}'
+      REGISTRY_PARTNER_API_CRYPTO_SIGNING_KEY_PATH: /etc/dci-signing/signing.p12
+      REGISTRY_PARTNER_API_CRYPTO_SIGNING_KEY_KID: farmer-registry-dci-rsa
+    envVarsFrom:
+      REGISTRY_PARTNER_API_CRYPTO_SIGNING_KEY_PASSWORD:
+        secretKeyRef:
+          name: farmer-registry-dci-signing
+          key: password
     istio:
       virtualservice:
         gateway: istio-system/oan
@@ -128,3 +146,11 @@ analytics:
 # Sets passwords for the sample approvers (alex.carter, nina.patel) in the staff realm: no sample data on ATI.
 sampleApproverPassword:
   enabled: false
+
+# DCI response signing for the Farmer reference of crop and livestock (their values pin the public key). The chart's
+# pre-install/pre-upgrade hook generates the partner API's RSA key into Secret farmer-registry-dci-signing on its first
+# run (never in values, logs or Git) and reuses it afterwards; it publishes the public key in ConfigMap
+# farmer-registry-dci-signing-public and in the hook log. The partner API mounts the Secret (registry.partnerApi).
+dciSigning:
+  enabled: true
+  kid: farmer-registry-dci-rsa
