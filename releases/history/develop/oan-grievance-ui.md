@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.82
+
+<!-- source-commit: ff3c97e0ef111e031b62048ece647fc22c8a34ee version: 0.0.1-develop.82 -->
+Published 2026-12-08. Archive SHA-256 `a322342ad0d1fc7b107d0637446eefad5c4b68b1408781972bf26b3475b595d5`.
+
+- Change: Merge pull request #112 from arnavam/feat/permission-based-rbac
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@ff3c97e0ef11](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/ff3c97e0ef111e031b62048ece647fc22c8a34ee)
+- Changes since 0.0.1-develop.81: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/0c8c9414520e95381ea99f4be8f0b23800532f41...ff3c97e0ef111e031b62048ece647fc22c8a34ee
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.82@sha256:032e1d1eb52694a05cadd44824eecd45058f7a2ef0427b401b20c4a7024e01ee` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.82.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.81
 
 <!-- source-commit: 0c8c9414520e95381ea99f4be8f0b23800532f41 version: 0.0.1-develop.81 -->

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.9
+
+<!-- source-commit: 24fd8de9f6eaf3818b03ced22efed37d36e05e80 version: 0.0.0-develop.9 -->
+Published 2026-12-08. Archive SHA-256 `d5617de817dba385577a6ad1e9d835f3cfc8376e5254c05a56d225b70b7648fe`.
+
+- Change: Merge pull request #7 from arnavam/feat/sso-login-through-rbac
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@24fd8de9f6ea](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/24fd8de9f6eaf3818b03ced22efed37d36e05e80)
+- Changes since 0.0.0-develop.8: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/ddabff1ebf94e61b083c73f2caffbe5300876dd9...24fd8de9f6eaf3818b03ced22efed37d36e05e80
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.9@sha256:dfc30e536e164e50256fa2585e395ddb5d8195d8104c27e3fce84a20fd305365` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.9.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.8
 
 <!-- source-commit: ddabff1ebf94e61b083c73f2caffbe5300876dd9 version: 0.0.0-develop.8 -->
