@@ -138,8 +138,23 @@ is transaction-pooled is one line there.
 | `commons-minio`, `ecr-creds` | already there (commons-services credentials sync, ati-platform) | object store, image pulls |
 
 The copies are re-applied on every run of `install/farmer-secrets.sh`; re-run it when a Commons Secret changes.
-The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-registry-staff-portal` and
-`farmer-registry-awe-callback-hmac` itself.
+The chart generates `farmer-registry`, `farmer-registry-idgenerator`, `farmer-registry-staff-portal`,
+`farmer-registry-awe-callback-hmac` and (`dciSigning`, below) `farmer-registry-dci-signing` itself.
+
+## DCI response signing (for the Farmer reference of crop and livestock)
+
+`dciSigning` is on in [values/farmer.yaml](values/farmer.yaml). On the first install or upgrade with it, the chart's
+hook Job `farmer-registry-dci-signing` generates the partner API's RSA key into Secret `farmer-registry-dci-signing`
+(`signing.p12`, `password`, `public-key.pem`, `kid`) and reuses it on every later run; the private key never appears
+in values, logs or Git. The partner API mounts the Secret at `/etc/dci-signing` and signs its DCI search responses with
+kid `farmer-registry-dci-rsa`. The public key is printed in the hook log and published in ConfigMap
+`farmer-registry-dci-signing-public`; crop and livestock pin it as `farmerReference.sourcePublicKey`:
+
+```sh
+kubectl -n farmer get configmap farmer-registry-dci-signing-public -o jsonpath='{.data.public-key\.pem}'
+```
+
+Deleting the Secret makes the next run generate a new key, after which both pins must be updated.
 
 ## Before the install
 

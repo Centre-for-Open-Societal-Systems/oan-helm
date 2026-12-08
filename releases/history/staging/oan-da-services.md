@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-staging.20
+
+<!-- source-commit: eded514b6b0968842199f7ed0bbf6af3ce470c2f version: 0.0.11-staging.20 -->
+Published 2026-12-08. Archive SHA-256 `387467b18b3d012b8944247ac30c73d78241cc49ca75b0111c009064dbb88a9a`.
+
+- Change: feat(assignments): POST creates Proposed rows; an Effective row moves the DA's hierarchy node (#174)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services row moves the DA''s hierarchy node (#174)'@eded514b6b09](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services row moves the DA''s hierarchy node (#174)'/commit/eded514b6b0968842199f7ed0bbf6af3ce470c2f)
+- Changes since 0.0.11-staging.19: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services row moves the DA''s hierarchy node (#174)'/compare/7bdb304afc8c986383962016b96f10f54ad4a477...eded514b6b0968842199f7ed0bbf6af3ce470c2f
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-staging.20` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-0.0.11-staging.20.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-staging.19
 
 <!-- source-commit: 7bdb304afc8c986383962016b96f10f54ad4a477 version: 0.0.11-staging.19 -->

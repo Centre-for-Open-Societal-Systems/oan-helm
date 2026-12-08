@@ -2,6 +2,63 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.101
+
+<!-- source-commit: e8605fc656d7819f1e1ebbbf777a9e67d1a84f46 version: 0.0.1-develop.101 -->
+Published 2026-12-08. Archive SHA-256 `7a79899381b613bcd3272a1b5fb514aec08666bf119329a2d60d9597222e3898`.
+
+- Change: Dashboards: Woreda and Kebele comparison from the APIs for Admin, Executive and Supervisor, without coverage, data quality and status, and no sample data on the Executive dashboard (#136)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@e8605fc656d7](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/e8605fc656d7819f1e1ebbbf777a9e67d1a84f46)
+- Changes since 0.0.1-develop.100: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/252e8af09c4baaae2d8f5f664ff0699d0f826b17...e8605fc656d7819f1e1ebbbf777a9e67d1a84f46
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.101` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.101.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.100
+
+<!-- source-commit: 252e8af09c4baaae2d8f5f664ff0699d0f826b17 version: 0.0.1-develop.100 -->
+Published 2026-12-08. Archive SHA-256 `2a77822ab822d012e516e48c9af5e00de64bad3e6df58a80fe5e0507f70c0c83`.
+
+- Change: feat(hierarchy): Supervisors and teams from the DA Hierarchy, filtered by area (#133)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@252e8af09c4b](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/252e8af09c4baaae2d8f5f664ff0699d0f826b17)
+- Changes since 0.0.1-develop.99: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f...252e8af09c4baaae2d8f5f664ff0699d0f826b17
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.100` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.100.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.99
+
+<!-- source-commit: 160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f version: 0.0.1-develop.99 -->
+Published 2026-12-08. Archive SHA-256 `6b8474589c9b58c5d539f6617aa8a37274eb6aee8214267b8f04ae14e0f2e818`.
+
+- Change: feat(dashboard): kebele breakdown from My Teams on the Supervisor, Executive and DA homes (#132)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@160aaca1e24e](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f)
+- Changes since 0.0.1-develop.98: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/962cc78e35cfaa5a6787808d95f239406d424acb...160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.99` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.99.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.98
 
 <!-- source-commit: 962cc78e35cfaa5a6787808d95f239406d424acb version: 0.0.1-develop.98 -->
