@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.99
+
+<!-- source-commit: 160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f version: 0.0.1-develop.99 -->
+Published 2026-12-08. Archive SHA-256 `6b8474589c9b58c5d539f6617aa8a37274eb6aee8214267b8f04ae14e0f2e818`.
+
+- Change: feat(dashboard): kebele breakdown from My Teams on the Supervisor, Executive and DA homes (#132)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@160aaca1e24e](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f)
+- Changes since 0.0.1-develop.98: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/962cc78e35cfaa5a6787808d95f239406d424acb...160aaca1e24ebd20c76fd8229f7cf6b2d3ac101f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.99` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.99.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.98
 
 <!-- source-commit: 962cc78e35cfaa5a6787808d95f239406d424acb version: 0.0.1-develop.98 -->

@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-da-app-ui 0.0.1-develop.99 (develop)
+
+- feat(dashboard): kebele breakdown from My Teams on the Supervisor, Executive and DA homes (#132) (Centre-for-Open-Societal-Systems/oan_da_app_ui@160aaca1e24e)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-08
+
 ### oan-grievance-gateway 0.0.1-staging.27 (staging)
 
 - Merge pull request #185 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@1e3d24fc7d42)
