@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-da-services 0.0.11-develop.125 (develop)
+
+- feat(assignments): supersede and notify when a Kebele assignment changes state (#177) (Centre-for-Open-Societal-Systems/oan_da_app_services@c53bc4b4c8f8)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-08
+
 ### openg2p-livestock-registry 1.0.0-develop.246 (develop)
 
 - Correct the English Farmer ID message on databases seeded before 10-digit IDs (#284) (Centre-for-Open-Societal-Systems/livestock-registry@cb9c05b28105)
