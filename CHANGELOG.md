@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-08
 
+### oan-a2c-ui 0.0.1-develop.22 (develop)
+
+- Merge pull request #134 from arnavam/fix/staging-single-ui-pod (Centre-for-Open-Societal-Systems/oan_a2c_ui@1b3946b1f6a2)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-08
+
 ### oan-a2c-gateway 0.0.1-develop.72 (develop)
 
 - Merge pull request #198 from dhruvbhatt701/fix/A2C-563-farmer-own-fayda-id (Centre-for-Open-Societal-Systems/oan_a2c@27fc379f3d60)
