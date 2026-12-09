@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-identitygovernance-gateway 0.0.0-develop.19 (develop)
+
+- Merge pull request #36 from arnavam/feat/remove-credentials-push-and-service-account (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c61fcbd3396b)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.19 (develop)
+
+- Merge pull request #36 from arnavam/feat/remove-credentials-push-and-service-account (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c61fcbd3396b)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-09
+
 ### oan-a2c-service 0.0.1-develop.79 (develop)
 
 - Merge pull request #190 from arnavam/feat/consent-flow-resource-routes (Centre-for-Open-Societal-Systems/oan_a2c@e9cd2f51b581)
