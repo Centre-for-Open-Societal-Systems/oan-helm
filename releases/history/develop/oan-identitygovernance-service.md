@@ -2,6 +2,82 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.19
+
+<!-- source-commit: c61fcbd3396bd43220e20d5c1d6261cd5648ea3c version: 0.0.0-develop.19 -->
+Published 2026-12-09. Archive SHA-256 `f85dd6fc9d908552cb4a42dddb807bca753b287472700840d2d12ae795e959c0`.
+
+- Change: Merge pull request #36 from arnavam/feat/remove-credentials-push-and-service-account
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c61fcbd3396b](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/c61fcbd3396bd43220e20d5c1d6261cd5648ea3c)
+- Changes since 0.0.0-develop.18: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/910bd6cd1d31980b6b1955deed0f1e832cbfaa4e...c61fcbd3396bd43220e20d5c1d6261cd5648ea3c
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.19` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.19.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.18
+
+<!-- source-commit: 910bd6cd1d31980b6b1955deed0f1e832cbfaa4e version: 0.0.0-develop.18 -->
+Published 2026-12-09. Archive SHA-256 `3145548709d8ba4af9b14c04e3ba2405abef30f72b5526cbda027316d6d21c83`.
+
+- Change: Merge pull request #34 from arnavam/feat/keycloak-role-fallback-and-logging
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@910bd6cd1d31](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/910bd6cd1d31980b6b1955deed0f1e832cbfaa4e)
+- Changes since 0.0.0-develop.17: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/91a7c84a58e433f40c9a48885ea14b50f1d4f2e0...910bd6cd1d31980b6b1955deed0f1e832cbfaa4e
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.18` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.18.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.17
+
+<!-- source-commit: 91a7c84a58e433f40c9a48885ea14b50f1d4f2e0 version: 0.0.0-develop.17 -->
+Published 2026-12-09. Archive SHA-256 `827c608511082e3cc07b5e56e47a6c156e816ca8fd5f71a559e9f4fe4b5f5eb7`.
+
+- Change: Merge pull request #33 from arnavam/fix/discovery-single-client-bound-option
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@91a7c84a58e4](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/91a7c84a58e433f40c9a48885ea14b50f1d4f2e0)
+- Changes since 0.0.0-develop.16: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/881b27d4ac1fec7c4a808205c7af7fafc0a72dae...91a7c84a58e433f40c9a48885ea14b50f1d4f2e0
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.17` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.17.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.16
+
+<!-- source-commit: 881b27d4ac1fec7c4a808205c7af7fafc0a72dae version: 0.0.0-develop.16 -->
+Published 2026-12-09. Archive SHA-256 `2cd05bb96b4fa724caec197bb0aa6352616623f115514790f9f8b969e4e40105`.
+
+- Change: Merge pull request #32 from arnavam/fix/onboard-with-client-id-skip-discovery-miss
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@881b27d4ac1f](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/881b27d4ac1fec7c4a808205c7af7fafc0a72dae)
+- Changes since 0.0.0-develop.15: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/1bcf959233a4d639e877f5c5682abc20da6309e0...881b27d4ac1fec7c4a808205c7af7fafc0a72dae
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.16` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.16.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.15
 
 <!-- source-commit: 1bcf959233a4d639e877f5c5682abc20da6309e0 version: 0.0.0-develop.15 -->
