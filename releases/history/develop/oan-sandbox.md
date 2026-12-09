@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.0-develop.62
+
+<!-- source-commit: 3ac2af53cf4f5752dccaf3815190b268635c69f2 version: 1.0.0-develop.62 -->
+Published 2026-12-09. Archive SHA-256 `4261386868673147b80db1c3ec7e3cb18845140d3dedad98ef6d5cc565d1749e`.
+
+- Change: Merge pull request #32 from snehaldeshpandeoas-rgb/fix/SANDBOX-174-stale-password-error
+- Source: [Centre-for-Open-Societal-Systems/sandbox-platform@3ac2af53cf4f](https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform/commit/3ac2af53cf4f5752dccaf3815190b268635c69f2)
+- Changes since 1.0.0-develop.61: https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform/compare/bb8b4bdb5328f1ec1f4c486325ee7bc98488a6c3...3ac2af53cf4f5752dccaf3815190b268635c69f2
+
+| Values path | Image |
+| --- | --- |
+| `api.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/sandbox-platform/oan-sandbox-api:1.0.0-develop.62` |
+| `web.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/sandbox-platform/oan-sandbox-web:1.0.0-develop.62` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-sandbox-1-1794475648 https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-sandbox-1.0.0-develop.62.tgz -n sandbox --reset-values -f helm/environments/dev/oan-sandbox.yaml --wait --timeout 15m
+```
+
 ## 1.0.0-develop.61
 
 <!-- source-commit: bb8b4bdb5328f1ec1f4c486325ee7bc98488a6c3 version: 1.0.0-develop.61 -->

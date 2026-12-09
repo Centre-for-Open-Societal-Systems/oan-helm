@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-sandbox 1.0.0-develop.62 (develop)
+
+- Merge pull request #32 from snehaldeshpandeoas-rgb/fix/SANDBOX-174-stale-password-error (Centre-for-Open-Societal-Systems/sandbox-platform@3ac2af53cf4f)
+- Images and rollback: [releases/history/develop/oan-sandbox.md](releases/history/develop/oan-sandbox.md)
+
+## 2026-12-09
+
 ### oan-da-services 0.0.11-develop.127 (develop)
 
 - feat(password-reset): send the OTP to the DA Hierarchy mobile number first (#180) (Centre-for-Open-Societal-Systems/oan_da_app_services@e35da37bddb8)
