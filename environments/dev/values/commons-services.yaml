@@ -272,7 +272,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.1@sha256:79866784ab76f8b838fa4d28019a1a3672a4d55363a19e3021616f831ffc1c0d
+      tag: 0.0.0-develop.8
   # The registry OTP lookup signs in as the consent-manager client's service account, which needs
   # the registry's Data Validator role (register:view, no export). keycloak-init only looks the
   # registry client up: if it does not exist yet (registry installed later) it logs a warning and
@@ -318,7 +318,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.1@sha256:79866784ab76f8b838fa4d28019a1a3672a4d55363a19e3021616f831ffc1c0d
+        tag: 0.0.0-develop.8
       istio:
         enabled: true
         gateway:
