@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-da-app-ui 0.0.1-develop.102 (develop)
+
+- Grievance Priority removed, Executive read-only on Grievances and Model Farmers, grievance menu by role (#137) (Centre-for-Open-Societal-Systems/oan_da_app_ui@070cbb361d50)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-09
+
 ### oan-a2c-ui 0.0.1-develop.24 (develop)
 
 - Merge pull request #140 from apoorvanengineer-cpu/fix/A2C-568-kyc-document-preview (Centre-for-Open-Societal-Systems/oan_a2c_ui@371de13bd518)

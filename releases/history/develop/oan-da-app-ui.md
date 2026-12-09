@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.102
+
+<!-- source-commit: 070cbb361d50398de75ad71b5f71a2c00c49c7a6 version: 0.0.1-develop.102 -->
+Published 2026-12-09. Archive SHA-256 `6e7c6859da6f4b7f0cb06ee943d0f5fd246757803ae0fb58fe22998a8d192130`.
+
+- Change: Grievance Priority removed, Executive read-only on Grievances and Model Farmers, grievance menu by role (#137)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@070cbb361d50](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/070cbb361d50398de75ad71b5f71a2c00c49c7a6)
+- Changes since 0.0.1-develop.101: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/e8605fc656d7819f1e1ebbbf777a9e67d1a84f46...070cbb361d50398de75ad71b5f71a2c00c49c7a6
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.102` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.102.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.101
 
 <!-- source-commit: e8605fc656d7819f1e1ebbbf777a9e67d1a84f46 version: 0.0.1-develop.101 -->
