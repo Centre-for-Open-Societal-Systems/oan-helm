@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-da-app-ui 0.0.1-develop.104 (develop)
+
+- Survey capture rules (DA-577 to DA-582), list counts, grievance names and voice order, package arrows, Admin Agents and Supervisor DA-ID (#138) (Centre-for-Open-Societal-Systems/oan_da_app_ui@1a580fd22f43)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-09
+
 ### oan-da-app-ui 0.0.1-develop.103 (develop)
 
 - UI: Users and Roles DA-ID, Model Farmers filters, grievance farmer picker, stacked pagination (#140) (Centre-for-Open-Societal-Systems/oan_da_app_ui@e4475f9884e7)

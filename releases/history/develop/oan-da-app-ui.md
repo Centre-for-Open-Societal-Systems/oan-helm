@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.104
+
+<!-- source-commit: 1a580fd22f435c395886a3b8bba99529fcc04e12 version: 0.0.1-develop.104 -->
+Published 2026-12-09. Archive SHA-256 `6eb9a21d69b111cf062cc328c2cd1593ea7cb1887fbfdfcc686e51fc9f2bafbc`.
+
+- Change: Survey capture rules (DA-577 to DA-582), list counts, grievance names and voice order, package arrows, Admin Agents and Supervisor DA-ID (#138)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@1a580fd22f43](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/1a580fd22f435c395886a3b8bba99529fcc04e12)
+- Changes since 0.0.1-develop.103: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/e4475f9884e700367b0327e11067420921900435...1a580fd22f435c395886a3b8bba99529fcc04e12
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.104` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.104.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.103
 
 <!-- source-commit: e4475f9884e700367b0327e11067420921900435 version: 0.0.1-develop.103 -->
