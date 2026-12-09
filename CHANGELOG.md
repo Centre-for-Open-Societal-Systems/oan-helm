@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-livestock-registry 1.0.0-develop.10 (develop)
+
+- Livestock chart: the record contract holds the Farmer Registry's own field names (#296) (Centre-for-Open-Societal-Systems/livestock-registry@d3d36e27b14d)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-09
+
 ### openg2p-livestock-registry 1.0.0-develop.9 (develop)
 
 - fix(geography): Livestock on the Gen1 geography of openg2p-data #97 (#289) (Centre-for-Open-Societal-Systems/livestock-registry@fc0197655ada)
