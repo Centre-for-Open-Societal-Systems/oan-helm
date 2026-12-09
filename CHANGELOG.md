@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-grievance-gateway 0.0.1-develop.144 (develop)
+
+- Merge pull request #188 from dhruvbhatt701/feature/STG-535-guest-access-settings (Centre-for-Open-Societal-Systems/oan_grievance_service@0d6a99d71967)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.144 (develop)
+
+- Merge pull request #188 from dhruvbhatt701/feature/STG-535-guest-access-settings (Centre-for-Open-Societal-Systems/oan_grievance_service@0d6a99d71967)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-09
+
 ### oan-grievance-gateway 0.0.1-develop.143 (develop)
 
 - Merge pull request #187 from arnavam/fix/submission-email-and-da-search (Centre-for-Open-Societal-Systems/oan_grievance_service@7bc551e85e4e)
