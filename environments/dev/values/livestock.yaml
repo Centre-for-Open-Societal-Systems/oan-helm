@@ -235,6 +235,12 @@ dashboardApi:
 # from the chart defaults.
 farmerReference:
   enabled: true
+  # Keys of the earlier record contract. The deploy feeds the live release's values back in, so
+  # they would otherwise stay in the ConfigMap for ever; null removes them from the merged values.
+  recordContract:
+    photo: null
+    profile_paths: null
+    source_query_field: null
   sourcePublicKey: |
     -----BEGIN PUBLIC KEY-----
     MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAproXZpIJzVQTZRzXglwI
