@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-da-services 0.0.11-develop.129 (develop)
+
+- feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182) (Centre-for-Open-Societal-Systems/oan_da_app_services@d9bd5bc20db2)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.129 (develop)
+
+- feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182) (Centre-for-Open-Societal-Systems/oan_da_app_services@d9bd5bc20db2)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-09
+
 ### oan-identitygovernance-gateway 0.0.0-develop.19 (develop)
 
 - Merge pull request #36 from arnavam/feat/remove-credentials-push-and-service-account (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c61fcbd3396b)

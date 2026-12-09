@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.129
+
+<!-- source-commit: d9bd5bc20db29c180a5049c5dbc977efbb23a4db version: 0.0.11-develop.129 -->
+Published 2026-12-09. Archive SHA-256 `7ffa62294d2bcba41594ed01961a20e389109353d8bdd304f146650932bd7b0e`.
+
+- Change: feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@d9bd5bc20db2](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/d9bd5bc20db29c180a5049c5dbc977efbb23a4db)
+- Changes since 0.0.11-develop.128: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/3763551b69d803324af95821c74e9c10664d84a8...d9bd5bc20db29c180a5049c5dbc977efbb23a4db
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.129.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.128
 
 <!-- source-commit: 3763551b69d803324af95821c74e9c10664d84a8 version: 0.0.11-develop.128 -->
