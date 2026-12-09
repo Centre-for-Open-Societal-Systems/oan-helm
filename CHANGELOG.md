@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-livestock-registry 1.0.0-develop.8 (develop)
+
+- Say which part of the record contract the Farmer lookup rejects (#295) (Centre-for-Open-Societal-Systems/livestock-registry@c3dd2c9b6643)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-09
+
 ### openg2p-livestock-registry 1.0.0-develop.7 (develop)
 
 - Name the reason when the Farmer lookup cannot be completed (#294) (Centre-for-Open-Societal-Systems/livestock-registry@14f66cf59b00)
