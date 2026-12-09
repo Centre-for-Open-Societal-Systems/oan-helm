@@ -16,7 +16,7 @@ postgres:
   database: oan_messaging
   owner: oan_msg_owner      # runs the migrations
   runtime: oan_msg_runtime  # the service's least-privilege role (grants.sql)
-  image: jbergknoff/postgresql-client:latest
+  image: jbergknoff/postgresql-client:latest@sha256:45e175ebb700cfd46e23a610477c3576550055ef40c394e663623946a5eced39
 
 # 8028 is not reachable from New Dev: a fake gateway stands in (mTLS send endpoint, delivery callbacks).
 # Turn off, and supply the real 8028 Secrets, wherever the real gateway is used.

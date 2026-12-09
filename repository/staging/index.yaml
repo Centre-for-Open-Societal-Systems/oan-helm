@@ -12,7 +12,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/leads-api.yaml
     apiVersion: v2
     appVersion: 0.1.0-develop
-    created: "2026-12-08T11:45:21.596307498Z"
+    created: "2026-12-09T19:12:07.548066959Z"
     dependencies:
     - condition: telephony.enabled
       name: telephony
@@ -46,7 +46,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #195 from arnavam/promote/develop-through-2026-12-05'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.597985971Z"
+    created: "2026-12-09T19:12:07.548930474Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: ee5cd09acc1f802a84825ccc302fb9345439253c5cd75611fd977f6bc914cfeb
     name: oan-a2c-gateway
@@ -64,7 +64,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #186 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.597396007Z"
+    created: "2026-12-09T19:12:07.548752457Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: f044ac8d7b32372084376d38d0c56ba6ec365bb0adb22ff88b2285f9d667afdf
     name: oan-a2c-gateway
@@ -82,7 +82,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #179 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.596784171Z"
+    created: "2026-12-09T19:12:07.54854534Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: 08b1d4e6eebdb1858e9fea1209cdfdb29c5430efb1bd61d32270658037d452dd
     name: oan-a2c-gateway
@@ -100,7 +100,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #176 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.596521658Z"
+    created: "2026-12-09T19:12:07.548356634Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: e99345a7820ddb4e6a0fcc3ce07fd8689715983e67280ba2a5b0c62a47ecd18f
     name: oan-a2c-gateway
@@ -118,7 +118,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #171 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.599133589Z"
+    created: "2026-12-09T19:12:07.549803875Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: b8bc7ca013432cd22d4b77fe0240c5eb2d32682ed7bdb881b0bfa25438ca61e2
     name: oan-a2c-gateway
@@ -136,7 +136,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #165 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.598941111Z"
+    created: "2026-12-09T19:12:07.549639937Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: 9af958a098af9e30ab652b4d2a751d4cff0fd0e0696a213dffaf99567b4e304b
     name: oan-a2c-gateway
@@ -154,7 +154,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #157 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.598752769Z"
+    created: "2026-12-09T19:12:07.549450164Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: 6fc07e47a97745864223a82f726aba9b72c7274d911f7f6817efc8fb0928ba4d
     name: oan-a2c-gateway
@@ -172,7 +172,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #155 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.598521963Z"
+    created: "2026-12-09T19:12:07.549284852Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: 6c8b3ace326693e731730e838e7d0e606fe5d6bff67d599880ca3fa1bef067b9
     name: oan-a2c-gateway
@@ -190,7 +190,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #153 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-a2c-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.59827948Z"
+    created: "2026-12-09T19:12:07.549104596Z"
     description: APISIX Ingress Controller routes for the A2C REST API
     digest: c649849fec87f499f28b4a527c789acc98377fab0a77ebdfd8c00eae8f19a02b
     name: oan-a2c-gateway
@@ -212,7 +212,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.631363177Z"
+    created: "2026-12-09T19:12:07.58053047Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -252,7 +252,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.622791133Z"
+    created: "2026-12-09T19:12:07.573085683Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -292,7 +292,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.614464592Z"
+    created: "2026-12-09T19:12:07.56560803Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -332,7 +332,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.606880988Z"
+    created: "2026-12-09T19:12:07.557838153Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -372,7 +372,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.669511696Z"
+    created: "2026-12-09T19:12:07.617266604Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -412,7 +412,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.661054249Z"
+    created: "2026-12-09T19:12:07.610017761Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -452,7 +452,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.654150353Z"
+    created: "2026-12-09T19:12:07.602741545Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -492,7 +492,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.646659498Z"
+    created: "2026-12-09T19:12:07.59531391Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -532,7 +532,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.638952069Z"
+    created: "2026-12-09T19:12:07.587946146Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -572,7 +572,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.671051071Z"
+    created: "2026-12-09T19:12:07.618597691Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -609,7 +609,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.670558644Z"
+    created: "2026-12-09T19:12:07.618176469Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -646,7 +646,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-a2c-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.670062571Z"
+    created: "2026-12-09T19:12:07.617751984Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -683,7 +683,28 @@ entries:
       oan.org/values-overlay: helm/environments/dev/oan-campaigns-gateway.yaml
     apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-08T11:45:21.671235327Z"
+    created: "2026-12-09T19:12:07.618900228Z"
+    description: APISIX Ingress Controller routes of the OAN Campaigns API, generated
+      from openapi/openapi_v1.public.yaml (openapi/generate_openapi_spec.py). Values
+      per environment in helm/environments/<env>/oan-campaigns-gateway.yaml.
+    digest: 8e3a1342b1fcb2b43f1ead9b7ed05491bca35af305d850e3555f0cd85a7c5c18
+    name: oan-campaigns-gateway
+    type: application
+    urls:
+    - oan-campaigns-gateway-0.0.0-staging.8.tgz
+    version: 0.0.0-staging.8
+  - annotations:
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/tree/develop/apisix/k8s
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/release-name: campaigns-gateway
+      oan.org/release-namespace: campaigns
+      oan.org/source-commit: 2dfa3a3d4c52854469aa56bb4cfcf68deed12455
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_campaign_manager_service
+      oan.org/source-subject: 'Merge pull request #25 from Centre-for-Open-Societal-Systems/develop'
+      oan.org/values-overlay: helm/environments/dev/oan-campaigns-gateway.yaml
+    apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-09T19:12:07.618754972Z"
     description: APISIX Ingress Controller routes of the OAN Campaigns API, generated
       from openapi/openapi_v1.public.yaml (openapi/generate_openapi_spec.py). Values
       per environment in helm/environments/<env>/oan-campaigns-gateway.yaml.
@@ -707,7 +728,40 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-campaigns-service.yaml
     apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-08T11:45:21.679020638Z"
+    created: "2026-12-09T19:12:07.632633069Z"
+    dependencies:
+    - alias: frappe
+      name: frappe-service
+      repository: ""
+      version: 8.0.91-oan.4
+    description: OAN Campaigns Frappe app with oan_auth_service and oan_messaging_service;
+      deploys the OAN frappe chart with the campaigns defaults, the way the other
+      OAN Frappe services do.
+    digest: bc56afaa8d4d64911548889d3aecf1b275381f734c0dd8f85f4c0c5d2c490da2
+    keywords:
+    - oan
+    - openagrinet
+    - frappe
+    - campaigns
+    name: oan-campaigns-service
+    type: application
+    urls:
+    - oan-campaigns-service-0.0.0-staging.8.tgz
+    version: 0.0.0-staging.8
+  - annotations:
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/tree/develop/helm/oan-campaigns-service
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 0.0.0-develop.24
+      oan.org/release-name: campaigns
+      oan.org/release-namespace: campaigns
+      oan.org/source-commit: df059b0d9aefe1886091ff7ff79c3f1ae1b788d4
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_campaign_manager_service
+      oan.org/source-subject: 'Merge pull request #24 from arnavam/ci/use-oan-helm-main'
+      oan.org/values-overlay: helm/environments/staging/oan-campaigns-service.yaml
+    apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-09T19:12:07.62576472Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -739,7 +793,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-campaigns-ui.yaml
     apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-08T11:45:21.679227578Z"
+    created: "2026-12-09T19:12:07.632828923Z"
     description: The Campaign Manager portal (Next.js) of OAN Campaigns.
     digest: bd293620b21a78f263d1a68cfb53e3ae20a1ead8e719f546d5b59e1a19b2b698
     name: oan-campaigns-ui
@@ -748,6 +802,44 @@ entries:
     - oan-campaigns-ui-0.0.0-staging.2.tgz
     version: 0.0.0-staging.2
   oan-da-app-ui:
+  - annotations:
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 0.0.1-develop.102
+      oan.org/release-name: da-app-ui
+      oan.org/release-namespace: da-app
+      oan.org/source-commit: 54df99beb1473a58681df0e61f2e4c9411c98603
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_da_app_ui and
+        Model Farmers, grievance menu by role (#137)
+      oan.org/source-subject: Grievance Priority removed, Executive read-only on Grievances
+        and Model Farmers, grievance menu by role (#137)
+      oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
+    apiVersion: v2
+    appVersion: latest
+    created: "2026-12-09T19:12:07.634988881Z"
+    dependencies:
+    - alias: ui
+      name: ui-service
+      repository: ""
+      version: 0.1.0
+    description: OAN DA app (registry portal) Next.js UI; deploys the OAN ui-service
+      chart with the DA defaults.
+    digest: bdbe1c95b95315e402c75a24e9e144b5b01a26076514653dda064825167dc0f0
+    home: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui
+    keywords:
+    - oan
+    - openagrinet
+    - nextjs
+    - da
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: oan-da-app-ui
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui
+    type: application
+    urls:
+    - oan-da-app-ui-0.0.1-staging.12.tgz
+    version: 0.0.1-staging.12
   - annotations:
       oan.org/owner: OpenAgriNet (OAN)
       oan.org/promoted-from: 0.0.1-develop.97
@@ -759,7 +851,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.680195126Z"
+    created: "2026-12-09T19:12:07.634520305Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -795,7 +887,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.679728097Z"
+    created: "2026-12-09T19:12:07.633853887Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -831,7 +923,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.683085053Z"
+    created: "2026-12-09T19:12:07.637601726Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -867,7 +959,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.68262893Z"
+    created: "2026-12-09T19:12:07.63718604Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -903,7 +995,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.682153178Z"
+    created: "2026-12-09T19:12:07.636781425Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -939,7 +1031,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.681657005Z"
+    created: "2026-12-09T19:12:07.636357863Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -975,7 +1067,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.681176686Z"
+    created: "2026-12-09T19:12:07.635857563Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -1011,7 +1103,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.680686762Z"
+    created: "2026-12-09T19:12:07.635413387Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -1040,6 +1132,86 @@ entries:
   - annotations:
       oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services
       oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 0.0.11-develop.129
+      oan.org/release-name: da-services
+      oan.org/release-namespace: da-app
+      oan.org/source-commit: 5af803bb58b37c40db449b433569aa280eb7bf8f
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_da_app_services
+        counts (DA-615) (#182)'
+      oan.org/source-subject: 'feat(visits): owner-based assigned_by and is_missed
+        missed counts (DA-615) (#182)'
+      oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
+    apiVersion: v2
+    appVersion: version-16
+    created: "2026-12-09T19:12:07.708962261Z"
+    dependencies:
+    - alias: frappe
+      name: frappe-service
+      repository: ""
+      version: 8.0.91-oan.1
+    description: OAN DA services Frappe app with oan_auth_service for OpenAgriNet
+      (OAN); deploys the OAN frappe chart with the DA defaults.
+    digest: ad82d40bd221b7f6c00a9828bf875bd72db6fa7baf037b142df35828539f4f44
+    home: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services
+    keywords:
+    - oan
+    - openagrinet
+    - frappe
+    - da
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: oan-da-services
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_auth_service
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    type: application
+    urls:
+    - oan-da-services-0.0.11-staging.22.tgz
+    version: 0.0.11-staging.22
+  - annotations:
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 0.0.11-develop.126
+      oan.org/release-name: da-services
+      oan.org/release-namespace: da-app
+      oan.org/source-commit: fd86ebbc7ad64b40aa889fb0a3ef1961c2a645a3
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_da_app_services
+      oan.org/source-subject: 'Merge pull request #178 from Centre-for-Open-Societal-Systems/develop'
+      oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
+    apiVersion: v2
+    appVersion: version-16
+    created: "2026-12-09T19:12:07.702119512Z"
+    dependencies:
+    - alias: frappe
+      name: frappe-service
+      repository: ""
+      version: 8.0.91-oan.1
+    description: OAN DA services Frappe app with oan_auth_service for OpenAgriNet
+      (OAN); deploys the OAN frappe chart with the DA defaults.
+    digest: d852d2e7e4617146eee0528733e7661d22a09d28262ec82711137e1921890e44
+    home: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services
+    keywords:
+    - oan
+    - openagrinet
+    - frappe
+    - da
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: oan-da-services
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_auth_service
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    type: application
+    urls:
+    - oan-da-services-0.0.11-staging.21.tgz
+    version: 0.0.11-staging.21
+  - annotations:
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services
+      oan.org/owner: OpenAgriNet (OAN)
       oan.org/promoted-from: 0.0.11-develop.124
       oan.org/release-name: da-services
       oan.org/release-namespace: da-app
@@ -1051,7 +1223,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.743898951Z"
+    created: "2026-12-09T19:12:07.695048519Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1092,7 +1264,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.737050568Z"
+    created: "2026-12-09T19:12:07.68831472Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1131,7 +1303,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.729524069Z"
+    created: "2026-12-09T19:12:07.6814441Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1170,7 +1342,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.722082033Z"
+    created: "2026-12-09T19:12:07.674328983Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1209,7 +1381,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.714727417Z"
+    created: "2026-12-09T19:12:07.667241978Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1248,7 +1420,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.707320577Z"
+    created: "2026-12-09T19:12:07.659795667Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1287,7 +1459,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.699948415Z"
+    created: "2026-12-09T19:12:07.651824109Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1326,7 +1498,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.69191273Z"
+    created: "2026-12-09T19:12:07.644734931Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1365,7 +1537,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.752155122Z"
+    created: "2026-12-09T19:12:07.715747616Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1398,13 +1570,50 @@ entries:
       oan.org/owner: OpenAgriNet (OAN)
       oan.org/release-name: da-services-gateway
       oan.org/release-namespace: da-app
+      oan.org/source-commit: 5af803bb58b37c40db449b433569aa280eb7bf8f
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_da_app_services
+      oan.org/source-subject: 'feat(visits): owner-based assigned_by and is_missed
+        missed counts (DA-615) (#182)'
+      oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
+    apiVersion: v2
+    created: "2026-12-09T19:12:07.717392238Z"
+    description: APISIX Ingress Controller routes for the OAN DA services API
+    digest: 65febe8e7e7b3bf0f78e3aea44733c501304aa75c33502b95e01237a5b9c3f69
+    name: oan-da-services-gateway
+    type: application
+    urls:
+    - oan-da-services-gateway-0.0.11-staging.22.tgz
+    version: 0.0.11-staging.22
+  - annotations:
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/tree/develop/apisix/k8s
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/release-name: da-services-gateway
+      oan.org/release-namespace: da-app
+      oan.org/source-commit: fd86ebbc7ad64b40aa889fb0a3ef1961c2a645a3
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_da_app_services
+      oan.org/source-subject: 'Merge pull request #178 from Centre-for-Open-Societal-Systems/develop'
+      oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
+    apiVersion: v2
+    created: "2026-12-09T19:12:07.71703825Z"
+    description: APISIX Ingress Controller routes for the OAN DA services API
+    digest: d09b0622e09aededb49394fbd7a3f266d63d8959b62acab973f7681afc0b843c
+    name: oan-da-services-gateway
+    type: application
+    urls:
+    - oan-da-services-gateway-0.0.11-staging.21.tgz
+    version: 0.0.11-staging.21
+  - annotations:
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/tree/develop/apisix/k8s
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/release-name: da-services-gateway
+      oan.org/release-namespace: da-app
       oan.org/source-commit: eded514b6b0968842199f7ed0bbf6af3ce470c2f
       oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_da_app_services
       oan.org/source-subject: 'feat(assignments): POST creates Proposed rows; an Effective
         row moves the DA''s hierarchy node (#174)'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.75351685Z"
+    created: "2026-12-09T19:12:07.71689835Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: 4c55c200878ff35c98d9bedc41d4b49d30a591948140cf2072e41fb805b49a85
     name: oan-da-services-gateway
@@ -1423,7 +1632,7 @@ entries:
         pass-through (DA-345) (#164)'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.753359475Z"
+    created: "2026-12-09T19:12:07.716755445Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: c42956860d2fc9eea68fe89de7a76a1a965689696b207a7de5cc3a9ea990a707
     name: oan-da-services-gateway
@@ -1441,7 +1650,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #170 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.753195289Z"
+    created: "2026-12-09T19:12:07.71661814Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: f7282eb711be036824de89d42b02dbdf6448c40070724e8b5984ea2332fe16ed
     name: oan-da-services-gateway
@@ -1459,7 +1668,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #159 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.753039155Z"
+    created: "2026-12-09T19:12:07.716457665Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: 048b8f324e2cb84a715daa585887bed28d900f47815659f1f2fa659503ceacc7
     name: oan-da-services-gateway
@@ -1477,7 +1686,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #141 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.752874579Z"
+    created: "2026-12-09T19:12:07.716318165Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: d311cda2665c3444e44fc90268b32ec0ca9e39ccac522171ece716c47f2916f8
     name: oan-da-services-gateway
@@ -1495,7 +1704,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #139 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.752710353Z"
+    created: "2026-12-09T19:12:07.716187895Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: 8c05dc006ecc84e5539bed975cc7610cce952f35d05f68c1505d4da9dc736896
     name: oan-da-services-gateway
@@ -1513,7 +1722,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #134 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.752529703Z"
+    created: "2026-12-09T19:12:07.716053858Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: d5f1a4e02fcdc17b477e0846a333f4e80925cfb56e16164dcf6b01f762ca4c0f
     name: oan-da-services-gateway
@@ -1531,7 +1740,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #130 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.752367099Z"
+    created: "2026-12-09T19:12:07.715902665Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: 1a65f6603d0945a32eb82863b2fcb66558330b8199a565a97cd7d512f946068d
     name: oan-da-services-gateway
@@ -1549,7 +1758,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #128 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.753685974Z"
+    created: "2026-12-09T19:12:07.717644382Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: f4f141d0c17aa501e7d94aea2fe6f5e03c7f15c44ae35f4b1e4d10dcc14c4bb4
     name: oan-da-services-gateway
@@ -1570,7 +1779,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-farmer-app-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.791310554Z"
+    created: "2026-12-09T19:12:07.754814719Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1609,7 +1818,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-farmer-app-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.783708122Z"
+    created: "2026-12-09T19:12:07.747594989Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1648,7 +1857,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-farmer-app-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.776351538Z"
+    created: "2026-12-09T19:12:07.740325606Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1687,7 +1896,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-farmer-app-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.768993607Z"
+    created: "2026-12-09T19:12:07.732998336Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1726,7 +1935,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-farmer-app-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-08T11:45:21.761445832Z"
+    created: "2026-12-09T19:12:07.725351135Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1764,7 +1973,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #185 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-grievance-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.792459424Z"
+    created: "2026-12-09T19:12:07.755854873Z"
     description: APISIX Ingress Controller routes for the OAN Grievance Service
     digest: 22e754c59fd406e143b516da5c7d105f77b1c2201b727a9c47e37310772c5d5b
     name: oan-grievance-gateway
@@ -1782,7 +1991,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #176 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-grievance-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.792279935Z"
+    created: "2026-12-09T19:12:07.755689062Z"
     description: APISIX Ingress Controller routes for the OAN Grievance Service
     digest: fc7861d7074ffa2f60d2dd0028621ca78ee120a05b125a48669c91bfe49747b3
     name: oan-grievance-gateway
@@ -1800,7 +2009,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #173 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-grievance-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.792097302Z"
+    created: "2026-12-09T19:12:07.755498968Z"
     description: APISIX Ingress Controller routes for the OAN Grievance Service
     digest: d6fc96d78d0a073d43475fd3b972cfa78c473893f16b53c6bc470b294f8ab439
     name: oan-grievance-gateway
@@ -1818,7 +2027,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #167 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-grievance-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.79191549Z"
+    created: "2026-12-09T19:12:07.75534264Z"
     description: APISIX Ingress Controller routes for the OAN Grievance Service
     digest: 5bdc33cbf1754cc7a03001c7d35462e2599b3acced859be54aee8d987c557224
     name: oan-grievance-gateway
@@ -1836,7 +2045,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #155 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-grievance-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.791716622Z"
+    created: "2026-12-09T19:12:07.755167184Z"
     description: APISIX Ingress Controller routes for the OAN Grievance Service
     digest: 84819b2c49a3caee3f954a8588c1840e121cc4f26fa03eb2df50482512a51c6a
     name: oan-grievance-gateway
@@ -1854,7 +2063,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #151 from arnavam/resync/staging-into-develop'
       oan.org/values-overlay: helm/environments/staging/oan-grievance-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.791513728Z"
+    created: "2026-12-09T19:12:07.755002389Z"
     description: APISIX Ingress Controller routes for the OAN Grievance Service
     digest: 86fd58d26ce2f863bbed8b1ec2b2c39feddd478c369212e25a6447ba5f7c721c
     name: oan-grievance-gateway
@@ -1876,7 +2085,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-service.yaml
     apiVersion: v2
     appVersion: v16.55.0
-    created: "2026-12-08T11:45:21.841243571Z"
+    created: "2026-12-09T19:12:07.80239484Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1916,7 +2125,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-service.yaml
     apiVersion: v2
     appVersion: v16.55.0
-    created: "2026-12-08T11:45:21.83337751Z"
+    created: "2026-12-09T19:12:07.794655676Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1956,7 +2165,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-service.yaml
     apiVersion: v2
     appVersion: v16.55.0
-    created: "2026-12-08T11:45:21.825508148Z"
+    created: "2026-12-09T19:12:07.786829271Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -1996,7 +2205,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-service.yaml
     apiVersion: v2
     appVersion: v16.55.0
-    created: "2026-12-08T11:45:21.817288802Z"
+    created: "2026-12-09T19:12:07.779084985Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -2036,7 +2245,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-service.yaml
     apiVersion: v2
     appVersion: v16.55.0
-    created: "2026-12-08T11:45:21.80836685Z"
+    created: "2026-12-09T19:12:07.77112647Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -2076,7 +2285,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-service.yaml
     apiVersion: v2
     appVersion: v16.55.0
-    created: "2026-12-08T11:45:21.799835822Z"
+    created: "2026-12-09T19:12:07.763088071Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -2117,7 +2326,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.842295867Z"
+    created: "2026-12-09T19:12:07.803354972Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -2156,7 +2365,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.84180351Z"
+    created: "2026-12-09T19:12:07.802909785Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -2195,7 +2404,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.84328689Z"
+    created: "2026-12-09T19:12:07.804258784Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -2234,7 +2443,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-grievance-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.842787373Z"
+    created: "2026-12-09T19:12:07.803826268Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -2271,7 +2480,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #29 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-identitygovernance-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.843418457Z"
+    created: "2026-12-09T19:12:07.8043626Z"
     description: APISIX Ingress Controller route for the OAN central RBAC service
       (oan_identitygovernance_service)
     digest: bf37582a3a659b17d6f432dca1ff1e3e0e308844d795661ff46869236b8de48f
@@ -2290,7 +2499,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #29 from Centre-for-Open-Societal-Systems/develop'
       oan.org/values-overlay: helm/environments/staging/oan-identitygovernance-gateway.yaml
     apiVersion: v2
-    created: "2026-12-08T11:45:21.843542403Z"
+    created: "2026-12-09T19:12:07.804459844Z"
     description: APISIX Ingress Controller route for the OAN central RBAC service
       (oan_identitygovernance_service)
     digest: 05dd16f78b7d5911a9c45c7f8f6a132fa9be9b8d046cf7f460f4570ccb3bc178
@@ -2312,7 +2521,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-identitygovernance-service.yaml
     apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-08T11:45:21.844561919Z"
+    created: "2026-12-09T19:12:07.805358629Z"
     dependencies:
     - name: common
       repository: https://openg2p.github.io/openg2p-helm
@@ -2350,7 +2559,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-identitygovernance-service.yaml
     apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-08T11:45:21.845919872Z"
+    created: "2026-12-09T19:12:07.806260978Z"
     dependencies:
     - name: common
       repository: https://openg2p.github.io/openg2p-helm
@@ -2390,7 +2599,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-identitygovernance-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.847218377Z"
+    created: "2026-12-09T19:12:07.807176979Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -2429,7 +2638,7 @@ entries:
       oan.org/values-overlay: helm/environments/staging/oan-identitygovernance-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-08T11:45:21.846658218Z"
+    created: "2026-12-09T19:12:07.806722953Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -2471,7 +2680,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform
     apiVersion: v2
     appVersion: develop
-    created: "2026-12-08T11:45:21.847966497Z"
+    created: "2026-12-09T19:12:07.807829649Z"
     description: OAN Sandbox for OpenAgriNet (OAN); developer portal with the API
       catalogue, participant portal, try-it console and admin console. Deploys the
       sandbox API (FastAPI) and web app (Next.js) built from this repository.
@@ -2513,7 +2722,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.064394619Z"
+    created: "2026-12-09T19:12:08.022229864Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2552,6 +2761,58 @@ entries:
       oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
       oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/tree/develop/helm/openg2p-cropsown-registry
       oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 1.0.0-develop.4
+      oan.org/promotion-ready: "true"
+      oan.org/release-name: cropsown-registry
+      oan.org/release-namespace: crop
+      oan.org/source-commit: d1dbb09ae1036f7305d441cc8898563ff18cccd1
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/cropsown-regsitry
+      oan.org/source-subject: Start the sample loader test clock when the tests start
+        (#359)
+      oan.org/values-overlay: environments/staging/values/cropsown.yaml
+      openg2p.org/add-to-rancher: ""
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
+    apiVersion: v2
+    appVersion: 1.2.2-rc.614
+    created: "2026-12-09T19:12:08.010185794Z"
+    dependencies:
+    - alias: registry
+      name: openg2p-registry
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.2.2-rc.614
+    description: OAN Crop Sown Registry for OpenAgriNet (OAN), developed in OAN repositories;
+      reuses pinned OpenG2P platform templates. Component images have independent
+      versions.
+    digest: 49963f2e0e3752d6acb1ea5cc78f6e38f2e93831384d6af142ddee1fe76c6c3c
+    home: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
+    icon: https://openg2p.github.io/openg2p-helm/openg2p-logo.png
+    keywords:
+    - oan
+    - openagrinet
+    - openg2p
+    - registry
+    - cropsown-registry
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: openg2p-cropsown-registry
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    - https://github.com/Centre-for-Open-Societal-Systems/cropsown-registry-dashboard-api
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_cropsown_dashboard
+    - https://github.com/OpenG2P/cropsown-registry
+    type: application
+    urls:
+    - openg2p-cropsown-registry-1.0.0-staging.1.tgz
+    version: 1.0.0-staging.1
+  - annotations:
+      catalog.cattle.io/certified: partner
+      catalog.cattle.io/display-name: OAN Crop Sown Registry
+      catalog.cattle.io/kube-version: '>=1.23.0-0'
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/tree/develop/helm/openg2p-cropsown-registry
+      oan.org/owner: OpenAgriNet (OAN)
       oan.org/promoted-from: 0.0.0-develop.536
       oan.org/promotion-ready: "true"
       oan.org/release-name: cropsown-registry
@@ -2565,7 +2826,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.051465467Z"
+    created: "2026-12-09T19:12:07.997531834Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2617,7 +2878,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.037606298Z"
+    created: "2026-12-09T19:12:07.984729977Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2668,7 +2929,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.02407888Z"
+    created: "2026-12-09T19:12:07.972741544Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2720,7 +2981,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.010739063Z"
+    created: "2026-12-09T19:12:07.960277851Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2772,7 +3033,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.996358638Z"
+    created: "2026-12-09T19:12:07.946975975Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2824,7 +3085,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.982845978Z"
+    created: "2026-12-09T19:12:07.934082052Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2876,7 +3137,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.968712808Z"
+    created: "2026-12-09T19:12:07.921764137Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2928,7 +3189,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.955314899Z"
+    created: "2026-12-09T19:12:07.909129263Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -2980,7 +3241,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.941437553Z"
+    created: "2026-12-09T19:12:07.896208635Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3032,7 +3293,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.928136469Z"
+    created: "2026-12-09T19:12:07.883871236Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3084,7 +3345,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.914438651Z"
+    created: "2026-12-09T19:12:07.871026485Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3136,7 +3397,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.901580976Z"
+    created: "2026-12-09T19:12:07.858785063Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3188,7 +3449,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.888179407Z"
+    created: "2026-12-09T19:12:07.845950341Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3240,7 +3501,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.875462212Z"
+    created: "2026-12-09T19:12:07.833695217Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3292,7 +3553,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:21.861880198Z"
+    created: "2026-12-09T19:12:07.820486482Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3330,6 +3591,52 @@ entries:
       oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
       oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/da-registry/tree/develop/helm/openg2p-da-registry
       oan.org/owner: OpenAgriNet (OAN) / COSS
+      oan.org/promoted-from: 1.0.1-develop.7
+      oan.org/release-name: da-registry
+      oan.org/release-namespace: da-registry
+      oan.org/source-commit: 94f5b473d7fc5845d55228ba982c2114740cae72
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/da-registry
+      oan.org/source-subject: Remove unused schema_compat, pin local Keycloak, tighten
+        extension metadata (#98)
+      oan.org/values-overlay: environments/staging/values/da.yaml
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
+    apiVersion: v2
+    appVersion: 1.2.2-rc.614
+    created: "2026-12-09T19:12:08.133882977Z"
+    dependencies:
+    - alias: registry
+      name: openg2p-registry
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.2.2-rc.614
+    description: OAN DA Registry for OpenAgriNet (OAN), developed in COSS repositories;
+      reuses pinned OpenG2P platform templates. Component images have independent
+      versions.
+    digest: 8ee2c263beb9a05362e1aa11e018f23e5bfd2dd2a69c3fcb8a5b3e5374eeb66f
+    home: https://github.com/Centre-for-Open-Societal-Systems/da-registry
+    icon: https://openg2p.github.io/openg2p-helm/openg2p-logo.png
+    keywords:
+    - oan
+    - openagrinet
+    - coss
+    - openg2p
+    - registry
+    - da-registry
+    maintainers:
+    - name: OpenAgriNet (OAN) / COSS
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: openg2p-da-registry
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/da-registry
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    type: application
+    urls:
+    - openg2p-da-registry-1.0.1-staging.3.tgz
+    version: 1.0.1-staging.3
+  - annotations:
+      catalog.cattle.io/display-name: OAN DA Registry
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/da-registry/tree/develop/helm/openg2p-da-registry
+      oan.org/owner: OpenAgriNet (OAN) / COSS
       oan.org/promoted-from: 1.0.1-develop.6
       oan.org/release-name: da-registry
       oan.org/release-namespace: da-registry
@@ -3340,7 +3647,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.169686317Z"
+    created: "2026-12-09T19:12:08.121042356Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3385,7 +3692,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.156685152Z"
+    created: "2026-12-09T19:12:08.108937243Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3430,7 +3737,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.077825667Z"
+    created: "2026-12-09T19:12:08.035187894Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3475,7 +3782,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.143123634Z"
+    created: "2026-12-09T19:12:08.096391627Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3520,7 +3827,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.129639531Z"
+    created: "2026-12-09T19:12:08.084435887Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3566,7 +3873,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.117305044Z"
+    created: "2026-12-09T19:12:08.071804672Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3612,7 +3919,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.104198016Z"
+    created: "2026-12-09T19:12:08.059794178Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3657,7 +3964,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/da-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.09086554Z"
+    created: "2026-12-09T19:12:08.047248817Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3695,6 +4002,59 @@ entries:
       oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
       oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry/tree/develop/helm/openg2p-farmer-registry
       oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 1.0.2-develop.24
+      oan.org/promotion-ready: "true"
+      oan.org/release-name: farmer-registry
+      oan.org/release-namespace: farmer
+      oan.org/source-commit: cd0e71a7911de3786d446f99f2b7b4180cb13a3e
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/farmer-registry
+      oan.org/source-subject: Remove the unused registry-connector image folder and
+        tidy project metadata (#392)
+      oan.org/values-overlay: environments/staging/values/farmer.yaml
+      openg2p.org/add-to-rancher: ""
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
+    apiVersion: v2
+    appVersion: 1.2.2-rc.625
+    created: "2026-12-09T19:12:08.513261783Z"
+    dependencies:
+    - alias: registry
+      name: openg2p-registry
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.2.2-rc.625
+    description: OAN Farmer Registry for OpenAgriNet (OAN), developed in OAN repositories;
+      reuses pinned OpenG2P platform templates. Component images have independent
+      versions.
+    digest: 32a81c6239e2b60aa7169a3349b3e160b768460e7916008c1548a70d1981a95f
+    home: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
+    icon: https://openg2p.github.io/openg2p-helm/openg2p-logo.png
+    keywords:
+    - oan
+    - openagrinet
+    - openg2p
+    - registry
+    - farmer-registry
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: openg2p-farmer-registry
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    - https://github.com/Centre-for-Open-Societal-Systems/farmer-registry-dashboard-api
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_farmerregistry_dashboard
+    - https://github.com/OpenG2P/farmer-registry
+    - https://github.com/OpenG2P/registry-connector
+    type: application
+    urls:
+    - openg2p-farmer-registry-1.0.2-staging.6.tgz
+    version: 1.0.2-staging.6
+  - annotations:
+      catalog.cattle.io/certified: partner
+      catalog.cattle.io/display-name: OAN Farmer Registry
+      catalog.cattle.io/kube-version: '>=1.23.0-0'
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry/tree/develop/helm/openg2p-farmer-registry
+      oan.org/owner: OpenAgriNet (OAN)
       oan.org/promoted-from: 1.0.2-develop.8
       oan.org/promotion-ready: "true"
       oan.org/release-name: farmer-registry
@@ -3707,7 +4067,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.56203416Z"
+    created: "2026-12-09T19:12:08.499442792Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3759,7 +4119,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.548293893Z"
+    created: "2026-12-09T19:12:08.486133174Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3812,7 +4172,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.533773584Z"
+    created: "2026-12-09T19:12:08.471810604Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3864,7 +4224,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.519869162Z"
+    created: "2026-12-09T19:12:08.457960759Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3917,7 +4277,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.505560955Z"
+    created: "2026-12-09T19:12:08.445208093Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -3970,7 +4330,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.490902379Z"
+    created: "2026-12-09T19:12:08.431468434Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4023,7 +4383,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.476021149Z"
+    created: "2026-12-09T19:12:08.41805299Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4076,7 +4436,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.461349689Z"
+    created: "2026-12-09T19:12:08.4039815Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4129,7 +4489,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.447482538Z"
+    created: "2026-12-09T19:12:08.389934856Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4182,7 +4542,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.433011547Z"
+    created: "2026-12-09T19:12:08.376540012Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4234,7 +4594,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.418326451Z"
+    created: "2026-12-09T19:12:08.362252089Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4286,7 +4646,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.4040723Z"
+    created: "2026-12-09T19:12:08.348844343Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4339,7 +4699,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.388975739Z"
+    created: "2026-12-09T19:12:08.335080604Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4393,7 +4753,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.373903789Z"
+    created: "2026-12-09T19:12:08.321771894Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4447,7 +4807,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.359513725Z"
+    created: "2026-12-09T19:12:08.308151651Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4501,7 +4861,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.344927201Z"
+    created: "2026-12-09T19:12:08.294689065Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4555,7 +4915,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.330913185Z"
+    created: "2026-12-09T19:12:08.280915428Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4609,7 +4969,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.316663375Z"
+    created: "2026-12-09T19:12:08.267480399Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4663,7 +5023,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.30288337Z"
+    created: "2026-12-09T19:12:08.253802592Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4717,7 +5077,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.287656162Z"
+    created: "2026-12-09T19:12:08.241022283Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4771,7 +5131,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.273028583Z"
+    created: "2026-12-09T19:12:08.227430723Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4825,7 +5185,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.258625163Z"
+    created: "2026-12-09T19:12:08.21469041Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4879,7 +5239,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.244357532Z"
+    created: "2026-12-09T19:12:08.20152776Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4933,7 +5293,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.227686187Z"
+    created: "2026-12-09T19:12:08.187894635Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -4986,7 +5346,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.213017837Z"
+    created: "2026-12-09T19:12:08.174798194Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5039,7 +5399,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.198435114Z"
+    created: "2026-12-09T19:12:08.160494993Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5092,7 +5452,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-08T11:45:22.183922877Z"
+    created: "2026-12-09T19:12:08.146944195Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5134,6 +5494,162 @@ entries:
       oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
       oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/tree/develop/helm/openg2p-livestock-registry
       oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 1.0.0-develop.12
+      oan.org/promotion-ready: "true"
+      oan.org/release-name: livestock-registry
+      oan.org/release-namespace: live
+      oan.org/source-commit: 4f5d0672f969791725c95c66d1a255bb671f7015
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/source-subject: Keep the Farmer Registry field mapping in the code,
+        not in a contract file (#298)
+      oan.org/values-overlay: environments/staging/values/livestock.yaml
+      openg2p.org/add-to-rancher: ""
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    apiVersion: v2
+    appVersion: 1.2.2-rc.614
+    created: "2026-12-09T19:12:08.67822168Z"
+    dependencies:
+    - alias: registry
+      name: openg2p-registry
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.2.2-rc.614
+    description: OAN Livestock Registry for OpenAgriNet (OAN), developed in OAN repositories;
+      reuses pinned OpenG2P platform templates. Component images have independent
+      versions.
+    digest: 316fbd8eb6a1c679b47bcbba07d189f6431aec1c1f957fbbf26b5609968cfa06
+    home: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    icon: https://openg2p.github.io/openg2p-helm/openg2p-logo.png
+    keywords:
+    - oan
+    - openagrinet
+    - openg2p
+    - registry
+    - livestock-registry
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: openg2p-livestock-registry
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry-dashbaord-api
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_livestock_dashboard
+    - https://github.com/OpenG2P/livestock-registry
+    type: application
+    urls:
+    - openg2p-livestock-registry-1.0.0-staging.4.tgz
+    version: 1.0.0-staging.4
+  - annotations:
+      catalog.cattle.io/certified: partner
+      catalog.cattle.io/display-name: OAN Livestock Registry
+      catalog.cattle.io/kube-version: '>=1.23.0-0'
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/tree/develop/helm/openg2p-livestock-registry
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 1.0.0-develop.5
+      oan.org/promotion-ready: "true"
+      oan.org/release-name: livestock-registry
+      oan.org/release-namespace: live
+      oan.org/source-commit: c972c8171385c750657f01f15924f4330eca0c15
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/source-subject: Install the seed image libraries past the base image's
+        PEP 668 marker (#292)
+      oan.org/values-overlay: environments/staging/values/livestock.yaml
+      openg2p.org/add-to-rancher: ""
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    apiVersion: v2
+    appVersion: 1.2.2-rc.614
+    created: "2026-12-09T19:12:08.665909126Z"
+    dependencies:
+    - alias: registry
+      name: openg2p-registry
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.2.2-rc.614
+    description: OAN Livestock Registry for OpenAgriNet (OAN), developed in OAN repositories;
+      reuses pinned OpenG2P platform templates. Component images have independent
+      versions.
+    digest: e83a976efe9ad5c58649699f1a2527e77a7dafa8a65bb743492d13ec68899b40
+    home: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    icon: https://openg2p.github.io/openg2p-helm/openg2p-logo.png
+    keywords:
+    - oan
+    - openagrinet
+    - openg2p
+    - registry
+    - livestock-registry
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: openg2p-livestock-registry
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry-dashbaord-api
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_livestock_dashboard
+    - https://github.com/OpenG2P/livestock-registry
+    type: application
+    urls:
+    - openg2p-livestock-registry-1.0.0-staging.3.tgz
+    version: 1.0.0-staging.3
+  - annotations:
+      catalog.cattle.io/certified: partner
+      catalog.cattle.io/display-name: OAN Livestock Registry
+      catalog.cattle.io/kube-version: '>=1.23.0-0'
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/tree/develop/helm/openg2p-livestock-registry
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 1.0.0-develop.5
+      oan.org/promotion-ready: "true"
+      oan.org/release-name: livestock-registry
+      oan.org/release-namespace: live
+      oan.org/source-commit: c972c8171385c750657f01f15924f4330eca0c15
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/source-subject: Install the seed image libraries past the base image's
+        PEP 668 marker (#292)
+      oan.org/values-overlay: environments/staging/values/livestock.yaml
+      openg2p.org/add-to-rancher: ""
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    apiVersion: v2
+    appVersion: 1.2.2-rc.614
+    created: "2026-12-09T19:12:08.652725832Z"
+    dependencies:
+    - alias: registry
+      name: openg2p-registry
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.2.2-rc.614
+    description: OAN Livestock Registry for OpenAgriNet (OAN), developed in OAN repositories;
+      reuses pinned OpenG2P platform templates. Component images have independent
+      versions.
+    digest: 91d0ca5c3bb09551a988952563618dbabd97586eee7f5005a8f0a9e28872e612
+    home: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    icon: https://openg2p.github.io/openg2p-helm/openg2p-logo.png
+    keywords:
+    - oan
+    - openagrinet
+    - openg2p
+    - registry
+    - livestock-registry
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: openg2p-livestock-registry
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry-dashbaord-api
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_livestock_dashboard
+    - https://github.com/OpenG2P/livestock-registry
+    type: application
+    urls:
+    - openg2p-livestock-registry-1.0.0-staging.2.tgz
+    version: 1.0.0-staging.2
+  - annotations:
+      catalog.cattle.io/certified: partner
+      catalog.cattle.io/display-name: OAN Livestock Registry
+      catalog.cattle.io/kube-version: '>=1.23.0-0'
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/tree/develop/helm/openg2p-livestock-registry
+      oan.org/owner: OpenAgriNet (OAN)
       oan.org/promoted-from: 0.0.0-develop.468
       oan.org/promotion-ready: "true"
       oan.org/release-name: livestock-registry
@@ -5147,7 +5663,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.697923282Z"
+    created: "2026-12-09T19:12:08.639318778Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5199,7 +5715,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.684089666Z"
+    created: "2026-12-09T19:12:08.627124327Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5251,7 +5767,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.671051165Z"
+    created: "2026-12-09T19:12:08.614263969Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5303,7 +5819,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.65745884Z"
+    created: "2026-12-09T19:12:08.602027934Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5355,7 +5871,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.643611884Z"
+    created: "2026-12-09T19:12:08.588649899Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5407,7 +5923,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.630424315Z"
+    created: "2026-12-09T19:12:08.575292031Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5459,7 +5975,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.616351892Z"
+    created: "2026-12-09T19:12:08.56345215Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5511,7 +6027,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.602430815Z"
+    created: "2026-12-09T19:12:08.550954702Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5563,7 +6079,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.589668423Z"
+    created: "2026-12-09T19:12:08.537786824Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5614,7 +6130,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.614
-    created: "2026-12-08T11:45:22.57574053Z"
+    created: "2026-12-09T19:12:08.525803282Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -5647,4 +6163,4 @@ entries:
     urls:
     - openg2p-livestock-registry-1.0.0-rc.432.tgz
     version: 1.0.0-rc.432
-generated: "2026-12-08T11:45:21.59493332Z"
+generated: "2026-12-09T19:12:07.545941436Z"

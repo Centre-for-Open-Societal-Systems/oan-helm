@@ -2,6 +2,31 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.1-staging.3
+
+<!-- source-commit: 94f5b473d7fc5845d55228ba982c2114740cae72 version: 1.0.1-staging.3 -->
+Published 2026-12-08. Archive SHA-256 `8ee2c263beb9a05362e1aa11e018f23e5bfd2dd2a69c3fcb8a5b3e5374eeb66f`.
+
+- Change: Remove unused schema_compat, pin local Keycloak, tighten extension metadata (#98)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@94f5b473d7fc](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/94f5b473d7fc5845d55228ba982c2114740cae72)
+- Changes since 1.0.1-staging.2: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/c7ed73bc789fd71e19059a8318b2e9340aaa3848...94f5b473d7fc5845d55228ba982c2114740cae72
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-staging.3@sha256:358e93ce95d13060f84b2d54ae8176b1d16c04dcf0e834ec3662d214b9a2ac75` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-staging.3@sha256:aaac10040bd34285d3d3b6ac7b62adf9f75c8dc3438173cefbf0ef98c2269f87` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-staging.3@sha256:e3a18cfdac518b6b4ff6a18c3b6e28c58124b6cea551d549f409ab8223b3b5f3` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-staging.3@sha256:e3a18cfdac518b6b4ff6a18c3b6e28c58124b6cea551d549f409ab8223b3b5f3` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-staging.3@sha256:b8f7a28ca2fa322ae94606461dc81b0b294b4233ce2d0b3accf9f4f44a5e3ffa` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-staging.3@sha256:1a6f024da0f429a3663bd88332d2cb5071e33438b8cb12ac72100ccc49f04b54` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-staging.3@sha256:e9d0bd65d72f675a934137b20e2433e9a124abfa3a8e2a0524084bc99fbc696f` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/openg2p-da-registry-1.0.1-staging.3.tgz -n da-registry --reset-values -f environments/staging/values/da.yaml --wait --timeout 15m
+```
+
 ## 1.0.1-staging.2
 
 <!-- source-commit: c7ed73bc789fd71e19059a8318b2e9340aaa3848 version: 1.0.1-staging.2 -->

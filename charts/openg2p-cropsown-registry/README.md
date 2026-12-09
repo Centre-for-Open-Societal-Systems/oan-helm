@@ -28,28 +28,33 @@ Dev URLs use `<service>.development.oanstaging.com`. The environment-owned
 wildcard DNS/TLS and `istio-system/development` Gateway must be prepared first.
 See the service onboarding and enablement guide in `docs/service-onboarding.md`.
 
-## Farmer reference
+## Farmer lookup
 
-The Crop Sown extension resolves the Farmer named on an intake with a signed,
-consent-enforced DCI lookup of the Farmer registry, creates the local Farmer
-reference through its own change request and AWE approval, and receives later
-Farmer updates through Farmer outgestion (Kafka/WebSub) and the Crop connector
-as local UPDATE change requests. It is configured by `REGISTRY_FARMER_REFERENCE_*` variables
-and read-only files, never by values carrying private material:
+The Crop Sown extension checks the Farmer named on an intake with a signed,
+consent-enforced DCI lookup of the Farmer registry. It does not keep a copy of
+the Farmer record and receives no Farmer change notices; the Farmer-reference and
+farmer-profile connector receivers are retired. The lookup is configured by
+`REGISTRY_FARMER_REFERENCE_*` variables set in `registry.<component>.envVars`,
+and by read-only files for private material, never by values carrying it:
 
-- `farmerReference` renders ConfigMap `<release>-farmer-reference` with the
-  server-owned `record-contract.json` and the Farmer partner API's
-  response-signing `source-public-key.pem` (from `openg2p-farmer-registry`'s
-  `dciSigning` ConfigMap `<farmer release>-dci-signing-public`).
+- `DCI_URL`, `SENDER_ID`, `SOURCE_ID`, `SIGNING_KID`, `SOURCE_KID`,
+  `SIGNING_ALGORITHM`, `SOURCE_ALGORITHM` and the `CONSENT_*` settings are plain
+  environment values.
+- `SOURCE_PUBLIC_KEY` is the Farmer partner API's response-signing public key
+  (PEM, public; from `openg2p-farmer-registry`'s `dciSigning` ConfigMap
+  `<farmer release>-dci-signing-public`), given inline in the environment's
+  values. `SOURCE_PUBLIC_KEY_FILE` may name a mounted file instead.
 - The Crop lookup key stays in a Secret provisioned in the namespace (on New
   Dev `crop-farmer-lookup-signing-ed25519`, key `private-key.pem`, registered
-  in Partner Management under `Crop_sown_partner_internal`); the AWE client
-  secret is the chart's own `<release>-staff-portal` Secret.
-- `registry.staffApi`, `partnerApi`, `celeryWorker` and `celeryBeat` mount the
-  three read-only and carry the variables; the celery worker also needs
-  `REGISTRY_CELERY_WORKERS_AWE_ENABLED` and `_AWE_CALLBACK_SECRET_ID` because
-  the extension's worker starts the Farmer change-request workflow.
+  in Partner Management under `Crop_sown_partner_internal`), mounted read-only
+  and named by `SIGNING_KEY_FILE`. The AWE client secret is the chart's own
+  `<release>-staff-portal` Secret, named by `AWE_CLIENT_SECRET_FILE`; the
+  extension's worker still starts the approval workflow with it.
+- `registry.staffApi`, `partnerApi`, `celeryWorker` and `celeryBeat` carry the
+  variables and mounts; the celery worker also needs
+  `REGISTRY_CELERY_WORKERS_AWE_ENABLED` and `_AWE_CALLBACK_SECRET_ID`.
 
-`environments/dev/values/cropsown.yaml` is the New Dev wiring. The extension's
-deployment guard (`ci/refactor/deployment_guard.py` in the registry repository)
-checks the rendered workloads for exactly this shape before every deploy.
+The chart no longer renders ConfigMap `<release>-farmer-reference` or reads
+`farmerReference.*` values; delete the old `farmerReference:` block from any
+private overlay. `RECORD_CONTRACT_FILE`, `SOURCE_PARTNER_ID` and `COSS_FARMER_*`
+are no longer read by the registry.
