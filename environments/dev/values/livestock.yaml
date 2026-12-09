@@ -81,11 +81,12 @@ registry:
       gateway:
         host: livestock-registry.development.oanstaging.com
   staffApi:
-    # Farmer reference (chart README "Farmer reference"): the public files from
-    # the chart's ConfigMap, the Livestock lookup key (Secret provisioned in the
-    # namespace, registered in Partner Management as Live_stock_partner_internal)
-    # and the AWE client secret, all read-only. The anchors repeat the same
-    # wiring on the partner API, celery worker and celery beat.
+    # Farmer lookup (chart README "Farmer reference"): the public files from the
+    # chart's ConfigMap (still read as files by the Livestock lookup: source public
+    # key and record contract) and the Livestock lookup key (Secret provisioned in
+    # the namespace, registered in Partner Management as Live_stock_partner_internal),
+    # all read-only. The anchors repeat the same wiring on the partner API, celery
+    # worker and celery beat.
     extraVolumes: &farmerReferenceVolumes
       - name: farmer-reference
         configMap:
@@ -93,18 +94,12 @@ registry:
       - name: farmer-reference-key
         secret:
           secretName: livestock-farmer-lookup-signing-ed25519
-      - name: farmer-reference-awe
-        secret:
-          secretName: livestock-registry-staff-portal
     extraVolumeMounts: &farmerReferenceMounts
       - name: farmer-reference
         mountPath: /etc/farmer-reference/source
         readOnly: true
       - name: farmer-reference-key
         mountPath: /etc/farmer-reference/lookup-signing-key
-        readOnly: true
-      - name: farmer-reference-awe
-        mountPath: /etc/farmer-reference/awe-client
         readOnly: true
     envVars:
       REGISTRY_STAFF_PORTAL_API_AUTH_REDIS_URL: redis://commons-redis-master.commons.svc.cluster.local:6379/0
@@ -142,13 +137,6 @@ registry:
         REGISTRY_FARMER_REFERENCE_CONSENT_PURPOSE: registry_intake
         REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer_personal_details,farmer_reference
         REGISTRY_FARMER_REFERENCE_RECORD_CONTRACT_FILE: /etc/farmer-reference/source/record-contract.json
-        # The sender mnemonic the connector stamps on each ingested row; the platform
-        # worker passes it as the change request's source partner, and the Farmer
-        # reference ingestion accepts only this value. Equal to REGISTRY_FARMER_REFERENCE_SENDER_ID.
-        REGISTRY_FARMER_REFERENCE_SOURCE_PARTNER_ID: Live_stock_partner_internal
-        REGISTRY_FARMER_REFERENCE_AWE_TOKEN_URL: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/token
-        REGISTRY_FARMER_REFERENCE_AWE_CLIENT_ID: livestock-registry-staff-portal
-        REGISTRY_FARMER_REFERENCE_AWE_CLIENT_SECRET_FILE: /etc/farmer-reference/awe-client/client_secret
     hostname: staff-livestock.development.oanstaging.com
     istio:
       virtualservice:
@@ -230,6 +218,10 @@ registry:
     # Sample farmers and their records from the pinned openg2p-data checkout,
     # entered through intake and approved at both stages (db-seed hook).
     loadSampleData: true
+    # The sample loader needs the same Farmer lookup settings as the staff API. The pinned upstream
+    # db-seed Job does not render dbSeed.envVars or volumes yet (see the PR description).
+    envVars:
+      <<: *farmerReferenceEnv
 dashboardApi:
   auth:
     enabled: true
@@ -243,6 +235,12 @@ dashboardApi:
 # from the chart defaults.
 farmerReference:
   enabled: true
+  # Keys of the earlier record contract. The deploy feeds the live release's values back in, so
+  # they would otherwise stay in the ConfigMap for ever; null removes them from the merged values.
+  recordContract:
+    photo: null
+    profile_paths: null
+    source_query_field: null
   sourcePublicKey: |
     -----BEGIN PUBLIC KEY-----
     MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAproXZpIJzVQTZRzXglwI
