@@ -272,7 +272,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.1@sha256:79866784ab76f8b838fa4d28019a1a3672a4d55363a19e3021616f831ffc1c0d
+      tag: 0.0.0-develop.8
   # The registry OTP lookup signs in as the consent-manager client's service account, which needs
   # the registry's Data Validator role (register:view, no export). keycloak-init only looks the
   # registry client up: if it does not exist yet (registry installed later) it logs a warning and
@@ -305,12 +305,23 @@ openg2p-consent-manager:
     - apiAudience: partner
       authEnabled: 'false'
       enabled: true
+      envVars:
+        # Exchange role for the agri composite: this Consent Manager issues one consent token per
+        # registry for the composite (the presenter). The registries' Consent Managers must list the
+        # same issuer in their trusted receipt issuers.
+        CONSENT_MANAGER_RECEIPT_ISSUER: agri-stack-exchange-cm
+        CONSENT_MANAGER_RECEIPT_PRESENTERS: '["agri-composite"]'
+        # The registries check receipts at this same Consent Manager, so it trusts its own issuer.
+        CONSENT_MANAGER_TRUSTED_RECEIPT_ISSUERS: '[{"issuer":"agri-stack-exchange-cm","jwks_url":"http://{{ .Release.Name }}-cm-partner-api/.well-known/jwks.json","presenter":"agri-composite"}]'
+        # Temporary: the registries do not send data_controller with a receipt yet, so take it from the
+        # receipt's aud. Remove once the registries are up to date.
+        CONSENT_MANAGER_RECEIPT_CONTROLLER_FROM_AUD: 'true'
       hostname: '{{ tpl .Values.global.consentManagerPartnerHostname $ }}'
       image:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.1@sha256:79866784ab76f8b838fa4d28019a1a3672a4d55363a19e3021616f831ffc1c0d
+        tag: 0.0.0-develop.8
       istio:
         enabled: true
         gateway:
@@ -431,15 +442,15 @@ openg2p-agri-composite:
       cropsown-registry:
         partnerId: ""
         receiverId: cropsown-registry
-        url: https://partner-crop.development.oanstaging.com/dci/registry/sync/search
+        url: https://partner-crop.development.oanstaging.com/dci/sync/search
       farmer-registry:
         partnerId: ""
         receiverId: farmer-registry
-        url: https://partner-farmer.development.oanstaging.com/dci/registry/sync/search
+        url: https://partner-farmer.development.oanstaging.com/dci/sync/search
       livestock-registry:
         partnerId: ""
         receiverId: livestock-registry
-        url: https://partner-livestock.development.oanstaging.com/dci/registry/sync/search
+        url: https://partner-livestock.development.oanstaging.com/dci/sync/search
     useCases:
       farmer-profile: |
         use_case: farmer-profile
