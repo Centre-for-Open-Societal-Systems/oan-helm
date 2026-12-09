@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-livestock-registry 1.0.0-develop.11 (develop)
+
+- Pin oan-helm at the commit with the Farmer lookup values and the Livestock contract fix (#297) (Centre-for-Open-Societal-Systems/livestock-registry@5000c3d06e7e)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-09
+
 ### oan-a2c-ui 0.0.1-develop.29 (develop)
 
 - Merge pull request #144 from apoorvanengineer-cpu/fix/A2C-563-farmer-own-fayda-ui (Centre-for-Open-Societal-Systems/oan_a2c_ui@902788b2334f)
