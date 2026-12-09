@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-ui 0.0.1-develop.25 (develop)
+
+- Merge pull request #143 from apoorvanengineer-cpu/fix/A2C-567-profile-required-fields (Centre-for-Open-Societal-Systems/oan_a2c_ui@12de22acfb99)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-09
+
 ### oan-a2c-gateway 0.0.1-develop.74 (develop)
 
 - Merge pull request #200 from dhruvbhatt701/fix/A2C-570-loan-product-required-fields (Centre-for-Open-Societal-Systems/oan_a2c@5a15c9ea1332)

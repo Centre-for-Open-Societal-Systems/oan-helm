@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.25
+
+<!-- source-commit: 12de22acfb99d8a7090a340733f48f6ac32e5145 version: 0.0.1-develop.25 -->
+Published 2026-12-09. Archive SHA-256 `ffdb0698fc93cf8f8c67c688db88b1c2166a00132676b9e05f97b287e1c77d15`.
+
+- Change: Merge pull request #143 from apoorvanengineer-cpu/fix/A2C-567-profile-required-fields
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@12de22acfb99](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/12de22acfb99d8a7090a340733f48f6ac32e5145)
+- Changes since 0.0.1-develop.24: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/371de13bd518902cadda09326013a32c4cab97bb...12de22acfb99d8a7090a340733f48f6ac32e5145
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.25@sha256:08595282311abf5e7a1f8210767c8d8796bde6c2b9616ee9eadcbec6e85f23ad` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.25.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.24
 
 <!-- source-commit: 371de13bd518902cadda09326013a32c4cab97bb version: 0.0.1-develop.24 -->
