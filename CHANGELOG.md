@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-service 0.0.1-develop.73 (develop)
+
+- Merge pull request #199 from dhruvbhatt701/fix/A2C-569-agent-profile-save (Centre-for-Open-Societal-Systems/oan_a2c@97c1c188e4da)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-09
+
 ### oan-da-services 0.0.11-staging.21 (staging)
 
 - Merge pull request #178 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@fd86ebbc7ad6)

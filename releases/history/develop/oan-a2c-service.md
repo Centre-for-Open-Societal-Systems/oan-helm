@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.73
+
+<!-- source-commit: 97c1c188e4da6536f93585c74b76941a1bfcfdd3 version: 0.0.1-develop.73 -->
+Published 2026-12-09. Archive SHA-256 `fe474a1b14b66ff60fdb7204128cbc776832d5c216602d78e1bb097a85c73be9`.
+
+- Change: Merge pull request #199 from dhruvbhatt701/fix/A2C-569-agent-profile-save
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@97c1c188e4da](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/97c1c188e4da6536f93585c74b76941a1bfcfdd3)
+- Changes since 0.0.1-develop.72: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/27fc379f3d604c236e0e7175fc5347acc48e4b8d...97c1c188e4da6536f93585c74b76941a1bfcfdd3
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.73` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.73.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.72
 
 <!-- source-commit: 27fc379f3d604c236e0e7175fc5347acc48e4b8d version: 0.0.1-develop.72 -->
