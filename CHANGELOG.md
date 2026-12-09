@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-livestock-registry 1.0.0-staging.4 (staging)
+
+- Keep the Farmer Registry field mapping in the code, not in a contract file (#298) (Centre-for-Open-Societal-Systems/livestock-registry@4f5d0672f969)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2026-12-09
+
 ### oan-da-app-ui 0.0.1-develop.106 (develop)
 
 - Merge branch 'staging' into develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@f0bff6bc412c)
