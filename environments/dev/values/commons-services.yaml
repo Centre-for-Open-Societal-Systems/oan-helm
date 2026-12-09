@@ -313,6 +313,9 @@ openg2p-consent-manager:
         CONSENT_MANAGER_RECEIPT_PRESENTERS: '["agri-composite"]'
         # The registries check receipts at this same Consent Manager, so it trusts its own issuer.
         CONSENT_MANAGER_TRUSTED_RECEIPT_ISSUERS: '[{"issuer":"agri-stack-exchange-cm","jwks_url":"http://{{ .Release.Name }}-cm-partner-api/.well-known/jwks.json","presenter":"agri-composite"}]'
+        # Temporary: the registries do not send data_controller with a receipt yet, so take it from the
+        # receipt's aud. Remove once the registries are up to date.
+        CONSENT_MANAGER_RECEIPT_CONTROLLER_FROM_AUD: 'true'
       hostname: '{{ tpl .Values.global.consentManagerPartnerHostname $ }}'
       image:
         pullPolicy: Always
