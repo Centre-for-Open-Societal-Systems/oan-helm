@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-da-app-ui 0.0.1-develop.106 (develop)
+
+- Merge branch 'staging' into develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@f0bff6bc412c)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-09
+
 ### oan-da-services 0.0.11-staging.22 (staging)
 
 - feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182) (Centre-for-Open-Societal-Systems/oan_da_app_services counts (DA-615) (#182)'@5af803bb58b3)
