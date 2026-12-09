@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-ui 0.0.1-develop.26 (develop)
+
+- Merge pull request #132 from arnavam/revert/bank-consent-scope (Centre-for-Open-Societal-Systems/oan_a2c_ui@03a1bc28fcf0)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-09
+
 ### oan-a2c-service 0.0.1-develop.75 (develop)
 
 - Merge pull request #201 from dhruvbhatt701/fix/A2C-571-rejected-lead-fayda-lookup (Centre-for-Open-Societal-Systems/oan_a2c@8ced2859aac0)
