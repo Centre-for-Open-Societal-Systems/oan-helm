@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-livestock-registry 1.0.0-develop.12 (develop)
+
+- Keep the Farmer Registry field mapping in the code, not in a contract file (#298) (Centre-for-Open-Societal-Systems/livestock-registry@4f5d0672f969)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-09
+
 ### oan-da-services 0.0.11-develop.129 (develop)
 
 - feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182) (Centre-for-Open-Societal-Systems/oan_da_app_services@d9bd5bc20db2)
