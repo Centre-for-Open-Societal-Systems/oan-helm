@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.16
+
+<!-- source-commit: 881b27d4ac1fec7c4a808205c7af7fafc0a72dae version: 0.0.0-develop.16 -->
+Published 2026-12-09. Archive SHA-256 `a77f2112c407c61a233c217c131dfd04f78bd1b97a9e86d65483cfaf324b7155`.
+
+- Change: Merge pull request #32 from arnavam/fix/onboard-with-client-id-skip-discovery-miss
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@881b27d4ac1f](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/881b27d4ac1fec7c4a808205c7af7fafc0a72dae)
+- Changes since 0.0.0-develop.15: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/1bcf959233a4d639e877f5c5682abc20da6309e0...881b27d4ac1fec7c4a808205c7af7fafc0a72dae
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.16.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.15
 
 <!-- source-commit: 1bcf959233a4d639e877f5c5682abc20da6309e0 version: 0.0.0-develop.15 -->
