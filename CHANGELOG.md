@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-livestock-registry 1.0.0-develop.6 (develop)
+
+- Install the seed image libraries past the base image's PEP 668 marker (#292) (Centre-for-Open-Societal-Systems/livestock-registry@c972c8171385)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-09
+
 ### openg2p-livestock-registry 1.0.0-staging.3 (staging)
 
 - Install the seed image libraries past the base image's PEP 668 marker (#292) (Centre-for-Open-Societal-Systems/livestock-registry@c972c8171385)
