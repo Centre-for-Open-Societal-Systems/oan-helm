@@ -305,6 +305,12 @@ openg2p-consent-manager:
     - apiAudience: partner
       authEnabled: 'false'
       enabled: true
+      envVars:
+        # Exchange role for the agri composite: this Consent Manager issues one consent token per
+        # registry for the composite (the presenter). The registries' Consent Managers must list the
+        # same issuer in their trusted receipt issuers.
+        CONSENT_MANAGER_RECEIPT_ISSUER: agri-stack-exchange-cm
+        CONSENT_MANAGER_RECEIPT_PRESENTERS: '["agri-composite"]'
       hostname: '{{ tpl .Values.global.consentManagerPartnerHostname $ }}'
       image:
         pullPolicy: Always
