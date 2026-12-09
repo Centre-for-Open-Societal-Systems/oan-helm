@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-ui 0.0.1-develop.24 (develop)
+
+- Merge pull request #140 from apoorvanengineer-cpu/fix/A2C-568-kyc-document-preview (Centre-for-Open-Societal-Systems/oan_a2c_ui@371de13bd518)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-09
+
 ### oan-a2c-ui 0.0.1-develop.23 (develop)
 
 - Merge pull request #137 from Centre-for-Open-Societal-Systems/fix/A2C-570-loan-type-required (Centre-for-Open-Societal-Systems/oan_a2c_ui@952d786e2312)
