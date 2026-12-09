@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-livestock-registry 1.0.0-develop.13 (develop)
+
+- Name the check of the Farmer Registry's answer that failed (#300) (Centre-for-Open-Societal-Systems/livestock-registry@754d0a7f17c4)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-09
+
 ### openg2p-cropsown-registry 1.0.0-develop.8 (develop)
 
 - Name the check of the Farmer Registry's answer that failed (#363) (Centre-for-Open-Societal-Systems/cropsown-regsitry@28141314b1d4)
