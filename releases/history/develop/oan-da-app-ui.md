@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.105
+
+<!-- source-commit: d4e0d09b5ab4da5308ac33227457b2dd0dde13e2 version: 0.0.1-develop.105 -->
+Published 2026-12-09. Archive SHA-256 `175267c17576a5d11f20da7a8207ab3a1835c6833c8867b9bd0b56f19dcbd14c`.
+
+- Change: API: visit overdue count from planner_status, approvals from the workflow and change-request APIs (#142)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@d4e0d09b5ab4](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/d4e0d09b5ab4da5308ac33227457b2dd0dde13e2)
+- Changes since 0.0.1-develop.104: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/1a580fd22f435c395886a3b8bba99529fcc04e12...d4e0d09b5ab4da5308ac33227457b2dd0dde13e2
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.105` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.105.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.104
 
 <!-- source-commit: 1a580fd22f435c395886a3b8bba99529fcc04e12 version: 0.0.1-develop.104 -->

@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-da-app-ui 0.0.1-develop.105 (develop)
+
+- API: visit overdue count from planner_status, approvals from the workflow and change-request APIs (#142) (Centre-for-Open-Societal-Systems/oan_da_app_ui@d4e0d09b5ab4)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-09
+
 ### openg2p-livestock-registry 1.0.0-develop.12 (develop)
 
 - Keep the Farmer Registry field mapping in the code, not in a contract file (#298) (Centre-for-Open-Societal-Systems/livestock-registry@4f5d0672f969)
