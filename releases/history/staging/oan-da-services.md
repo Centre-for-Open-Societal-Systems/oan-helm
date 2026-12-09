@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-staging.22
+
+<!-- source-commit: 5af803bb58b37c40db449b433569aa280eb7bf8f version: 0.0.11-staging.22 -->
+Published 2026-12-09. Archive SHA-256 `ad82d40bd221b7f6c00a9828bf875bd72db6fa7baf037b142df35828539f4f44`.
+
+- Change: feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services counts (DA-615) (#182)'@5af803bb58b3](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services counts (DA-615) (#182)'/commit/5af803bb58b37c40db449b433569aa280eb7bf8f)
+- Changes since 0.0.11-staging.21: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services counts (DA-615) (#182)'/compare/fd86ebbc7ad64b40aa889fb0a3ef1961c2a645a3...5af803bb58b37c40db449b433569aa280eb7bf8f
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-staging.22` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-0.0.11-staging.22.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-staging.21
 
 <!-- source-commit: fd86ebbc7ad64b40aa889fb0a3ef1961c2a645a3 version: 0.0.11-staging.21 -->
