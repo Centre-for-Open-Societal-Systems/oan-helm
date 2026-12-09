@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-da-services 0.0.11-develop.126 (develop)
+
+- Merge branch 'staging' into develop (Centre-for-Open-Societal-Systems/oan_da_app_services@c36d808a2af7)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.126 (develop)
+
+- Merge branch 'staging' into develop (Centre-for-Open-Societal-Systems/oan_da_app_services@c36d808a2af7)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-09
+
 ### oan-da-app-ui 0.0.1-staging.12 (staging)
 
 - Grievance Priority removed, Executive read-only on Grievances and Model Farmers, grievance menu by role (#137) (Centre-for-Open-Societal-Systems/oan_da_app_ui and Model Farmers, grievance menu by role (#137)@54df99beb147)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.126
+
+<!-- source-commit: c36d808a2af7051c8cb6b638b34b2c020c582ed3 version: 0.0.11-develop.126 -->
+Published 2026-12-09. Archive SHA-256 `1b177646297eb8071db8deba6cce705b424ae55eef86e1336cafa6fb2f200113`.
+
+- Change: Merge branch 'staging' into develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@c36d808a2af7](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/c36d808a2af7051c8cb6b638b34b2c020c582ed3)
+- Changes since 0.0.11-develop.125: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c53bc4b4c8f848d9a655a2b616b6e1dfaec1f441...c36d808a2af7051c8cb6b638b34b2c020c582ed3
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.126` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.126.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.125
 
 <!-- source-commit: c53bc4b4c8f848d9a655a2b616b6e1dfaec1f441 version: 0.0.11-develop.125 -->
