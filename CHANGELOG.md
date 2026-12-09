@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-cropsown-registry 1.0.0-staging.3 (staging)
+
+- Name the header fields of the Farmer Registry's answer that differ (#364) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9c16dbaa7041)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-09
+
 ### openg2p-livestock-registry 1.0.0-staging.7 (staging)
 
 - Name the header fields of the Farmer Registry's answer that differ (#302) (Centre-for-Open-Societal-Systems/livestock-registry@5f3c608df7b0)
