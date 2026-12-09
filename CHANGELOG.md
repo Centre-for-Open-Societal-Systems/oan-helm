@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-da-services 0.0.11-develop.127 (develop)
+
+- feat(password-reset): send the OTP to the DA Hierarchy mobile number first (#180) (Centre-for-Open-Societal-Systems/oan_da_app_services@e35da37bddb8)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-09
+
 ### oan-a2c-ui 0.0.1-develop.27 (develop)
 
 - Merge pull request #133 from arnavam/feat/application-details-registry (Centre-for-Open-Societal-Systems/oan_a2c_ui@407d3c00f3c2)

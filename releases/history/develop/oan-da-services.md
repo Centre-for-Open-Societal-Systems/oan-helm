@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.127
+
+<!-- source-commit: e35da37bddb878fb57ec4b10161805f7caa410a2 version: 0.0.11-develop.127 -->
+Published 2026-12-09. Archive SHA-256 `22bbbc542b7dc67f7e085cc405a4c9033cd903806ff7ad022c01836b075fd47e`.
+
+- Change: feat(password-reset): send the OTP to the DA Hierarchy mobile number first (#180)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@e35da37bddb8](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/e35da37bddb878fb57ec4b10161805f7caa410a2)
+- Changes since 0.0.11-develop.126: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c36d808a2af7051c8cb6b638b34b2c020c582ed3...e35da37bddb878fb57ec4b10161805f7caa410a2
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.127` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.127.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.126
 
 <!-- source-commit: c36d808a2af7051c8cb6b638b34b2c020c582ed3 version: 0.0.11-develop.126 -->
