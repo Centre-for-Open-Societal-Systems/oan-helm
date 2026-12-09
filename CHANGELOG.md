@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-ui 0.0.1-develop.29 (develop)
+
+- Merge pull request #144 from apoorvanengineer-cpu/fix/A2C-563-farmer-own-fayda-ui (Centre-for-Open-Societal-Systems/oan_a2c_ui@902788b2334f)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-09
+
 ### oan-a2c-gateway 0.0.1-develop.77 (develop)
 
 - Merge pull request #204 from dhruvbhatt701/fix/A2C-566-full-name-validation (Centre-for-Open-Societal-Systems/oan_a2c@89cca3a217ad)

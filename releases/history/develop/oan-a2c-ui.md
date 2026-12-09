@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.29
+
+<!-- source-commit: 902788b2334f8d590776277a607df18a4b3368f2 version: 0.0.1-develop.29 -->
+Published 2026-12-09. Archive SHA-256 `5b7eff2a20f45cde8feb14fafdce5c94e8a4c1883cb7c474986c60c5dc5af9ab`.
+
+- Change: Merge pull request #144 from apoorvanengineer-cpu/fix/A2C-563-farmer-own-fayda-ui
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@902788b2334f](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/902788b2334f8d590776277a607df18a4b3368f2)
+- Changes since 0.0.1-develop.28: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ca31327f1b07bb37b08af7c416735c4dbd981317...902788b2334f8d590776277a607df18a4b3368f2
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.29@sha256:b2f9736a0fba0b5fb9428889833b4abfd3a1904307ce8ab0102ee35b3dcb2d49` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.29.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.28
 
 <!-- source-commit: ca31327f1b07bb37b08af7c416735c4dbd981317 version: 0.0.1-develop.28 -->
