@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.75
+
+<!-- source-commit: 8ced2859aac0147bc36efa40fa8190904f8f1ecd version: 0.0.1-develop.75 -->
+Published 2026-12-09. Archive SHA-256 `0cf3ac8500242e1cd3fb2ccb71368c6fdaadd049bff639d1189d85b60083d7d4`.
+
+- Change: Merge pull request #201 from dhruvbhatt701/fix/A2C-571-rejected-lead-fayda-lookup
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@8ced2859aac0](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/8ced2859aac0147bc36efa40fa8190904f8f1ecd)
+- Changes since 0.0.1-develop.74: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/5a15c9ea133259ef49b5a1211de2ac1c26f82b68...8ced2859aac0147bc36efa40fa8190904f8f1ecd
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.75` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.75.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.74
 
 <!-- source-commit: 5a15c9ea133259ef49b5a1211de2ac1c26f82b68 version: 0.0.1-develop.74 -->
