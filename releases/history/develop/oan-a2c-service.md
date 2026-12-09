@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.74
+
+<!-- source-commit: 5a15c9ea133259ef49b5a1211de2ac1c26f82b68 version: 0.0.1-develop.74 -->
+Published 2026-12-09. Archive SHA-256 `d07a583e19752886e8044ea6bf0cb1a2e2174e8c26a3a5f1fd06ef027a5fe8c0`.
+
+- Change: Merge pull request #200 from dhruvbhatt701/fix/A2C-570-loan-product-required-fields
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@5a15c9ea1332](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/5a15c9ea133259ef49b5a1211de2ac1c26f82b68)
+- Changes since 0.0.1-develop.73: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/97c1c188e4da6536f93585c74b76941a1bfcfdd3...5a15c9ea133259ef49b5a1211de2ac1c26f82b68
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.74` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.74.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.73
 
 <!-- source-commit: 97c1c188e4da6536f93585c74b76941a1bfcfdd3 version: 0.0.1-develop.73 -->

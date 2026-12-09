@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-gateway 0.0.1-develop.74 (develop)
+
+- Merge pull request #200 from dhruvbhatt701/fix/A2C-570-loan-product-required-fields (Centre-for-Open-Societal-Systems/oan_a2c@5a15c9ea1332)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.74 (develop)
+
+- Merge pull request #200 from dhruvbhatt701/fix/A2C-570-loan-product-required-fields (Centre-for-Open-Societal-Systems/oan_a2c@5a15c9ea1332)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-09
+
 ### oan-a2c-service 0.0.1-develop.73 (develop)
 
 - Merge pull request #199 from dhruvbhatt701/fix/A2C-569-agent-profile-save (Centre-for-Open-Societal-Systems/oan_a2c@97c1c188e4da)
