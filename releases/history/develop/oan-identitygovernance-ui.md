@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.11
+
+<!-- source-commit: 75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc version: 0.0.0-develop.11 -->
+Published 2026-12-09. Archive SHA-256 `aac7ebac9e976a68384995179ae794b587633fdb542dc216ea5d104a7192c5bc`.
+
+- Change: Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc)
+- Changes since 0.0.0-develop.10: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/24fd8de9f6eaf3818b03ced22efed37d36e05e80...75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.11@sha256:569acd2447f324a6ffd660c09e697c6d63050434b82909f42378107285f06e36` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.11.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.10
 
 <!-- source-commit: 24fd8de9f6eaf3818b03ced22efed37d36e05e80 version: 0.0.0-develop.10 -->
