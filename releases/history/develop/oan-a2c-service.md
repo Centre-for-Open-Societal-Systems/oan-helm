@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.77
+
+<!-- source-commit: 89cca3a217ad642fd20d91c1d99eac38ab411928 version: 0.0.1-develop.77 -->
+Published 2026-12-09. Archive SHA-256 `7038e3055490156057d1ab504f46c7f0c5720a8e682ab47cdfd288ecaef714b8`.
+
+- Change: Merge pull request #204 from dhruvbhatt701/fix/A2C-566-full-name-validation
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@89cca3a217ad](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/89cca3a217ad642fd20d91c1d99eac38ab411928)
+- Changes since 0.0.1-develop.76: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/1cbeb393868c1ad7335a8611cc846d8cb85b3f1c...89cca3a217ad642fd20d91c1d99eac38ab411928
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.77` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.77.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.76
 
 <!-- source-commit: 1cbeb393868c1ad7335a8611cc846d8cb85b3f1c version: 0.0.1-develop.76 -->

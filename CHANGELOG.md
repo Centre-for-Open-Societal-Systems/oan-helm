@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-gateway 0.0.1-develop.77 (develop)
+
+- Merge pull request #204 from dhruvbhatt701/fix/A2C-566-full-name-validation (Centre-for-Open-Societal-Systems/oan_a2c@89cca3a217ad)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.77 (develop)
+
+- Merge pull request #204 from dhruvbhatt701/fix/A2C-566-full-name-validation (Centre-for-Open-Societal-Systems/oan_a2c@89cca3a217ad)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-09
+
 ### oan-a2c-ui 0.0.1-develop.28 (develop)
 
 - Merge pull request #147 from apoorvanengineer-cpu/fix/A2C-574-hide-invite-when-bank-not-active (Centre-for-Open-Societal-Systems/oan_a2c_ui@ca31327f1b07)

@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.77
+
+<!-- source-commit: 89cca3a217ad642fd20d91c1d99eac38ab411928 version: 0.0.1-develop.77 -->
+Published 2026-12-09. Archive SHA-256 `72357726d6f14e3e953f155e1addc68ade3ffc12d7989e71d94b5e699d0a5b1c`.
+
+- Change: Merge pull request #204 from dhruvbhatt701/fix/A2C-566-full-name-validation
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@89cca3a217ad](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/89cca3a217ad642fd20d91c1d99eac38ab411928)
+- Changes since 0.0.1-develop.74: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/5a15c9ea133259ef49b5a1211de2ac1c26f82b68...89cca3a217ad642fd20d91c1d99eac38ab411928
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.77.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.74
 
 <!-- source-commit: 5a15c9ea133259ef49b5a1211de2ac1c26f82b68 version: 0.0.1-develop.74 -->
