@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-identitygovernance-gateway 0.0.0-develop.17 (develop)
+
+- Merge pull request #33 from arnavam/fix/discovery-single-client-bound-option (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@91a7c84a58e4)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.17 (develop)
+
+- Merge pull request #33 from arnavam/fix/discovery-single-client-bound-option (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@91a7c84a58e4)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-09
+
 ### oan-identitygovernance-gateway 0.0.0-develop.16 (develop)
 
 - Merge pull request #32 from arnavam/fix/onboard-with-client-id-skip-discovery-miss (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@881b27d4ac1f)

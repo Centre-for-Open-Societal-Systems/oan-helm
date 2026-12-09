@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.17
+
+<!-- source-commit: 91a7c84a58e433f40c9a48885ea14b50f1d4f2e0 version: 0.0.0-develop.17 -->
+Published 2026-12-09. Archive SHA-256 `368d8c22c311b2625fb21742c9707c6ab0825567ae961726e8ec6028e6a3cf39`.
+
+- Change: Merge pull request #33 from arnavam/fix/discovery-single-client-bound-option
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@91a7c84a58e4](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/91a7c84a58e433f40c9a48885ea14b50f1d4f2e0)
+- Changes since 0.0.0-develop.16: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/881b27d4ac1fec7c4a808205c7af7fafc0a72dae...91a7c84a58e433f40c9a48885ea14b50f1d4f2e0
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.17.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.16
 
 <!-- source-commit: 881b27d4ac1fec7c4a808205c7af7fafc0a72dae version: 0.0.0-develop.16 -->
