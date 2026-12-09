@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-09
+
+### openg2p-livestock-registry 1.0.0-staging.2 (staging)
+
+- Install the seed image libraries past the base image's PEP 668 marker (#292) (Centre-for-Open-Societal-Systems/livestock-registry@c972c8171385)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
 ## 2026-12-08
 
 ### openg2p-cropsown-registry 1.0.0-staging.1 (staging)
