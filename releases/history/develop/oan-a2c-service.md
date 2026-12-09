@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.76
+
+<!-- source-commit: 1cbeb393868c1ad7335a8611cc846d8cb85b3f1c version: 0.0.1-develop.76 -->
+Published 2026-12-09. Archive SHA-256 `d86125f60a49aac04d7cd806b81d44c6d5a9c525084b1ec0891c5f71e6911517`.
+
+- Change: Merge pull request #203 from dhruvbhatt701/fix/A2C-574-in-review-bank-invite
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@1cbeb393868c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/1cbeb393868c1ad7335a8611cc846d8cb85b3f1c)
+- Changes since 0.0.1-develop.75: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/8ced2859aac0147bc36efa40fa8190904f8f1ecd...1cbeb393868c1ad7335a8611cc846d8cb85b3f1c
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.76` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.76.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.75
 
 <!-- source-commit: 8ced2859aac0147bc36efa40fa8190904f8f1ecd version: 0.0.1-develop.75 -->

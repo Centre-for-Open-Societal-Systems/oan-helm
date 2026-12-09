@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-service 0.0.1-develop.76 (develop)
+
+- Merge pull request #203 from dhruvbhatt701/fix/A2C-574-in-review-bank-invite (Centre-for-Open-Societal-Systems/oan_a2c@1cbeb393868c)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-09
+
 ### oan-sandbox 1.0.0-develop.64 (develop)
 
 - Merge pull request #35 from snehaldeshpandeoas-rgb/fix/SANDBOX-194-terms-title-blank (Centre-for-Open-Societal-Systems/sandbox-platform@17944d402e00)
