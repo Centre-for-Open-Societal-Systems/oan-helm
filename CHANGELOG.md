@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-campaigns-ui 0.0.0-staging.3 (staging)
+
+- Merge pull request #9 from arnavam/fix/staging-single-replica (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@c6a121655ed3)
+- Images and rollback: [releases/history/staging/oan-campaigns-ui.md](releases/history/staging/oan-campaigns-ui.md)
+
+## 2026-12-09
+
 ### openg2p-cropsown-registry 1.0.0-develop.7 (develop)
 
 - Name the reason when the Farmer lookup cannot be completed (#362) (Centre-for-Open-Societal-Systems/cropsown-regsitry@2e35fc0dd29b)
