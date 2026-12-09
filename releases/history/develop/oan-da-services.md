@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.128
+
+<!-- source-commit: 3763551b69d803324af95821c74e9c10664d84a8 version: 0.0.11-develop.128 -->
+Published 2026-12-09. Archive SHA-256 `1e7d2e3192cf2d342d45d1018d41e24669b6bbf9489f5ff0d10c0c2fbdd08e42`.
+
+- Change: feat(agents): POST /da-agents lists Development Agents from the DA Hierarchy, with optional attendance (#181)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@3763551b69d8](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/3763551b69d803324af95821c74e9c10664d84a8)
+- Changes since 0.0.11-develop.127: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/e35da37bddb878fb57ec4b10161805f7caa410a2...3763551b69d803324af95821c74e9c10664d84a8
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.128` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.128.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.127
 
 <!-- source-commit: e35da37bddb878fb57ec4b10161805f7caa410a2 version: 0.0.11-develop.127 -->
