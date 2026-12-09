@@ -272,7 +272,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.8
+      tag: 0.0.0-develop.9
   # The registry OTP lookup signs in as the consent-manager client's service account, which needs
   # the registry's Data Validator role (register:view, no export). keycloak-init only looks the
   # registry client up: if it does not exist yet (registry installed later) it logs a warning and
@@ -316,12 +316,16 @@ openg2p-consent-manager:
         # Temporary: the registries do not send data_controller with a receipt yet, so take it from the
         # receipt's aud. Remove once the registries are up to date.
         CONSENT_MANAGER_RECEIPT_CONTROLLER_FROM_AUD: 'true'
+        # Temporary: the registries' records use bare scope names but the policies carry the
+        # '<controller>.' prefix, so strip it from the effective scopes sent to the registry.
+        # Remove once the scope naming is aligned.
+        CONSENT_MANAGER_RECEIPT_STRIP_CONTROLLER_PREFIX: 'true'
       hostname: '{{ tpl .Values.global.consentManagerPartnerHostname $ }}'
       image:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.8
+        tag: 0.0.0-develop.9
       istio:
         enabled: true
         gateway:
