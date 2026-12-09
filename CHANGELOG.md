@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-ui 0.0.1-develop.23 (develop)
+
+- Merge pull request #137 from Centre-for-Open-Societal-Systems/fix/A2C-570-loan-type-required (Centre-for-Open-Societal-Systems/oan_a2c_ui@952d786e2312)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-09
+
 ### openg2p-livestock-registry 1.0.0-develop.6 (develop)
 
 - Install the seed image libraries past the base image's PEP 668 marker (#292) (Centre-for-Open-Societal-Systems/livestock-registry@c972c8171385)

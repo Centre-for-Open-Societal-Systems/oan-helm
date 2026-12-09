@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.23
+
+<!-- source-commit: 952d786e2312fbe72e88be9cce7b2c90c0fbda7d version: 0.0.1-develop.23 -->
+Published 2026-12-09. Archive SHA-256 `6ac4e087a968cde2a3ec4241e2f66699aff2254a07a06e8d93563dd0f7b3f5e8`.
+
+- Change: Merge pull request #137 from Centre-for-Open-Societal-Systems/fix/A2C-570-loan-type-required
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@952d786e2312](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/952d786e2312fbe72e88be9cce7b2c90c0fbda7d)
+- Changes since 0.0.1-develop.22: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1b3946b1f6a2f2f4d96d5676d96c1cfef9ab4e8a...952d786e2312fbe72e88be9cce7b2c90c0fbda7d
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.23@sha256:ec92d7bcd5ec02cb5aad4a2a53c4dfd1f3f4b6ff5826c5498d65726e9c623fa6` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.23.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.22
 
 <!-- source-commit: 1b3946b1f6a2f2f4d96d5676d96c1cfef9ab4e8a version: 0.0.1-develop.22 -->
