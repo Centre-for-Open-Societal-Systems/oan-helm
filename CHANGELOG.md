@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-grievance-ui 0.0.1-develop.84 (develop)
+
+- Merge pull request #114 from dhruvbhatt701/fix/STG-534-pin-wording (Centre-for-Open-Societal-Systems/oan_grievance_ui@f2dc0f863c5a)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-09
+
 ### oan-da-app-ui 0.0.1-develop.102 (develop)
 
 - Grievance Priority removed, Executive read-only on Grievances and Model Farmers, grievance menu by role (#137) (Centre-for-Open-Societal-Systems/oan_da_app_ui@070cbb361d50)
