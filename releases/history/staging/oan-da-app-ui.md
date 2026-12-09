@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.12
+
+<!-- source-commit: 54df99beb1473a58681df0e61f2e4c9411c98603 version: 0.0.1-staging.12 -->
+Published 2026-12-09. Archive SHA-256 `bdbe1c95b95315e402c75a24e9e144b5b01a26076514653dda064825167dc0f0`.
+
+- Change: Grievance Priority removed, Executive read-only on Grievances and Model Farmers, grievance menu by role (#137)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui and Model Farmers, grievance menu by role (#137)@54df99beb147](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui and Model Farmers, grievance menu by role (#137)/commit/54df99beb1473a58681df0e61f2e4c9411c98603)
+- Changes since 0.0.1-staging.11: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui and Model Farmers, grievance menu by role (#137)/compare/995e9f3bc22a92b1ee3249dbcba8ed005cacc8a2...54df99beb1473a58681df0e61f2e4c9411c98603
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-staging.12` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-app-ui-0.0.1-staging.12.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.11
 
 <!-- source-commit: 995e9f3bc22a92b1ee3249dbcba8ed005cacc8a2 version: 0.0.1-staging.11 -->
