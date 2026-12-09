@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-cropsown-registry 1.0.0-develop.6 (develop)
+
+- Pin oan-helm at the commit with the Farmer lookup values (#361) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b99e289cfd34)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-09
+
 ### openg2p-livestock-registry 1.0.0-develop.11 (develop)
 
 - Pin oan-helm at the commit with the Farmer lookup values and the Livestock contract fix (#297) (Centre-for-Open-Societal-Systems/livestock-registry@5000c3d06e7e)
