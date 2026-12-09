@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.18
+
+<!-- source-commit: 910bd6cd1d31980b6b1955deed0f1e832cbfaa4e version: 0.0.0-develop.18 -->
+Published 2026-12-09. Archive SHA-256 `d32957665a3d64f87140592e6c11684a22d3588f57980c72cca5b5c8a119365a`.
+
+- Change: Merge pull request #34 from arnavam/feat/keycloak-role-fallback-and-logging
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@910bd6cd1d31](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/910bd6cd1d31980b6b1955deed0f1e832cbfaa4e)
+- Changes since 0.0.0-develop.17: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/91a7c84a58e433f40c9a48885ea14b50f1d4f2e0...910bd6cd1d31980b6b1955deed0f1e832cbfaa4e
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.18.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.17
 
 <!-- source-commit: 91a7c84a58e433f40c9a48885ea14b50f1d4f2e0 version: 0.0.0-develop.17 -->

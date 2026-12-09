@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-identitygovernance-gateway 0.0.0-develop.18 (develop)
+
+- Merge pull request #34 from arnavam/feat/keycloak-role-fallback-and-logging (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@910bd6cd1d31)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.18 (develop)
+
+- Merge pull request #34 from arnavam/feat/keycloak-role-fallback-and-logging (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@910bd6cd1d31)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-09
+
 ### openg2p-cropsown-registry 1.0.0-develop.6 (develop)
 
 - Pin oan-helm at the commit with the Farmer lookup values (#361) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b99e289cfd34)
