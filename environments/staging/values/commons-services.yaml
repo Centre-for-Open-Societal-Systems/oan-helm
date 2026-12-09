@@ -65,6 +65,12 @@ master-data:
   # The image is the openg2p-data develop build 1.0.0-develop.67 (release record 1.0.0-dev.51):
   # DA_POSITION with all six positions, DA_MARITAL_STATUS and DA_RELATIONSHIP. Staging pins it
   # because its chart (1.0.0-dev.49) has an older default seed image.
+  # 8 Dec 2026 second cutover (ASMIT: staging fully uses the new pack; the registries on QA are
+  # developed against it): openg2p-data develop 22bdfd8, promoted to staging by openg2p-data #99, is
+  # the ETH-OAN pack with Gen1's own codes for the geography (#97) and the code lists (#94). As on
+  # 10 Nov, before this is merged master_data is renamed to master_data_archive_20261208 and an empty
+  # master_data is created, so this upgrade is a first load of geography, code lists and samples,
+  # published at once. A follow-up sets geo and codelists back to false.
   geoSeed:
     # Boundary GeoJSON lives in the Commons object store, now Garage (commons-base 2.3.4): in-cluster Service.
     objectStore:
@@ -76,21 +82,23 @@ master-data:
     # which has no image with this digest.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
-      tag: 1.0.0-develop.67@sha256:6b19f317d26577a5bfab8ca42a269f61f7734ad34baaff0644709c89f19596a8
-    # Code lists are off, as on New Dev (rev 87): the COSS mds extensions (openg2p-data
-    # scripts/mds-extensions) and client data edit the pack lists in place, and a re-load on
-    # upgrade re-publishes the pack versions over those changes.
+      # The build New Dev runs (charts/openg2p-commons-services/values.yaml, oan-seed-pinner 9353e54).
+      tag: 1.0.2-develop.18@sha256:9266c06d44b515c5143186a8c1fff43bd1510b6ae51802f550793a0dc0192f37
+    # One-time first load into the empty master_data (see above): geography, code lists and
+    # samples. Afterwards geo and codelists go back to false: the COSS mds extensions and client
+    # data edit the pack lists in place, and a re-load on upgrade would re-publish the pack over them.
     load:
-      geo: false
-      codelists: false
+      geo: true
+      codelists: true
       samples: true
   masterDataUi:
-    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides.
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides,
+    # built from mds develop at d1eb13ededad, the image New Dev runs (promoted to mds staging by mds #31).
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
-      tag: 0fbeb56c62d1
-      digest: sha256:d09b3b22737c4cf3914fb6204d627452821542ab3330961cb308880ef11f6526
+      tag: d1eb13ededad
+      digest: sha256:68231228b06ef45efb46b75962f2e403fb815e37a25762309b5dd4f4b7c0835d
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
@@ -106,12 +114,15 @@ master-data:
       virtualservice:
         gateway: istio-system/staging
   masterDataAPI:
-    # Upstream master-data-api 0.0.0-develop.130, mirrored unchanged to ECR by the mds build; the UI above is built on the same upstream commit.
+    # OAN master-data-api from mds develop at d1eb13ededad, the image New Dev runs: upstream master-data-api
+    # 0.0.0-develop.130 plus the COSS API hook (sitecustomize.py at /opt/mds-hooks, PYTHONPATH set in the image;
+    # mds docker/api.Dockerfile), which installs the mds_id and certification triggers during the API's migration.
+    # No ConfigMap or PYTHONPATH override is needed here; one would hide the image's hook.
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-api
-      tag: 0fbeb56c62d1
-      digest: sha256:e896dad3724d4a6e05add5c9a01310c0bef3cf5e2b9cbe7742a71970b9397770
+      tag: d1eb13ededad
+      digest: sha256:6540c025be67ba37c43b1eae085bc36519856377de05ba68921dea7960d62af3
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
