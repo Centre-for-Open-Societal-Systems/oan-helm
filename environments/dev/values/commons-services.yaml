@@ -437,15 +437,15 @@ openg2p-agri-composite:
       cropsown-registry:
         partnerId: ""
         receiverId: cropsown-registry
-        url: https://partner-crop.development.oanstaging.com/dci/registry/sync/search
+        url: https://partner-crop.development.oanstaging.com/dci/sync/search
       farmer-registry:
         partnerId: ""
         receiverId: farmer-registry
-        url: https://partner-farmer.development.oanstaging.com/dci/registry/sync/search
+        url: https://partner-farmer.development.oanstaging.com/dci/sync/search
       livestock-registry:
         partnerId: ""
         receiverId: livestock-registry
-        url: https://partner-livestock.development.oanstaging.com/dci/registry/sync/search
+        url: https://partner-livestock.development.oanstaging.com/dci/sync/search
     useCases:
       farmer-profile: |
         use_case: farmer-profile
