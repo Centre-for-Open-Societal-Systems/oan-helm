@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-sandbox 1.0.0-develop.64 (develop)
+
+- Merge pull request #35 from snehaldeshpandeoas-rgb/fix/SANDBOX-194-terms-title-blank (Centre-for-Open-Societal-Systems/sandbox-platform@17944d402e00)
+- Images and rollback: [releases/history/develop/oan-sandbox.md](releases/history/develop/oan-sandbox.md)
+
+## 2026-12-09
+
 ### oan-sandbox 1.0.0-develop.63 (develop)
 
 - Merge pull request #33 from snehaldeshpandeoas-rgb/fix/SANDBOX-175-signup-mobile-validation (Centre-for-Open-Societal-Systems/sandbox-platform@eff0ce6ae21f)
