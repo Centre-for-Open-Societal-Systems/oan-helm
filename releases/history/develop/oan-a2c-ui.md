@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.28
+
+<!-- source-commit: ca31327f1b07bb37b08af7c416735c4dbd981317 version: 0.0.1-develop.28 -->
+Published 2026-12-09. Archive SHA-256 `13975d565c851b81663743c10a37acfaf33df3f3f2d13a05957b7fccbe246241`.
+
+- Change: Merge pull request #147 from apoorvanengineer-cpu/fix/A2C-574-hide-invite-when-bank-not-active
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ca31327f1b07](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ca31327f1b07bb37b08af7c416735c4dbd981317)
+- Changes since 0.0.1-develop.27: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/407d3c00f3c26bdbca7341b9dcbef660ded05e58...ca31327f1b07bb37b08af7c416735c4dbd981317
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.28@sha256:9ef366bbff10edd1963f1a867d2a1e12ce2b9b25d3b958c18afae85f881bd8f1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.28.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.27
 
 <!-- source-commit: 407d3c00f3c26bdbca7341b9dcbef660ded05e58 version: 0.0.1-develop.27 -->

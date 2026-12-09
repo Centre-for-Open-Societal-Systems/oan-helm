@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-a2c-ui 0.0.1-develop.28 (develop)
+
+- Merge pull request #147 from apoorvanengineer-cpu/fix/A2C-574-hide-invite-when-bank-not-active (Centre-for-Open-Societal-Systems/oan_a2c_ui@ca31327f1b07)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-09
+
 ### openg2p-livestock-registry 1.0.0-develop.10 (develop)
 
 - Livestock chart: the record contract holds the Farmer Registry's own field names (#296) (Centre-for-Open-Societal-Systems/livestock-registry@d3d36e27b14d)
