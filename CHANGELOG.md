@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### oan-da-app-ui 0.0.1-develop.103 (develop)
+
+- UI: Users and Roles DA-ID, Model Farmers filters, grievance farmer picker, stacked pagination (#140) (Centre-for-Open-Societal-Systems/oan_da_app_ui@e4475f9884e7)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-09
+
 ### oan-identitygovernance-ui 0.0.0-develop.11 (develop)
 
 - Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.103
+
+<!-- source-commit: e4475f9884e700367b0327e11067420921900435 version: 0.0.1-develop.103 -->
+Published 2026-12-09. Archive SHA-256 `dc1b4c1f49fa7e4bc7d2dcf512b266be3927f4709e0d24f10ec4e1b2c3969cbe`.
+
+- Change: UI: Users and Roles DA-ID, Model Farmers filters, grievance farmer picker, stacked pagination (#140)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@e4475f9884e7](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/e4475f9884e700367b0327e11067420921900435)
+- Changes since 0.0.1-develop.102: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/070cbb361d50398de75ad71b5f71a2c00c49c7a6...e4475f9884e700367b0327e11067420921900435
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.103` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.103.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.102
 
 <!-- source-commit: 070cbb361d50398de75ad71b5f71a2c00c49c7a6 version: 0.0.1-develop.102 -->
