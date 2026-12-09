@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-livestock-registry 1.0.0-develop.7 (develop)
+
+- Name the reason when the Farmer lookup cannot be completed (#294) (Centre-for-Open-Societal-Systems/livestock-registry@14f66cf59b00)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-09
+
 ### openg2p-farmer-registry 1.0.2-develop.25 (develop)
 
 - fix(geography): Farmer on the Gen1 geography of openg2p-data #97 (#395) (Centre-for-Open-Societal-Systems/farmer-registry@bbdc27dc60db)
