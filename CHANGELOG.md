@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-09
 
+### openg2p-farmer-registry 1.0.2-develop.25 (develop)
+
+- fix(geography): Farmer on the Gen1 geography of openg2p-data #97 (#395) (Centre-for-Open-Societal-Systems/farmer-registry@bbdc27dc60db)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-09
+
 ### oan-a2c-service 0.0.1-develop.76 (develop)
 
 - Merge pull request #203 from dhruvbhatt701/fix/A2C-574-in-review-bank-invite (Centre-for-Open-Societal-Systems/oan_a2c@1cbeb393868c)
