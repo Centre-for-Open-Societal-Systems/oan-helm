@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-gateway 0.0.1-develop.85 (develop)
+
+- Merge pull request #208 from arnavam/feat/consent-selection-options (Centre-for-Open-Societal-Systems/oan_a2c@9085c03f7c18)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.85 (develop)
+
+- Merge pull request #208 from arnavam/feat/consent-selection-options (Centre-for-Open-Societal-Systems/oan_a2c@9085c03f7c18)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-10
+
 ### oan-a2c-ui 0.0.1-develop.37 (develop)
 
 - Merge pull request #157 from arnavam/feat/dev-agent-loan-discovery-credit (Centre-for-Open-Societal-Systems/oan_a2c_ui@d8e08bb5e249)

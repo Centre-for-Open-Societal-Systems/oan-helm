@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.85
+
+<!-- source-commit: 9085c03f7c181f02c4ff631dff6ad2fe8018611c version: 0.0.1-develop.85 -->
+Published 2026-12-10. Archive SHA-256 `b88cda9f90dfa6e48837b6b4c3e9759d2ffdbeeb27957429e3a04f9460a05d4f`.
+
+- Change: Merge pull request #208 from arnavam/feat/consent-selection-options
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@9085c03f7c18](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/9085c03f7c181f02c4ff631dff6ad2fe8018611c)
+- Changes since 0.0.1-develop.84: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/46886267579cfc82520f72787754c6e78dd7cef1...9085c03f7c181f02c4ff631dff6ad2fe8018611c
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.85.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.84
 
 <!-- source-commit: 46886267579cfc82520f72787754c6e78dd7cef1 version: 0.0.1-develop.84 -->
