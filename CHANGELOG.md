@@ -10,6 +10,20 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-commons-services 1.0.0-dev.69
+
+Previous version: 1.0.0-dev.68.
+
+- fix(commons-services): switch bene-portal esignet acr_values to generated-code (b3fd5d2e)
+
+### openg2p-livestock-registry 1.0.0-dev.27
+
+Previous version: 1.0.0-dev.26.
+
+- Livestock chart: the record contract holds only the keys the slimmed lookup accepts (#365) (99a95975)
+
+## 2026-12-10
+
 ### oan-da-services 0.0.11-develop.130 (develop)
 
 - feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182) (Centre-for-Open-Societal-Systems/oan_da_app_services@d9bd5bc20db2)
