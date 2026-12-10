@@ -87,8 +87,14 @@ master-data:
     # One-time first load into the empty master_data (see above): geography, code lists and
     # samples. Afterwards geo and codelists go back to false: the COSS mds extensions and client
     # data edit the pack lists in place, and a re-load on upgrade would re-publish the pack over them.
+    # 10 Dec 2026: geo back to false (the geography is loaded; a re-load fails on the unique
+    # level mnemonic and stops the upgrade at this hook). codelists stays true for one more
+    # upgrade: the 8 Dec load ran while the API pod was still the plain OpenG2P image (the
+    # deployment was paused), so the mds_id triggers did not exist and no entry got an id.
+    # The hook API now runs on QA, so re-loading the code lists assigns ids (CR-1 ...).
+    # A follow-up sets codelists back to false.
     load:
-      geo: true
+      geo: false
       codelists: true
       samples: true
   masterDataUi:
