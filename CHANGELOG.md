@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-cropsown-registry 1.0.0-develop.10 (develop)
+
+- Search the Farmer Registry for a Farmer ID with the expression search that returns the whole record (#366) (Centre-for-Open-Societal-Systems/cropsown-regsitry@12eb553d5275)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+### openg2p-livestock-registry 1.0.0-develop.15 (develop)
+
+- Read the Farmer record from the farmer_reference block of the Farmer Registry's answer (#304) (Centre-for-Open-Societal-Systems/livestock-registry@b4dbf73f1b13)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-10
+
 ### openg2p-cropsown-registry 1.0.0-staging.4 (staging)
 
 - Name the header fields of the Farmer Registry's answer that differ (#364) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9c16dbaa7041)
