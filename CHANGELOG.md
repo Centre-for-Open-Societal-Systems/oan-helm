@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-campaigns-gateway 0.0.0-develop.28 (develop)
+
+- Merge pull request #26 from arnavam/feat/consent-manager-sms-integration (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@8c1835114022)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.28 (develop)
+
+- Merge pull request #26 from arnavam/feat/consent-manager-sms-integration (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@8c1835114022)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-10
+
 ### oan-da-app-ui 0.0.1-develop.107 (develop)
 
 - fix(dashboard): restore DA Quick actions lost in the staging merge (#146) (Centre-for-Open-Societal-Systems/oan_da_app_ui@9fd551c961c6)

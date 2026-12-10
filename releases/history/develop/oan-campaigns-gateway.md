@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.28
+
+<!-- source-commit: 8c1835114022a3f8649bac67e89b145b6796f6d5 version: 0.0.0-develop.28 -->
+Published 2026-12-10. Archive SHA-256 `4e6a03225723beb7c389c8f6decc41d979bcbb5e64cb57a2fd95d72aede43463`.
+
+- Change: Merge pull request #26 from arnavam/feat/consent-manager-sms-integration
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@8c1835114022](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/8c1835114022a3f8649bac67e89b145b6796f6d5)
+- Changes since 0.0.0-develop.26: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4...8c1835114022a3f8649bac67e89b145b6796f6d5
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.28.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.26
 
 <!-- source-commit: df059b0d9aefe1886091ff7ff79c3f1ae1b788d4 version: 0.0.0-develop.26 -->
