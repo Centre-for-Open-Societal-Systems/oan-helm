@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.146
+
+<!-- source-commit: 0d6a99d71967a7b5192dda72f4f35dfba369657d version: 0.0.1-develop.146 -->
+Published 2026-12-10. Archive SHA-256 `79c9669365c21e38b500b5e21409f4cce51a3b1e09e5c73ff8eeec0217a81d56`.
+
+- Change: Merge pull request #188 from dhruvbhatt701/feature/STG-535-guest-access-settings
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@0d6a99d71967](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/0d6a99d71967a7b5192dda72f4f35dfba369657d)
+- Changes since 0.0.1-develop.145: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/0d6a99d71967a7b5192dda72f4f35dfba369657d...0d6a99d71967a7b5192dda72f4f35dfba369657d
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.146.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.145
 
 <!-- source-commit: 0d6a99d71967a7b5192dda72f4f35dfba369657d version: 0.0.1-develop.145 -->

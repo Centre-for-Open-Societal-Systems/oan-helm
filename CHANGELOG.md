@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-grievance-gateway 0.0.1-develop.146 (develop)
+
+- Merge pull request #188 from dhruvbhatt701/feature/STG-535-guest-access-settings (Centre-for-Open-Societal-Systems/oan_grievance_service@0d6a99d71967)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.146 (develop)
+
+- Merge pull request #188 from dhruvbhatt701/feature/STG-535-guest-access-settings (Centre-for-Open-Societal-Systems/oan_grievance_service@0d6a99d71967)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-10
+
 ### openg2p-livestock-registry 1.0.0-staging.10 (staging)
 
 - Give the Celery worker the API's intake service and a service token, so ODK intakes are checked and submitted (#306) (Centre-for-Open-Societal-Systems/livestock-registry@2ac4e2552e82)
