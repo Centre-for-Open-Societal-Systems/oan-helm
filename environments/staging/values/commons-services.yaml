@@ -285,7 +285,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.9@sha256:6d4f9a966d514123ec1becb618485d0e5c8725905ddefe3241c4768fbffbc870
+        tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
       istio:
         enabled: true
         virtualservice:
@@ -312,7 +312,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.9@sha256:6d4f9a966d514123ec1becb618485d0e5c8725905ddefe3241c4768fbffbc870
+        tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
       istio:
         enabled: true
         virtualservice:
@@ -336,7 +336,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.9@sha256:6d4f9a966d514123ec1becb618485d0e5c8725905ddefe3241c4768fbffbc870
+      tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
     envVars:
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1), as on dev. An empty
       # endpoint URL means AWS. Keys: Secret consent-manager-otp-dev (minio-access-key and
