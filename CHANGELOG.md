@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-livestock-registry 1.0.0-develop.16 (develop)
+
+- Give the Celery worker the API's intake service and a service token, so ODK intakes are checked and submitted (#306) (Centre-for-Open-Societal-Systems/livestock-registry@2ac4e2552e82)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-10
+
 ### oan-identitygovernance-gateway 0.0.0-develop.20 (develop)
 
 - Merge pull request #37 from arnavam/fix/role-missing-error-message (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1df00b498134)
