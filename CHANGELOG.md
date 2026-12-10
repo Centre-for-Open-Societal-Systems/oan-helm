@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### leads-api 0.1.0-develop.11 (develop)
+
+- Merge pull request #45 from pavanns/fix/staging-a2c-key-from-leads-ns (Centre-for-Open-Societal-Systems/leads-api@3652ef5ea559)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+### oan-leads-gateway 0.1.0-develop.11 (develop)
+
+- Merge pull request #45 from pavanns/fix/staging-a2c-key-from-leads-ns (Centre-for-Open-Societal-Systems/leads-api@3652ef5ea559)
+- Images and rollback: [releases/history/develop/oan-leads-gateway.md](releases/history/develop/oan-leads-gateway.md)
+
+## 2026-12-10
+
 ### oan-a2c-gateway 0.0.1-develop.90 (develop)
 
 - Merge pull request #216 from dhruvbhatt701/fix/A2C-603-admin-edit-pending-product (Centre-for-Open-Societal-Systems/oan_a2c@dc8488416b64)
