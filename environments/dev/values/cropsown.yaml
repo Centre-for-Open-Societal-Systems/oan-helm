@@ -247,3 +247,12 @@ dashboardApi:
     iamUrl: https://staff-iam.development.oanstaging.com
     audience: cropsown-registry-dashboard-api
     role: charts:read
+
+# ECR pull secret created and refreshed by this release (as for Livestock). The pods run as the
+# namespace default ServiceAccount, which the release patches to use the secret. ECR tokens last
+# 12 hours; a CronJob renews the secret every 6 hours, so no one has to refresh it by hand.
+ecrPullSecret:
+  enabled: true
+  registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
+  serviceAccounts:
+    - default
