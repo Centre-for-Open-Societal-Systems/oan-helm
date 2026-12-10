@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-identitygovernance-ui 0.0.0-develop.12 (develop)
+
+- Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+## 2026-12-10
+
 ### oan-a2c-gateway 0.0.1-develop.85 (develop)
 
 - Merge pull request #208 from arnavam/feat/consent-selection-options (Centre-for-Open-Societal-Systems/oan_a2c@9085c03f7c18)
