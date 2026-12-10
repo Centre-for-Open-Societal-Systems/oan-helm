@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-da-app-ui 0.0.1-staging.16 (staging)
+
+- Merge pull request #147 from VSV-Coders/release/2026-12-10 (Centre-for-Open-Societal-Systems/oan_da_app_ui merge (#146)'@6cb41eb7834c)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-10
+
 ### oan-campaigns-gateway 0.0.0-develop.28 (develop)
 
 - Merge pull request #26 from arnavam/feat/consent-manager-sms-integration (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@8c1835114022)
