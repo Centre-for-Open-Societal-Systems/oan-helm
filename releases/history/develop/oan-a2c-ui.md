@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.32
+
+<!-- source-commit: 1ba7f8e44babc4540a15864c22e71a6d98f29f8d version: 0.0.1-develop.32 -->
+Published 2026-12-10. Archive SHA-256 `9c8a7bec63d2320edda4b95e822468adf2a4b2e840803882063e8e974556be6c`.
+
+- Change: Merge pull request #150 from apoorvanengineer-cpu/fix/A2C-594-bank-admin-confirm-password
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@1ba7f8e44bab](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/1ba7f8e44babc4540a15864c22e71a6d98f29f8d)
+- Changes since 0.0.1-develop.31: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/bb0568df7f5ccc83e04af3593cc77571514ac8b7...1ba7f8e44babc4540a15864c22e71a6d98f29f8d
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.32@sha256:f11010dfab034cb777f5844fec9aad53a433738fe902359b8c4e5e86027a6ca6` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.32.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.31
 
 <!-- source-commit: bb0568df7f5ccc83e04af3593cc77571514ac8b7 version: 0.0.1-develop.31 -->
