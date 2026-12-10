@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-ui 0.0.1-develop.35 (develop)
+
+- Merge pull request #153 from apoorvanengineer-cpu/fix/A2C-607-application-list-label (Centre-for-Open-Societal-Systems/oan_a2c_ui@aff9037f2d97)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-10
+
 ### oan-a2c-ui 0.0.1-develop.34 (develop)
 
 - Merge pull request #154 from apoorvanengineer-cpu/fix/A2C-608-remove-total-applicants-tile (Centre-for-Open-Societal-Systems/oan_a2c_ui@7da37e98dd7d)
