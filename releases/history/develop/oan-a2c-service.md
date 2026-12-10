@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.81
+
+<!-- source-commit: 17f7576eddb94fc51699afd0ea0cc78863852f6f version: 0.0.1-develop.81 -->
+Published 2026-12-10. Archive SHA-256 `97e7732e11ab7919ec7e0a6b131ea389ffb92fb10e0939bdae3e8a58824d7b64`.
+
+- Change: Merge pull request #205 from dhruvbhatt701/fix/A2C-564-kyc-upload-size-limit
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@17f7576eddb9](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/17f7576eddb94fc51699afd0ea0cc78863852f6f)
+- Changes since 0.0.1-develop.80: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/e9cd2f51b58169eb1afb61ac2a75a3fcf1600090...17f7576eddb94fc51699afd0ea0cc78863852f6f
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.81` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.81.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.80
 
 <!-- source-commit: e9cd2f51b58169eb1afb61ac2a75a3fcf1600090 version: 0.0.1-develop.80 -->

@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.81
+
+<!-- source-commit: 17f7576eddb94fc51699afd0ea0cc78863852f6f version: 0.0.1-develop.81 -->
+Published 2026-12-10. Archive SHA-256 `d91376b5428ae4b64e8e665105c4891f3ce0bacf053afebe2a83a0ebd595fa69`.
+
+- Change: Merge pull request #205 from dhruvbhatt701/fix/A2C-564-kyc-upload-size-limit
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@17f7576eddb9](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/17f7576eddb94fc51699afd0ea0cc78863852f6f)
+- Changes since 0.0.1-develop.77: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/89cca3a217ad642fd20d91c1d99eac38ab411928...17f7576eddb94fc51699afd0ea0cc78863852f6f
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.81.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.77
 
 <!-- source-commit: 89cca3a217ad642fd20d91c1d99eac38ab411928 version: 0.0.1-develop.77 -->
