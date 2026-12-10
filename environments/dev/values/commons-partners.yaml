@@ -20,6 +20,11 @@ partners:
       czgV7I15xTeR0H2GtNbbxb55UUe4ZZTKA4QAKGOyke/2gcOumz38IMb2OL/+NXOR
       /wIDAQAB
       -----END PUBLIC KEY-----
+  - partnerId: PARTNER_AGRI_COMPOSITE
+    name: agri-composite
+    orgName: OpenAgriNet
+    description: Agri Stack composite; registries verify its signed requests with this key
+    jwksUrl: http://agri-composite-api/.well-known/jwks.json
 
 partnerManager:
   tokenUrl: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/token

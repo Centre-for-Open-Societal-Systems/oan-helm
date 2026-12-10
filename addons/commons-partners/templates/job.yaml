@@ -1,15 +1,20 @@
 {{- if .Values.partners }}
 {{- $partners := list }}
 {{- range .Values.partners }}
-{{- $partners = append $partners (dict
+{{- $entry := dict
       "partner_id" (required "partners[].partnerId is required" .partnerId)
       "name" (required "partners[].name is required" .name)
       "org_name" (.orgName | default "OpenAgriNet")
-      "description" (.description | default "")
-      "keys" (list (dict
-        "public_key" (required "partners[].publicKey is required: Partner Management onboards no partner without a key" .publicKey)
-        "kid" (required "partners[].keyId is required" .keyId)
-        "algorithm" "RS256"))) }}
+      "description" (.description | default "") }}
+{{- if .jwksUrl }}
+{{- $_ := set $entry "jwks_url" .jwksUrl }}
+{{- else }}
+{{- $_ := set $entry "keys" (list (dict
+        "public_key" (required "partners[].publicKey is required when jwksUrl is not set" .publicKey)
+        "kid" (required "partners[].keyId is required when jwksUrl is not set" .keyId)
+        "algorithm" "RS256")) }}
+{{- end }}
+{{- $partners = append $partners $entry }}
 {{- end }}
 {{- $pm := .Values.partnerManager }}
 apiVersion: v1
