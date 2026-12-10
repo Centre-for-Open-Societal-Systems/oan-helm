@@ -593,7 +593,7 @@ iamBenePortalApi:
     jwtAssertionAud: https://esignet.qa.oanstaging.com/v1/esignet/oauth/v2/token
     scope: openid profile
     enablePkce: true
-    extraAuthorizeParams: '{"claims":{"userinfo":{"individual_id":{"essential":true},"name":{"essential":false},"address":{"essential":false},"picture":{"essential":false}},"id_token":{}},"acr_values":"mosip:idp:acr:static-code"}'
+    extraAuthorizeParams: '{"claims":{"userinfo":{"individual_id":{"essential":true},"name":{"essential":false},"address":{"essential":false},"picture":{"essential":false}},"id_token":{}},"acr_values":"mosip:idp:acr:generated-code"}'
     defaultRedirectUri: https://bene-portal.qa.oanstaging.com
 
 # Staff-realm public clients answer only on the qa hosts. prune: true replaces each listed

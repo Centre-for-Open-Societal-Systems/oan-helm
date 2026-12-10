@@ -1344,7 +1344,7 @@ iamBenePortalApi:
     # Empty: <loginProvider.defaultRedirectUri>/favicon.ico.
     logoUri: ''
     claims: [name, given_name, family_name, gender, birthdate, phone_number, email, individual_id, address, picture]
-    acrValues: ['mosip:idp:acr:static-code']
+    acrValues: ['mosip:idp:acr:generated-code']
     keygenImage: python:3.11.14-slim
     dbJobImage: postgres:16-alpine
     imagePullSecrets: []
