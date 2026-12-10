@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-farmer-registry 1.0.2-develop.26 (develop)
+
+- feat(connector): ingest the Gen1 farmer_profile form (ODK project 7) in New Dev (#399) (Centre-for-Open-Societal-Systems/farmer-registry@a4216d3cd6ac)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+### oan-a2c-gateway 0.0.1-staging.18 (staging)
+
+- Merge pull request #195 from arnavam/promote/develop-through-2026-12-05 (Centre-for-Open-Societal-Systems/oan_a2c@943d64f94ed7)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.18 (staging)
+
+- Merge pull request #195 from arnavam/promote/develop-through-2026-12-05 (Centre-for-Open-Societal-Systems/oan_a2c@943d64f94ed7)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-10
+
 ### openg2p-da-registry 1.0.1-develop.9 (develop)
 
 - Merge pull request #100 from yash7473/fix/staff-work-location-layout (Centre-for-Open-Societal-Systems/da-registry@33e2c7b2a832)
