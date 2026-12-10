@@ -63,23 +63,87 @@ flags=(-n "$namespace" --reset-values -f "$values" -f "$secrets")
 helm upgrade "$release" "$root/$archive" "${flags[@]}" --dry-run=server > /dev/null
 
 # Partner Management DB migration (scripts/migrate-partner-management-db.sql): one transaction, applied once, after
-# every check above has passed and just before the upgrade. Helm's --atomic rollback cannot undo it, so a pg_dump is
-# taken first (kept in PM_BACKUP_DIR, default pm-backups/ in the checkout, which the Jenkins job archives) and the restore
-# command is printed if anything after this point fails.
-pm_migration="$root/scripts/migrate-partner-management-db.sql"
-pg_exec() { kubectl exec -i -n "$namespace" commons-postgresql-0 -- env PGPASSWORD="$pg_pass" "$@"; }
-pg_pass=$(kubectl get secret -n "$namespace" commons-postgresql -o jsonpath='{.data.postgres-password}' | base64 -d)
-if [ "$(pg_exec psql -U postgres -d partner_management -Atc "select to_regclass('public.pm_schema_migrations') is not null and exists (select 1 from public.pm_schema_migrations where version = '2026-12-pm-1.0.2-to-dev.69')")" = t ]; then
+# every check above has passed and just before the upgrade. It runs as a Job in commons: the deployer may create Jobs
+# but not exec into pods. The Job's init container takes a pg_dump of partner_management and refuses to go on if it
+# looks empty; its main container then runs the migration. The dump is read from the init container's log and kept in
+# PM_BACKUP_DIR (default pm-backups/ in the checkout, which the Jenkins job archives). Helm's --atomic rollback cannot
+# undo the migration, so the restore command is printed if anything after it fails. Once done, ConfigMap
+# pm-db-migration-done records it and later builds skip this.
+pm_job=pm-db-migration
+if kubectl get configmap pm-db-migration-done -n "$namespace" > /dev/null 2>&1; then
   echo "Partner Management DB migration already applied"
 else
+  pg_image=$(kubectl get pod commons-postgresql-0 -n "$namespace" -o jsonpath='{.spec.containers[0].image}')
+  kubectl delete job "$pm_job" -n "$namespace" --ignore-not-found > /dev/null
+  kubectl create configmap pm-db-migration-sql -n "$namespace" \
+    --from-file=migrate.sql="$root/scripts/migrate-partner-management-db.sql" --dry-run=client -o yaml | kubectl apply -f - > /dev/null
+  sed "s#__PG_IMAGE__#$pg_image#" <<'JOB' | kubectl apply -n "$namespace" -f - > /dev/null
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pm-db-migration
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      imagePullSecrets:
+        - name: ecr-pull-secret
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+      volumes:
+        - name: backup
+          emptyDir: {}
+        - name: sql
+          configMap:
+            name: pm-db-migration-sql
+      initContainers:
+        - name: backup
+          image: __PG_IMAGE__
+          command: [bash, -ec]
+          args:
+            - |
+              pg_dump -d partner_management --clean --if-exists > /backup/pm.sql
+              test "$(wc -l < /backup/pm.sql)" -gt 50
+              echo "-- BEGIN PM BACKUP"
+              cat /backup/pm.sql
+              echo "-- END PM BACKUP"
+          env: &pgenv
+            - {name: PGHOST, value: commons-postgresql}
+            - {name: PGUSER, value: postgres}
+            - name: PGPASSWORD
+              valueFrom: {secretKeyRef: {name: commons-postgresql, key: postgres-password}}
+          volumeMounts: [{name: backup, mountPath: /backup}]
+          securityContext: {allowPrivilegeEscalation: false}
+      containers:
+        - name: migrate
+          image: __PG_IMAGE__
+          command: [psql, -v, ON_ERROR_STOP=1, -d, partner_management, -f, /sql/migrate.sql]
+          env: *pgenv
+          volumeMounts: [{name: sql, mountPath: /sql}]
+          securityContext: {allowPrivilegeEscalation: false}
+JOB
+  echo "running Partner Management DB migration as Job $pm_job"
+  outcome=''
+  for _ in $(seq 1 90); do
+    state=$(kubectl get job "$pm_job" -n "$namespace" -o jsonpath='{.status.succeeded}/{.status.failed}')
+    case "$state" in 1/*) outcome=ok; break ;; */1) outcome=failed; break ;; esac
+    sleep 5
+  done
+  kubectl logs "job/$pm_job" -n "$namespace" -c migrate || true
+  if [ "$outcome" != ok ]; then
+    echo "Partner Management DB migration did not succeed (${outcome:-timed out}); it is one transaction, so nothing was changed" >&2
+    kubectl logs "job/$pm_job" -n "$namespace" -c backup 2>&1 | grep -v -e '^-- ' | tail -5 >&2 || true
+    exit 1
+  fi
   backup_dir=${PM_BACKUP_DIR:-$root/pm-backups}
   mkdir -p "$backup_dir"
   backup="$backup_dir/partner_management-$(date -u +%Y%m%dT%H%M%SZ).sql.gz"
-  pg_exec pg_dump -U postgres -d partner_management --clean --if-exists | gzip > "$backup"
-  test "$(gzip -dc "$backup" | wc -l)" -gt 50 || { echo "backup $backup looks empty; not migrating" >&2; exit 1; }
-  echo "running Partner Management DB migration (backup: $backup)"
-  pg_exec psql -U postgres -d partner_management -v ON_ERROR_STOP=1 < "$pm_migration"
-  trap 'rc=$?; [ "$rc" -eq 0 ] || echo "delivery failed after the Partner Management DB migration committed; restore with: gzip -dc $backup | kubectl exec -i -n $namespace commons-postgresql-0 -- env PGPASSWORD=<postgres-password> psql -U postgres -d partner_management" >&2; rm -rf "$work"' EXIT
+  kubectl logs "job/$pm_job" -n "$namespace" -c backup | sed -n '/^-- BEGIN PM BACKUP$/,/^-- END PM BACKUP$/p' | gzip > "$backup"
+  kubectl create configmap pm-db-migration-done -n "$namespace" --from-literal=applied="$(date -u +%FT%TZ)" > /dev/null
+  trap 'rc=$?; [ "$rc" -eq 0 ] || echo "delivery failed after the Partner Management DB migration committed; an admin can restore with: gzip -dc $backup | kubectl exec -i -n $namespace commons-postgresql-0 -- env PGPASSWORD=<postgres-password> psql -U postgres -d partner_management" >&2; rm -rf "$work"' EXIT
 fi
 helm upgrade "$release" "$root/$archive" "${flags[@]}" --atomic --wait --timeout "${HELM_TIMEOUT:-30m}"
 
