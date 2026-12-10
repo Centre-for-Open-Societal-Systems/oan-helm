@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.90
+
+<!-- source-commit: dc8488416b6491258003294bf468baad7fb63fd1 version: 0.0.1-develop.90 -->
+Published 2026-12-10. Archive SHA-256 `3ddf1fadfe9f74cc478cef0ab44bf0b0cbc9a93b4cba5fdf239a84f5b0d9d0ca`.
+
+- Change: Merge pull request #216 from dhruvbhatt701/fix/A2C-603-admin-edit-pending-product
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@dc8488416b64](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/dc8488416b6491258003294bf468baad7fb63fd1)
+- Changes since 0.0.1-develop.88: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/027a697c20e588eef59d69deeb1a932d0238121c...dc8488416b6491258003294bf468baad7fb63fd1
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.90.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.88
 
 <!-- source-commit: 027a697c20e588eef59d69deeb1a932d0238121c version: 0.0.1-develop.88 -->
