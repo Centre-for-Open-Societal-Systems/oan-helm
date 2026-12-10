@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-service 0.0.1-develop.82 (develop)
+
+- Merge pull request #197 from arnavam/refactor/permission-based-access (Centre-for-Open-Societal-Systems/oan_a2c@04a09ee015b8)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-10
+
 ### oan-a2c-gateway 0.0.1-develop.81 (develop)
 
 - Merge pull request #205 from dhruvbhatt701/fix/A2C-564-kyc-upload-size-limit (Centre-for-Open-Societal-Systems/oan_a2c@17f7576eddb9)
