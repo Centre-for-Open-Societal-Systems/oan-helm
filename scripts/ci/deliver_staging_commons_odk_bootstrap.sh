@@ -24,6 +24,21 @@ if [ "$running" = "$wanted" ]; then
 fi
 echo "delivering $release (staging runs: ${running:-no record})"
 
+# Objects of this release that were applied by hand before Helm delivered it (ServiceAccount, Role, RoleBinding and
+# ConfigMap named like the release) have no Helm owner, so helm install refuses them. Hand them to this release by
+# labelling them; nothing is deleted or changed otherwise. An object that a Helm release already owns is never touched.
+for kind in serviceaccount role rolebinding configmap; do
+  if kubectl get "$kind" "$release" -n "$namespace" > /dev/null 2>&1; then
+    owner=$(kubectl get "$kind" "$release" -n "$namespace" -o jsonpath='{.metadata.annotations.meta\.helm\.sh/release-name}' 2>/dev/null || true)
+    if [ -z "$owner" ]; then
+      echo "adopting $kind/$release into $release"
+      kubectl label "$kind" "$release" -n "$namespace" app.kubernetes.io/managed-by=Helm --overwrite
+      kubectl annotate "$kind" "$release" -n "$namespace" meta.helm.sh/release-name="$release" \
+        meta.helm.sh/release-namespace="$namespace" --overwrite
+    fi
+  fi
+done
+
 flags=(-n "$namespace" --reset-values -f "$values")
 helm upgrade --install "$release" "$chart" "${flags[@]}" --dry-run=server > /dev/null
 if ! helm upgrade --install "$release" "$chart" "${flags[@]}" --atomic --wait --timeout "${HELM_TIMEOUT:-15m}"; then
