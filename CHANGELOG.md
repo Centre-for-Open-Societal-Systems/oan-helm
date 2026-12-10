@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-gateway 0.0.1-staging.19 (staging)
+
+- Merge pull request #217 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@a3cf7f1df4fb)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.19 (staging)
+
+- Merge pull request #217 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@a3cf7f1df4fb)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-10
+
 ### openg2p-da-registry 1.0.1-develop.10 (develop)
 
 - Merge pull request #101 from yash7473/fix/da-import-log-no-fayda (Centre-for-Open-Societal-Systems/da-registry@23a0d4edb11e)
