@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.108
+
+<!-- source-commit: 9545f7e0a12ddc50231c8ffc5870ba4c5e71cd15 version: 0.0.1-develop.108 -->
+Published 2026-12-10. Archive SHA-256 `84ccc98f1ee7e6ebac727ec0c88e6a0b7decd12935ea839b16a0aca51aea9279`.
+
+- Change: Agent API on da-agents, fewer repeated calls, Zone-based dashboards (#148)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@9545f7e0a12d](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/9545f7e0a12ddc50231c8ffc5870ba4c5e71cd15)
+- Changes since 0.0.1-develop.107: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/9fd551c961c62d086b6c9de747ed154e79829693...9545f7e0a12ddc50231c8ffc5870ba4c5e71cd15
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.108` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.108.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.107
 
 <!-- source-commit: 9fd551c961c62d086b6c9de747ed154e79829693 version: 0.0.1-develop.107 -->

@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-da-app-ui 0.0.1-develop.108 (develop)
+
+- Agent API on da-agents, fewer repeated calls, Zone-based dashboards (#148) (Centre-for-Open-Societal-Systems/oan_da_app_ui@9545f7e0a12d)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-10
+
 ### oan-da-services 0.0.11-develop.131 (develop)
 
 - feat(agents): return fayda_id in POST /da-agents rows (#184) (Centre-for-Open-Societal-Systems/oan_da_app_services@98087a199a0f)
