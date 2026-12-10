@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-farmer-registry 1.0.2-develop.28 (develop)
+
+- Accept any current_land_use on a Land (#397) (Centre-for-Open-Societal-Systems/farmer-registry@b396094d7601)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-10
+
 ### leads-api 0.1.0-develop.11 (develop)
 
 - Merge pull request #45 from pavanns/fix/staging-a2c-key-from-leads-ns (Centre-for-Open-Societal-Systems/leads-api@3652ef5ea559)
