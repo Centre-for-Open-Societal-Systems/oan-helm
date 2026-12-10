@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.89
+
+<!-- source-commit: 477e5f53ecc48d7ad2e45f18d43a3663afb536f3 version: 0.0.1-develop.89 -->
+Published 2026-12-10. Archive SHA-256 `e4a75b75f6999a96b3ba6cb5af086bb313db51451550aa57cc9e8a4d1732d9c6`.
+
+- Change: Merge pull request #218 from arnavam/fix/staging-iam-application-key
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@477e5f53ecc4](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/477e5f53ecc48d7ad2e45f18d43a3663afb536f3)
+- Changes since 0.0.1-develop.88: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/027a697c20e588eef59d69deeb1a932d0238121c...477e5f53ecc48d7ad2e45f18d43a3663afb536f3
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.89` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.89.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.88
 
 <!-- source-commit: 027a697c20e588eef59d69deeb1a932d0238121c version: 0.0.1-develop.88 -->

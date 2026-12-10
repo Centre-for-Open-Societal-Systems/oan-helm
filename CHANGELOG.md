@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-service 0.0.1-develop.89 (develop)
+
+- Merge pull request #218 from arnavam/fix/staging-iam-application-key (Centre-for-Open-Societal-Systems/oan_a2c@477e5f53ecc4)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-10
+
 ### oan-a2c-ui 0.0.1-staging.8 (staging)
 
 - Merge pull request #155 from apoorvanengineer-cpu/fix/A2C-572-inactive-user-login-message (Centre-for-Open-Societal-Systems/oan_a2c_ui@23efd29ca747)
