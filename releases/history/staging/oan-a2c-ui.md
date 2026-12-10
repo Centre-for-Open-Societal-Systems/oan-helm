@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.8
+
+<!-- source-commit: 23efd29ca747aef4d800eaead138562bc19a2a13 version: 0.0.1-staging.8 -->
+Published 2026-12-10. Archive SHA-256 `9e56cda2b1d4b6a1fe42f13546911e6301afc1ab365addfc1f5e47cfeee2106d`.
+
+- Change: Merge pull request #155 from apoorvanengineer-cpu/fix/A2C-572-inactive-user-login-message
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@23efd29ca747](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/23efd29ca747aef4d800eaead138562bc19a2a13)
+- Changes since 0.0.1-staging.7: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1519c172d2e0ffbf781c36e21a8a07412a2c6e9e...23efd29ca747aef4d800eaead138562bc19a2a13
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.8@sha256:5326aefb0c58bbd222e44cace57fb44f6e15bbaf60d373a4f17605fddd9afbc2` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.8.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.7
 
 <!-- source-commit: 1519c172d2e0ffbf781c36e21a8a07412a2c6e9e version: 0.0.1-staging.7 -->
