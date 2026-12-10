@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-ui 0.0.1-develop.33 (develop)
+
+- Merge pull request #152 from apoorvanengineer-cpu/fix/A2C-602-block-paste-confirm-password (Centre-for-Open-Societal-Systems/oan_a2c_ui@01309480e7a1)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-10
+
 ### oan-a2c-gateway 0.0.1-develop.83 (develop)
 
 - Merge pull request #206 from dhruvbhatt701/fix/A2C-565-invite-agent-fields (Centre-for-Open-Societal-Systems/oan_a2c@eb8b9b84dfee)

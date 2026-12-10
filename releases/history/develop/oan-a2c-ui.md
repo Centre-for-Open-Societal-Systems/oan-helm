@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.33
+
+<!-- source-commit: 01309480e7a1b523c04e211bb839c572ca9f161c version: 0.0.1-develop.33 -->
+Published 2026-12-10. Archive SHA-256 `00fef0ae322dd80ce41bafee4c1bc4d18471eeab065dc1784b4263f58760618a`.
+
+- Change: Merge pull request #152 from apoorvanengineer-cpu/fix/A2C-602-block-paste-confirm-password
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@01309480e7a1](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/01309480e7a1b523c04e211bb839c572ca9f161c)
+- Changes since 0.0.1-develop.32: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1ba7f8e44babc4540a15864c22e71a6d98f29f8d...01309480e7a1b523c04e211bb839c572ca9f161c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.33@sha256:249231e06b9d6ed8a81d6eb4c44b44b093874e83cdaa5901f98ecbf83b13cd28` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.33.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.32
 
 <!-- source-commit: 1ba7f8e44babc4540a15864c22e71a6d98f29f8d version: 0.0.1-develop.32 -->
