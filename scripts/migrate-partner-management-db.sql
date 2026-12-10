@@ -49,6 +49,12 @@ CREATE TABLE IF NOT EXISTS public.pm_partner_policies (
     updated_at timestamp without time zone
 );
 
+-- The migration runs as postgres, but the app runs as partner_management_user and alters its own tables at startup
+-- (ALTER TABLE ... ADD COLUMN IF NOT EXISTS): a table left owned by postgres crash-loops every Partner Management pod
+-- with "must be owner of table".
+ALTER TABLE public.pm_partner_policies OWNER TO partner_management_user;
+ALTER TABLE public.pm_schema_migrations OWNER TO partner_management_user;
+
 DO $$
 BEGIN
     IF NOT EXISTS (
