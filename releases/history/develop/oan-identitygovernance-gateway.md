@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.20
+
+<!-- source-commit: 1df00b498134bb42666e9309b44bd802e58e9830 version: 0.0.0-develop.20 -->
+Published 2026-12-10. Archive SHA-256 `62a07ba1bcca75772fec064c219d173be91e842b246f389cf8f68f05eec256a7`.
+
+- Change: Merge pull request #37 from arnavam/fix/role-missing-error-message
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1df00b498134](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/1df00b498134bb42666e9309b44bd802e58e9830)
+- Changes since 0.0.0-develop.19: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/c61fcbd3396bd43220e20d5c1d6261cd5648ea3c...1df00b498134bb42666e9309b44bd802e58e9830
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.20.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.19
 
 <!-- source-commit: c61fcbd3396bd43220e20d5c1d6261cd5648ea3c version: 0.0.0-develop.19 -->

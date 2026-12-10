@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-identitygovernance-gateway 0.0.0-develop.20 (develop)
+
+- Merge pull request #37 from arnavam/fix/role-missing-error-message (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1df00b498134)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.20 (develop)
+
+- Merge pull request #37 from arnavam/fix/role-missing-error-message (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1df00b498134)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-10
+
 ### openg2p-cropsown-registry 1.0.0-staging.6 (staging)
 
 - Search the Farmer Registry for a Farmer ID with the expression search that returns the whole record (#366) (Centre-for-Open-Societal-Systems/cropsown-regsitry@12eb553d5275)
