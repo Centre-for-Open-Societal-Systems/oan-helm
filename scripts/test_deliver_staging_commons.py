@@ -108,7 +108,7 @@ class DeliverStagingCommons(unittest.TestCase):
         self.assertIn('environments/staging/values/odk-bootstrap.yaml', script)
         self.assertNotIn('environments/dev', script)
         # Hand-applied leftovers are handed to the release before helm runs, and an owned object is left alone.
-        self.assertLess(script.index('adopting $kind/$release'), script.index('helm upgrade --install'))
+        self.assertLess(script.index('adopting $kind/$release'), script.index('helm upgrade --install "$release"'))
         self.assertIn('meta.helm.sh/release-name', script)
         self.assertIn('[ -z "$owner" ]', script)
         self.assertIn('--reset-values', script)
