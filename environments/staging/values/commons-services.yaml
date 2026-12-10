@@ -325,11 +325,29 @@ openg2p-consent-manager:
       # minio-secret-key hold the AWS IAM user's keys).
       CONSENT_MANAGER_OTP_PUBLISH_ENDPOINT_URL: ''
       CONSENT_MANAGER_OTP_PUBLISH_REGION: ap-south-1
-      # SMS through the 8028 gateway stays off for now, so the bucket copy above is written.
-      # Secret consent-sms8028 and the oan-phone-map key are already in place for when it is
-      # switched to 'true'.
+      # The consent OTP is sent by SMS via OAN Campaigns (/api/v1/messages/sms); SMS8028 direct
+      # delivery stays off so the two transports never conflict. Secret oan-caller-dpi-consent
+      # (key `token`) holds the Frappe API credential (`<api_key>:<api_secret>`).
+      CONSENT_MANAGER_OAN_DELIVERY_ENABLED: 'true'
+      CONSENT_MANAGER_OAN_BASE_URL: https://campaigns-service.qa.oanstaging.com
+      CONSENT_MANAGER_OAN_AUTH_SCHEME: token
       CONSENT_MANAGER_SMS8028_ENABLED: 'false'
+      # Evidence S3 storage (Garage in commons).
+      CONSENT_MANAGER_EVIDENCE_S3_ENDPOINT: http://commons-garage.commons.svc.cluster.local:3900
+      CONSENT_MANAGER_EVIDENCE_S3_BUCKET: consent-evidence
+      CONSENT_MANAGER_EVIDENCE_S3_REGION: us-east-1
       CONSENT_MANAGER_AWE_CALLBACK_URL: http://{{ .Release.Name }}-cm-api.{{ .Release.Namespace }}.svc.cluster.local/consent/v1/awe/webhooks/decision
+    envVarsFrom:
+      CONSENT_MANAGER_EVIDENCE_S3_ACCESS_KEY:
+        secretKeyRef:
+          name: commons-minio
+          key: root-user
+          optional: true
+      CONSENT_MANAGER_EVIDENCE_S3_SECRET_KEY:
+        secretKeyRef:
+          name: commons-minio
+          key: root-password
+          optional: true
     istio:
       virtualservice:
         gateway: istio-system/staging
