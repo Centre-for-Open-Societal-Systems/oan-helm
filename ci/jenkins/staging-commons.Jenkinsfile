@@ -101,6 +101,17 @@ pipeline {
                         }
                     }
                 }
+                // ODK Central's test-submission app user for each registry, kept in Secrets in commons
+                // (scripts/ci/deliver_staging_commons_odk_bootstrap.sh, record odk-bootstrap-delivery). After Commons
+                // services, which run ODK Central and Keycloak.
+                stage('Deliver ODK bootstrap') {
+                    when { allOf { branch 'main'; not { changeRequest() } } }
+                    steps {
+                        withCredentials([file(credentialsId: 'staging-commons-deployer-kubeconfig', variable: 'KUBECONFIG')]) {
+                            sh 'bash scripts/ci/deliver_staging_commons_odk_bootstrap.sh'
+                        }
+                    }
+                }
                 // The OAN staging Helm repository in Rancher (scripts/ci/deliver_staging_rancher_repo.sh).
                 stage('Register OAN Helm repository in Rancher') {
                     when { allOf { branch 'main'; not { changeRequest() } } }

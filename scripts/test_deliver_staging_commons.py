@@ -101,6 +101,27 @@ class DeliverStagingCommons(unittest.TestCase):
         job = (ROOT / 'addons/commons-partners/templates/job.yaml').read_text(encoding='utf-8')
         self.assertNotIn('hook-succeeded', job)
 
+    def test_odk_bootstrap_delivery_follows_main_after_commons_services(self):
+        script = (ROOT / 'scripts/ci/deliver_staging_commons_odk_bootstrap.sh').read_text(encoding='utf-8')
+        self.assertIn('record=odk-bootstrap-delivery', script)
+        self.assertIn('addons/odk-bootstrap', script)
+        self.assertIn('environments/staging/values/odk-bootstrap.yaml', script)
+        self.assertNotIn('environments/dev', script)
+        self.assertIn('--reset-values', script)
+        self.assertLess(script.index('--atomic --wait'), script.index('kubectl create configmap'))
+        pipeline = (ROOT / 'ci/jenkins/staging-commons.Jenkinsfile').read_text(encoding='utf-8')
+        # ODK Central and Keycloak run in Commons services, so the bootstrap comes after them.
+        self.assertLess(pipeline.index('deliver_staging_commons.sh "'), pipeline.index('deliver_staging_commons_odk_bootstrap.sh'))
+        values = (ROOT / 'environments/staging/values/odk-bootstrap.yaml').read_text(encoding='utf-8')
+        self.assertIn('publicUrl: https://odk-central.qa.oanstaging.com', values)
+        for project in ('Farmer Registry', 'Crop Sown Registry', 'Gen2 Livestock Registry'):
+            self.assertIn(f'project: {project}', values)
+        for form in ('farmer_profile', 'crop_sown_registry_plan', 'livestock_registry'):
+            self.assertIn(form, values)
+        self.assertNotIn('development.oanstaging.com', values)
+        # A failed hook Job stays until the next delivery and its log is printed before the script fails.
+        self.assertIn('kubectl logs "job/$release"', script)
+
     def test_superuser_rotation_runs_between_base_and_services_and_never_exposes_the_value(self):
         pipeline = (ROOT / 'ci/jenkins/staging-commons.Jenkinsfile').read_text(encoding='utf-8')
         rotate = pipeline.index('deliver_staging_commons_postgres_superuser_rotation.sh')
@@ -141,7 +162,7 @@ class DeliverStagingCommons(unittest.TestCase):
     def test_commons_deliveries_use_their_own_deployer_in_commons_only(self):
         pipeline = (ROOT / 'ci/jenkins/staging-commons.Jenkinsfile').read_text(encoding='utf-8')
         self.assertNotIn('staging-rke2-kubeconfig', pipeline.split('pipeline {', 1)[1])
-        self.assertEqual(pipeline.count("credentialsId: 'staging-commons-deployer-kubeconfig'"), 8)
+        self.assertEqual(pipeline.count("credentialsId: 'staging-commons-deployer-kubeconfig'"), 9)
         rbac = (ROOT / 'environments/staging/rbac/commons-deployer-rbac.yaml').read_text(encoding='utf-8')
         body = '\n'.join(line for line in rbac.splitlines() if not line.startswith('#'))
         self.assertNotIn('ClusterRole', body)
