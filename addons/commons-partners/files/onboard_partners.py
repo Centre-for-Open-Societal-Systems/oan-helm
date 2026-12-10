@@ -14,6 +14,7 @@ Job: turning it back on is a partner manager's decision. Partner Management onbo
 sender that signs nothing, like the staff portal, that key's private half was discarded when it was made: nobody can
 sign as the partner. No policies are added, and an existing partner's keys are not changed.
 """
+import base64
 import json
 import os
 import sys
@@ -75,6 +76,41 @@ def items(payload):
     return []
 
 
+def _b64url_decode(val):
+    return base64.urlsafe_b64decode(val + "=" * (-len(val) % 4))
+
+
+def _ec_p256_jwk_to_pem(jwk):
+    # SubjectPublicKeyInfo ASN.1 DER prefix for EC P-256 (prime256v1) uncompressed point.
+    spki_prefix = bytes.fromhex("3059301306072a8648ce3d020106082a8648ce3d03010703420004")
+    x = _b64url_decode(jwk["x"])
+    y = _b64url_decode(jwk["y"])
+    if len(x) != 32 or len(y) != 32:
+        raise ValueError("invalid P-256 coordinate length")
+    raw_b64 = base64.b64encode(spki_prefix + x + y).decode("ascii")
+    lines = "\n".join(raw_b64[i:i + 64] for i in range(0, len(raw_b64), 64))
+    return f"-----BEGIN PUBLIC KEY-----\n{lines}\n-----END PUBLIC KEY-----\n"
+
+
+def resolve_keys(wanted):
+    if wanted.get("keys"):
+        return wanted["keys"]
+    jwks_url = wanted.get("jwks_url")
+    if not jwks_url:
+        raise Refused(f"{wanted['partner_id']} has neither keys nor jwks_url")
+    status, payload = send("GET", jwks_url)
+    if status != 200 or not isinstance(payload, dict):
+        raise Retry(f"JWKS {jwks_url} answered HTTP {status}")
+    for jwk in payload.get("keys") or []:
+        if jwk.get("kty") == "EC" and jwk.get("crv") == "P-256" and jwk.get("kid"):
+            return [{
+                "public_key": _ec_p256_jwk_to_pem(jwk),
+                "kid": jwk["kid"],
+                "algorithm": jwk.get("alg") or "ES256",
+            }]
+    raise Retry(f"JWKS {jwks_url} returned no EC P-256 key")
+
+
 class PartnerManager:
     def __init__(self, config, secret):
         self.base = config["partnerManagerUrl"].rstrip("/")
@@ -118,9 +154,10 @@ class PartnerManager:
         partner_id = wanted["partner_id"]
         found = self.partner(partner_id)
         if found is None:
+            keys = resolve_keys(wanted)
             status, payload = self.call("POST", "/partners/requests/onboarding", {
                 "partner_id": partner_id, "name": wanted["name"], "org_name": wanted["org_name"],
-                "description": wanted["description"], "keys": wanted["keys"]})
+                "description": wanted["description"], "keys": keys})
             if status < 300 and isinstance(payload, dict) and payload.get("id"):
                 self.approve(partner_id, payload["id"])
                 return "onboarded and approved"

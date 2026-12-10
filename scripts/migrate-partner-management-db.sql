@@ -58,4 +58,60 @@ ALTER TABLE public.pm_partner_requests
 ALTER TABLE public.pm_partners
     ADD COLUMN IF NOT EXISTS keys_from_jwks_url boolean NOT NULL DEFAULT false;
 
+-- Copy every legacy partner whose partner_id does not yet start with PARTNER_
+-- into its PARTNER_<UPPER> equivalent (along with its active/existing keys).
+INSERT INTO public.pm_partners (
+    partner_id, name, org_name, description, jwks_url, status,
+    created_by, approved_by, id, created_at, updated_at, keys_from_jwks_url
+)
+SELECT
+    'PARTNER_' || upper(regexp_replace(trim(p.partner_id), '[^A-Za-z0-9_]+', '_', 'g')) AS new_partner_id,
+    p.name,
+    p.org_name,
+    p.description,
+    p.jwks_url,
+    p.status,
+    p.created_by,
+    p.approved_by,
+    gen_random_uuid()::text,
+    p.created_at,
+    p.updated_at,
+    p.keys_from_jwks_url
+FROM public.pm_partners p
+WHERE trim(p.partner_id) <> ''
+  AND p.partner_id NOT LIKE 'PARTNER\_%' ESCAPE '\'
+  AND NOT EXISTS (
+      SELECT 1 FROM public.pm_partners existing
+      WHERE existing.partner_id = 'PARTNER_' || upper(regexp_replace(trim(p.partner_id), '[^A-Za-z0-9_]+', '_', 'g'))
+  );
+
+INSERT INTO public.pm_partner_keys (
+    partner_id, kid, algorithm, public_key, key_fingerprint, status,
+    not_before, not_after, id, created_at, updated_at
+)
+SELECT
+    'PARTNER_' || upper(regexp_replace(trim(k.partner_id), '[^A-Za-z0-9_]+', '_', 'g')) AS new_partner_id,
+    k.kid,
+    k.algorithm,
+    k.public_key,
+    k.key_fingerprint,
+    k.status,
+    k.not_before,
+    k.not_after,
+    gen_random_uuid()::text,
+    k.created_at,
+    k.updated_at
+FROM public.pm_partner_keys k
+WHERE trim(k.partner_id) <> ''
+  AND k.partner_id NOT LIKE 'PARTNER\_%' ESCAPE '\'
+  AND EXISTS (
+      SELECT 1 FROM public.pm_partners np
+      WHERE np.partner_id = 'PARTNER_' || upper(regexp_replace(trim(k.partner_id), '[^A-Za-z0-9_]+', '_', 'g'))
+  )
+  AND NOT EXISTS (
+      SELECT 1 FROM public.pm_partner_keys ek
+      WHERE ek.partner_id = 'PARTNER_' || upper(regexp_replace(trim(k.partner_id), '[^A-Za-z0-9_]+', '_', 'g'))
+        AND ek.kid = k.kid
+  );
+
 COMMIT;
