@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.34
+
+<!-- source-commit: 7da37e98dd7d6adbd0f6dd93a2f3c26027d3d68b version: 0.0.1-develop.34 -->
+Published 2026-12-10. Archive SHA-256 `2e4662a482f6f567ae100dfa9fb523df186787cf64925075604e725edb6e78b8`.
+
+- Change: Merge pull request #154 from apoorvanengineer-cpu/fix/A2C-608-remove-total-applicants-tile
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@7da37e98dd7d](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/7da37e98dd7d6adbd0f6dd93a2f3c26027d3d68b)
+- Changes since 0.0.1-develop.33: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/01309480e7a1b523c04e211bb839c572ca9f161c...7da37e98dd7d6adbd0f6dd93a2f3c26027d3d68b
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.34@sha256:11c7c07c62d52b1ef52fc7c12ddd24bd644119bf9dd206e75b27bff28c1ba183` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.34.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.33
 
 <!-- source-commit: 01309480e7a1b523c04e211bb839c572ca9f161c version: 0.0.1-develop.33 -->
