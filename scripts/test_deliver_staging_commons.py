@@ -107,6 +107,10 @@ class DeliverStagingCommons(unittest.TestCase):
         self.assertIn('addons/odk-bootstrap', script)
         self.assertIn('environments/staging/values/odk-bootstrap.yaml', script)
         self.assertNotIn('environments/dev', script)
+        # Hand-applied leftovers are handed to the release before helm runs, and an owned object is left alone.
+        self.assertLess(script.index('adopting $kind/$release'), script.index('helm upgrade --install'))
+        self.assertIn('meta.helm.sh/release-name', script)
+        self.assertIn('[ -z "$owner" ]', script)
         self.assertIn('--reset-values', script)
         self.assertLess(script.index('--atomic --wait'), script.index('kubectl create configmap'))
         pipeline = (ROOT / 'ci/jenkins/staging-commons.Jenkinsfile').read_text(encoding='utf-8')
