@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.87
+
+<!-- source-commit: c42462a12a895287014f56864b404ac2f0405cc8 version: 0.0.1-develop.87 -->
+Published 2026-12-10. Archive SHA-256 `34df3bb3a5ef1ce79c1c249d087c52fe5eff2e79ece3322ed4b707661fda866e`.
+
+- Change: Merge pull request #211 from dhruvbhatt701/fix/A2C-597-tin-digits
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@c42462a12a89](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/c42462a12a895287014f56864b404ac2f0405cc8)
+- Changes since 0.0.1-develop.86: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/293e652b8113fa61757d3066e52b1fb3c1118b05...c42462a12a895287014f56864b404ac2f0405cc8
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.87` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.87.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.86
 
 <!-- source-commit: 293e652b8113fa61757d3066e52b1fb3c1118b05 version: 0.0.1-develop.86 -->
