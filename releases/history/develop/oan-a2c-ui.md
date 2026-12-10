@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.36
+
+<!-- source-commit: d7ed2629cebd4e98b19a783275407ce9097f0bc7 version: 0.0.1-develop.36 -->
+Published 2026-12-10. Archive SHA-256 `4da2e9d6fde5c1ab1392cd2b2b0ff9f0578bb19ffa530b95759ea2599f20a3be`.
+
+- Change: Merge pull request #149 from apoorvanengineer-cpu/fix/A2C-565-invite-agent-fields
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@d7ed2629cebd](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/d7ed2629cebd4e98b19a783275407ce9097f0bc7)
+- Changes since 0.0.1-develop.35: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/aff9037f2d979ede2f1a3231cfeb9c11a9d70d72...d7ed2629cebd4e98b19a783275407ce9097f0bc7
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.36@sha256:fcb538f2140f4d4fa8e01399e5ff8a61d510311564344da14749a6c3155a1fc1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.36.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.35
 
 <!-- source-commit: aff9037f2d979ede2f1a3231cfeb9c11a9d70d72 version: 0.0.1-develop.35 -->
