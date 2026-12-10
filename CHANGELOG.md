@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-gateway 0.0.1-develop.86 (develop)
+
+- Merge pull request #209 from dhruvbhatt701/fix/A2C-596-postal-website-contact (Centre-for-Open-Societal-Systems/oan_a2c@293e652b8113)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.86 (develop)
+
+- Merge pull request #209 from dhruvbhatt701/fix/A2C-596-postal-website-contact (Centre-for-Open-Societal-Systems/oan_a2c@293e652b8113)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-10
+
 ### oan-da-app-ui 0.0.1-develop.108 (develop)
 
 - Agent API on da-agents, fewer repeated calls, Zone-based dashboards (#148) (Centre-for-Open-Societal-Systems/oan_da_app_ui@9545f7e0a12d)

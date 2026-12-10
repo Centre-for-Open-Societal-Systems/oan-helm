@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.86
+
+<!-- source-commit: 293e652b8113fa61757d3066e52b1fb3c1118b05 version: 0.0.1-develop.86 -->
+Published 2026-12-10. Archive SHA-256 `fae2c5463a90dc23b6af08b6735dd19981930850b08defac7435bb2022de8145`.
+
+- Change: Merge pull request #209 from dhruvbhatt701/fix/A2C-596-postal-website-contact
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@293e652b8113](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/293e652b8113fa61757d3066e52b1fb3c1118b05)
+- Changes since 0.0.1-develop.85: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/9085c03f7c181f02c4ff631dff6ad2fe8018611c...293e652b8113fa61757d3066e52b1fb3c1118b05
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.86.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.85
 
 <!-- source-commit: 9085c03f7c181f02c4ff631dff6ad2fe8018611c version: 0.0.1-develop.85 -->
