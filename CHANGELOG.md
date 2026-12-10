@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-da-services 0.0.11-develop.130 (develop)
+
+- feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182) (Centre-for-Open-Societal-Systems/oan_da_app_services@d9bd5bc20db2)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-10
+
 ### oan-campaigns-gateway 0.0.0-develop.26 (develop)
 
 - Merge pull request #24 from arnavam/ci/use-oan-helm-main (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef)

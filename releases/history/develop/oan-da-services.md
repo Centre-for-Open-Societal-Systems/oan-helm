@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.130
+
+<!-- source-commit: d9bd5bc20db29c180a5049c5dbc977efbb23a4db version: 0.0.11-develop.130 -->
+Published 2026-12-10. Archive SHA-256 `3256334ba238ebc2a66844ed7e03b53f95d57cf75485744597d3fec4baa14ce7`.
+
+- Change: feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@d9bd5bc20db2](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/d9bd5bc20db29c180a5049c5dbc977efbb23a4db)
+- Changes since 0.0.11-develop.129: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/d9bd5bc20db29c180a5049c5dbc977efbb23a4db...d9bd5bc20db29c180a5049c5dbc977efbb23a4db
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.130` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.130.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.129
 
 <!-- source-commit: d9bd5bc20db29c180a5049c5dbc977efbb23a4db version: 0.0.11-develop.129 -->
