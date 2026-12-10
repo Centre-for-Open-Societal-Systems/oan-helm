@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.131
+
+<!-- source-commit: 98087a199a0f21d2ed97e035879e4cb24ecd6a40 version: 0.0.11-develop.131 -->
+Published 2026-12-10. Archive SHA-256 `ad2872275c18c3fcbf55e94efd2997a3c8de908fbb5a648bb6ae3b37e3b872ec`.
+
+- Change: feat(agents): return fayda_id in POST /da-agents rows (#184)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@98087a199a0f](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/98087a199a0f21d2ed97e035879e4cb24ecd6a40)
+- Changes since 0.0.11-develop.129: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/d9bd5bc20db29c180a5049c5dbc977efbb23a4db...98087a199a0f21d2ed97e035879e4cb24ecd6a40
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.131.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.129
 
 <!-- source-commit: d9bd5bc20db29c180a5049c5dbc977efbb23a4db version: 0.0.11-develop.129 -->

@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-da-services 0.0.11-develop.131 (develop)
+
+- feat(agents): return fayda_id in POST /da-agents rows (#184) (Centre-for-Open-Societal-Systems/oan_da_app_services@98087a199a0f)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.131 (develop)
+
+- feat(agents): return fayda_id in POST /da-agents rows (#184) (Centre-for-Open-Societal-Systems/oan_da_app_services@98087a199a0f)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-10
+
 ### oan-a2c-ui 0.0.1-develop.38 (develop)
 
 - Merge pull request #148 from arnavam/feat/consent-selection-before-otp (Centre-for-Open-Societal-Systems/oan_a2c_ui@ae3a904afa1b)
