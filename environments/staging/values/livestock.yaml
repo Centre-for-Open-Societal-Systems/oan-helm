@@ -132,7 +132,8 @@ registry:
         REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY_FILE: /etc/farmer-reference/source/source-public-key.pem
         REGISTRY_FARMER_REFERENCE_SOURCE_KID: farmer-registry-dci-rsa
         REGISTRY_FARMER_REFERENCE_SOURCE_ALGORITHM: RS256
-        REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: farmer-registry
+        # Consent Manager binding audience of PARTNER_LIVE_STOCK_PARTNER_INTERNAL (not the farmer registry's own name).
+        REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: livestock-registry
         REGISTRY_FARMER_REFERENCE_CONSENT_CONTROLLER: farmer-registry
         REGISTRY_FARMER_REFERENCE_CONSENT_PURPOSE: registry_intake
         REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer_personal_details,farmer_reference
