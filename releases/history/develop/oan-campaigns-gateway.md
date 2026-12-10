@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.26
+
+<!-- source-commit: df059b0d9aefe1886091ff7ff79c3f1ae1b788d4 version: 0.0.0-develop.26 -->
+Published 2026-12-10. Archive SHA-256 `2915a3193e3db8616a9280b18bb8cc5eba2f3a643d6eab0e9c50f5deae1aa5f3`.
+
+- Change: Merge pull request #24 from arnavam/ci/use-oan-helm-main
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4)
+- Changes since 0.0.0-develop.25: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4...df059b0d9aefe1886091ff7ff79c3f1ae1b788d4
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.26.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.25
 
 <!-- source-commit: df059b0d9aefe1886091ff7ff79c3f1ae1b788d4 version: 0.0.0-develop.25 -->
