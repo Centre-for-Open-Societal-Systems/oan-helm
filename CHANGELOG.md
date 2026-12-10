@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-da-registry 1.0.1-develop.9 (develop)
+
+- Merge pull request #100 from yash7473/fix/staff-work-location-layout (Centre-for-Open-Societal-Systems/da-registry@33e2c7b2a832)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-10
+
 ### oan-a2c-gateway 0.0.1-develop.87 (develop)
 
 - Merge pull request #211 from dhruvbhatt701/fix/A2C-597-tin-digits (Centre-for-Open-Societal-Systems/oan_a2c@c42462a12a89)
