@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### leads-api 0.1.0-staging.8 (staging)
+
+- Merge pull request #46 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@165a33cd2b6a)
+- Images and rollback: [releases/history/staging/leads-api.md](releases/history/staging/leads-api.md)
+
+### oan-leads-gateway 0.1.0-staging.8 (staging)
+
+- Merge pull request #46 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@165a33cd2b6a)
+- Images and rollback: [releases/history/staging/oan-leads-gateway.md](releases/history/staging/oan-leads-gateway.md)
+
+## 2026-12-10
+
 ### openg2p-farmer-registry 1.0.2-develop.28 (develop)
 
 - Accept any current_land_use on a Land (#397) (Centre-for-Open-Societal-Systems/farmer-registry@b396094d7601)
