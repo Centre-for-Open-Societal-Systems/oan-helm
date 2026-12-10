@@ -51,6 +51,14 @@ helm template merged "$work/merged" -f "$values" -f "$secrets" --show-only templ
 helm get values "$release" -n "$namespace" -o json > "$work/saved.json"
 python3 "$root/scripts/ci/commons_values_guard.py" "$work/saved.json" "$work/given.json"   "$root/environments/staging/commons-services.retired-keys"
 
+pm_migration="$root/scripts/migrate-partner-management-db.sql"
+if [ -f "$pm_migration" ]; then
+  echo "running Partner Management DB migration ($pm_migration)"
+  pg_pass=$(kubectl get secret -n "$namespace" commons-postgresql -o jsonpath='{.data.postgres-password}' | base64 -d)
+  kubectl exec -i -n "$namespace" commons-postgresql-0 -- env PGPASSWORD="$pg_pass" \
+    psql -U postgres -d partner_management -v ON_ERROR_STOP=1 < "$pm_migration"
+fi
+
 flags=(-n "$namespace" --reset-values -f "$values" -f "$secrets")
 helm upgrade "$release" "$root/$archive" "${flags[@]}" --dry-run=server > /dev/null
 helm upgrade "$release" "$root/$archive" "${flags[@]}" --atomic --wait --timeout "${HELM_TIMEOUT:-30m}"

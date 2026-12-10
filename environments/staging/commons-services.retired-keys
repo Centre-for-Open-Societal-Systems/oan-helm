@@ -6,3 +6,9 @@
 # ConfigMap is no longer mounted, and the null that cleared the chart default is replaced by the catalog.
 aggregation-api.catalog.existingConfigMap
 aggregation-api.catalog.registries
+# Replaced by aggregation-api (enabled: false) + openg2p-agri-composite in chart 1.0.0-dev.69.
+aggregationApi
+# Dropped 1.0.2 image tag pins so staging uses the chart's new Partner Management images.
+partner-management.staffPortalUi.image.tag
+partner-management.staffPortalApi.image.tag
+partner-management.partnerApi.image.tag
