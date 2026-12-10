@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.29
+
+<!-- source-commit: 816a32248e5ab17dd8f86432c3ad29833f831cb6 version: 0.0.0-develop.29 -->
+Published 2026-12-10. Archive SHA-256 `b540756c50a8daece6d182200bf34096b8d84730436bec14d19211ece5baae2e`.
+
+- Change: Merge pull request #27 from arnavam/fix/fake-8028-service-links
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@816a32248e5a](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/816a32248e5ab17dd8f86432c3ad29833f831cb6)
+- Changes since 0.0.0-develop.28: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/8c1835114022a3f8649bac67e89b145b6796f6d5...816a32248e5ab17dd8f86432c3ad29833f831cb6
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.29.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.28
 
 <!-- source-commit: 8c1835114022a3f8649bac67e89b145b6796f6d5 version: 0.0.0-develop.28 -->

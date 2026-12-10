@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-campaigns-gateway 0.0.0-develop.29 (develop)
+
+- Merge pull request #27 from arnavam/fix/fake-8028-service-links (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@816a32248e5a)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.29 (develop)
+
+- Merge pull request #27 from arnavam/fix/fake-8028-service-links (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@816a32248e5a)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-10
+
 ### openg2p-da-registry 1.0.1-develop.12 (develop)
 
 - Merge pull request #104 from yash7473/feat/contact-uniqueness (Centre-for-Open-Societal-Systems/da-registry@15e2f0ecee2a)
