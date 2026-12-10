@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-grievance-gateway 0.0.1-staging.28 (staging)
+
+- Merge pull request #185 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@1e3d24fc7d42)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.28 (staging)
+
+- Merge pull request #185 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@1e3d24fc7d42)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-10
+
 ### openg2p-farmer-registry 1.0.2-develop.26 (develop)
 
 - feat(connector): ingest the Gen1 farmer_profile form (ODK project 7) in New Dev (#399) (Centre-for-Open-Societal-Systems/farmer-registry@a4216d3cd6ac)
