@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-ui 0.0.1-develop.39 (develop)
+
+- Merge pull request #156 from arnavam/fix/format-registry-dates (Centre-for-Open-Societal-Systems/oan_a2c_ui@fd7df1ed45e8)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-10
+
 ### oan-a2c-gateway 0.0.1-develop.88 (develop)
 
 - Merge pull request #210 from arnavam/fix/trim-additional-info-fields (Centre-for-Open-Societal-Systems/oan_a2c@027a697c20e5)
