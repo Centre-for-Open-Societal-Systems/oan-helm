@@ -2,6 +2,36 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.84
+
+<!-- source-commit: 46886267579cfc82520f72787754c6e78dd7cef1 version: 0.0.1-develop.84 -->
+Published 2026-12-10. Archive SHA-256 `de1f5b6bb92fcea4947e45cc973d4069cd01e48cffc79b6e5b6589fd99cfb9d1`.
+
+- Change: Merge pull request #207 from dhruvbhatt701/fix/A2C-595-org-field-lengths
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@46886267579c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/46886267579cfc82520f72787754c6e78dd7cef1)
+- Changes since 0.0.1-develop.83: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/eb8b9b84dfee798d942789def30c64532fb675bb...46886267579cfc82520f72787754c6e78dd7cef1
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.84.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.83
+
+<!-- source-commit: eb8b9b84dfee798d942789def30c64532fb675bb version: 0.0.1-develop.83 -->
+Published 2026-12-10. Archive SHA-256 `6667f2424285d88a087e4b6ae9cdc12ca7458e5790e52d3b44b60db231169241`.
+
+- Change: Merge pull request #206 from dhruvbhatt701/fix/A2C-565-invite-agent-fields
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@eb8b9b84dfee](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/eb8b9b84dfee798d942789def30c64532fb675bb)
+- Changes since 0.0.1-develop.81: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/17f7576eddb94fc51699afd0ea0cc78863852f6f...eb8b9b84dfee798d942789def30c64532fb675bb
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.83.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.81
 
 <!-- source-commit: 17f7576eddb94fc51699afd0ea0cc78863852f6f version: 0.0.1-develop.81 -->

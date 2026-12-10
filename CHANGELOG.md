@@ -10,6 +10,28 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-gateway 0.0.1-develop.83 (develop)
+
+- Merge pull request #206 from dhruvbhatt701/fix/A2C-565-invite-agent-fields (Centre-for-Open-Societal-Systems/oan_a2c@eb8b9b84dfee)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.83 (develop)
+
+- Merge pull request #206 from dhruvbhatt701/fix/A2C-565-invite-agent-fields (Centre-for-Open-Societal-Systems/oan_a2c@eb8b9b84dfee)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### oan-a2c-gateway 0.0.1-develop.84 (develop)
+
+- Merge pull request #207 from dhruvbhatt701/fix/A2C-595-org-field-lengths (Centre-for-Open-Societal-Systems/oan_a2c@46886267579c)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.84 (develop)
+
+- Merge pull request #207 from dhruvbhatt701/fix/A2C-595-org-field-lengths (Centre-for-Open-Societal-Systems/oan_a2c@46886267579c)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-10
+
 ### oan-a2c-ui 0.0.1-develop.32 (develop)
 
 - Merge pull request #150 from apoorvanengineer-cpu/fix/A2C-594-bank-admin-confirm-password (Centre-for-Open-Societal-Systems/oan_a2c_ui@1ba7f8e44bab)

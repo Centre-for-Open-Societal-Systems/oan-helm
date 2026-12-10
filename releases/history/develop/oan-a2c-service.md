@@ -2,6 +2,44 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.84
+
+<!-- source-commit: 46886267579cfc82520f72787754c6e78dd7cef1 version: 0.0.1-develop.84 -->
+Published 2026-12-10. Archive SHA-256 `9d68a5bc3570618ac43504e7d2bc8a08a58e39e83ba80bf3993e3dcb282226f5`.
+
+- Change: Merge pull request #207 from dhruvbhatt701/fix/A2C-595-org-field-lengths
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@46886267579c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/46886267579cfc82520f72787754c6e78dd7cef1)
+- Changes since 0.0.1-develop.83: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/eb8b9b84dfee798d942789def30c64532fb675bb...46886267579cfc82520f72787754c6e78dd7cef1
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.84` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.84.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.83
+
+<!-- source-commit: eb8b9b84dfee798d942789def30c64532fb675bb version: 0.0.1-develop.83 -->
+Published 2026-12-10. Archive SHA-256 `6d32c5b94a946aa400228a5255dc1623156032ec0fd55366115b174b25ced25b`.
+
+- Change: Merge pull request #206 from dhruvbhatt701/fix/A2C-565-invite-agent-fields
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@eb8b9b84dfee](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/eb8b9b84dfee798d942789def30c64532fb675bb)
+- Changes since 0.0.1-develop.82: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/04a09ee015b86fdda7ce6acc3a2a422f6e3f771a...eb8b9b84dfee798d942789def30c64532fb675bb
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.83` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.83.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.82
 
 <!-- source-commit: 04a09ee015b86fdda7ce6acc3a2a422f6e3f771a version: 0.0.1-develop.82 -->
