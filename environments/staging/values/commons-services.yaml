@@ -285,7 +285,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.9
+        tag: 0.0.0-develop.9@sha256:6d4f9a966d514123ec1becb618485d0e5c8725905ddefe3241c4768fbffbc870
       istio:
         enabled: true
         virtualservice:
@@ -312,7 +312,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.9
+        tag: 0.0.0-develop.9@sha256:6d4f9a966d514123ec1becb618485d0e5c8725905ddefe3241c4768fbffbc870
       istio:
         enabled: true
         virtualservice:
@@ -336,7 +336,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.9
+      tag: 0.0.0-develop.9@sha256:6d4f9a966d514123ec1becb618485d0e5c8725905ddefe3241c4768fbffbc870
     envVars:
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1), as on dev. An empty
       # endpoint URL means AWS. Keys: Secret consent-manager-otp-dev (minio-access-key and
@@ -372,12 +372,10 @@ openg2p-consent-manager:
         secretKeyRef:
           name: commons-minio
           key: root-user
-          optional: true
       CONSENT_MANAGER_EVIDENCE_S3_SECRET_KEY:
         secretKeyRef:
           name: commons-minio
           key: root-password
-          optional: true
     istio:
       virtualservice:
         gateway: istio-system/staging
@@ -400,7 +398,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-ui-1.0.2
-      tag: 0.0.0-develop.1@sha256:04976008185366d222b614f2ec9543d613a46dbd8f4612dd
+      tag: 0.0.0-develop.1@sha256:04976008185366d222b371a21c08a02f22b614f2ec9543d613a46dbd8f4612dd
     istio:
       virtualservice:
         gateway: istio-system/staging

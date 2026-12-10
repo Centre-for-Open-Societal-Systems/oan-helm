@@ -8,6 +8,12 @@
 // the secret values) with this commit and delivers only when they differ (helm upgrade --reset-values --atomic). A
 // failed delivery is therefore retried by the next build of main. No parameters; pull requests never deliver.
 //
+// One-time: the first delivery that includes chart 1.0.0-dev.69 also migrates the Partner Management database
+// (scripts/migrate-partner-management-db.sql, run by deliver_staging_commons.sh just before the helm upgrade, after a
+// pg_dump). It records itself in pm_schema_migrations and is skipped by every later build. The pg_dump is archived with
+// that build (pm-backups/); Helm's rollback cannot undo the migration, the dump is the way back. Once staging has
+// delivered it, the migration block in deliver_staging_commons.sh and the .sql can be deleted.
+//
 // Jenkins: multibranch job oan-helm-staging-commons on Centre-for-Open-Societal-Systems/oan-helm, branch main only,
 // defined in ci/jenkins/jobs/oan-helm-staging-commons.xml and created or updated by ci/jenkins/apply-job.sh. Credentials: staging-commons-deployer-kubeconfig (environments/staging/rbac/commons-deployer-rbac.yaml) and
 // staging-commons-secret-values (a secret file with the values not kept in git; see docs/release/environments.md).
@@ -144,6 +150,9 @@ pipeline {
         }
     }
     post {
+        always {
+            archiveArtifacts artifacts: 'pm-backups/*.sql.gz', allowEmptyArchive: true
+        }
         failure {
             script {
                 // Mail the DevOps list and the commit author, as the registry pipelines do; a controller without SMTP
