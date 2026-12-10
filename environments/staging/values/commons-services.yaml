@@ -421,8 +421,11 @@ websub:
   enabled: true
 websubTopicProvisioning:
   enabled: true
+# The Agri Stack composite (openg2p-agri-composite below) replaces the Aggregation API on staging, so it is off. The
+# key must be given once only: a second aggregation-api: block silently replaced this one (gateway, catalog) and the
+# values guard refused the delivery.
 aggregation-api:
-  enabled: true
+  enabled: false
   virtualService:
     gateway: istio-system/staging
   # Staging's registry catalog: the chart default with the qa partner hosts and Livestock in namespace live,
@@ -613,9 +616,6 @@ aggregation-api:
             parent: CROP_SOWN
             fields:
             - '*'
-# The Agri Stack composite (openg2p-agri-composite below) replaces the Aggregation API on staging.
-aggregation-api:
-  enabled: false
 aggregationStaffGrant:
   users: [nina.patel]
 consentPartnerPortal:
