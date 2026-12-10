@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-da-registry 1.0.1-develop.10 (develop)
+
+- Merge pull request #101 from yash7473/fix/da-import-log-no-fayda (Centre-for-Open-Societal-Systems/da-registry@23a0d4edb11e)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-10
+
 ### oan-identitygovernance-ui 0.0.0-staging.7 (staging)
 
 - Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af)
