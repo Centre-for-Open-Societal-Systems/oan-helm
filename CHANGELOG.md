@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-a2c-service 0.0.1-develop.80 (develop)
+
+- Merge pull request #190 from arnavam/feat/consent-flow-resource-routes (Centre-for-Open-Societal-Systems/oan_a2c@e9cd2f51b581)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-10
+
 ### oan-grievance-gateway 0.0.1-develop.146 (develop)
 
 - Merge pull request #188 from dhruvbhatt701/feature/STG-535-guest-access-settings (Centre-for-Open-Societal-Systems/oan_grievance_service@0d6a99d71967)
