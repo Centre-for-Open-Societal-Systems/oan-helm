@@ -87,9 +87,15 @@ master-data:
     # One-time first load into the empty master_data (see above): geography, code lists and
     # samples. Afterwards geo and codelists go back to false: the COSS mds extensions and client
     # data edit the pack lists in place, and a re-load on upgrade would re-publish the pack over them.
+    # 10 Dec 2026: the #361 follow-up. geo and codelists back to false: with them on, every
+    # deploy re-loads the pack and republishes any list edited on QA (the 10 Dec 03:55 UTC
+    # deploy republished 11 lists over QA edits). Re-loading also does not give the existing
+    # entries ids: the 8 Dec load ran while the master-data-api deployment was paused on the
+    # plain OpenG2P image, so the mds_id triggers did not exist, and published versions cannot
+    # be updated afterwards (MDS guard triggers). Those ids are handled separately.
     load:
-      geo: true
-      codelists: true
+      geo: false
+      codelists: false
       samples: true
   masterDataUi:
     # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides,
