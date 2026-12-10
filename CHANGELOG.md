@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-da-app-ui 0.0.1-develop.107 (develop)
+
+- fix(dashboard): restore DA Quick actions lost in the staging merge (#146) (Centre-for-Open-Societal-Systems/oan_da_app_ui@9fd551c961c6)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-10
+
 ### oan-identitygovernance-gateway 0.0.0-develop.21 (develop)
 
 - Merge pull request #37 from arnavam/fix/role-missing-error-message (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1df00b498134)

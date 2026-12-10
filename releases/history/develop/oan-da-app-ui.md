@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.107
+
+<!-- source-commit: 9fd551c961c62d086b6c9de747ed154e79829693 version: 0.0.1-develop.107 -->
+Published 2026-12-10. Archive SHA-256 `d61408a35741ae3adcfc1756f7dd66ee7d5f7e9c93e7241b8fb60d1aa044a69b`.
+
+- Change: fix(dashboard): restore DA Quick actions lost in the staging merge (#146)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@9fd551c961c6](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/9fd551c961c62d086b6c9de747ed154e79829693)
+- Changes since 0.0.1-develop.106: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/f0bff6bc412cc45f504410efcf537c0102ecc1c3...9fd551c961c62d086b6c9de747ed154e79829693
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.107` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.107.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.106
 
 <!-- source-commit: f0bff6bc412cc45f504410efcf537c0102ecc1c3 version: 0.0.1-develop.106 -->
