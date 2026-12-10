@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-10
+
+### openg2p-cropsown-registry 1.0.0-staging.4 (staging)
+
+- Name the header fields of the Farmer Registry's answer that differ (#364) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9c16dbaa7041)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
 ## 2026-12-09
 
 ### openg2p-cropsown-registry 1.0.0-staging.3 (staging)
