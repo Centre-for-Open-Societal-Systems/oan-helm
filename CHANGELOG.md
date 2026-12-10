@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-da-registry 1.0.1-develop.12 (develop)
+
+- Merge pull request #104 from yash7473/feat/contact-uniqueness (Centre-for-Open-Societal-Systems/da-registry@15e2f0ecee2a)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-10
+
 ### openg2p-da-registry 1.0.1-develop.11 (develop)
 
 - Merge pull request #103 from yash7473/fix/da-form-validation-bugs (Centre-for-Open-Societal-Systems/da-registry@3547cf2a1199)
