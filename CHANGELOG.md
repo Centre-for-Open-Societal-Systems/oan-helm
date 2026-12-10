@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### openg2p-da-registry 1.0.1-develop.11 (develop)
+
+- Merge pull request #103 from yash7473/fix/da-form-validation-bugs (Centre-for-Open-Societal-Systems/da-registry@3547cf2a1199)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-10
+
 ### leads-api 0.1.0-staging.8 (staging)
 
 - Merge pull request #46 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@165a33cd2b6a)
