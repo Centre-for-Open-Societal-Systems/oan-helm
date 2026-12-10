@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-10
 
+### oan-identitygovernance-ui 0.0.0-staging.7 (staging)
+
+- Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+### oan-identitygovernance-gateway 0.0.0-staging.11 (staging)
+
+- Merge pull request #39 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@7b2e5087d71f)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.11 (staging)
+
+- Merge pull request #39 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@7b2e5087d71f)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
+## 2026-12-10
+
 ### oan-a2c-ui 0.0.1-develop.40 (develop)
 
 - Merge pull request #155 from apoorvanengineer-cpu/fix/A2C-572-inactive-user-login-message (Centre-for-Open-Societal-Systems/oan_a2c_ui@23efd29ca747)

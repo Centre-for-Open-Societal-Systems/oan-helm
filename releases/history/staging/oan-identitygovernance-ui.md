@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.7
+
+<!-- source-commit: 75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc version: 0.0.0-staging.7 -->
+Published 2026-12-10. Archive SHA-256 `dac46ec547d28d9ae42a5324a388a0fb3492c94e997374826612f1783d919617`.
+
+- Change: Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc)
+- Changes since 0.0.0-staging.6: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/ddabff1ebf94e61b083c73f2caffbe5300876dd9...75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-staging.7@sha256:5d7c932e358b259fb7caf40bc8223fca6d39a970059bcded49fe1175a64c31ba` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-ui-0.0.0-staging.7.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.6
 
 <!-- source-commit: ddabff1ebf94e61b083c73f2caffbe5300876dd9 version: 0.0.0-staging.6 -->
