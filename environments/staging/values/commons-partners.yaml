@@ -21,5 +21,25 @@ partners:
       /wIDAQAB
       -----END PUBLIC KEY-----
 
+  # The Farmer registry signs the answers it publishes to Crop's topic (its asynchronous DCI search response).
+  # Crop's Partner API checks that signature against this partner; its key is the one the Farmer partner API signs
+  # its DCI responses with (farmerReference.sourcePublicKey in cropsown.yaml). The sender id farmer-registry
+  # maps to PARTNER_FARMER_REGISTRY.
+  - partnerId: PARTNER_FARMER_REGISTRY
+    name: Farmer Registry (search answers)
+    orgName: OpenAgriNet
+    description: Signs the asynchronous search answers the Farmer Registry sends to the Crop registry
+    keyId: farmer-registry-dci-rsa
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn/5J/lCxcK7Ghs9VErrL
+      VNtLB8J/q1xQG5ggMQfZo+KQVe7bC7loLFnXwZqt4zBj/IYLKUJJehxpVNJZ0mqk
+      MIkNIb+tCStd/+YBtUL1zgKgE6jrglT9wATrjO5ucWThQP+L1pNPy16uTN23Hr5r
+      E1bW2RuAAuc+jNZKw1ACOb3yHDN3lpXKt3O4iNjUEvh9bDV3nJDlbhv7Y2tzsUjx
+      n/p5Bkr4ddvDVb67VC7HwvRGYWgwqR+YOKlmiMCHweESgEeAuGKLFBzFqi1IFhBl
+      779phPl8sUZENsF/2EdVLzlzlPjiUmVuThm3byWMCLdo4hUTrEerqfOOd1hJWSB5
+      1wIDAQAB
+      -----END PUBLIC KEY-----
+
 partnerManager:
   tokenUrl: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
