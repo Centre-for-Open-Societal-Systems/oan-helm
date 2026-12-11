@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-grievance-gateway 0.0.1-develop.147 (develop)
+
+- Merge pull request #190 from dhruvbhatt701/feature/options-grievance-type-is-sensitive (Centre-for-Open-Societal-Systems/oan_grievance_service@4767f546602f)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.147 (develop)
+
+- Merge pull request #190 from dhruvbhatt701/feature/options-grievance-type-is-sensitive (Centre-for-Open-Societal-Systems/oan_grievance_service@4767f546602f)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-11
+
 ### oan-da-services 0.0.11-staging.23 (staging)
 
 - fix(auth): set oan_service_prefix hook to DA (#185) (Centre-for-Open-Societal-Systems/oan_da_app_services@d772e9d3dcb6)

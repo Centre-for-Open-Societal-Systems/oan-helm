@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.147
+
+<!-- source-commit: 4767f546602f0f6bea81b62cc627bd5023ae9690 version: 0.0.1-develop.147 -->
+Published 2026-12-11. Archive SHA-256 `0e5be59e234ab539dc9b09602cf8e5dfb4f18187e4fe885916c57617bb2da1d8`.
+
+- Change: Merge pull request #190 from dhruvbhatt701/feature/options-grievance-type-is-sensitive
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@4767f546602f](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/4767f546602f0f6bea81b62cc627bd5023ae9690)
+- Changes since 0.0.1-develop.146: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/0d6a99d71967a7b5192dda72f4f35dfba369657d...4767f546602f0f6bea81b62cc627bd5023ae9690
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.147.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.146
 
 <!-- source-commit: 0d6a99d71967a7b5192dda72f4f35dfba369657d version: 0.0.1-develop.146 -->
