@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-farmer-registry 1.0.2-develop.34 (develop)
+
+- Merge pull request #405 from Amen-Zelealem/refactor/pula-nrlais-into-enricher-services (Centre-for-Open-Societal-Systems/farmer-registry@324137654997)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-11
+
 ### oan-da-services 0.0.11-develop.135 (develop)
 
 - Merge pull request #191 from VSV-Coders/feat/user-save-registry-sync (Centre-for-Open-Societal-Systems/oan_da_app_services@5816204b431a)
