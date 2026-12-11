@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.1.0-develop.12
+
+<!-- source-commit: d3a3b04cacfac5f8c77d9157e4cf90122b99c8af version: 0.1.0-develop.12 -->
+Published 2026-12-11. Archive SHA-256 `abe884553f8ce1cab4062a6b3a3d013027b9bb28e44d8a14525a7fff473c5a74`.
+
+- Change: Merge pull request #47 from pavanns/feat/telephony-grievance-registry
+- Source: [Centre-for-Open-Societal-Systems/leads-api@d3a3b04cacfa](https://github.com/Centre-for-Open-Societal-Systems/leads-api/commit/d3a3b04cacfac5f8c77d9157e4cf90122b99c8af)
+- Changes since 0.1.0-develop.11: https://github.com/Centre-for-Open-Societal-Systems/leads-api/compare/3652ef5ea55904ab06359b2c50976f9961838487...d3a3b04cacfac5f8c77d9157e4cf90122b99c8af
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/leads-api/leads-api:0.1.0-develop.12-d3a3b04@sha256:c5788075412f8753b0b1552bb4c3c0a687ff50181fd4aba3e9b66835831f9c56` |
+
+Return to this version:
+
+```sh
+helm upgrade leads-api https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/leads-api-0.1.0-develop.12.tgz -n leads --reset-values -f helm/environments/dev/leads-api.yaml --wait --timeout 15m
+```
+
 ## 0.1.0-develop.11
 
 <!-- source-commit: 3652ef5ea55904ab06359b2c50976f9961838487 version: 0.1.0-develop.11 -->

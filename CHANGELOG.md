@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### leads-api 0.1.0-develop.12 (develop)
+
+- Merge pull request #47 from pavanns/feat/telephony-grievance-registry (Centre-for-Open-Societal-Systems/leads-api@d3a3b04cacfa)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+### oan-leads-gateway 0.1.0-develop.12 (develop)
+
+- Merge pull request #47 from pavanns/feat/telephony-grievance-registry (Centre-for-Open-Societal-Systems/leads-api@d3a3b04cacfa)
+- Images and rollback: [releases/history/develop/oan-leads-gateway.md](releases/history/develop/oan-leads-gateway.md)
+
+## 2026-12-11
+
 ### oan-da-app-ui 0.0.1-develop.109 (develop)
 
 - Area filters and pickers now follow GET /me for every role (#149) (Centre-for-Open-Societal-Systems/oan_da_app_ui@0590f41aa345)
