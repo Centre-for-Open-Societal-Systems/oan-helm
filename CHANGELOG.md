@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-identitygovernance-gateway 0.0.0-staging.16 (staging)
+
+- Merge pull request #42 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@3e69d57cfbb9)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.16 (staging)
+
+- Merge pull request #42 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@3e69d57cfbb9)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
+## 2026-12-11
+
 ### oan-identitygovernance-gateway 0.0.0-staging.14 (staging)
 
 - Merge pull request #39 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@7b2e5087d71f)
