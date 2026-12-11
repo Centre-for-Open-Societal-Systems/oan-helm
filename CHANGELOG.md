@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-a2c-service 0.0.1-develop.92 (develop)
+
+- Merge pull request #223 from arnavam/fix/qa-unmute-emails (Centre-for-Open-Societal-Systems/oan_a2c@84e35d4a7f97)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-11
+
 ### openg2p-da-registry 1.0.1-develop.13 (develop)
 
 - Merge pull request #105 from yash7473/feat/da-designation-location-reporting (Centre-for-Open-Societal-Systems/da-registry@1c2c64c5dad1)

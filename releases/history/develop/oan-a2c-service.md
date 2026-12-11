@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.92
+
+<!-- source-commit: 84e35d4a7f97c3be93b9a4e49a595a2fd622a5c4 version: 0.0.1-develop.92 -->
+Published 2026-12-11. Archive SHA-256 `06078f1ba8f0f77e7255e68e7ff4c9d149ee4c45d9fe54ab4faf87a9d3c19731`.
+
+- Change: Merge pull request #223 from arnavam/fix/qa-unmute-emails
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@84e35d4a7f97](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/84e35d4a7f97c3be93b9a4e49a595a2fd622a5c4)
+- Changes since 0.0.1-develop.91: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/4f7b192dd335ae31bd82275de451e003f2bd19b4...84e35d4a7f97c3be93b9a4e49a595a2fd622a5c4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.92` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.92.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.91
 
 <!-- source-commit: 4f7b192dd335ae31bd82275de451e003f2bd19b4 version: 0.0.1-develop.91 -->
