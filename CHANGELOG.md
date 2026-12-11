@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### leads-api 0.1.0-staging.9 (staging)
+
+- Merge pull request #48 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@3e2e54ec0c12)
+- Images and rollback: [releases/history/staging/leads-api.md](releases/history/staging/leads-api.md)
+
+### oan-leads-gateway 0.1.0-staging.9 (staging)
+
+- Merge pull request #48 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@3e2e54ec0c12)
+- Images and rollback: [releases/history/staging/oan-leads-gateway.md](releases/history/staging/oan-leads-gateway.md)
+
+## 2026-12-11
+
 ### oan-identitygovernance-ui 0.0.0-staging.8 (staging)
 
 - Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af)
