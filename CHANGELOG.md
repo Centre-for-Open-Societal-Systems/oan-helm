@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-campaigns-ui 0.0.0-develop.12 (develop)
+
+- fix(auth): show the no-access page instead of looping back to login (#13) (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@1e72470c6ebc)
+- Images and rollback: [releases/history/develop/oan-campaigns-ui.md](releases/history/develop/oan-campaigns-ui.md)
+
+## 2026-12-11
+
 ### openg2p-livestock-registry 1.0.0-develop.18 (develop)
 
 - Give New Dev's search-answer receiver a fresh hub subscriber identity (#310) (Centre-for-Open-Societal-Systems/livestock-registry@2986c0cfb6c2)
