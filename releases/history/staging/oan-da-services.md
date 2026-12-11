@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-staging.23
+
+<!-- source-commit: d772e9d3dcb6597a40037a4577231dd39ff344e6 version: 0.0.11-staging.23 -->
+Published 2026-12-11. Archive SHA-256 `a323b5d1c8c4d9b71326f75906c9315dc5d620d5bd2dec26bd11a5af0978ae10`.
+
+- Change: fix(auth): set oan_service_prefix hook to DA (#185)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@d772e9d3dcb6](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/d772e9d3dcb6597a40037a4577231dd39ff344e6)
+- Changes since 0.0.11-staging.22: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/5af803bb58b37c40db449b433569aa280eb7bf8f...d772e9d3dcb6597a40037a4577231dd39ff344e6
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-staging.23` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-0.0.11-staging.23.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-staging.22
 
 <!-- source-commit: 5af803bb58b37c40db449b433569aa280eb7bf8f version: 0.0.11-staging.22 -->

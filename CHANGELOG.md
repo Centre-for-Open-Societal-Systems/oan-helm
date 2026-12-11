@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-da-services 0.0.11-staging.23 (staging)
+
+- fix(auth): set oan_service_prefix hook to DA (#185) (Centre-for-Open-Societal-Systems/oan_da_app_services@d772e9d3dcb6)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.23 (staging)
+
+- fix(auth): set oan_service_prefix hook to DA (#185) (Centre-for-Open-Societal-Systems/oan_da_app_services@d772e9d3dcb6)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-11
+
 ### oan-da-app-ui 0.0.1-staging.17 (staging)
 
 - Merge pull request #150 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui dashboards (#148)@9104d5fd658a)
