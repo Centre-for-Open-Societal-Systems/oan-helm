@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-da-services 0.0.11-develop.135 (develop)
+
+- Merge pull request #191 from VSV-Coders/feat/user-save-registry-sync (Centre-for-Open-Societal-Systems/oan_da_app_services@5816204b431a)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-11
+
 ### oan-da-app-ui 0.0.1-staging.18 (staging)
 
 - Area filters from geo Master Data on Agents Org Hierarchy and Assignments Model Farmers search by Farmer-ID... (#152) (Centre-for-Open-Societal-Systems/oan_da_app_ui and Assignments Model Farmers search by Farmer-ID... (#152)@ca5e861fc02a)
