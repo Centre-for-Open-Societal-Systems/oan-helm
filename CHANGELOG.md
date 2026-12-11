@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-da-app-ui 0.0.1-staging.18 (staging)
+
+- Area filters from geo Master Data on Agents Org Hierarchy and Assignments Model Farmers search by Farmer-ID... (#152) (Centre-for-Open-Societal-Systems/oan_da_app_ui and Assignments Model Farmers search by Farmer-ID... (#152)@ca5e861fc02a)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-11
+
 ### openg2p-farmer-registry 1.0.2-develop.33 (develop)
 
 - Merge pull request #404 from anteneh1621/fix/foundation_id_status_fix (Centre-for-Open-Societal-Systems/farmer-registry@f200879eff61)
