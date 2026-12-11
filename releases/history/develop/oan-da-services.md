@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.133
+
+<!-- source-commit: e49fbd5e48f2485f3e2a6c2f9413b09d75233892 version: 0.0.11-develop.133 -->
+Published 2026-12-11. Archive SHA-256 `aad7a8b0f1676a57c3826998c6a8cc8090891e6163220dfad2c3d137baee43e3`.
+
+- Change: fix(hierarchy): ignore User Permissions on the DA Hierarchy user link (#188)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@e49fbd5e48f2](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/e49fbd5e48f2485f3e2a6c2f9413b09d75233892)
+- Changes since 0.0.11-develop.132: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/5467313fca31633936de17fa8c0a984fee80aa29...e49fbd5e48f2485f3e2a6c2f9413b09d75233892
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.133` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.133.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.132
 
 <!-- source-commit: 5467313fca31633936de17fa8c0a984fee80aa29 version: 0.0.11-develop.132 -->

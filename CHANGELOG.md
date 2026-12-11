@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-da-services 0.0.11-develop.133 (develop)
+
+- fix(hierarchy): ignore User Permissions on the DA Hierarchy user link (#188) (Centre-for-Open-Societal-Systems/oan_da_app_services@e49fbd5e48f2)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-11
+
 ### leads-api 0.1.0-develop.12 (develop)
 
 - Merge pull request #47 from pavanns/feat/telephony-grievance-registry (Centre-for-Open-Societal-Systems/leads-api@d3a3b04cacfa)
