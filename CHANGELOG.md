@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-farmer-registry 1.0.2-develop.36 (develop)
+
+- Merge pull request #407 from anteneh1621/docs/webintake-backup (Centre-for-Open-Societal-Systems/farmer-registry@ae804ab36fb3)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-11
+
 ### openg2p-cropsown-registry 1.0.0-develop.11 (develop)
 
 - Farmer from the Farmer Registry's answer to Crop's asynchronous search (intake for new, change request for updates, auto-approve by config) (#368) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d2fbf65dbaf3)
