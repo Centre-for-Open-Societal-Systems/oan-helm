@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-a2c-service 0.0.1-develop.95 (develop)
+
+- Merge pull request #222 from arnavam/feat/farmer-search-phone-photo (Centre-for-Open-Societal-Systems/oan_a2c@4795cb672b15)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-11
+
 ### openg2p-livestock-registry 1.0.0-develop.17 (develop)
 
 - Add the Farmer from the Farmer Registry's answer to an asynchronous search (#308) (Centre-for-Open-Societal-Systems/livestock-registry@d8607578f996)

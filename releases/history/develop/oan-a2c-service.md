@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.95
+
+<!-- source-commit: 4795cb672b153784a0fd6338c30a3335a87e9220 version: 0.0.1-develop.95 -->
+Published 2026-12-11. Archive SHA-256 `ca77d78c886d4db5b2946f3a48b54a7f356b9164c640cf5aa7c0678e1a10ac8d`.
+
+- Change: Merge pull request #222 from arnavam/feat/farmer-search-phone-photo
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@4795cb672b15](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/4795cb672b153784a0fd6338c30a3335a87e9220)
+- Changes since 0.0.1-develop.94: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/1b8e4b8cf952b7e5f66d8f1b129d942e3a3080d8...4795cb672b153784a0fd6338c30a3335a87e9220
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.95` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.95.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.94
 
 <!-- source-commit: 1b8e4b8cf952b7e5f66d8f1b129d942e3a3080d8 version: 0.0.1-develop.94 -->
