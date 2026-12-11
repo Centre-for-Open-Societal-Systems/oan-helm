@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-da-registry 1.0.1-develop.13 (develop)
+
+- Merge pull request #105 from yash7473/feat/da-designation-location-reporting (Centre-for-Open-Societal-Systems/da-registry@1c2c64c5dad1)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-11
+
 ### oan-grievance-gateway 0.0.1-develop.147 (develop)
 
 - Merge pull request #190 from dhruvbhatt701/feature/options-grievance-type-is-sensitive (Centre-for-Open-Societal-Systems/oan_grievance_service@4767f546602f)
