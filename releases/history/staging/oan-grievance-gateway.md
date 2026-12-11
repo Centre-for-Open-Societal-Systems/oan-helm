@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.29
+
+<!-- source-commit: 469dcaab52a1c9b0921742ec1fe1e6dbcea03d8c version: 0.0.1-staging.29 -->
+Published 2026-12-11. Archive SHA-256 `b93bb20a8a736e51ad94469b552bd2d01da687e130ae9f782186383299028930`.
+
+- Change: Merge pull request #191 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@469dcaab52a1](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/469dcaab52a1c9b0921742ec1fe1e6dbcea03d8c)
+- Changes since 0.0.1-staging.28: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/1e3d24fc7d420d51fc3b60b9e9a1e759a0728c66...469dcaab52a1c9b0921742ec1fe1e6dbcea03d8c
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-gateway-0.0.1-staging.29.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.28
 
 <!-- source-commit: 1e3d24fc7d420d51fc3b60b9e9a1e759a0728c66 version: 0.0.1-staging.28 -->
