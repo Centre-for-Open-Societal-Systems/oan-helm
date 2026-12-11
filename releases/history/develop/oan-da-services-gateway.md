@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.134
+
+<!-- source-commit: bd3ef57ff03d7da4820c7d19311ccee9e0f40c8b version: 0.0.11-develop.134 -->
+Published 2026-12-11. Archive SHA-256 `2a368289d8a714565bf361e5cf8f716518e737434e306fc94eabf3799f383dc8`.
+
+- Change: Merge pull request #169 from pushkar-srivastava-oan/DA-516-da-reg-ser-edit-profile-admin-upload-profile-photo-error-message-on-click-of-save-button
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@bd3ef57ff03d](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/bd3ef57ff03d7da4820c7d19311ccee9e0f40c8b)
+- Changes since 0.0.11-develop.131: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/98087a199a0f21d2ed97e035879e4cb24ecd6a40...bd3ef57ff03d7da4820c7d19311ccee9e0f40c8b
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.134.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.131
 
 <!-- source-commit: 98087a199a0f21d2ed97e035879e4cb24ecd6a40 version: 0.0.11-develop.131 -->

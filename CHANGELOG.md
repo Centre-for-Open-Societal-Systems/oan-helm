@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-da-services 0.0.11-develop.134 (develop)
+
+- Merge pull request #169 from pushkar-srivastava-oan/DA-516-da-reg-ser-edit-profile-admin-upload-profile-photo-error-message-on-click-of-save-button (Centre-for-Open-Societal-Systems/oan_da_app_services@bd3ef57ff03d)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.134 (develop)
+
+- Merge pull request #169 from pushkar-srivastava-oan/DA-516-da-reg-ser-edit-profile-admin-upload-profile-photo-error-message-on-click-of-save-button (Centre-for-Open-Societal-Systems/oan_da_app_services@bd3ef57ff03d)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-11
+
 ### oan-da-services 0.0.11-develop.133 (develop)
 
 - fix(hierarchy): ignore User Permissions on the DA Hierarchy user link (#188) (Centre-for-Open-Societal-Systems/oan_da_app_services@e49fbd5e48f2)
