@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-farmer-registry 1.0.2-develop.35 (develop)
+
+- Merge pull request #398 from asmitonweb/feat/crop-search-response-topic (Centre-for-Open-Societal-Systems/farmer-registry@66f47b2f19f8)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-11
+
 ### oan-a2c-gateway 0.0.1-develop.94 (develop)
 
 - Merge pull request #224 from dhruvbhatt701/fix/A2C-605-status-hierarchy (Centre-for-Open-Societal-Systems/oan_a2c@1b8e4b8cf952)
