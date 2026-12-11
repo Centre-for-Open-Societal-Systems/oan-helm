@@ -124,6 +124,10 @@ registry:
       REGISTRY_STAFF_PORTAL_API_VALIDATE_ATTRIBUTE_VALUES: 'true'
       <<: &farmerReferenceEnv
         REGISTRY_FARMER_REFERENCE_DCI_URL: http://farmer-registry-partner-api.farmer.svc.cluster.local/dci/sync/search
+        # Turns on "Submit asks the Farmer Registry for a Farmer this registry does not hold" (the answer is
+        # delivered by the connector's Farmer registry search response v1 receiver). Without it such a record is
+        # refused at Submit. Needs partner PARTNER_FARMER_REGISTRY (commons-partners) and the Consent Manager policy.
+        REGISTRY_FARMER_REFERENCE_ASYNC_SEARCH_URL: http://farmer-registry-partner-api.farmer.svc.cluster.local/dci/async/search
         REGISTRY_FARMER_REFERENCE_SENDER_ID: Live_stock_partner_internal
         REGISTRY_FARMER_REFERENCE_SOURCE_ID: farmer-registry
         REGISTRY_FARMER_REFERENCE_SIGNING_KEY_FILE: /etc/farmer-reference/lookup-signing-key/private-key.pem
