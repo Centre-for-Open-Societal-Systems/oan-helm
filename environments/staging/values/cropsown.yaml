@@ -124,6 +124,9 @@ registry:
       AWE_TASK_SCOPE_EXTRA_POLICY_KEYS: registry.intake_form.planning_cropsown,registry.intake_form.devplanning_cropsown,registry.change_request.devcropsown
       <<: &farmerReferenceEnv
         REGISTRY_FARMER_REFERENCE_DCI_URL: http://farmer-registry-partner-api.farmer.svc.cluster.local/dci/sync/search
+        # Turns on "Submit asks the Farmer Registry for a Farmer this registry does not hold" (the answer is
+        # delivered by the connector's Farmer registry search response v1 receiver). Remove to switch it off.
+        REGISTRY_FARMER_REFERENCE_ASYNC_SEARCH_URL: http://farmer-registry-partner-api.farmer.svc.cluster.local/dci/async/search
         REGISTRY_FARMER_REFERENCE_SENDER_ID: Crop_sown_partner_internal
         REGISTRY_FARMER_REFERENCE_SOURCE_ID: farmer-registry
         REGISTRY_FARMER_REFERENCE_SIGNING_KEY_FILE: /etc/farmer-reference/lookup-signing-key/private-key.pem
