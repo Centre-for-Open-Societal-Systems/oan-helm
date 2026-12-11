@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-livestock-registry 1.0.0-develop.17 (develop)
+
+- Add the Farmer from the Farmer Registry's answer to an asynchronous search (#308) (Centre-for-Open-Societal-Systems/livestock-registry@d8607578f996)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-11
+
 ### openg2p-farmer-registry 1.0.2-develop.35 (develop)
 
 - Merge pull request #398 from asmitonweb/feat/crop-search-response-topic (Centre-for-Open-Societal-Systems/farmer-registry@66f47b2f19f8)
