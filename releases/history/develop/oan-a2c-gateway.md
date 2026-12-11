@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.94
+
+<!-- source-commit: 1b8e4b8cf952b7e5f66d8f1b129d942e3a3080d8 version: 0.0.1-develop.94 -->
+Published 2026-12-11. Archive SHA-256 `360eaf062edb5a5f3b1d0a443d241d76d6edfd6db62335ed0c6c11486f0b6d71`.
+
+- Change: Merge pull request #224 from dhruvbhatt701/fix/A2C-605-status-hierarchy
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@1b8e4b8cf952](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/1b8e4b8cf952b7e5f66d8f1b129d942e3a3080d8)
+- Changes since 0.0.1-develop.93: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/7f47c108b1b276680fe9847c4286681a537d3dd5...1b8e4b8cf952b7e5f66d8f1b129d942e3a3080d8
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.94.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.93
 
 <!-- source-commit: 7f47c108b1b276680fe9847c4286681a537d3dd5 version: 0.0.1-develop.93 -->
