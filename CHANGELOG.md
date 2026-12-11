@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-da-app-ui 0.0.1-develop.110 (develop)
+
+- Area filters from geo Master Data on Agents Org Hierarchy and Assignments Model Farmers search by Farmer-ID... (#152) (Centre-for-Open-Societal-Systems/oan_da_app_ui@d66839401e36)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-11
+
 ### oan-a2c-gateway 0.0.1-develop.93 (develop)
 
 - Merge pull request #220 from dhruvbhatt701/fix/A2C-604-blank-max-interest-rate (Centre-for-Open-Societal-Systems/oan_a2c@7f47c108b1b2)

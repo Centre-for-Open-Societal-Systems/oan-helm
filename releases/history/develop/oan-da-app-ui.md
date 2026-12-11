@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.110
+
+<!-- source-commit: d66839401e36b3273d68da13e72e552a16841625 version: 0.0.1-develop.110 -->
+Published 2026-12-11. Archive SHA-256 `1d4f636225acc1a515da070986b659d91a70c0f6f642ac57d5aa24057e7ca652`.
+
+- Change: Area filters from geo Master Data on Agents Org Hierarchy and Assignments Model Farmers search by Farmer-ID... (#152)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@d66839401e36](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/d66839401e36b3273d68da13e72e552a16841625)
+- Changes since 0.0.1-develop.109: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/0590f41aa34543919137bb520549cd2c9f6c278b...d66839401e36b3273d68da13e72e552a16841625
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.110` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.110.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.109
 
 <!-- source-commit: 0590f41aa34543919137bb520549cd2c9f6c278b version: 0.0.1-develop.109 -->
