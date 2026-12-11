@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-farmer-registry 1.0.2-develop.32 (develop)
+
+- Merge pull request #403 from Amen-Zelealem/fix/optional-farmer-form-fields (Centre-for-Open-Societal-Systems/farmer-registry@0843d17faccd)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-11
+
 ### leads-api 0.1.0-staging.9 (staging)
 
 - Merge pull request #48 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@3e2e54ec0c12)
