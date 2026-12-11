@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-campaigns-gateway 0.0.0-develop.31 (develop)
+
+- feat(campaign): recount the people of a campaign's areas on demand (#30) (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@90b0d9fb1f44)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.31 (develop)
+
+- feat(campaign): recount the people of a campaign's areas on demand (#30) (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@90b0d9fb1f44)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-11
+
 ### oan-campaigns-ui 0.0.0-develop.12 (develop)
 
 - fix(auth): show the no-access page instead of looping back to login (#13) (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@1e72470c6ebc)
