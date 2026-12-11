@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-livestock-registry 1.0.0-develop.18 (develop)
+
+- Give New Dev's search-answer receiver a fresh hub subscriber identity (#310) (Centre-for-Open-Societal-Systems/livestock-registry@2986c0cfb6c2)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-11
+
 ### openg2p-farmer-registry 1.0.2-develop.36 (develop)
 
 - Merge pull request #407 from anteneh1621/docs/webintake-backup (Centre-for-Open-Societal-Systems/farmer-registry@ae804ab36fb3)
