@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-a2c-gateway 0.0.1-develop.93 (develop)
+
+- Merge pull request #220 from dhruvbhatt701/fix/A2C-604-blank-max-interest-rate (Centre-for-Open-Societal-Systems/oan_a2c@7f47c108b1b2)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.93 (develop)
+
+- Merge pull request #220 from dhruvbhatt701/fix/A2C-604-blank-max-interest-rate (Centre-for-Open-Societal-Systems/oan_a2c@7f47c108b1b2)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-11
+
 ### openg2p-farmer-registry 1.0.2-develop.32 (develop)
 
 - Merge pull request #403 from Amen-Zelealem/fix/optional-farmer-form-fields (Centre-for-Open-Societal-Systems/farmer-registry@0843d17faccd)

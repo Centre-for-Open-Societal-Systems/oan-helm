@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.93
+
+<!-- source-commit: 7f47c108b1b276680fe9847c4286681a537d3dd5 version: 0.0.1-develop.93 -->
+Published 2026-12-11. Archive SHA-256 `028c4452ffea8ade731103d600d21ec380949ae6fabf4a47479a266b2f028579`.
+
+- Change: Merge pull request #220 from dhruvbhatt701/fix/A2C-604-blank-max-interest-rate
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@7f47c108b1b2](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/7f47c108b1b276680fe9847c4286681a537d3dd5)
+- Changes since 0.0.1-develop.90: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/dc8488416b6491258003294bf468baad7fb63fd1...7f47c108b1b276680fe9847c4286681a537d3dd5
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.93.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.90
 
 <!-- source-commit: dc8488416b6491258003294bf468baad7fb63fd1 version: 0.0.1-develop.90 -->
