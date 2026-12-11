@@ -10,6 +10,20 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-cropsown-registry 1.0.0-dev.25
+
+Previous version: 1.0.0-dev.24.
+
+- Move the Crop Sown and Livestock registries to the OpenG2P registry chart 1.2.2-rc.625 (#388) (8ec7e913)
+
+### openg2p-livestock-registry 1.0.0-dev.28
+
+Previous version: 1.0.0-dev.27.
+
+- Move the Crop Sown and Livestock registries to the OpenG2P registry chart 1.2.2-rc.625 (#388) (8ec7e913)
+
+## 2026-12-11
+
 ### openg2p-farmer-registry 1.0.2-develop.34 (develop)
 
 - Merge pull request #405 from Amen-Zelealem/refactor/pula-nrlais-into-enricher-services (Centre-for-Open-Societal-Systems/farmer-registry@324137654997)
