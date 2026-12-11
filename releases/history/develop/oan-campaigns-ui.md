@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.12
+
+<!-- source-commit: 1e72470c6ebc5d20aaf8fc4b8c29bddce30f4a86 version: 0.0.0-develop.12 -->
+Published 2026-12-11. Archive SHA-256 `8e899501400fd24be5b801b1c0193808dd4b9efb9fa6e4f3d34e9e9b4c7a4a77`.
+
+- Change: fix(auth): show the no-access page instead of looping back to login (#13)
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@1e72470c6ebc](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_ui/commit/1e72470c6ebc5d20aaf8fc4b8c29bddce30f4a86)
+- Changes since 0.0.0-develop.11: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_ui/compare/c6a121655ed3c2f68ace94bf58d8e8c81738711e...1e72470c6ebc5d20aaf8fc4b8c29bddce30f4a86
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-ui:0.0.0-develop.12@sha256:5aa235cabb4268a487940f139b3d0299a142a97f8067a35437d3464ecc7a6e03` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-ui-0.0.0-develop.12.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.11
 
 <!-- source-commit: c6a121655ed3c2f68ace94bf58d8e8c81738711e version: 0.0.0-develop.11 -->
