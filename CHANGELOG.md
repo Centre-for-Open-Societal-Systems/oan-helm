@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-a2c-gateway 0.0.1-develop.94 (develop)
+
+- Merge pull request #224 from dhruvbhatt701/fix/A2C-605-status-hierarchy (Centre-for-Open-Societal-Systems/oan_a2c@1b8e4b8cf952)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.94 (develop)
+
+- Merge pull request #224 from dhruvbhatt701/fix/A2C-605-status-hierarchy (Centre-for-Open-Societal-Systems/oan_a2c@1b8e4b8cf952)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-11
+
 ### openg2p-cropsown-registry 1.0.0-dev.25
 
 Previous version: 1.0.0-dev.24.
