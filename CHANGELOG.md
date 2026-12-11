@@ -10,6 +10,15 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-commons-services 1.0.0-dev.70
+
+Previous version: 1.0.0-dev.69.
+
+- fix(commons-services): preserve newline after --- before bene IAM seed job (17bbd2f9)
+- feat(commons-services): wire OAN Campaigns OTP delivery and Garage evidence S3 for dev (adefe0c4)
+
+## 2026-12-11
+
 ### oan-a2c-service 0.0.1-develop.91 (develop)
 
 - Merge pull request #219 from arnavam/fix/remove-farmer-self-registration (Centre-for-Open-Societal-Systems/oan_a2c@4f7b192dd335)
