@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.31
+
+<!-- source-commit: 90b0d9fb1f4489e4f25629024068879395cddb2b version: 0.0.0-develop.31 -->
+Published 2026-12-11. Archive SHA-256 `8214d5036fae2307d99162f5daa77656c134141c530c61be7ad34a848823e64e`.
+
+- Change: feat(campaign): recount the people of a campaign's areas on demand (#30)
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@90b0d9fb1f44](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/90b0d9fb1f4489e4f25629024068879395cddb2b)
+- Changes since 0.0.0-develop.30: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/816a32248e5ab17dd8f86432c3ad29833f831cb6...90b0d9fb1f4489e4f25629024068879395cddb2b
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.31.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.30
 
 <!-- source-commit: 816a32248e5ab17dd8f86432c3ad29833f831cb6 version: 0.0.0-develop.30 -->

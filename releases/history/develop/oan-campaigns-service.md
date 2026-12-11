@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.31
+
+<!-- source-commit: 90b0d9fb1f4489e4f25629024068879395cddb2b version: 0.0.0-develop.31 -->
+Published 2026-12-11. Archive SHA-256 `eccb539faccbd167ee11e2a8c4488e3644a108aaa1eb85cf0d93fdc40ae46f26`.
+
+- Change: feat(campaign): recount the people of a campaign's areas on demand (#30)
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@90b0d9fb1f44](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/90b0d9fb1f4489e4f25629024068879395cddb2b)
+- Changes since 0.0.0-develop.30: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/816a32248e5ab17dd8f86432c3ad29833f831cb6...90b0d9fb1f4489e4f25629024068879395cddb2b
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.31@sha256:b8e6e4776a42c55c55b3688109c78bdeed781b05cdf0a3e34215cf2327978143` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.31.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.30
 
 <!-- source-commit: 816a32248e5ab17dd8f86432c3ad29833f831cb6 version: 0.0.0-develop.30 -->
