@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.91
+
+<!-- source-commit: 4f7b192dd335ae31bd82275de451e003f2bd19b4 version: 0.0.1-develop.91 -->
+Published 2026-12-11. Archive SHA-256 `6b68803df2e4f0199fd3ce9e03069c487ae3cab6972dff16e0d052ec44315cf0`.
+
+- Change: Merge pull request #219 from arnavam/fix/remove-farmer-self-registration
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@4f7b192dd335](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/4f7b192dd335ae31bd82275de451e003f2bd19b4)
+- Changes since 0.0.1-develop.90: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/dc8488416b6491258003294bf468baad7fb63fd1...4f7b192dd335ae31bd82275de451e003f2bd19b4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.91` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.91.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.90
 
 <!-- source-commit: dc8488416b6491258003294bf468baad7fb63fd1 version: 0.0.1-develop.90 -->
