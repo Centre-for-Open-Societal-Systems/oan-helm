@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-da-app-ui 0.0.1-develop.109 (develop)
+
+- Area filters and pickers now follow GET /me for every role (#149) (Centre-for-Open-Societal-Systems/oan_da_app_ui@0590f41aa345)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-11
+
 ### oan-a2c-service 0.0.1-develop.92 (develop)
 
 - Merge pull request #223 from arnavam/fix/qa-unmute-emails (Centre-for-Open-Societal-Systems/oan_a2c@84e35d4a7f97)

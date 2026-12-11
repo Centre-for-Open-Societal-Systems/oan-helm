@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.109
+
+<!-- source-commit: 0590f41aa34543919137bb520549cd2c9f6c278b version: 0.0.1-develop.109 -->
+Published 2026-12-11. Archive SHA-256 `0a22bfcfb05782c0fd2bca61850bcb0b38b1c41cd971baf2c3a2adc9114df0d6`.
+
+- Change: Area filters and pickers now follow GET /me for every role (#149)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@0590f41aa345](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/0590f41aa34543919137bb520549cd2c9f6c278b)
+- Changes since 0.0.1-develop.108: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/9545f7e0a12ddc50231c8ffc5870ba4c5e71cd15...0590f41aa34543919137bb520549cd2c9f6c278b
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.109` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.109.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.108
 
 <!-- source-commit: 9545f7e0a12ddc50231c8ffc5870ba4c5e71cd15 version: 0.0.1-develop.108 -->
