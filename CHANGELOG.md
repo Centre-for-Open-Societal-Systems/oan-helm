@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-identitygovernance-ui 0.0.0-staging.8 (staging)
+
+- Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+### oan-da-services 0.0.11-staging.24 (staging)
+
+- Merge pull request #190 from VSV-Coders/release/staging-sync (Centre-for-Open-Societal-Systems/oan_da_app_services@dab4c3ef0e36)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.24 (staging)
+
+- Merge pull request #190 from VSV-Coders/release/staging-sync (Centre-for-Open-Societal-Systems/oan_da_app_services@dab4c3ef0e36)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-11
+
 ### oan-sandbox 1.0.0-develop.65 (develop)
 
 - Merge pull request #36 from snehaldeshpandeoas-rgb/fix/sandbox-qa-batch-178-193 (Centre-for-Open-Societal-Systems/sandbox-platform@95dd53482da1)
