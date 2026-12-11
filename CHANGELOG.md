@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### openg2p-cropsown-registry 1.0.0-develop.11 (develop)
+
+- Farmer from the Farmer Registry's answer to Crop's asynchronous search (intake for new, change request for updates, auto-approve by config) (#368) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d2fbf65dbaf3)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-11
+
 ### oan-a2c-service 0.0.1-develop.95 (develop)
 
 - Merge pull request #222 from arnavam/feat/farmer-search-phone-photo (Centre-for-Open-Societal-Systems/oan_a2c@4795cb672b15)
