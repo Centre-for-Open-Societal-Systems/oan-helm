@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.17
+
+<!-- source-commit: 9104d5fd658afc413d482e6d9d356dcf7b988521 version: 0.0.1-staging.17 -->
+Published 2026-12-11. Archive SHA-256 `d2c81f13b58f165cff11b064303934d2a4ac1e12ede06246cdaac8237d85144e`.
+
+- Change: Merge pull request #150 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui dashboards (#148)@9104d5fd658a](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui dashboards (#148)/commit/9104d5fd658afc413d482e6d9d356dcf7b988521)
+- Changes since 0.0.1-staging.16: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui dashboards (#148)/compare/6cb41eb7834c04c4beee6e8bf4f69d69e0730083...9104d5fd658afc413d482e6d9d356dcf7b988521
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-staging.17` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-app-ui-0.0.1-staging.17.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.16
 
 <!-- source-commit: 6cb41eb7834c04c4beee6e8bf4f69d69e0730083 version: 0.0.1-staging.16 -->

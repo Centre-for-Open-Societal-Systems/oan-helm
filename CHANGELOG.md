@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-11
 
+### oan-da-app-ui 0.0.1-staging.17 (staging)
+
+- Merge pull request #150 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui dashboards (#148)@9104d5fd658a)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-11
+
 ### oan-grievance-gateway 0.0.1-staging.29 (staging)
 
 - Merge pull request #191 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_grievance_service@469dcaab52a1)
