@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### openg2p-farmer-registry 1.0.2-develop.45 (develop)
+
+- Merge pull request #413 from anteneh1621/feat/migration-intake-form (Centre-for-Open-Societal-Systems/farmer-registry@7cb1d3d4059e)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-12
+
 ### openg2p-farmer-registry 1.0.2-develop.44 (develop)
 
 - Merge pull request #419 from simretyibeltal-commits/develop (Centre-for-Open-Societal-Systems/farmer-registry@d8e6187784b1)
