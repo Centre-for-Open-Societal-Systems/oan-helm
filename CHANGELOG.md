@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### openg2p-cropsown-registry 1.0.0-staging.8 (staging)
+
+- Search the Farmer Registry for a Farmer ID with the expression search that returns the whole record (#366) (Centre-for-Open-Societal-Systems/cropsown-regsitry@12eb553d5275)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-12
+
 ### openg2p-farmer-registry 1.0.2-develop.45 (develop)
 
 - Merge pull request #413 from anteneh1621/feat/migration-intake-form (Centre-for-Open-Societal-Systems/farmer-registry@7cb1d3d4059e)
