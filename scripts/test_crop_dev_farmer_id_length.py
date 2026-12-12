@@ -1,4 +1,4 @@
-"""New Dev Crop mints 10-digit farmer IDs; every other ID type and the pool settings are unchanged.
+"""New Dev and staging Crop mint 10-digit farmer IDs; every other ID type and the pool settings are unchanged.
 
 Crop's id generator gets its `farmer` type (12 digits) from the id-generator subchart default, not from
 the Crop chart. Helm deep-merges maps in the order: id-generator subchart defaults, the openg2p-registry
@@ -62,7 +62,7 @@ def effective(overlay=None):
     return result
 
 
-class CropDevFarmerIdLengthTests(unittest.TestCase):
+class CropFarmerIdLengthTests(unittest.TestCase):
     def test_default_precedence_gives_crop_a_twelve_digit_farmer(self):
         types = effective()['appConfig']['idTypes']
         self.assertEqual(types['farmer']['idLength'], 12)
@@ -94,13 +94,10 @@ class CropDevFarmerIdLengthTests(unittest.TestCase):
         for key in ('poolMinThreshold', 'poolGenerationBatchSize', 'poolCheckIntervalSeconds'):
             self.assertIn(key, after)
 
-    def test_change_is_dev_only(self):
-        staging = load(STAGING_OVERLAY)
-        generator = staging.get('registry', {}).get('idgenerator', {}).get('idGenerator', {})
-        self.assertNotIn('appConfig', generator)
-        farmer_chart = load(ROOT / 'charts' / 'openg2p-farmer-registry' / 'values.yaml')
-        types = farmer_chart['registry']['idgenerator']['idGenerator']['appConfig']['idTypes']
-        self.assertEqual(types['farmer']['idLength'], 12)
+    def test_staging_crop_farmer_is_ten_digits_like_new_dev(self):
+        overlay_types = load(STAGING_OVERLAY)['registry']['idgenerator']['idGenerator']['appConfig']
+        self.assertEqual(overlay_types, {'idTypes': {'farmer': {'idLength': 10}}})
+        self.assertEqual(effective(STAGING_OVERLAY)['appConfig']['idTypes']['farmer']['idLength'], 10)
 
     def test_overlay_adds_no_twelve_digit_override_and_keeps_lf(self):
         overlay_text = DEV_OVERLAY.read_text(encoding='utf-8')
