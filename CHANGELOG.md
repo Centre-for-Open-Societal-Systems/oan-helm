@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### openg2p-farmer-registry 1.0.2-develop.43 (develop)
+
+- Merge pull request #406: Make required fields and the household match Gen1 (Centre-for-Open-Societal-Systems/farmer-registry@e85b38ee40f7)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-12
+
 ### openg2p-farmer-registry 1.0.2-develop.42 (develop)
 
 - Merge pull request #411 from anteneh1621/fix/partner-fin-search (Centre-for-Open-Societal-Systems/farmer-registry@7ea5583e8220)
