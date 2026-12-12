@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### oan-da-services 0.0.11-staging.25 (staging)
+
+- fix(sso): find the login option through oan_auth_service's public settings (Centre-for-Open-Societal-Systems/oan_da_app_services@3e9be0356212)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.25 (staging)
+
+- fix(sso): find the login option through oan_auth_service's public settings (Centre-for-Open-Societal-Systems/oan_da_app_services@3e9be0356212)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-12
+
 ### oan-da-services 0.0.11-develop.137 (develop)
 
 - Merge pull request #194 from VSV-Coders/fix/sso-public-iam-service (Centre-for-Open-Societal-Systems/oan_da_app_services@913eea810103)
