@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.17
+
+<!-- source-commit: 3e69d57cfbb9003a09f73140d8f8a268a1a84ee0 version: 0.0.0-staging.17 -->
+Published 2026-12-12. Archive SHA-256 `b51da895e3e3bdba3d604300d044de572ea45ee32b8065ca0531ee6a07db8b8f`.
+
+- Change: Merge pull request #42 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@3e69d57cfbb9](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/3e69d57cfbb9003a09f73140d8f8a268a1a84ee0)
+- Changes since 0.0.0-staging.16: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/3e69d57cfbb9003a09f73140d8f8a268a1a84ee0...3e69d57cfbb9003a09f73140d8f8a268a1a84ee0
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-staging.17` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-service-0.0.0-staging.17.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.16
 
 <!-- source-commit: 3e69d57cfbb9003a09f73140d8f8a268a1a84ee0 version: 0.0.0-staging.16 -->

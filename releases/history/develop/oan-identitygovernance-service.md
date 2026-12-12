@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.23
+
+<!-- source-commit: c642ad154da404b4105ad1f7428a963cad0398f1 version: 0.0.0-develop.23 -->
+Published 2026-12-12. Archive SHA-256 `325f8bd793d9388fc27c8a50e9b1c2aaecd1e1ca1c25cadf9da8ae761ce74421`.
+
+- Change: Merge pull request #41 from arnavam/feat/staging-sso-login
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c642ad154da4](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/c642ad154da404b4105ad1f7428a963cad0398f1)
+- Changes since 0.0.0-develop.22: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/c642ad154da404b4105ad1f7428a963cad0398f1...c642ad154da404b4105ad1f7428a963cad0398f1
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.23` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.23.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.22
 
 <!-- source-commit: c642ad154da404b4105ad1f7428a963cad0398f1 version: 0.0.0-develop.22 -->

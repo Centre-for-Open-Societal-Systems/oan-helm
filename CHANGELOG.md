@@ -10,6 +10,28 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### oan-identitygovernance-gateway 0.0.0-develop.23 (develop)
+
+- Merge pull request #41 from arnavam/feat/staging-sso-login (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c642ad154da4)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.23 (develop)
+
+- Merge pull request #41 from arnavam/feat/staging-sso-login (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c642ad154da4)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+### oan-identitygovernance-gateway 0.0.0-staging.17 (staging)
+
+- Merge pull request #42 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@3e69d57cfbb9)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.17 (staging)
+
+- Merge pull request #42 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@3e69d57cfbb9)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
+## 2026-12-12
+
 ### openg2p-da-registry 1.0.1-develop.15 (develop)
 
 - Merge pull request #107 from yash7473/fix/gender-gen1-codes (Centre-for-Open-Societal-Systems/da-registry@e7b88d7784e5)
