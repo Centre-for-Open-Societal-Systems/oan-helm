@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-12
+
+### openg2p-da-registry 1.0.1-develop.14 (develop)
+
+- Merge pull request #106 from yash7473/fix/da-607-no-country-box (Centre-for-Open-Societal-Systems/da-registry@b6a207eb58cb)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
 ## 2026-12-11
 
 ### oan-campaigns-gateway 0.0.0-develop.31 (develop)
