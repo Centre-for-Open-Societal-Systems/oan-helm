@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### openg2p-farmer-registry 1.0.2-develop.41 (develop)
+
+- Merge pull request #411 from anteneh1621/fix/partner-fin-search (Centre-for-Open-Societal-Systems/farmer-registry@1d4051e7f240)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-12
+
 ### openg2p-da-registry 1.0.1-develop.16 (develop)
 
 - Merge pull request #109 from yash7473/fix/date-bounds-crash (Centre-for-Open-Societal-Systems/da-registry@e3526249f843)
