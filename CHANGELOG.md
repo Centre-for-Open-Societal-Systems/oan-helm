@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### oan-da-app-ui 0.0.1-staging.19 (staging)
+
+- Merge pull request #155 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui lock tab clicks (#154)'@9e4a78d17fd3)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-12
+
 ### oan-da-services 0.0.11-staging.25 (staging)
 
 - fix(sso): find the login option through oan_auth_service's public settings (Centre-for-Open-Societal-Systems/oan_da_app_services@3e9be0356212)
