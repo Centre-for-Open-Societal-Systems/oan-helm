@@ -31,6 +31,7 @@ class FakePartnerManager:
         self.partners = {}
         self.requests = {}
         self.calls = []
+        self.keys = {}
         self.unavailable = 0
         self.race = False
 
@@ -63,6 +64,8 @@ class OnboardingTests(unittest.TestCase):
                              if all(r.get(k) == v for k, v in query.items())]
                     return self.reply(200, {"count": len(found), "requests": found})
                 partner_id = url.path.removeprefix("/partners/")
+                if partner_id.endswith("/keys"):
+                    return self.reply(200, pm.keys.get(partner_id[:-len("/keys")], []))
                 if partner_id in pm.partners:
                     return self.reply(200, pm.partners[partner_id])
                 self.reply(404, {"errors": [{"code": "PM-PRT-404", "message": "not found"}]})
@@ -88,10 +91,21 @@ class OnboardingTests(unittest.TestCase):
                     pm.requests[request_id] = {"id": request_id, "partner_id": wanted["partner_id"],
                                                "request_type": "onboarding", "status": "created"}
                     return self.reply(201, pm.requests[request_id])
+                if self.path == "/partners/requests/key-update":
+                    wanted = json.loads(body)
+                    owner.assertEqual(wanted["keys"], [KEY])
+                    request_id = str(uuid.uuid4())
+                    pm.requests[request_id] = {"id": request_id, "partner_id": wanted["partner_id"],
+                                               "request_type": "key-update", "status": "created",
+                                               "keys": wanted["keys"]}
+                    return self.reply(201, pm.requests[request_id])
                 if self.path.startswith("/partners/requests/") and self.path.endswith("/approve"):
                     request = pm.requests[self.path.split("/")[3]]
                     request["status"] = "approved"
                     pm.partners[request["partner_id"]]["status"] = "active"
+                    if request["request_type"] == "key-update":
+                        pm.keys.setdefault(request["partner_id"], []).extend(
+                            {"kid": key["kid"], "status": "active"} for key in request["keys"])
                     return self.reply(200, request)
                 owner.fail("unexpected call " + self.path)
 
@@ -135,6 +149,39 @@ class OnboardingTests(unittest.TestCase):
         self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active",
                                                     "name": "Staff Portal (DA bulk import)"}
         self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_missing_key_of_an_active_partner_is_left_alone_by_default(self):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_ensure_key_adds_the_declared_key_once(self):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        self.pm.keys["PARTNER_STAFF_PORTAL"] = [{"kid": "older", "status": "active"}]
+        self.config["partners"][0]["ensure_key"] = True
+        self.run_job()
+        self.assertEqual(self.lines, ["PARTNER_STAFF_PORTAL: key staff-portal-2026-11 added"])
+        before = len(self.writes())
+        self.run_job()
+        self.assertEqual(len(self.writes()), before)
+        self.assertEqual(self.lines[-1], "PARTNER_STAFF_PORTAL: already active")
+
+    def test_ensure_key_does_not_revive_a_withdrawn_key(self):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        self.pm.keys["PARTNER_STAFF_PORTAL"] = [{"kid": KEY["kid"], "status": "revoked"}]
+        self.config["partners"][0]["ensure_key"] = True
+        with self.assertRaisesRegex(onboard.Refused, "revoked"):
+            self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_ensure_key_refuses_a_key_listing_it_cannot_read(self):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        self.config["partners"][0]["ensure_key"] = True
+        for listing in (None, {"keys": []}, ["x"], [{"kid": KEY["kid"]}], [{"status": "active"}]):
+            self.pm.keys["PARTNER_STAFF_PORTAL"] = listing
+            with self.subTest(listing=listing), self.assertRaisesRegex(onboard.Refused, "unreadable"):
+                self.run_job()
         self.assertEqual(self.writes(), [])
 
     def test_unapproved_onboarding_from_an_earlier_run_is_approved(self):
