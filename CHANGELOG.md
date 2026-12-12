@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### oan-da-app-ui 0.0.1-develop.111 (develop)
+
+- fix(livestock): send Master Data codes, prefill Fayda ID, lock tab clicks (#154) (Centre-for-Open-Societal-Systems/oan_da_app_ui@9469c5af9bf9)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-12
+
 ### oan-da-services 0.0.11-develop.136 (develop)
 
 - Merge pull request #192 from VSV-Coders/feat/registry-intake-form (Centre-for-Open-Societal-Systems/oan_da_app_services@b429f741b5e5)

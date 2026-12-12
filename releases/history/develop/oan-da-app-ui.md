@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.111
+
+<!-- source-commit: 9469c5af9bf9d6ac4995f6cda70d154197cf2850 version: 0.0.1-develop.111 -->
+Published 2026-12-12. Archive SHA-256 `be0f53240623da936b8a974cfc26e18e2e6fa91322d417d63bc0a980bab443f2`.
+
+- Change: fix(livestock): send Master Data codes, prefill Fayda ID, lock tab clicks (#154)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@9469c5af9bf9](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/9469c5af9bf9d6ac4995f6cda70d154197cf2850)
+- Changes since 0.0.1-develop.110: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/d66839401e36b3273d68da13e72e552a16841625...9469c5af9bf9d6ac4995f6cda70d154197cf2850
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.111` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.111.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.110
 
 <!-- source-commit: d66839401e36b3273d68da13e72e552a16841625 version: 0.0.1-develop.110 -->
