@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### openg2p-da-registry 1.0.1-develop.15 (develop)
+
+- Merge pull request #107 from yash7473/fix/gender-gen1-codes (Centre-for-Open-Societal-Systems/da-registry@e7b88d7784e5)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-12
+
 ### openg2p-da-registry 1.0.1-develop.14 (develop)
 
 - Merge pull request #106 from yash7473/fix/da-607-no-country-box (Centre-for-Open-Societal-Systems/da-registry@b6a207eb58cb)
