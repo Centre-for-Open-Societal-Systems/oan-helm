@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### openg2p-farmer-registry 1.0.2-develop.42 (develop)
+
+- Merge pull request #411 from anteneh1621/fix/partner-fin-search (Centre-for-Open-Societal-Systems/farmer-registry@7ea5583e8220)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-12
+
 ### openg2p-livestock-registry 1.0.0-develop.19 (develop)
 
 - Give New Dev's search-answer receiver a fresh hub subscriber identity (#310) (Centre-for-Open-Societal-Systems/livestock-registry@21cd5387710d)
