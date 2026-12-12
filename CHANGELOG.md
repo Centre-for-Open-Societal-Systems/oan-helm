@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### openg2p-livestock-registry 1.0.0-develop.19 (develop)
+
+- Give New Dev's search-answer receiver a fresh hub subscriber identity (#310) (Centre-for-Open-Societal-Systems/livestock-registry@21cd5387710d)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-12
+
 ### oan-da-app-ui 0.0.1-develop.111 (develop)
 
 - fix(livestock): send Master Data codes, prefill Fayda ID, lock tab clicks (#154) (Centre-for-Open-Societal-Systems/oan_da_app_ui@9469c5af9bf9)
