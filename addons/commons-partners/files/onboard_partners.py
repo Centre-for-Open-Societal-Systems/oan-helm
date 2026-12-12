@@ -158,14 +158,19 @@ class PartnerManager:
         status, payload = self.call("GET", "/partners/" + quote(partner_id, safe="") + "/keys")
         if status != 200:
             raise Refused(f"key lookup of {partner_id} answered HTTP {status}")
-        held = {item.get("kid"): item.get("status") for item in payload or [] if isinstance(item, dict)} \
-            if isinstance(payload, list) else {item.get("kid"): item.get("status") for item in items(payload)}
+        # The admin listing returns keys of every status. Anything else is not read as "no keys": adding a kid on
+        # that basis could bring back a revoked key.
+        if not isinstance(payload, list) or not all(
+                isinstance(item, dict) and isinstance(item.get("kid"), str) and isinstance(item.get("status"), str)
+                for item in payload):
+            raise Refused(f"key lookup of {partner_id} answered an unreadable list")
         missing = []
         for key in resolve_keys(wanted):
-            if key["kid"] not in held:
+            states = {item["status"] for item in payload if item["kid"] == key["kid"]}
+            if not states:
                 missing.append(key)
-            elif held[key["kid"]] not in (None, "active"):
-                raise Refused(f"key {key['kid']} of {partner_id} is {held[key['kid']]}; "
+            elif "active" not in states:
+                raise Refused(f"key {key['kid']} of {partner_id} is {', '.join(sorted(states))}; "
                               "a partner manager has to decide")
         if not missing:
             return "already active"

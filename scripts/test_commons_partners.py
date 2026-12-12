@@ -175,6 +175,15 @@ class OnboardingTests(unittest.TestCase):
             self.run_job()
         self.assertEqual(self.writes(), [])
 
+    def test_ensure_key_refuses_a_key_listing_it_cannot_read(self):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        self.config["partners"][0]["ensure_key"] = True
+        for listing in (None, {"keys": []}, ["x"], [{"kid": KEY["kid"]}], [{"status": "active"}]):
+            self.pm.keys["PARTNER_STAFF_PORTAL"] = listing
+            with self.subTest(listing=listing), self.assertRaisesRegex(onboard.Refused, "unreadable"):
+                self.run_job()
+        self.assertEqual(self.writes(), [])
+
     def test_unapproved_onboarding_from_an_earlier_run_is_approved(self):
         self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "created"}
         self.pm.requests["r1"] = {"id": "r1", "partner_id": "PARTNER_STAFF_PORTAL",
