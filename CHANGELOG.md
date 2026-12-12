@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### oan-da-services 0.0.11-develop.137 (develop)
+
+- Merge pull request #194 from VSV-Coders/fix/sso-public-iam-service (Centre-for-Open-Societal-Systems/oan_da_app_services@913eea810103)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-12
+
 ### openg2p-farmer-registry 1.0.2-develop.43 (develop)
 
 - Merge pull request #406: Make required fields and the household match Gen1 (Centre-for-Open-Societal-Systems/farmer-registry@e85b38ee40f7)
