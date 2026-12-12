@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-12
 
+### openg2p-da-registry 1.0.1-develop.16 (develop)
+
+- Merge pull request #109 from yash7473/fix/date-bounds-crash (Centre-for-Open-Societal-Systems/da-registry@e3526249f843)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-12
+
 ### oan-identitygovernance-gateway 0.0.0-develop.23 (develop)
 
 - Merge pull request #41 from arnavam/feat/staging-sso-login (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c642ad154da4)
