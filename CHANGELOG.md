@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-livestock-registry 1.0.0-develop.21 (develop)
+
+- Test this repository's registry chart templates here (#311) (Centre-for-Open-Societal-Systems/livestock-registry@efb7a6c869c8)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-develop.54 (develop)
 
 - Test this repository's registry chart templates here (#423) (Centre-for-Open-Societal-Systems/farmer-registry@fac846fdc721)
