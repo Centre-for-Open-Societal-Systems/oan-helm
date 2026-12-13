@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-farmer-registry 1.0.2-develop.57 (develop)
+
+- Let staff portal roles approve through the workflow engine (#384) (Centre-for-Open-Societal-Systems/farmer-registry@dc6da74c624e)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-13
+
 ### openg2p-livestock-registry 1.0.0-develop.22 (develop)
 
 - Let staff portal roles approve through the workflow engine (#282) (Centre-for-Open-Societal-Systems/livestock-registry@fba280df816e)
