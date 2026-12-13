@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-farmer-registry 1.0.2-develop.50 (develop)
+
+- Merge pull request #414 from Amen-Zelealem/feat/nrlais-direct-land-lookup (Centre-for-Open-Societal-Systems/farmer-registry@6ed295d4fc0c)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-develop.49 (develop)
 
 - Merge pull request #426 from simretyibeltal-commits/feat/prod-deploy (Centre-for-Open-Societal-Systems/farmer-registry@95a2da3fd7c2)
