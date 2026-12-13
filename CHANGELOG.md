@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-13
+
+### openg2p-farmer-registry 1.0.2-develop.46 (develop)
+
+- Fix the household members table on the farmer form (#422) (Centre-for-Open-Societal-Systems/farmer-registry@b9435d05ae5f)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
 ## 2026-12-12
 
 ### openg2p-cropsown-registry 1.0.0-staging.8 (staging)
