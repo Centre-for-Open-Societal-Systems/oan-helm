@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### oan-da-app-ui 0.0.1-develop.112 (develop)
+
+- Merge pull request #153 from meghamishra0708/feature/profile-change-requests-contract (Centre-for-Open-Societal-Systems/oan_da_app_ui@b4862e300577)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-13
+
 ### openg2p-cropsown-registry 1.0.0-develop.13 (develop)
 
 - Submit an intake before its Farmer arrives; hold approval until then (#371) (Centre-for-Open-Societal-Systems/cropsown-regsitry@3c25beb15e47)
