@@ -457,6 +457,7 @@ aggregation-api:
           allowed_purposes:
           - loan_origination
           - subsidy_verification
+          - credit-assessment
         search:
           reg_type: Farmer
           reg_record_type: spdci-extensions-dci:FarmerRecord
@@ -513,6 +514,7 @@ aggregation-api:
           allowed_purposes:
           - loan_origination
           - subsidy_verification
+          - credit-assessment
         search:
           reg_type: Livestock
           reg_record_type: spdci-extensions-dci:LivestockRecord
@@ -584,6 +586,7 @@ aggregation-api:
           allowed_purposes:
           - loan_origination
           - subsidy_verification
+          - credit-assessment
         search:
           reg_type: CropSown
           reg_record_type: spdci-extensions-dci:CropSownRecord
