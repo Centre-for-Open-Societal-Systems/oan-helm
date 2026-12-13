@@ -209,10 +209,13 @@ openg2p-audit-manager:
       virtualservice:
         gateway: istio-system/development
 partner-management:
+  # Pinned back to the 1.0.2 images; the chart and database stay on the current schema, which the old code reads.
   global:
     staffPortalUiHostname: partner-management.development.oanstaging.com
     partnerApiHostname: partner-management-partner-api.development.oanstaging.com
   staffPortalUi:
+    image:
+      tag: "1.0.2"
     envVars:
       IAM_URL: https://staff-iam.development.oanstaging.com
       KEYCLOAK_LOGOUT_URL: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/logout
@@ -220,6 +223,8 @@ partner-management:
       virtualservice:
         gateway: istio-system/development
   staffPortalApi:
+    image:
+      tag: "1.0.2"
     # The Agri Stack composite's use cases (the openg2p-agri-composite subchart below).
     catalogueSources:
       - kind: use_cases
@@ -229,6 +234,8 @@ partner-management:
       virtualservice:
         gateway: istio-system/development
   partnerApi:
+    image:
+      tag: "1.0.2"
     istio:
       virtualservice:
         gateway: istio-system/development
@@ -397,9 +404,10 @@ iamBenePortalApi:
     seed: false
     defaultRedirectUri: https://bene-portal.development.oanstaging.com
 
-# The Agri Stack composite (openg2p-agri-composite below) replaces the Aggregation API on dev.
+# The Agri Stack composite (openg2p-agri-composite below) stays on; the Aggregation API runs beside it so A2C can fall back
+# to it (A2C OpenG2P Settings.farmer_data_source) while it is deprecated.
 aggregation-api:
-  enabled: false
+  enabled: true
 # The Aggregation API's staff search role (chart templates/aggregation-staff-grant.yaml). These are the
 # two users granted it by hand on 21 October (docs/rancher-consent-aggregation-status.md); from the
 # commons-services chart that has the Job on, Helm keeps the grant instead.
