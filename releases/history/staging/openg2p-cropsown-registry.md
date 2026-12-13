@@ -2,6 +2,60 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.0-staging.9
+
+<!-- source-commit: 957884ecd7d96243ce4681ebed9f527231373826 version: 1.0.0-staging.9 -->
+Published 2026-12-13. Archive SHA-256 `fdc7bbe753e0e1ae9c5bc747c9e841b424f4bd85c4ec36edc24369bee665810c`.
+
+- Change: G2R-827 G2R-828: fill the farmer name at approval; one active record per farmer, year and season (#372)
+- Source: [Centre-for-Open-Societal-Systems/cropsown-regsitry@957884ecd7d9](https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/commit/957884ecd7d96243ce4681ebed9f527231373826)
+- Changes since 1.0.0-staging.8: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/compare/12eb553d52753d734393ebcb515244bdeef23674...957884ecd7d96243ce4681ebed9f527231373826
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/staff-api-1.2.2-rc.625:1.0.0-staging.9@sha256:892a67f102e02ab3a613338f6714cf045539de46cf6bb278018349c4bea0ac56` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/partner-api-1.2.2-rc.625:1.0.0-staging.9@sha256:e0972b88c0ddddae5a6d167c6f99297b872a8d9ab17e8079730c2e8f429603c4` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/celery-1.2.2-rc.625:1.0.0-staging.9@sha256:465c26225e03746285233f5fee81a7452309a65ae4b6e18458832556d6484760` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/celery-1.2.2-rc.625:1.0.0-staging.9@sha256:465c26225e03746285233f5fee81a7452309a65ae4b6e18458832556d6484760` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/db-seed-1.2.2-rc.625:1.0.0-staging.9@sha256:9414e399503e40c3aa438e171350eb46acc7e3644b37f961d7abd7663ac07180` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/staff-ui-1.2.2-rc.625:1.0.0-staging.9@sha256:81bbf1dc53fe1c4f1ece96f1ff8d3ec1bd969939dd6834d2caf5fb3685567513` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/sanity-tests-1.2.2-rc.625:1.0.0-staging.9@sha256:a9a987393bae315526f49ddd91334a05f54d3cff96217438fd96d3630ff44a50` |
+| `dashboardApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/dashboard-api:1.0.0-staging.9@sha256:b5b72a1ece0ef900196397e9bb659330fa73069746979d6699e9bb989b88b9eb` |
+| `dashboardUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/dashboard-ui:1.0.0-staging.9@sha256:b1f2815f42a1c381590bca9fe11d85571b1b030a65cba273ecfdb0eed706ec07` |
+
+Return to this version:
+
+```sh
+helm upgrade cropsown-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/openg2p-cropsown-registry-1.0.0-staging.9.tgz -n crop --reset-values -f environments/staging/values/cropsown.yaml --wait --timeout 15m
+```
+
+## 1.0.0-staging.8
+
+<!-- source-commit: 12eb553d52753d734393ebcb515244bdeef23674 version: 1.0.0-staging.8 -->
+Published 2026-12-12. Archive SHA-256 `8b726f2f2564b8c1fa59aca13ae421a2de6bca8a0d21374e2bbd54ae3db0a7c2`.
+
+- Change: Search the Farmer Registry for a Farmer ID with the expression search that returns the whole record (#366)
+- Source: [Centre-for-Open-Societal-Systems/cropsown-regsitry@12eb553d5275](https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/commit/12eb553d52753d734393ebcb515244bdeef23674)
+- Changes since 1.0.0-staging.6: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/compare/12eb553d52753d734393ebcb515244bdeef23674...12eb553d52753d734393ebcb515244bdeef23674
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/staff-api-1.2.2-rc.614:1.0.0-staging.8@sha256:f43ad3cb0ad2566d155b88f902f931839689cc1470607d5a6dfcc29cee295071` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/partner-api-1.2.2-rc.614:1.0.0-staging.8@sha256:109dc25a219ef88809c66cce2881698fc1b451b2102ffa37c7306452154389a6` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/celery-1.2.2-rc.614:1.0.0-staging.8@sha256:48ead1c40da019cee53643716a17fa2d300c9cf6ae77cb4260be8ff9b4ed8026` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/celery-1.2.2-rc.614:1.0.0-staging.8@sha256:48ead1c40da019cee53643716a17fa2d300c9cf6ae77cb4260be8ff9b4ed8026` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/db-seed-1.2.2-rc.614:1.0.0-staging.8@sha256:e4fb5843eea96cad77b90f48811367bd3fbbfcedb9fe29190c15914e56b6b4b0` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/staff-ui-1.2.2-rc.614:1.0.0-staging.8@sha256:475b9ddc0937b24eb57e85f5cd31c1d2d6a7cfc1aa206609d6eadc2776e4bbd7` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/sanity-tests-1.2.2-rc.614:1.0.0-staging.8@sha256:0653920a4856c080fb3525b828d2af2690482823920f648ccbdb1eed08d3638a` |
+| `dashboardApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/dashboard-api:1.0.0-staging.8@sha256:c25b20d9d123d98597d2c1f15aa4deb7f833b99df399c377e08d33eb0e6ac309` |
+| `dashboardUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/dashboard-ui:1.0.0-staging.8@sha256:477e6fe18f209dd414e062b0b319137d3f539910ccb6764e612bf71abd1e9bf3` |
+
+Return to this version:
+
+```sh
+helm upgrade cropsown-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/openg2p-cropsown-registry-1.0.0-staging.8.tgz -n crop --reset-values -f environments/staging/values/cropsown.yaml --wait --timeout 15m
+```
+
 ## 1.0.0-staging.6
 
 <!-- source-commit: 12eb553d52753d734393ebcb515244bdeef23674 version: 1.0.0-staging.6 -->

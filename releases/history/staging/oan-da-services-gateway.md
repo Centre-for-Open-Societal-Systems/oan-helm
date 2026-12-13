@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-staging.25
+
+<!-- source-commit: 3e9be035621217e0742ee45d2667ca426526f028 version: 0.0.11-staging.25 -->
+Published 2026-12-12. Archive SHA-256 `fdc3aa8151bef5124939804440c056f90b2a3588a2e826f9fc023821448ae41b`.
+
+- Change: fix(sso): find the login option through oan_auth_service's public settings
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@3e9be0356212](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/3e9be035621217e0742ee45d2667ca426526f028)
+- Changes since 0.0.11-staging.24: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/dab4c3ef0e3669bdad24d2ffbee7cbc62c2c91ab...3e9be035621217e0742ee45d2667ca426526f028
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.25.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-staging.24
 
 <!-- source-commit: dab4c3ef0e3669bdad24d2ffbee7cbc62c2c91ab version: 0.0.11-staging.24 -->

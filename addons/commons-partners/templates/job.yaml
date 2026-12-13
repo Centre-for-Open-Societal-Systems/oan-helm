@@ -12,7 +12,10 @@
 {{- $_ := set $entry "keys" (list (dict
         "public_key" (required "partners[].publicKey is required when jwksUrl is not set" .publicKey)
         "kid" (required "partners[].keyId is required when jwksUrl is not set" .keyId)
-        "algorithm" "RS256")) }}
+        "algorithm" (.algorithm | default "RS256"))) }}
+{{- end }}
+{{- if .ensureKey }}
+{{- $_ := set $entry "ensure_key" true }}
 {{- end }}
 {{- $partners = append $partners $entry }}
 {{- end }}
