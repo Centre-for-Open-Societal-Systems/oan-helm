@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-farmer-registry 1.0.2-develop.49 (develop)
+
+- Merge pull request #426 from simretyibeltal-commits/feat/prod-deploy (Centre-for-Open-Societal-Systems/farmer-registry@95a2da3fd7c2)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-13
+
 ### oan-a2c-gateway 0.0.1-staging.20 (staging)
 
 - Merge pull request #227 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@6e601a392fba)
