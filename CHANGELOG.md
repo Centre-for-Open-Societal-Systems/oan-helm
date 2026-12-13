@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-farmer-registry 1.0.2-staging.7 (staging)
+
+- G2R-829: upload the farmer photo under a name the document store accepts (#427) (Centre-for-Open-Societal-Systems/farmer-registry@03170b9c40ec)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-develop.53 (develop)
 
 - Merge pull request #420 from Amen-Zelealem/feat/nidp-fayda-check (Centre-for-Open-Societal-Systems/farmer-registry@1c17656b08b2)
