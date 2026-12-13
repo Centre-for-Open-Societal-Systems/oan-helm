@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-farmer-registry 1.0.2-develop.56 (develop)
+
+- Merge pull request #425 from asmitonweb/fix/gen1-odk-gaps (Centre-for-Open-Societal-Systems/farmer-registry@3bfd7638b4e9)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-13
+
 ### openg2p-livestock-registry 1.0.0-develop.21 (develop)
 
 - Test this repository's registry chart templates here (#311) (Centre-for-Open-Societal-Systems/livestock-registry@efb7a6c869c8)
