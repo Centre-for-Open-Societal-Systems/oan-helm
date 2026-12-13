@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-cropsown-registry 1.0.0-develop.15 (develop)
+
+- Test this repository's registry chart templates here (#370) (Centre-for-Open-Societal-Systems/cropsown-regsitry@730f8d5fe494)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-staging.8 (staging)
 
 - G2R-829: upload the farmer photo under a name the document store accepts (#427) (Centre-for-Open-Societal-Systems/farmer-registry@03170b9c40ec)
