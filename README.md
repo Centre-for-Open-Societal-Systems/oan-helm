@@ -31,9 +31,9 @@ Rancher sees is a reviewed pull request.
 
 | Chart | Source | Deploys | Dev release / namespace |
 | --- | --- | --- | --- |
-| `openg2p-farmer-registry` | [charts/openg2p-farmer-registry](charts/openg2p-farmer-registry) | Farmer registry (OpenG2P registry platform with the OAN extension) | `farmer-registry` / `farmer` |
-| `openg2p-cropsown-registry` | [charts/openg2p-cropsown-registry](charts/openg2p-cropsown-registry) | Crop Sown registry | `cropsown-registry` / `crop` |
-| `openg2p-livestock-registry` | [charts/openg2p-livestock-registry](charts/openg2p-livestock-registry) | Livestock registry | `livestock-registry` / `livestock` |
+| `openg2p-farmer-registry` | [farmer-registry](https://github.com/Centre-for-Open-Societal-Systems/farmer-registry/tree/develop/helm/openg2p-farmer-registry) | Farmer registry (OpenG2P registry platform with the OAN extension) | `farmer-registry` / `farmer` |
+| `openg2p-cropsown-registry` | [cropsown-regsitry](https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/tree/develop/helm/openg2p-cropsown-registry) | Crop Sown registry | `cropsown-registry` / `crop` |
+| `openg2p-livestock-registry` | [livestock-registry](https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/tree/develop/helm/openg2p-livestock-registry) | Livestock registry | `livestock-registry` / `livestock` |
 | `openg2p-da-registry` | [charts/openg2p-da-registry](charts/openg2p-da-registry) | Development Agent registry | not installed |
 | `openg2p-commons-services` | [charts/openg2p-commons-services](charts/openg2p-commons-services) | Shared services: IAM, Master Data, AWE, ODK, Partner Management, Consent Manager, Aggregation | `commons-services` / `commons` |
 | `oan-sandbox` | [charts/oan-sandbox](charts/oan-sandbox) | OAN Sandbox developer portal (disabled until its images exist) | not installed |

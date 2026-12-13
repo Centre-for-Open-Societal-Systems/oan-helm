@@ -35,9 +35,6 @@ ADDON_RENDER_ARGS = ("--set","image.repository=example.invalid/verification-dash
 SYNTHETIC_IMAGE = {"repository": "example.invalid/render-only", "digest": "sha256:" + "a" * 64}
 OAN = "https://github.com/Centre-for-Open-Societal-Systems/"
 APPLICATION_SOURCES = {
-    "openg2p-farmer-registry": [OAN + "farmer-registry"],
-    "openg2p-cropsown-registry": [OAN + "cropsown-regsitry"],
-    "openg2p-livestock-registry": [OAN + "livestock-registry"],
     "openg2p-da-registry": [OAN + "da-registry"],
     "openg2p-commons-services": [OAN + "consent-management", OAN + "oan-aggregation-api"],
     "oan-sandbox": [OAN + "sandbox-platform"],
