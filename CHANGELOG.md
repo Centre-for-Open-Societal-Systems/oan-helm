@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-cropsown-registry 1.0.0-staging.9 (staging)
+
+- G2R-827 G2R-828: fill the farmer name at approval; one active record per farmer, year and season (#372) (Centre-for-Open-Societal-Systems/cropsown-regsitry@957884ecd7d9)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-staging.7 (staging)
 
 - G2R-829: upload the farmer photo under a name the document store accepts (#427) (Centre-for-Open-Societal-Systems/farmer-registry@03170b9c40ec)
