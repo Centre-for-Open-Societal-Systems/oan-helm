@@ -233,10 +233,14 @@ openg2p-audit-manager:
       virtualservice:
         gateway: istio-system/staging
 partner-management:
+  # Pinned back to the 1.0.2 images: the chart is newer, the images are the old Partner Management (the database keeps
+  # the migrated schema, which the old code reads, see scripts/migrate-partner-management-db.sql).
   global:
     staffPortalUiHostname: partner-management.qa.oanstaging.com
     partnerApiHostname: partner-management-partner-api.qa.oanstaging.com
   staffPortalUi:
+    image:
+      tag: "1.0.2"
     envVars:
       IAM_URL: https://staff-iam.qa.oanstaging.com
       KEYCLOAK_LOGOUT_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/logout
@@ -244,6 +248,8 @@ partner-management:
       virtualservice:
         gateway: istio-system/staging
   staffPortalApi:
+    image:
+      tag: "1.0.2"
     # The Agri Stack composite's use cases (the openg2p-agri-composite subchart below).
     catalogueSources:
       - kind: use_cases
@@ -253,6 +259,8 @@ partner-management:
       virtualservice:
         gateway: istio-system/staging
   partnerApi:
+    image:
+      tag: "1.0.2"
     istio:
       virtualservice:
         gateway: istio-system/staging
@@ -421,11 +429,12 @@ websub:
   enabled: true
 websubTopicProvisioning:
   enabled: true
-# The Agri Stack composite (openg2p-agri-composite below) replaces the Aggregation API on staging, so it is off. The
-# key must be given once only: a second aggregation-api: block silently replaced this one (gateway, catalog) and the
-# values guard refused the delivery.
+# The Agri Stack composite (openg2p-agri-composite below) is the default farmer data source on staging, and the
+# Aggregation API runs beside it so A2C can fall back to it (A2C OpenG2P Settings.farmer_data_source) while it is
+# deprecated. The key must be given once only: a second aggregation-api: block silently replaced this one (gateway,
+# catalog) and the values guard refused the delivery.
 aggregation-api:
-  enabled: false
+  enabled: true
   virtualService:
     gateway: istio-system/staging
   # Staging's registry catalog: the chart default with the qa partner hosts and Livestock in namespace live,
