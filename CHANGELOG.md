@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-cropsown-registry 1.0.0-develop.13 (develop)
+
+- Submit an intake before its Farmer arrives; hold approval until then (#371) (Centre-for-Open-Societal-Systems/cropsown-regsitry@3c25beb15e47)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+### openg2p-livestock-registry 1.0.0-develop.20 (develop)
+
+- Submit an intake before its Farmer arrives; hold approval until then (#313) (Centre-for-Open-Societal-Systems/livestock-registry@d147474407be)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-develop.48 (develop)
 
 - Names in Amharic take Ethiopic (Ge'ez) letters only (G2R-625) (#401) (Centre-for-Open-Societal-Systems/farmer-registry@3b3bf62c741e)
