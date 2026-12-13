@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### oan-da-app-ui 0.0.1-staging.20 (staging)
+
+- Grievances: show the status PIN after raising a sensitive grievance (Centre-for-Open-Societal-Systems/oan_da_app_ui@8eb978971209)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-13
+
 ### oan-da-app-ui 0.0.1-develop.113 (develop)
 
 - Merge pull request #156 from meghamishra0708/feature/grievance-sensitive-pin (Centre-for-Open-Societal-Systems/oan_da_app_ui@8b86f20131f1)
