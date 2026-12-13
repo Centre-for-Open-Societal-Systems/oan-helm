@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-farmer-registry 1.0.2-develop.48 (develop)
+
+- Names in Amharic take Ethiopic (Ge'ez) letters only (G2R-625) (#401) (Centre-for-Open-Societal-Systems/farmer-registry@3b3bf62c741e)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-develop.47 (develop)
 
 - feat: preview a land's certificate from the Lands table (#415) (Centre-for-Open-Societal-Systems/farmer-registry@46aa181ee14f)
