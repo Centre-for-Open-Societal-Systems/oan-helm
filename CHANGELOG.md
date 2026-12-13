@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-cropsown-registry 1.0.0-develop.14 (develop)
+
+- G2R-827 G2R-828: fill the farmer name at approval; one active record per farmer, year and season (#372) (Centre-for-Open-Societal-Systems/cropsown-regsitry@957884ecd7d9)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-develop.51 (develop)
 
 - Merge pull request #416 from Amen-Zelealem/feat/land-validate-button (Centre-for-Open-Societal-Systems/farmer-registry@dade52c34892)
