@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-13
 
+### openg2p-farmer-registry 1.0.2-develop.47 (develop)
+
+- feat: preview a land's certificate from the Lands table (#415) (Centre-for-Open-Societal-Systems/farmer-registry@46aa181ee14f)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-13
+
 ### openg2p-farmer-registry 1.0.2-develop.46 (develop)
 
 - Fix the household members table on the farmer form (#422) (Centre-for-Open-Societal-Systems/farmer-registry@b9435d05ae5f)
