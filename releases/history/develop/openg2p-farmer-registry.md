@@ -2,6 +2,37 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.2-develop.53
+
+<!-- source-commit: 1c17656b08b23e310950e7e951d14a2208b7ba4a version: 1.0.2-develop.53 -->
+Published 2026-12-13. Archive SHA-256 `cbe22e64d3b565f6f8c6e069ed0aab9f0e7251631d2c78d8138b880aad561aba`.
+
+- Change: Merge pull request #420 from Amen-Zelealem/feat/nidp-fayda-check
+- Source: [Centre-for-Open-Societal-Systems/farmer-registry@1c17656b08b2](https://github.com/Centre-for-Open-Societal-Systems/farmer-registry/commit/1c17656b08b23e310950e7e951d14a2208b7ba4a)
+- Changes since 1.0.2-develop.52: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry/compare/03170b9c40ec50a40f623fb38cc91e10a8692c92...1c17656b08b23e310950e7e951d14a2208b7ba4a
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/staff-ui-1.2.2-rc.625:1.0.2-develop.53@sha256:497654c749b417615542a7e41a5b7223c674951dbf558dc310257e534763d899` |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/staff-api-1.2.2-rc.625:1.0.2-develop.53@sha256:de8bc0a31f186a579e2d1a55769a1e60a090c7bc326bc00775a438ed838ada45` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/partner-api-1.2.2-rc.625:1.0.2-develop.53@sha256:d03cc61483514273642ecaf79ef379fa02c30d41d0b7da1352534de604970760` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/celery-1.2.2-rc.625:1.0.2-develop.53@sha256:72d797f2c51bc757a6e9320489bbb4e4e9a99f1f7b1c5d243b195e7db3fdd83a` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/celery-1.2.2-rc.625:1.0.2-develop.53@sha256:72d797f2c51bc757a6e9320489bbb4e4e9a99f1f7b1c5d243b195e7db3fdd83a` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/db-seed-1.2.2-rc.625:1.0.2-develop.53@sha256:dc9d1ed5c5805fc0f830e09f9acc2fc9e025b681f0779864888db3b8155f5101` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/sanity-tests-1.2.2-rc.625:1.0.2-develop.53@sha256:d86656e091547618e70a792b321d12d3840d2e28b747f492639a26e68daac336` |
+| `analytics.dashboards.image` | `apachesuperset.docker.scarf.sh/apache/superset:4.0.1` |
+| `dashboardApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/farmer-registry/dashboard-api:85fd0a3c2518@sha256:66934adc8a6f5effb3334c8bd80d5afa7eed76486ad8b0ceaf1638a24bc6e6c2` |
+| `dciSigning.images.kubectl` | `docker.io/alpine/k8s@sha256:b0523f0a244ddc4c8e055aa335c040d3d78b3ead5528f4544395f7f9f69c7b68` |
+| `dciSigning.images.postgres` | `docker.io/openg2p/postgresql@sha256:65b6faa9f30de7dc89f63f055a3dd3e4ba0334172ee95c8badf49da0d08ef1c0` |
+| `registrantAuth.images.kubectl` | `docker.io/alpine/k8s@sha256:b0523f0a244ddc4c8e055aa335c040d3d78b3ead5528f4544395f7f9f69c7b68` |
+| `registrantAuth.images.postgres` | `docker.io/openg2p/postgresql@sha256:65b6faa9f30de7dc89f63f055a3dd3e4ba0334172ee95c8badf49da0d08ef1c0` |
+
+Return to this version:
+
+```sh
+helm upgrade farmer-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-farmer-registry-1.0.2-develop.53.tgz -n farmer --reset-values -f environments/dev/values/farmer.yaml --wait --timeout 15m
+```
+
 ## 1.0.2-develop.52
 
 <!-- source-commit: 03170b9c40ec50a40f623fb38cc91e10a8692c92 version: 1.0.2-develop.52 -->
