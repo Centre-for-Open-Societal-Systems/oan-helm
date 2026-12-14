@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-da-services 0.0.11-staging.26 (staging)
+
+- test(visits): plan evidence-test visits for tomorrow so they never run past due (Centre-for-Open-Societal-Systems/oan_da_app_services@be0a54e9f6f8)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.26 (staging)
+
+- test(visits): plan evidence-test visits for tomorrow so they never run past due (Centre-for-Open-Societal-Systems/oan_da_app_services@be0a54e9f6f8)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-14
+
 ### oan-da-services 0.0.11-develop.138 (develop)
 
 - Merge pull request #198 from VSV-Coders/DA-629-cropsown-intake-form (Centre-for-Open-Societal-Systems/oan_da_app_services@ce4f12742840)
