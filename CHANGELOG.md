@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-sandbox 1.0.0-staging.3 (staging)
+
+- Merge pull request #37 from snehaldeshpandeoas-rgb/promote/develop-to-staging (Centre-for-Open-Societal-Systems/sandbox-platform@22557dc4c632)
+- Images and rollback: [releases/history/staging/oan-sandbox.md](releases/history/staging/oan-sandbox.md)
+
+## 2026-12-14
+
 ### oan-grievance-ui 0.0.1-develop.85 (develop)
 
 - Merge pull request #115 from dhruvbhatt701/fix/STG-536-keep-category-on-voice (Centre-for-Open-Societal-Systems/oan_grievance_ui@c64e6ac8cf00)
