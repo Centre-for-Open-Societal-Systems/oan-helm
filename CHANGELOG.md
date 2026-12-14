@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-farmer-app-gateway 0.0.1-develop.15 (develop)
+
+- Merge pull request #20 from arnavam/feat/a2c-consent-request-routes (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a0c9c5fd5b7b)
+- Images and rollback: [releases/history/develop/oan-farmer-app-gateway.md](releases/history/develop/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-develop.15 (develop)
+
+- Merge pull request #20 from arnavam/feat/a2c-consent-request-routes (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a0c9c5fd5b7b)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-14
+
 ### oan-a2c-gateway 0.0.1-develop.99 (develop)
 
 - Merge pull request #212 from arnavam/feat/api-doc-openapi-migration (Centre-for-Open-Societal-Systems/oan_a2c@d1d98d84db1a)

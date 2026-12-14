@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.15
+
+<!-- source-commit: a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be version: 0.0.1-develop.15 -->
+Published 2026-12-14. Archive SHA-256 `298e8da1ddd1d3edef7d587bb7712f11d912bb6bfc9b90f0f9c4706e33756bc9`.
+
+- Change: Merge pull request #20 from arnavam/feat/a2c-consent-request-routes
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@a0c9c5fd5b7b](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be)
+- Changes since 0.0.1-develop.10: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/a3e30dab151c0af1a2f9ef4d7d4f0441cea340d0...a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-gateway-0.0.1-develop.15.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.10
 
 <!-- source-commit: a3e30dab151c0af1a2f9ef4d7d4f0441cea340d0 version: 0.0.1-develop.10 -->
