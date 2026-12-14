@@ -1,0 +1,10 @@
+# PostgreSQL VMs set up by hosts/pg/apply.sh (install.sh on the VM). One line per server:
+#   <name>  <address>  <data disks ...>
+# <name>     cluster_name, and the settings files 50-openg2p-<name>.conf (PostgreSQL) and
+#            60-openg2p-postgresql-<name>.conf (kernel)
+# <address>  the VM's own address: install.sh stops on any VM that doesn't have it (a wrong VM is never touched)
+# <disks>    blank disks for the data volume (LVM vg_pgdata -> XFS at /var/lib/postgresql, disks.sh); used only while that
+#            volume doesn't exist. More disks later: DB-SETUP.md step 1
+# registry-db-pri (.204), registry-db-rep (.203) and commons-db (.206) were set up by hand with the same steps
+# (DB-SETUP.md) before this script existed; they are not listed, so it never runs there.
+service-db  10.1.165.205  /dev/vdb /dev/vdc
