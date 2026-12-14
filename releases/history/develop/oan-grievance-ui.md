@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.85
+
+<!-- source-commit: c64e6ac8cf00da2b7ce29324011f848f1ea9a7c8 version: 0.0.1-develop.85 -->
+Published 2026-12-14. Archive SHA-256 `8662feee9c64153a3f47bbd73c602d3b0cdaa2c6e6d5a3752904230455e736b1`.
+
+- Change: Merge pull request #115 from dhruvbhatt701/fix/STG-536-keep-category-on-voice
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@c64e6ac8cf00](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/c64e6ac8cf00da2b7ce29324011f848f1ea9a7c8)
+- Changes since 0.0.1-develop.84: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/f2dc0f863c5a54ff421f0091a1c55d16f5ce5c2f...c64e6ac8cf00da2b7ce29324011f848f1ea9a7c8
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.85@sha256:86f6d80304df78d3c358c6f4727b33bf7902f99d09222ae20448f2e522e3b7b5` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.85.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.84
 
 <!-- source-commit: f2dc0f863c5a54ff421f0091a1c55d16f5ce5c2f version: 0.0.1-develop.84 -->

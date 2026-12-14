@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-grievance-ui 0.0.1-develop.85 (develop)
+
+- Merge pull request #115 from dhruvbhatt701/fix/STG-536-keep-category-on-voice (Centre-for-Open-Societal-Systems/oan_grievance_ui@c64e6ac8cf00)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-14
+
 ### oan-a2c-gateway 0.0.1-staging.21 (staging)
 
 - Merge pull request #229 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@94fba2a8b206)
