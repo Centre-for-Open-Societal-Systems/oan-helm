@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.99
+
+<!-- source-commit: d1d98d84db1a9a6947c6ba08ee6afe75242c3e01 version: 0.0.1-develop.99 -->
+Published 2026-12-14. Archive SHA-256 `eeca6ba58095b26b411797b95330068a93248925dcdbe566bb8d3d051afa49db`.
+
+- Change: Merge pull request #212 from arnavam/feat/api-doc-openapi-migration
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@d1d98d84db1a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/d1d98d84db1a9a6947c6ba08ee6afe75242c3e01)
+- Changes since 0.0.1-develop.97: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/edacb5dd3f6072236bb9c8004d40f8934a6d9353...d1d98d84db1a9a6947c6ba08ee6afe75242c3e01
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.99.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.97
 
 <!-- source-commit: edacb5dd3f6072236bb9c8004d40f8934a6d9353 version: 0.0.1-develop.97 -->

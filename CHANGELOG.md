@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-gateway 0.0.1-develop.99 (develop)
+
+- Merge pull request #212 from arnavam/feat/api-doc-openapi-migration (Centre-for-Open-Societal-Systems/oan_a2c@d1d98d84db1a)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.99 (develop)
+
+- Merge pull request #212 from arnavam/feat/api-doc-openapi-migration (Centre-for-Open-Societal-Systems/oan_a2c@d1d98d84db1a)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-14
+
 ### openg2p-cropsown-registry 1.0.0-develop.20 (develop)
 
 - Use OpenG2P's seed layout instead of patch files (#377) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0c69a2b3b380)
