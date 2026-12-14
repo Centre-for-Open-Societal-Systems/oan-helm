@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-gateway 0.0.1-staging.21 (staging)
+
+- Merge pull request #229 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@94fba2a8b206)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.21 (staging)
+
+- Merge pull request #229 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@94fba2a8b206)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.67 (develop)
 
 - Read location names with the deployed Master Data client and rebuild the served response (#440) (Centre-for-Open-Societal-Systems/farmer-registry@e985205067b4)
