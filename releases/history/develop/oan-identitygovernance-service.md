@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.24
+
+<!-- source-commit: 42471ed4a244a30de3723b2637a6cf3a1b623c1c version: 0.0.0-develop.24 -->
+Published 2026-12-14. Archive SHA-256 `2b0c2b2a89b117de380e1b691c28e8fe547ab4f5048fa4f643ea6c1e26447022`.
+
+- Change: Merge pull request #49 from arnavam/feat/keycloak-roles-groups
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@42471ed4a244](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/42471ed4a244a30de3723b2637a6cf3a1b623c1c)
+- Changes since 0.0.0-develop.23: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/c642ad154da404b4105ad1f7428a963cad0398f1...42471ed4a244a30de3723b2637a6cf3a1b623c1c
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.24` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.24.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.23
 
 <!-- source-commit: c642ad154da404b4105ad1f7428a963cad0398f1 version: 0.0.0-develop.23 -->

@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-identitygovernance-gateway 0.0.0-develop.24 (develop)
+
+- Merge pull request #49 from arnavam/feat/keycloak-roles-groups (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@42471ed4a244)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.24 (develop)
+
+- Merge pull request #49 from arnavam/feat/keycloak-roles-groups (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@42471ed4a244)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-14
+
 ### oan-farmer-app-gateway 0.0.1-develop.15 (develop)
 
 - Merge pull request #20 from arnavam/feat/a2c-consent-request-routes (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a0c9c5fd5b7b)
