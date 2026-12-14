@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.77 (develop)
+
+- Refuse bulk upload files that are not an xlsx or csv, or are too large (#385) (Centre-for-Open-Societal-Systems/farmer-registry@fd8b8b5ff0d3)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### openg2p-livestock-registry 1.0.0-develop.28 (develop)
 
 - Release Livestock to production from main: prod pin, prod-dry-run and prod-deploy, rollback runbook (#318) (Centre-for-Open-Societal-Systems/livestock-registry@6fdee32820c1)
