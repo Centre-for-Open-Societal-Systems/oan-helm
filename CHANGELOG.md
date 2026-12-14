@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-ui 0.0.1-develop.44 (develop)
+
+- Merge pull request #159 from arnavam/feat/dev-agent-loan-discovery-credit (Centre-for-Open-Societal-Systems/oan_a2c_ui@a02689a5a35f)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-14
+
 ### oan-a2c-ui 0.0.1-develop.43 (develop)
 
 - Merge pull request #160 from arnavam/feat/password-reset-otp (Centre-for-Open-Societal-Systems/oan_a2c_ui@4cfccebe2692)
