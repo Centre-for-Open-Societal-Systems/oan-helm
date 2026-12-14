@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-service 0.0.1-develop.98 (develop)
+
+- Merge pull request #228 from arnavam/fix/legacy-aggregation-crop-livestock-tables (Centre-for-Open-Societal-Systems/oan_a2c@0a19753e2212)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-14
+
 ### openg2p-livestock-registry 1.0.0-develop.24 (develop)
 
 - Approvals as in OpenG2P's reference setup: named users plus admin, two stages (#316) (Centre-for-Open-Societal-Systems/livestock-registry@31c13819c429)

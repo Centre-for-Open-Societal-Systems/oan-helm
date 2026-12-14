@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.98
+
+<!-- source-commit: 0a19753e22123ac45faa9c25e98e1385794561df version: 0.0.1-develop.98 -->
+Published 2026-12-14. Archive SHA-256 `8d7a50cbfa1a7b9e367253c27ce33f2221ce51bd784af5d153b9022504efbd57`.
+
+- Change: Merge pull request #228 from arnavam/fix/legacy-aggregation-crop-livestock-tables
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@0a19753e2212](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/0a19753e22123ac45faa9c25e98e1385794561df)
+- Changes since 0.0.1-develop.97: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/edacb5dd3f6072236bb9c8004d40f8934a6d9353...0a19753e22123ac45faa9c25e98e1385794561df
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.98` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.98.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.97
 
 <!-- source-commit: edacb5dd3f6072236bb9c8004d40f8934a6d9353 version: 0.0.1-develop.97 -->
