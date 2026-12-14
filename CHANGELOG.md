@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-ui 0.0.1-develop.49 (develop)
+
+- Merge pull request #173 from apoorvanengineer-cpu/fix/A2C-598-profile-read-only (Centre-for-Open-Societal-Systems/oan_a2c_ui@5d9ad281a820)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-14
+
 ### oan-identitygovernance-ui 0.0.0-develop.13 (develop)
 
 - Merge pull request #11 from arnavam/feat/groups-and-application-urls (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@2153775e9771)
