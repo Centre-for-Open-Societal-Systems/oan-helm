@@ -2,6 +2,31 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.1-develop.19
+
+<!-- source-commit: 06da9c614ada976830fa582e7cec4f5756450ec6 version: 1.0.1-develop.19 -->
+Published 2026-12-14. Archive SHA-256 `3bc179f2b2432811fc8985c6a327cc3b87c27f1c885d9750135c450362430490`.
+
+- Change: Release DA to production from main: prod pin, prod-dry-run and prod-deploy, rollback runbook (#112)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@06da9c614ada](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/06da9c614ada976830fa582e7cec4f5756450ec6)
+- Changes since 1.0.1-develop.18: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/b5a6db7ab0f659cb8edb80798965346d7098cb13...06da9c614ada976830fa582e7cec4f5756450ec6
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.19@sha256:8b7ff7d063b0829b3a6b635d64b1c23ada8017b13e6ae919b1ca6e521d238d5c` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.19@sha256:b46fca3f3d7bef6553d9f3de8ab0c4bdc48ed58c2872f8f176e7f3289d8d82b9` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.19@sha256:1c546e4bb14a249fe30270c33a2277166d25eecc7e563926cbf402085b1d4168` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.19@sha256:1c546e4bb14a249fe30270c33a2277166d25eecc7e563926cbf402085b1d4168` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.19@sha256:5b2331750eaa06badcc345f37879222eb43ca1d6e2fef0eaa71028daa3f989d2` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.19@sha256:6fdf897b6d67e726dba7b512c4fab573a11a06d4ece3c8af99bf1516a2f834f7` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.19@sha256:d266531571b9275adf55942fc1c1d929417056fb0cfb29a6fcf8b6192c9e8e6e` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.19.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
 ## 1.0.1-develop.18
 
 <!-- source-commit: b5a6db7ab0f659cb8edb80798965346d7098cb13 version: 1.0.1-develop.18 -->

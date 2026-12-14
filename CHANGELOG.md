@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-da-registry 1.0.1-develop.19 (develop)
+
+- Release DA to production from main: prod pin, prod-dry-run and prod-deploy, rollback runbook (#112) (Centre-for-Open-Societal-Systems/da-registry@06da9c614ada)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-14
+
 ### oan-da-app-ui 0.0.1-staging.21 (staging)
 
 - Merge pull request #163 from VSV-Coders/sync/staging-into-develop (Centre-for-Open-Societal-Systems/oan_da_app_ui (DA-629) (#161)'@d0923ab594a9)
