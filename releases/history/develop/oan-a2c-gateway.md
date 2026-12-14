@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.97
+
+<!-- source-commit: edacb5dd3f6072236bb9c8004d40f8934a6d9353 version: 0.0.1-develop.97 -->
+Published 2026-12-14. Archive SHA-256 `41dbe8a0c092f5f449b51fa3bdf8799b1473bc4241f1812e74940dff5df771ca`.
+
+- Change: Merge pull request #225 from dhruvbhatt701/fix/A2C-610-mask-fayda-id-for-da
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@edacb5dd3f60](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/edacb5dd3f6072236bb9c8004d40f8934a6d9353)
+- Changes since 0.0.1-develop.94: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/1b8e4b8cf952b7e5f66d8f1b129d942e3a3080d8...edacb5dd3f6072236bb9c8004d40f8934a6d9353
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.97.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.94
 
 <!-- source-commit: 1b8e4b8cf952b7e5f66d8f1b129d942e3a3080d8 version: 0.0.1-develop.94 -->

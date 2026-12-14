@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-gateway 0.0.1-develop.97 (develop)
+
+- Merge pull request #225 from dhruvbhatt701/fix/A2C-610-mask-fayda-id-for-da (Centre-for-Open-Societal-Systems/oan_a2c@edacb5dd3f60)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.97 (develop)
+
+- Merge pull request #225 from dhruvbhatt701/fix/A2C-610-mask-fayda-id-for-da (Centre-for-Open-Societal-Systems/oan_a2c@edacb5dd3f60)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-14
+
 ### openg2p-livestock-registry 1.0.0-develop.23 (develop)
 
 - Build the images on pull requests and start the staging version bump again (#314) (Centre-for-Open-Societal-Systems/livestock-registry@e7f9f3b2655a)

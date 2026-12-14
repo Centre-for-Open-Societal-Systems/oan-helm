@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.97
+
+<!-- source-commit: edacb5dd3f6072236bb9c8004d40f8934a6d9353 version: 0.0.1-develop.97 -->
+Published 2026-12-14. Archive SHA-256 `b72d6d323c549cdde34991eb28c467f8bdacbc5279fd1ba4a9a5131dfe9f14cc`.
+
+- Change: Merge pull request #225 from dhruvbhatt701/fix/A2C-610-mask-fayda-id-for-da
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@edacb5dd3f60](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/edacb5dd3f6072236bb9c8004d40f8934a6d9353)
+- Changes since 0.0.1-develop.96: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/6b4293075e28b1add1485c1ef0f3e92d788d651f...edacb5dd3f6072236bb9c8004d40f8934a6d9353
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.97` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.97.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.96
 
 <!-- source-commit: 6b4293075e28b1add1485c1ef0f3e92d788d651f version: 0.0.1-develop.96 -->
