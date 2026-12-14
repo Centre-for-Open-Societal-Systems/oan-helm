@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-livestock-registry 1.0.0-develop.25 (develop)
+
+- Remove repeated functions and unused files (#315) (Centre-for-Open-Societal-Systems/livestock-registry@8045b8f1c2bc)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-14
+
 ### oan-grievance-ui 0.0.1-develop.86 (develop)
 
 - Merge pull request #116 from dhruvbhatt701/feature/STG-537-voice-response (Centre-for-Open-Societal-Systems/oan_grievance_ui@8699cff358ba)
