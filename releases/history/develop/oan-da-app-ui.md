@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.114
+
+<!-- source-commit: 1299c3a7dcb8a990a22b12a427465cf7fe8af7b7 version: 0.0.1-develop.114 -->
+Published 2026-12-14. Archive SHA-256 `dcee4866bd5599c195b8d022e73efeb6155efa089f1f59cf67955466573c052c`.
+
+- Change: Approvals: readable profile changes, decision dialog, notification links (DA-630); KB category pagination (DA-631); DA lists on POST /da-agents (#158)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@1299c3a7dcb8](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/1299c3a7dcb8a990a22b12a427465cf7fe8af7b7)
+- Changes since 0.0.1-develop.113: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/8b86f20131f1b8b65ab43131913b2abf5435884d...1299c3a7dcb8a990a22b12a427465cf7fe8af7b7
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.114` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.114.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.113
 
 <!-- source-commit: 8b86f20131f1b8b65ab43131913b2abf5435884d version: 0.0.1-develop.113 -->

@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-da-app-ui 0.0.1-develop.114 (develop)
+
+- Approvals: readable profile changes, decision dialog, notification links (DA-630); KB category pagination (DA-631); DA lists on POST /da-agents (#158) (Centre-for-Open-Societal-Systems/oan_da_app_ui@1299c3a7dcb8)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.71 (develop)
 
 - Merge pull request #443 from EyuaelB/fix/land-sizes-float (Centre-for-Open-Societal-Systems/farmer-registry@0f900010ee1a)
