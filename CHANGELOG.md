@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.74 (develop)
+
+- Merge pull request #444 from N5IZ/feat/imported-records-intake (Centre-for-Open-Societal-Systems/farmer-registry@ba2eee3e7310)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### oan-da-app-ui 0.0.1-develop.115 (develop)
 
 - Documents open in a dialog; KB disabled categories (DA-558); notifications mark all read (DA-525); Users & Roles column (#160) (Centre-for-Open-Societal-Systems/oan_da_app_ui@046fbb242771)
