@@ -21,7 +21,7 @@ data:
     \      farmer_personal_details:\n        register: FARMER\n        fields:\n \
     \       - member_identifier[].identifier_value\n        - demographic_info.name.given_name\n\
     \        - demographic_info.name.second_name\n        - demographic_info.name.surname\n\
-    \        - demographic_info.phone_number\n        - demographic_info.sex\n   \
+    \        - demographic_info.phone_number\n        - demographic_info.email\n        - place.name\n        - place.geo.@type\n        - place.geo.latitude\n        - place.geo.longitude\n        - demographic_info.sex\n   \
     \     - demographic_info.birth_date\n        - marital_status\n        - education_level\n\
     \        - registration_date\n      family_details:\n        table: HOUSEHOLD\n\
     \        name: Household\n        parent: FARMER\n        internal_record_id:\
