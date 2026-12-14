@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-ui 0.0.1-develop.41 (develop)
+
+- Merge pull request #161 from arnavam/fix/farmer-photo-csp (Centre-for-Open-Societal-Systems/oan_a2c_ui@cc5aa472a039)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.61 (develop)
 
 - Start the staging version bump again (#434) (Centre-for-Open-Societal-Systems/farmer-registry@f0bf7a11a47b)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.41
+
+<!-- source-commit: cc5aa472a0393f0c0c07cf9716f4fe20b56e8f33 version: 0.0.1-develop.41 -->
+Published 2026-12-14. Archive SHA-256 `8c9c5c66a804e41f2130bc6f5fd0f7f2c36329ca8c02ba050e6e8daee81c6141`.
+
+- Change: Merge pull request #161 from arnavam/fix/farmer-photo-csp
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@cc5aa472a039](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/cc5aa472a0393f0c0c07cf9716f4fe20b56e8f33)
+- Changes since 0.0.1-develop.40: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/23efd29ca747aef4d800eaead138562bc19a2a13...cc5aa472a0393f0c0c07cf9716f4fe20b56e8f33
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.41@sha256:8b09bad76be31f403940067a26b3736a25bdd64fbcd088135dab857f29e82116` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.41.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.40
 
 <!-- source-commit: 23efd29ca747aef4d800eaead138562bc19a2a13 version: 0.0.1-develop.40 -->
