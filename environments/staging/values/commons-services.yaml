@@ -88,8 +88,8 @@ master-data:
     # samples. Afterwards geo and codelists go back to false: the COSS mds extensions and client
     # data edit the pack lists in place, and a re-load on upgrade would re-publish the pack over them.
     load:
-      geo: true
-      codelists: true
+      geo: false
+      codelists: false
       samples: true
   masterDataUi:
     # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides,
