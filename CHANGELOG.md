@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-cropsown-registry 1.0.0-develop.20 (develop)
+
+- Use OpenG2P's seed layout instead of patch files (#377) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0c69a2b3b380)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-14
+
 ### openg2p-livestock-registry 1.0.0-develop.26 (develop)
 
 - Use OpenG2P's seed layout instead of patch files (#317) (Centre-for-Open-Societal-Systems/livestock-registry@a43714b59e04)
