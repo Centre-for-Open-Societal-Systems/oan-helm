@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.60 (develop)
+
+- Take the Gen1 form's location codes as sent (#433) (Centre-for-Open-Societal-Systems/farmer-registry@65ebdd8a2e71)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.58 (develop)
 
 - Use OpenG2P's seed layout: definitions as rows, data migrations in the app, checks in CI (#424) (Centre-for-Open-Societal-Systems/farmer-registry@794e5540d6cc)
