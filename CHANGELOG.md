@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-cropsown-registry 1.0.0-develop.18 (develop)
+
+- Release Crop to production from main: prod pin, prod-dry-run and prod-deploy, rollback runbook (#378) (Centre-for-Open-Societal-Systems/cropsown-regsitry@2e65ee63420a)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-14
+
 ### oan-sandbox 1.0.0-staging.3 (staging)
 
 - Merge pull request #37 from snehaldeshpandeoas-rgb/promote/develop-to-staging (Centre-for-Open-Societal-Systems/sandbox-platform@22557dc4c632)
