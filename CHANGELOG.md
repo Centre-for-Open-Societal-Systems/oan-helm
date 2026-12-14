@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.63 (develop)
+
+- Close the remaining Gen1 parity gaps in ODK intake (#436) (Centre-for-Open-Societal-Systems/farmer-registry@78e668bc9726)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### oan-a2c-ui 0.0.1-develop.44 (develop)
 
 - Merge pull request #159 from arnavam/feat/dev-agent-loan-discovery-credit (Centre-for-Open-Societal-Systems/oan_a2c_ui@a02689a5a35f)
