@@ -112,6 +112,8 @@ registry:
     envVars:
       # Same as the chart's default except the image host (the chart's default names minio-farmer.<domain>).
       CSP_SRC_IMG: 'self blob: data: https://garage-oan.{{ .Values.global.baseDomain }} https://tile.openstreetmap.org'
+      # From 1.0.2-staging.8 the chart's default names minio-farmer.<domain> here too: PDFs and previews open from Garage.
+      CSP_SRC_FRAME: 'self blob: https://garage-oan.{{ .Values.global.baseDomain }}'
     istio:
       virtualservice:
         gateway: istio-system/oan
@@ -123,6 +125,12 @@ registry:
         gateway: istio-system/oan
   idgenerator:
     idGenerator:
+      # Farmer IDs stay 12 digits, as ATI has issued them since 2026-12-03. From 1.0.2-staging.8 the chart's default is 10
+      # (staging's format); change it here only with a decision on ATI's Farmer ID format. Household IDs keep the chart's 10.
+      appConfig:
+        idTypes:
+          farmer:
+            idLength: 12
       postgresCheckerInit:
         image: *pgClient
       istio:
