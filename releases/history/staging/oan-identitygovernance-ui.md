@@ -1,0 +1,79 @@
+# oan-identitygovernance-ui: staging history
+
+Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
+
+## 0.0.0-staging.8
+
+<!-- source-commit: 75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc version: 0.0.0-staging.8 -->
+Published 2026-12-11. Archive SHA-256 `b566ceb0567a151d5a7636361a603ebf0ae55183850b4382825c92d09013fe4b`.
+
+- Change: Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc)
+- Changes since 0.0.0-staging.7: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc...75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-staging.8@sha256:5d7c932e358b259fb7caf40bc8223fca6d39a970059bcded49fe1175a64c31ba` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-ui-0.0.0-staging.8.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-staging.7
+
+<!-- source-commit: 75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc version: 0.0.0-staging.7 -->
+Published 2026-12-10. Archive SHA-256 `dac46ec547d28d9ae42a5324a388a0fb3492c94e997374826612f1783d919617`.
+
+- Change: Merge pull request #8 from arnavam/fix/proxy-accept-access-cookie
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@75bd06bee6af](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc)
+- Changes since 0.0.0-staging.6: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/ddabff1ebf94e61b083c73f2caffbe5300876dd9...75bd06bee6af86ad2bc0ee743dc68ef16e1bb0dc
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-staging.7@sha256:5d7c932e358b259fb7caf40bc8223fca6d39a970059bcded49fe1175a64c31ba` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-ui-0.0.0-staging.7.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-staging.6
+
+<!-- source-commit: ddabff1ebf94e61b083c73f2caffbe5300876dd9 version: 0.0.0-staging.6 -->
+Published 2026-12-03. Archive SHA-256 `e59b887222ff4cf29c2a1867e8a8b0c6d4fcda870c476bf773f6bbe0bf74c60e`.
+
+- Change: Merge pull request #5 from arnavam/feat/enable-role-revoke-by-default
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@ddabff1ebf94](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/ddabff1ebf94e61b083c73f2caffbe5300876dd9)
+- Changes since 0.0.0-staging.5: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/ddabff1ebf94e61b083c73f2caffbe5300876dd9...ddabff1ebf94e61b083c73f2caffbe5300876dd9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-staging.6@sha256:cc1ac18da784f92bda18ac99dd9c8a7bae9a5f1d6061a70b21eff2ab49b457b3` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-ui-0.0.0-staging.6.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-staging.5
+
+<!-- source-commit: ddabff1ebf94e61b083c73f2caffbe5300876dd9 version: 0.0.0-staging.5 -->
+Published 2026-12-03. Archive SHA-256 `c9cfa77ff2200e5c450a152a82d3fac8256e38b82ad08d7f6b8e92dbdb005fb6`.
+
+- Change: Merge pull request #5 from arnavam/feat/enable-role-revoke-by-default
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@ddabff1ebf94](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/ddabff1ebf94e61b083c73f2caffbe5300876dd9)
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-staging.5@sha256:cc1ac18da784f92bda18ac99dd9c8a7bae9a5f1d6061a70b21eff2ab49b457b3` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-ui-0.0.0-staging.5.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+

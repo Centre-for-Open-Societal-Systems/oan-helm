@@ -2,6 +2,177 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.21
+
+<!-- source-commit: 94fba2a8b20646581a0caa94271c35355d6754ac version: 0.0.1-staging.21 -->
+Published 2026-12-14. Archive SHA-256 `efe6a870fc03273577a33f09d21b6418062f8ef351554c5d63b3e1dfba156ff1`.
+
+- Change: Merge pull request #229 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@94fba2a8b206](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/94fba2a8b20646581a0caa94271c35355d6754ac)
+- Changes since 0.0.1-staging.20: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/6e601a392fbac171c2ae73544a2923bc372dd59d...94fba2a8b20646581a0caa94271c35355d6754ac
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.21` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.21.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.20
+
+<!-- source-commit: 6e601a392fbac171c2ae73544a2923bc372dd59d version: 0.0.1-staging.20 -->
+Published 2026-12-13. Archive SHA-256 `61d867c2d17ccae9840534cae4f7cd796eec8f9f9e05bc470320f60cffe6bce9`.
+
+- Change: Merge pull request #227 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@6e601a392fba](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/6e601a392fbac171c2ae73544a2923bc372dd59d)
+- Changes since 0.0.1-staging.19: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/a3cf7f1df4fbeca68cc654622674f415165a1d03...6e601a392fbac171c2ae73544a2923bc372dd59d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.20` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.20.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.19
+
+<!-- source-commit: a3cf7f1df4fbeca68cc654622674f415165a1d03 version: 0.0.1-staging.19 -->
+Published 2026-12-10. Archive SHA-256 `55702ad137cd76329e5009dd4ee6ac4bfb62ab40b1b74cb1ac528bd6b4b4a698`.
+
+- Change: Merge pull request #217 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@a3cf7f1df4fb](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/a3cf7f1df4fbeca68cc654622674f415165a1d03)
+- Changes since 0.0.1-staging.18: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae...a3cf7f1df4fbeca68cc654622674f415165a1d03
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.19` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.19.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.18
+
+<!-- source-commit: 943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae version: 0.0.1-staging.18 -->
+Published 2026-12-10. Archive SHA-256 `e2766eceab9ccd96c6721471deab241caf3006972187853b4b71092ee34396ad`.
+
+- Change: Merge pull request #195 from arnavam/promote/develop-through-2026-12-05
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@943d64f94ed7](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae)
+- Changes since 0.0.1-staging.17: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae...943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.18` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.18.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.17
+
+<!-- source-commit: 943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae version: 0.0.1-staging.17 -->
+Published 2026-12-07. Archive SHA-256 `7879068efdd690cb0228ec4bcc21e51c8caddf0971559037536baf038d578e26`.
+
+- Change: Merge pull request #195 from arnavam/promote/develop-through-2026-12-05
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@943d64f94ed7](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae)
+- Changes since 0.0.1-staging.16: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/97afcc3b02d6d8e92407a74dde96472ceed6b044...943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.17` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.17.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.16
+
+<!-- source-commit: 97afcc3b02d6d8e92407a74dde96472ceed6b044 version: 0.0.1-staging.16 -->
+Published 2026-12-04. Archive SHA-256 `84fe5218ca79656c84651a547cb336385ae9208dcf4a025e30601e7fc7f8c685`.
+
+- Change: Merge pull request #186 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@97afcc3b02d6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/97afcc3b02d6d8e92407a74dde96472ceed6b044)
+- Changes since 0.0.1-staging.11: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/63553818cc2801fe10d0fb92f0209736991edf4e...97afcc3b02d6d8e92407a74dde96472ceed6b044
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.16` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.16.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.11
+
+<!-- source-commit: 63553818cc2801fe10d0fb92f0209736991edf4e version: 0.0.1-staging.11 -->
+Published 2026-12-01. Archive SHA-256 `4d7d8fe97e93802a54ab69cd32460982c9821bcaff89f101220f6d20e03afad9`.
+
+- Change: Merge pull request #179 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@63553818cc28](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/63553818cc2801fe10d0fb92f0209736991edf4e)
+- Changes since 0.0.1-staging.10: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/9f4883384a60d3e0262102c398f26f86974ef477...63553818cc2801fe10d0fb92f0209736991edf4e
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.11` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.11.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.10
+
+<!-- source-commit: 9f4883384a60d3e0262102c398f26f86974ef477 version: 0.0.1-staging.10 -->
+Published 2026-11-30. Archive SHA-256 `a58058a9aabec26e249846a4058f60656387047606b14e4d08a102a70aa67cb3`.
+
+- Change: Merge pull request #176 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@9f4883384a60](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/9f4883384a60d3e0262102c398f26f86974ef477)
+- Changes since 0.0.1-staging.9: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/b6ef3ff75e23964a3307ccf4615b0095ca9f11e1...9f4883384a60d3e0262102c398f26f86974ef477
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.10` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.10.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.9
+
+<!-- source-commit: b6ef3ff75e23964a3307ccf4615b0095ca9f11e1 version: 0.0.1-staging.9 -->
+Published 2026-11-30. Archive SHA-256 `ce42db153603bef98c0960c836de4474cc1be623e60e8f02ec3dc51c2aa07bf7`.
+
+- Change: Merge pull request #171 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@b6ef3ff75e23](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/b6ef3ff75e23964a3307ccf4615b0095ca9f11e1)
+- Changes since 0.0.1-staging.8: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/49ce592575833fef73bd506529b950fccab80c22...b6ef3ff75e23964a3307ccf4615b0095ca9f11e1
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.9` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.9.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.8
 
 <!-- source-commit: 49ce592575833fef73bd506529b950fccab80c22 version: 0.0.1-staging.8 -->

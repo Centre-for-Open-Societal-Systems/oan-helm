@@ -173,6 +173,17 @@ registry:
       REGISTRY_CORE_AWE_BASE_URL: http://commons-services-awe.commons.svc.cluster.local
       REGISTRY_CORE_AWE_DEFAULT_CALLBACK_URL: http://{{ .Release.Name }}-staff-portal-api.{{ .Release.Namespace }}.svc.cluster.local/awe/webhooks/decision
       REGISTRY_CORE_AWE_CALLBACK_SECRET_ID: '{{ tpl .Values.global.aweCallbackSecretId $ }}'
+      # Keycloak account for each approved person (da-registry
+      # docs/keycloak-users.md). Temporary test setup; the password policy is
+      # still to be decided. The DA_AWE_* client's service account has the
+      # realm-management roles manage-users, view-users, query-users and
+      # view-clients in realm staff. The initial password is in the Secret
+      # da-keycloak-users, created by hand in namespace da-registry.
+      DA_KEYCLOAK_USERS_ENABLED: 'true'
+      DA_KEYCLOAK_RECORD_ATTRIBUTE: 'da_id'
+      DA_KEYCLOAK_RETRY_SECONDS: '120'
+      DA_KEYCLOAK_FORCE_PASSWORD_CHANGE: 'false'
+      DA_KEYCLOAK_ROLES: '{"DEVELOPMENT_AGENT": ["oan-client:Development Agent"], "SENIOR_DA": ["oan-client:Development Agent"], "SUPERVISOR": ["da-registry-staff-portal:Data Editor", "oan-client:Supervisor"], "EXECUTIVE_OFFICER": ["da-registry-staff-portal:Data Editor", "oan-client:executive"], "COMMUNICATION_OFFICER": ["oan-client:Communications Officer"], "ADMIN": ["da-registry-staff-portal:Data Editor", "da-registry-staff-portal:Integration Manager", "da-registry-staff-portal:Intake Officer", "oan-client:Supervisor", "oan-client:OAN Administrator"]}'
     envVarsFrom:
       DA_AWE_CLIENT_SECRET:
         secretKeyRef:
@@ -186,6 +197,10 @@ registry:
         secretKeyRef:
           name: '{{ tpl .Values.global.aweCallbackHmacSecretName $ }}'
           key: '{{ .Values.global.aweCallbackHmacSecretKey }}'
+      DA_KEYCLOAK_INITIAL_PASSWORD:
+        secretKeyRef:
+          name: da-keycloak-users
+          key: initial-password
   celeryBeat:
     enabled: true
     envVars:

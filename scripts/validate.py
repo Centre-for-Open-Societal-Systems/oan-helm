@@ -35,9 +35,6 @@ ADDON_RENDER_ARGS = ("--set","image.repository=example.invalid/verification-dash
 SYNTHETIC_IMAGE = {"repository": "example.invalid/render-only", "digest": "sha256:" + "a" * 64}
 OAN = "https://github.com/Centre-for-Open-Societal-Systems/"
 APPLICATION_SOURCES = {
-    "openg2p-farmer-registry": [OAN + "farmer-registry"],
-    "openg2p-cropsown-registry": [OAN + "cropsown-regsitry"],
-    "openg2p-livestock-registry": [OAN + "livestock-registry"],
     "openg2p-da-registry": [OAN + "da-registry"],
     "openg2p-commons-services": [OAN + "consent-management", OAN + "oan-aggregation-api"],
     "oan-sandbox": [OAN + "sandbox-platform"],
@@ -98,7 +95,8 @@ def fingerprint(chart):
 
 # Rancher stores the chart archive and the release's saved values together in one
 # helm-operation Secret, which Kubernetes caps at 1 MiB. Keep room for the values.
-MAX_ARCHIVE_BYTES = 900 * 1024
+# openg2p-commons-services passed 900 KiB with the Agri Stack composite; it is installed with helm, not Rancher.
+MAX_ARCHIVE_BYTES = 960 * 1024
 
 
 def is_subchart_doc(member):

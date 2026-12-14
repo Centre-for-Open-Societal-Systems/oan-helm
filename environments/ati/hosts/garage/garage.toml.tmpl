@@ -1,0 +1,24 @@
+# /etc/garage.toml on garage-N (ATI). Rendered by install.sh (__RPC_PUBLIC_ADDR__ = this VM's IP).
+# Mirrors the Garage that OpenG2P openg2p-commons-base 2.3.4 runs in-cluster (v2.2.0, lmdb, 1 MiB blocks, consistent,
+# zstd level 1, region us-east-1), except: replication_factor 3 (4 VMs, each object on 3 of them) and metadata snapshots.
+metadata_dir = "/var/lib/garage/meta"
+data_dir = "/var/lib/garage/data"
+db_engine = "lmdb"
+metadata_auto_snapshot_interval = "6h"   # LMDB snapshot in metadata_dir every 6 h (recovery from a corrupt metadata DB)
+block_size = 1048576
+replication_factor = 3
+consistency_mode = "consistent"
+compression_level = 1
+
+rpc_bind_addr = "0.0.0.0:3901"
+rpc_public_addr = "__RPC_PUBLIC_ADDR__:3901"
+rpc_secret_file = "/etc/garage/rpc_secret"   # same on all 4 nodes; root-only copy, never printed
+
+[s3_api]
+s3_region = "us-east-1"                      # what OpenG2P/OAN clients sign for
+api_bind_addr = "0.0.0.0:3900"
+
+[admin]
+api_bind_addr = "0.0.0.0:3903"               # /health (no token), /metrics (metrics_token), admin API (admin_token)
+admin_token_file = "/etc/garage/admin_token"
+metrics_token_file = "/etc/garage/metrics_token"

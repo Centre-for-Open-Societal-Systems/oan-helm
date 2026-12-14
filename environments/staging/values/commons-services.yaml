@@ -65,6 +65,12 @@ master-data:
   # The image is the openg2p-data develop build 1.0.0-develop.67 (release record 1.0.0-dev.51):
   # DA_POSITION with all six positions, DA_MARITAL_STATUS and DA_RELATIONSHIP. Staging pins it
   # because its chart (1.0.0-dev.49) has an older default seed image.
+  # 8 Dec 2026 second cutover (ASMIT: staging fully uses the new pack; the registries on QA are
+  # developed against it): openg2p-data develop 22bdfd8, promoted to staging by openg2p-data #99, is
+  # the ETH-OAN pack with Gen1's own codes for the geography (#97) and the code lists (#94). As on
+  # 10 Nov, before this is merged master_data is renamed to master_data_archive_20261208 and an empty
+  # master_data is created, so this upgrade is a first load of geography, code lists and samples,
+  # published at once. A follow-up sets geo and codelists back to false.
   geoSeed:
     # Boundary GeoJSON lives in the Commons object store, now Garage (commons-base 2.3.4): in-cluster Service.
     objectStore:
@@ -76,12 +82,31 @@ master-data:
     # which has no image with this digest.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
-      tag: 1.0.0-develop.67@sha256:6b19f317d26577a5bfab8ca42a269f61f7734ad34baaff0644709c89f19596a8
+      # The build New Dev runs (charts/openg2p-commons-services/values.yaml, oan-seed-pinner 9353e54).
+      tag: 1.0.2-develop.18@sha256:9266c06d44b515c5143186a8c1fff43bd1510b6ae51802f550793a0dc0192f37
+    # One-time first load into the empty master_data (see above): geography, code lists and
+    # samples. Afterwards geo and codelists go back to false: the COSS mds extensions and client
+    # data edit the pack lists in place, and a re-load on upgrade would re-publish the pack over them.
     load:
-      geo: false
+      geo: true
       codelists: true
       samples: true
   masterDataUi:
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides,
+    # built from mds develop at d1eb13ededad, the image New Dev runs (promoted to mds staging by mds #31).
+    # The chart pins an upstream digest; digest wins over tag, so both are set here.
+    image:
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
+      tag: d1eb13ededad
+      digest: sha256:68231228b06ef45efb46b75962f2e403fb815e37a25762309b5dd4f4b7c0835d
+      pullSecrets:
+      - ecr-pull-secret
+    # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
+    # imagePullSecrets line (a '-}}' trims the newline). An explicit affinity skips that branch;
+    # this one places no constraint.
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution: []
     iamPublicUrl: https://staff-iam.qa.oanstaging.com
     envVars:
       COOKIE_DOMAIN: .qa.oanstaging.com
@@ -89,6 +114,36 @@ master-data:
       virtualservice:
         gateway: istio-system/staging
   masterDataAPI:
+    # OAN master-data-api from mds develop at d1eb13ededad, the image New Dev runs: upstream master-data-api
+    # 0.0.0-develop.130 plus the COSS API hook (sitecustomize.py at /opt/mds-hooks, PYTHONPATH set in the image;
+    # mds docker/api.Dockerfile), which installs the mds_id and certification triggers during the API's migration.
+    # No ConfigMap or PYTHONPATH override is needed here; one would hide the image's hook.
+    # The chart pins an upstream digest; digest wins over tag, so both are set here.
+    image:
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-api
+      tag: d1eb13ededad
+      digest: sha256:6540c025be67ba37c43b1eae085bc36519856377de05ba68921dea7960d62af3
+      pullSecrets:
+      - ecr-pull-secret
+    # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
+    # imagePullSecrets line (a '-}}' trims the newline). An explicit affinity skips that branch;
+    # this one places no constraint.
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution: []
+    # Settings upstream added with develop.130 (token refresh through the staff-portal client).
+    envVars:
+      MASTER_DATA_API_AUTH_OIDC_CLIENT_ID: staff-portal
+      # Same idle window as the Keycloak staff realm ssoSessionIdleTimeout.
+      MASTER_DATA_API_AUTH_REFRESH_TOKEN_TTL_SECONDS: "1800"
+      MASTER_DATA_API_AUTH_COOKIE_MAX_AGE: "1800"
+      MASTER_DATA_API_AUTH_COOKIE_SET_EXPIRES: "true"
+    envVarsFrom:
+      MASTER_DATA_API_AUTH_OIDC_CLIENT_SECRET:
+        secretKeyRef:
+          name: staff-portal
+          key: client_secret
+          optional: true
     hostname: master-data.qa.oanstaging.com
     catalogue:
       boundaryStore:
@@ -178,10 +233,14 @@ openg2p-audit-manager:
       virtualservice:
         gateway: istio-system/staging
 partner-management:
+  # Pinned back to the 1.0.2 images: the chart is newer, the images are the old Partner Management (the database keeps
+  # the migrated schema, which the old code reads, see scripts/migrate-partner-management-db.sql).
   global:
     staffPortalUiHostname: partner-management.qa.oanstaging.com
     partnerApiHostname: partner-management-partner-api.qa.oanstaging.com
   staffPortalUi:
+    image:
+      tag: "1.0.2"
     envVars:
       IAM_URL: https://staff-iam.qa.oanstaging.com
       KEYCLOAK_LOGOUT_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/logout
@@ -189,10 +248,19 @@ partner-management:
       virtualservice:
         gateway: istio-system/staging
   staffPortalApi:
+    image:
+      tag: "1.0.2"
+    # The Agri Stack composite's use cases (the openg2p-agri-composite subchart below).
+    catalogueSources:
+      - kind: use_cases
+        label: Agri Stack Composite
+        url: http://agri-composite-api/composite/v1/use-cases
     istio:
       virtualservice:
         gateway: istio-system/staging
   partnerApi:
+    image:
+      tag: "1.0.2"
     istio:
       virtualservice:
         gateway: istio-system/staging
@@ -202,76 +270,151 @@ openg2p-consent-manager:
   # extraApis is a list, so it is restated whole: only the gateway of cm-partner-api differs
   # from the chart default (istio-system/development does not exist on staging).
   extraApis:
-  - enabled: true
-    nameOverride: cm-partner-api
-    apiAudience: partner
-    authEnabled: 'false'
-    signingKeyMounted: true
-    hostname: '{{ tpl .Values.global.consentManagerPartnerHostname $ }}'
-    openapiRootPath: /api/consent-manager-partner
-    image:
-      pullPolicy: Always
-      registry: ''
-      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-manager/consent-manager-api
-      tag: 1.1.0-develop.1@sha256:12fe280e3faed5dc497f0ffcaad747ea73b7b16593e009693b6034c87431d075
-    istio:
+    - apiAudience: partner
+      authEnabled: 'false'
       enabled: true
-      virtualservice:
+      envVars:
+        # Exchange role for the agri composite: this Consent Manager issues one consent token per
+        # registry for the composite (the presenter). The registries' Consent Managers must list the
+        # same issuer in their trusted receipt issuers.
+        CONSENT_MANAGER_RECEIPT_ISSUER: agri-stack-exchange-cm
+        CONSENT_MANAGER_RECEIPT_PRESENTERS: '["agri-composite"]'
+        # The registries check receipts at this same Consent Manager, so it trusts its own issuer.
+        CONSENT_MANAGER_TRUSTED_RECEIPT_ISSUERS: '[{"issuer":"agri-stack-exchange-cm","jwks_url":"http://{{ .Release.Name }}-cm-partner-api/.well-known/jwks.json","presenter":"agri-composite"}]'
+        # Temporary: the registries do not send data_controller with a receipt yet, so take it from the
+        # receipt's aud. Remove once the registries are up to date.
+        CONSENT_MANAGER_RECEIPT_CONTROLLER_FROM_AUD: 'true'
+        # Temporary: the registries' records use bare scope names but the policies carry the
+        # '<controller>.' prefix, so strip it from the effective scopes sent to the registry.
+        # Remove once the scope naming is aligned.
+        CONSENT_MANAGER_RECEIPT_STRIP_CONTROLLER_PREFIX: 'true'
+      hostname: '{{ tpl .Values.global.consentManagerPartnerHostname $ }}'
+      image:
+        pullPolicy: Always
+        registry: ''
+        repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
+        tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
+      istio:
         enabled: true
-        host: '{{ tpl .Values.global.consentManagerPartnerHostname $ }}'
-        gateway: istio-system/staging
-        destination: '{{ .Release.Name }}-cm-partner-api'
-        destinationPort: 80
-        prefix: /api/consent-manager-partner/
-        rewriteUri: /
-      gateway:
-        enabled: false
-  - enabled: false
-    nameOverride: cm-bene-api
-    apiAudience: beneficiary
-    authEnabled: 'true'
-    signingKeyMounted: false
-    hostname: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
-    openapiRootPath: /api/consent-manager-bene
-    istio:
+        virtualservice:
+          enabled: true
+          host: '{{ tpl .Values.global.consentManagerPartnerHostname $ }}'
+          gateway: istio-system/staging
+          destination: '{{ .Release.Name }}-cm-partner-api'
+          destinationPort: 80
+          prefix: /api/consent-manager-partner/
+          rewriteUri: /
+        gateway:
+          enabled: false
+      nameOverride: cm-partner-api
+      openapiRootPath: /api/consent-manager-partner
+      signingKeyMounted: true
+    - apiAudience: beneficiary
+      authEnabled: 'true'
       enabled: true
-      virtualservice:
+      envVars:
+        CONSENT_MANAGER_AUTH_ISSUER: https://esignet.qa.oanstaging.com
+        CONSENT_MANAGER_AUTH_JWKS_URL: https://esignet.qa.oanstaging.com/.well-known/jwks.json
+      hostname: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
+      image:
+        pullPolicy: Always
+        registry: ''
+        repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
+        tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
+      istio:
         enabled: true
-        host: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
-        gateway: istio-system/staging
-        destination: '{{ .Release.Name }}-cm-bene-api'
-        destinationPort: 80
-        prefix: /api/consent-manager-bene/
-        rewriteUri: /
-      gateway:
-        enabled: false
+        virtualservice:
+          enabled: true
+          host: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
+          gateway: istio-system/staging
+          destination: '{{ .Release.Name }}-cm-bene-api'
+          destinationPort: 80
+          prefix: /api/consent-manager-bene/
+          rewriteUri: /
+        gateway:
+          enabled: false
+      nameOverride: cm-bene-api
+      openapiRootPath: /api/consent-manager-bene
+      signingKeyMounted: false
   global:
     consentManagerHostname: consent-manager.qa.oanstaging.com
     consentManagerPartnerHostname: consent-manager-partner.qa.oanstaging.com
-    consentManagerBeneHostname: ''
+    consentManagerBeneHostname: consent-manager-bene.qa.oanstaging.com
   consentManagerApi:
     image:
       pullPolicy: Always
-      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-manager/consent-manager-api
-      tag: 1.1.0-develop.1@sha256:12fe280e3faed5dc497f0ffcaad747ea73b7b16593e009693b6034c87431d075
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
+      tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
     envVars:
+      # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1), as on dev. An empty
+      # endpoint URL means AWS. Keys: Secret consent-manager-otp-dev (minio-access-key and
+      # minio-secret-key hold the AWS IAM user's keys).
+      CONSENT_MANAGER_OTP_PUBLISH_ENDPOINT_URL: ''
+      CONSENT_MANAGER_OTP_PUBLISH_REGION: ap-south-1
+      # The consent OTP is sent by SMS via OAN Campaigns (/api/v1/messages/sms); SMS8028 direct
+      # delivery stays off so the two transports never conflict. Secret oan-caller-dpi-consent
+      # (key `token`) holds the Frappe API credential (`<api_key>:<api_secret>`).
+      CONSENT_MANAGER_OAN_DELIVERY_ENABLED: 'true'
+      CONSENT_MANAGER_OAN_BASE_URL: https://campaigns-service.qa.oanstaging.com
+      CONSENT_MANAGER_OAN_AUTH_SCHEME: token
+      CONSENT_MANAGER_SMS8028_ENABLED: 'false'
+      # The OTP goes to the phone registered for the farmer in the farmer registry, found with the
+      # staff search. The Consent Manager signs in with its own Keycloak client (client
+      # credentials); that client needs the Data Validator role in the registry's IAM.
+      CONSENT_MANAGER_OAN_PHONE_RESOLVER: registry
+      CONSENT_MANAGER_REGISTRY_LOOKUP_TOKEN_URL: '{{ tpl .Values.global.keycloakIssuerUrl $ }}/protocol/openid-connect/token'
+      CONSENT_MANAGER_REGISTRY_LOOKUP_CLIENT_ID: '{{ tpl .Values.global.consentManagerAuthClientId $ }}'
+      CONSENT_MANAGER_REGISTRY_LOOKUP_API_URL: http://farmer-registry-staff-portal-api.farmer.svc.cluster.local
+      CONSENT_MANAGER_REGISTRY_LOOKUP_REGISTER_ID: a1a4d25a-1cd4-4356-abac-985a0b3c6bcd
+      # Evidence S3 storage (Garage in commons).
+      CONSENT_MANAGER_EVIDENCE_S3_ENDPOINT: http://commons-garage.commons.svc.cluster.local:3900
+      CONSENT_MANAGER_EVIDENCE_S3_BUCKET: consent-evidence
+      CONSENT_MANAGER_EVIDENCE_S3_REGION: us-east-1
       CONSENT_MANAGER_AWE_CALLBACK_URL: http://{{ .Release.Name }}-cm-api.{{ .Release.Namespace }}.svc.cluster.local/consent/v1/awe/webhooks/decision
+    envVarsFrom:
+      CONSENT_MANAGER_REGISTRY_LOOKUP_CLIENT_SECRET:
+        secretKeyRef:
+          name: '{{ tpl .Values.global.consentManagerAuthClientId $ }}'
+          key: client_secret
+      CONSENT_MANAGER_EVIDENCE_S3_ACCESS_KEY:
+        secretKeyRef:
+          name: commons-minio
+          key: root-user
+      CONSENT_MANAGER_EVIDENCE_S3_SECRET_KEY:
+        secretKeyRef:
+          name: commons-minio
+          key: root-password
     istio:
       virtualservice:
         gateway: istio-system/staging
+  keycloak-init:
+    realms:
+      '{{ tpl .Values.global.keycloakRealm $ }}':
+        users:
+          - username: admin
+            clientRoleMappings:
+              consent-manager:
+                - CONSENT_MANAGER_ADMIN
+                - CONSENT_MANAGER_APPROVER
+          - username: service-account-consent-manager
+            clientRoleMappings:
+              consent-manager:
+                - CONSENT_MANAGER_ADMIN
+              farmer-registry-staff-portal:
+                - Data Validator
   ui:
     image:
       pullPolicy: Always
-      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-manager/consent-manager-ui
-      tag: 1.1.0-develop.1@sha256:e8b4415628c36e2fe872296c840ab73fc7c911ab1fe5eb73314b934edc39e101
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-ui-1.0.2
+      tag: 0.0.0-develop.1@sha256:04976008185366d222b371a21c08a02f22b614f2ec9543d613a46dbd8f4612dd
     istio:
       virtualservice:
         gateway: istio-system/staging
   sanity:
     image:
       pullPolicy: Always
-      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-manager/consent-manager-sanity
-      tag: 1.1.0-develop.1@sha256:16f3ac3f098ffaae538a8698386cfe690fc9aeb2746f587edcca36ef3c6b6870
+      repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-sanity-1.0.2
+      tag: 0.0.0-develop.1@sha256:15489d965bee588ec6da68bd4f8cad146f3f9b6f3a3be775464b8bfd37069ef5
 keymanager:
   istio:
     virtualservice:
@@ -286,6 +429,10 @@ websub:
   enabled: true
 websubTopicProvisioning:
   enabled: true
+# The Agri Stack composite (openg2p-agri-composite below) is the default farmer data source on staging, and the
+# Aggregation API runs beside it so A2C can fall back to it (A2C OpenG2P Settings.farmer_data_source) while it is
+# deprecated. The key must be given once only: a second aggregation-api: block silently replaced this one (gateway,
+# catalog) and the values guard refused the delivery.
 aggregation-api:
   enabled: true
   virtualService:
@@ -310,6 +457,7 @@ aggregation-api:
           allowed_purposes:
           - loan_origination
           - subsidy_verification
+          - credit-assessment
         search:
           reg_type: Farmer
           reg_record_type: spdci-extensions-dci:FarmerRecord
@@ -371,6 +519,7 @@ aggregation-api:
           allowed_purposes:
           - loan_origination
           - subsidy_verification
+          - credit-assessment
         search:
           reg_type: Livestock
           reg_record_type: spdci-extensions-dci:LivestockRecord
@@ -442,6 +591,7 @@ aggregation-api:
           allowed_purposes:
           - loan_origination
           - subsidy_verification
+          - credit-assessment
         search:
           reg_type: CropSown
           reg_record_type: spdci-extensions-dci:CropSownRecord
@@ -483,20 +633,128 @@ aggregation-api:
             parent: CROP_SOWN
             fields:
             - '*'
-# The pinned chart (environments/staging/commons-services.chart) predates the oan-aggregation-api subchart (9b8df9f)
-# and still reads aggregationApi. Keep both keys until staging pins a chart with the subchart; then drop this one.
-aggregationApi:
-  enabled: true
-  virtualService:
-    gateway: istio-system/staging
-# The Aggregation API's staff search role (chart templates/aggregation-staff-grant.yaml) for the staff
-# test user, so staff search can be checked on staging. Granted by Helm only, never in the console.
 aggregationStaffGrant:
   users: [nina.patel]
 consentPartnerPortal:
   enabled: true
+  image:
+    digest: sha256:35a3a72e8616ad955d68c25ab4f4beee6eb41704787a348d18ef8998ff7f0420
+    repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-partner-portal-1.0.2
   virtualService:
     gateway: istio-system/staging
+openg2p-agri-composite:
+  enabled: true
+  console:
+    ui:
+      fullnameOverride: agri-composite-console
+      istio:
+        virtualservice:
+          gateway: istio-system/staging
+  composite:
+    fullnameOverride: agri-composite-api
+    istio:
+      virtualservice:
+        gateway: istio-system/staging
+    consent:
+      exchangeCmUrl: http://commons-services-cm-partner-api
+      mode: exchange
+    registries:
+      crop-sown-registry: null
+      cropsown-registry:
+        partnerId: ""
+        receiverId: cropsown-registry
+        url: https://partner-crop.qa.oanstaging.com/dci/sync/search
+      farmer-registry:
+        partnerId: ""
+        receiverId: farmer-registry
+        url: https://partner-farmer.qa.oanstaging.com/dci/sync/search
+      livestock-registry:
+        partnerId: ""
+        receiverId: livestock-registry
+        url: https://partner-livestock.qa.oanstaging.com/dci/sync/search
+    useCases:
+      farmer-profile: |
+        use_case: farmer-profile
+        version: 1.0.0
+        status: published
+        title: Farmer profile
+        description: >-
+          Every section the Farmer, Crop Sown and Livestock registries share for a farmer: personal, household and
+          farm details, crop production and cluster records, and the animals with their health, breeding, vaccination
+          and vital events.
+        policy: loan-origination
+        purpose: credit-assessment
+        consent:
+          required: true
+        input:
+          subject:
+            id_types: [FAYDA_FAN]
+          batch: { max_subjects: 1 }
+        sources:
+          - id: farmer
+            controller: farmer-registry
+            requirement: mandatory
+            scopes: [farmer-registry.farmer_personal_details, farmer-registry.family_details, farmer-registry.farm_details]
+            dci:
+              reg_type: Farmer
+              reg_record_type: spdci-extensions-dci:FarmerRecord
+              query_template: |
+                {"query_type": "expression",
+                 "query": {"type": "expression",
+                           "value": {"expression": {"query": {"foundational_id": {"$eq": {{ subject.value | tojson }} } } } } },
+                 "pagination": {"page_size": 1, "page_number": 1} }
+            timeout_ms: 10000
+            retries: 0
+          - id: crops
+            controller: cropsown-registry
+            requirement: optional
+            depends_on: [farmer]
+            scopes: [cropsown-registry.crop_sown_details, cropsown-registry.farm_details, cropsown-registry.crop_production_details, cropsown-registry.infestation_details, cropsown-registry.cluster_details]
+            dci:
+              reg_type: CropSown
+              reg_record_type: spdci-extensions-dci:CropSownRecord
+              query_template: |
+                {"query_type": "expression",
+                 "query": {"type": "expression",
+                           "value": {"expression": {"query": {"fayda_fan_id": {"$eq": {{ subject.value | tojson }} } } } } },
+                 "pagination": {"page_size": 20, "page_number": 1} }
+            timeout_ms: 10000
+            retries: 0
+          - id: livestock
+            controller: livestock-registry
+            requirement: optional
+            depends_on: [farmer]
+            scopes: [livestock-registry.livestock_details, livestock-registry.animal_details, livestock-registry.breeding_details, livestock-registry.health_event_details, livestock-registry.vaccination_details, livestock-registry.vital_event_details]
+            dci:
+              reg_type: Livestock
+              reg_record_type: spdci-extensions-dci:LivestockRecord
+              query_template: |
+                {"query_type": "expression",
+                 "query": {"type": "expression",
+                           "value": {"expression": {"query": {"fayda_fan_id": {"$eq": {{ subject.value | tojson }} } } } } },
+                 "pagination": {"page_size": 20, "page_number": 1} }
+            timeout_ms: 10000
+            retries: 0
+        response:
+          mapping:
+            farmer.record:      "$.sources.farmer.records[0]"
+            farmer.identifiers: "$.sources.farmer.records[0].farmer_personal_details.member_identifier"
+            farmer.name:        "$.sources.farmer.records[0].farmer_personal_details.demographic_info.name"
+            farmer.sex:         "$.sources.farmer.records[0].farmer_personal_details.demographic_info.sex"
+            farmer.birth_date:  "$.sources.farmer.records[0].farmer_personal_details.demographic_info.birth_date"
+            farmer.household:   "$.sources.farmer.records[0].family_details"
+            farmer.farms:       "$.sources.farmer.records[0].farm_details"
+            crops.records:      "$.sources.crops.records"
+            livestock.records:  "$.sources.livestock.records"
+          derived:
+            farmer.farm_count:  "count($.sources.farmer.records[0].farm_details)"
+          source_status: true
+        execution:
+          overall_timeout_ms: 25000
+          partial_response: allowed
+        limits:
+          rate_per_partner: 60/min
+      loan-profile: null
 
 # IAM beneficiary portal API, as on New Dev, with the same eSignet login provider row as dev
 # (login_providers id 11, client oan-iam-bene). esignetClient creates Secret iam-bene-esignet-key (key
@@ -524,7 +782,7 @@ iamBenePortalApi:
     jwtAssertionAud: https://esignet.qa.oanstaging.com/v1/esignet/oauth/v2/token
     scope: openid profile
     enablePkce: true
-    extraAuthorizeParams: '{"claims":{"userinfo":{"individual_id":{"essential":true},"name":{"essential":false},"address":{"essential":false},"picture":{"essential":false}},"id_token":{}},"acr_values":"mosip:idp:acr:static-code"}'
+    extraAuthorizeParams: '{"claims":{"userinfo":{"individual_id":{"essential":true},"name":{"essential":false},"address":{"essential":false},"picture":{"essential":false}},"id_token":{}},"acr_values":"mosip:idp:acr:generated-code"}'
     defaultRedirectUri: https://bene-portal.qa.oanstaging.com
 
 # Staff-realm public clients answer only on the qa hosts. prune: true replaces each listed

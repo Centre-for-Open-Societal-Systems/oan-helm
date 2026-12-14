@@ -28,7 +28,7 @@ commonEnv:
 
 postgresCheckerInit:
   enabled: true
-  image: jbergknoff/postgresql-client:latest
+  image: jbergknoff/postgresql-client:latest@sha256:45e175ebb700cfd46e23a610477c3576550055ef40c394e663623946a5eced39
 
 api:
   enabled: true

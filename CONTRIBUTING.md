@@ -58,3 +58,16 @@ If the release workflow fails after a merge, nothing is published. Fix the cause
 new PR; the next release picks up every chart that changed since its last published
 version. To rerun without a change, use *Run workflow* on
 [Release Helm charts](https://github.com/Centre-for-Open-Societal-Systems/oan-helm/actions/workflows/release.yaml).
+
+## Branches and environments for this repository
+
+oan-helm is the exception to the `develop` → `staging` branch model the application and registry repositories use.
+It has one branch, `main`; environments are folders, not branches:
+
+- `environments/dev/` is delivered to New Dev by the Jenkins job `OAN Helm & Data » oan-helm-dev-commons` on every merge to `main`.
+- `environments/staging/` is delivered to staging by `OAN Helm & Data » oan-helm-staging-commons`.
+- Application repositories pin their images here: their `develop` builds write the dev values, and their `staging`
+  builds (after a human-merged `develop` → `staging` promotion in that repository) copy the image New Dev ran into
+  the staging values. Do not edit a staging pin by hand to get ahead of a promotion.
+- Registry charts are published per channel under `repository/{develop,staging,release}/` (see
+  [docs/chart-channels.md](docs/chart-channels.md)).

@@ -136,7 +136,7 @@ spec:
 {{- end }}
 {{- if $c.loginProvider.seed }}
 ---
-{{- /* 1.1.0 cannot load login providers from a file, so the row is upserted here once the app has created the table. */ -}}
+{{/* 1.1.0 cannot load login providers from a file, so the row is upserted here once the app has created the table. */ -}}
 apiVersion: batch/v1
 kind: Job
 metadata:

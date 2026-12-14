@@ -1,0 +1,228 @@
+# oan-da-services-gateway: staging history
+
+Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
+
+## 0.0.11-staging.26
+
+<!-- source-commit: be0a54e9f6f8b024125da91117bed21d4d1180bb version: 0.0.11-staging.26 -->
+Published 2026-12-14. Archive SHA-256 `781a6cae3e52550cfb237c968fe548c8b2f34d2a6ab7ee6f72ee769dc6bb5ac7`.
+
+- Change: test(visits): plan evidence-test visits for tomorrow so they never run past due
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@be0a54e9f6f8](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/be0a54e9f6f8b024125da91117bed21d4d1180bb)
+- Changes since 0.0.11-staging.25: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/3e9be035621217e0742ee45d2667ca426526f028...be0a54e9f6f8b024125da91117bed21d4d1180bb
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.26.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.25
+
+<!-- source-commit: 3e9be035621217e0742ee45d2667ca426526f028 version: 0.0.11-staging.25 -->
+Published 2026-12-12. Archive SHA-256 `fdc3aa8151bef5124939804440c056f90b2a3588a2e826f9fc023821448ae41b`.
+
+- Change: fix(sso): find the login option through oan_auth_service's public settings
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@3e9be0356212](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/3e9be035621217e0742ee45d2667ca426526f028)
+- Changes since 0.0.11-staging.24: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/dab4c3ef0e3669bdad24d2ffbee7cbc62c2c91ab...3e9be035621217e0742ee45d2667ca426526f028
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.25.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.24
+
+<!-- source-commit: dab4c3ef0e3669bdad24d2ffbee7cbc62c2c91ab version: 0.0.11-staging.24 -->
+Published 2026-12-11. Archive SHA-256 `01f300a831a4a4393c0d9d7044a145ac6b422bfa67358b49d0cc80281dd11eff`.
+
+- Change: Merge pull request #190 from VSV-Coders/release/staging-sync
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@dab4c3ef0e36](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/dab4c3ef0e3669bdad24d2ffbee7cbc62c2c91ab)
+- Changes since 0.0.11-staging.23: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/d772e9d3dcb6597a40037a4577231dd39ff344e6...dab4c3ef0e3669bdad24d2ffbee7cbc62c2c91ab
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.24.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.23
+
+<!-- source-commit: d772e9d3dcb6597a40037a4577231dd39ff344e6 version: 0.0.11-staging.23 -->
+Published 2026-12-11. Archive SHA-256 `f12a43c46be63b2cbfce51b2e407ac459adcc43b92db5f413dd980163952ed17`.
+
+- Change: fix(auth): set oan_service_prefix hook to DA (#185)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@d772e9d3dcb6](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/d772e9d3dcb6597a40037a4577231dd39ff344e6)
+- Changes since 0.0.11-staging.22: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/5af803bb58b37c40db449b433569aa280eb7bf8f...d772e9d3dcb6597a40037a4577231dd39ff344e6
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.23.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.22
+
+<!-- source-commit: 5af803bb58b37c40db449b433569aa280eb7bf8f version: 0.0.11-staging.22 -->
+Published 2026-12-09. Archive SHA-256 `65febe8e7e7b3bf0f78e3aea44733c501304aa75c33502b95e01237a5b9c3f69`.
+
+- Change: feat(visits): owner-based assigned_by and is_missed missed counts (DA-615) (#182)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@5af803bb58b3](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/5af803bb58b37c40db449b433569aa280eb7bf8f)
+- Changes since 0.0.11-staging.21: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/fd86ebbc7ad64b40aa889fb0a3ef1961c2a645a3...5af803bb58b37c40db449b433569aa280eb7bf8f
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.22.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.21
+
+<!-- source-commit: fd86ebbc7ad64b40aa889fb0a3ef1961c2a645a3 version: 0.0.11-staging.21 -->
+Published 2026-12-09. Archive SHA-256 `d09b0622e09aededb49394fbd7a3f266d63d8959b62acab973f7681afc0b843c`.
+
+- Change: Merge pull request #178 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@fd86ebbc7ad6](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/fd86ebbc7ad64b40aa889fb0a3ef1961c2a645a3)
+- Changes since 0.0.11-staging.20: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/eded514b6b0968842199f7ed0bbf6af3ce470c2f...fd86ebbc7ad64b40aa889fb0a3ef1961c2a645a3
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.21.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.20
+
+<!-- source-commit: eded514b6b0968842199f7ed0bbf6af3ce470c2f version: 0.0.11-staging.20 -->
+Published 2026-12-08. Archive SHA-256 `4c55c200878ff35c98d9bedc41d4b49d30a591948140cf2072e41fb805b49a85`.
+
+- Change: feat(assignments): POST creates Proposed rows; an Effective row moves the DA's hierarchy node (#174)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@eded514b6b09](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/eded514b6b0968842199f7ed0bbf6af3ce470c2f)
+- Changes since 0.0.11-staging.19: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/7bdb304afc8c986383962016b96f10f54ad4a477...eded514b6b0968842199f7ed0bbf6af3ce470c2f
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.20.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.19
+
+<!-- source-commit: 7bdb304afc8c986383962016b96f10f54ad4a477 version: 0.0.11-staging.19 -->
+Published 2026-12-07. Archive SHA-256 `c42956860d2fc9eea68fe89de7a76a1a965689696b207a7de5cc3a9ea990a707`.
+
+- Change: feat(a2c): credit list, full-profile, and lead credit-info pass-through (DA-345) (#164)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@7bdb304afc8c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/7bdb304afc8c986383962016b96f10f54ad4a477)
+- Changes since 0.0.11-staging.18: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/7d17266d1d02eedcce1bebe484d9c7eeb654c2cb...7bdb304afc8c986383962016b96f10f54ad4a477
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.19.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.18
+
+<!-- source-commit: 7d17266d1d02eedcce1bebe484d9c7eeb654c2cb version: 0.0.11-staging.18 -->
+Published 2026-12-06. Archive SHA-256 `f7282eb711be036824de89d42b02dbdf6448c40070724e8b5984ea2332fe16ed`.
+
+- Change: Merge pull request #170 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@7d17266d1d02](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/7d17266d1d02eedcce1bebe484d9c7eeb654c2cb)
+- Changes since 0.0.11-staging.17: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/30029525d6732b6c19943f9ae2a9e72e68a42d00...7d17266d1d02eedcce1bebe484d9c7eeb654c2cb
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.18.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.17
+
+<!-- source-commit: 30029525d6732b6c19943f9ae2a9e72e68a42d00 version: 0.0.11-staging.17 -->
+Published 2026-12-03. Archive SHA-256 `048b8f324e2cb84a715daa585887bed28d900f47815659f1f2fa659503ceacc7`.
+
+- Change: Merge pull request #159 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@30029525d673](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/30029525d6732b6c19943f9ae2a9e72e68a42d00)
+- Changes since 0.0.11-staging.16: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/8da0800626dcac115b6fcc6d550d37b1ec1b8f50...30029525d6732b6c19943f9ae2a9e72e68a42d00
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.17.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.16
+
+<!-- source-commit: 8da0800626dcac115b6fcc6d550d37b1ec1b8f50 version: 0.0.11-staging.16 -->
+Published 2026-12-01. Archive SHA-256 `d311cda2665c3444e44fc90268b32ec0ca9e39ccac522171ece716c47f2916f8`.
+
+- Change: Merge pull request #141 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@8da0800626dc](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/8da0800626dcac115b6fcc6d550d37b1ec1b8f50)
+- Changes since 0.0.11-staging.14: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/0c72f9aabd5c61f0a1b01ff9b39690e168195cdf...8da0800626dcac115b6fcc6d550d37b1ec1b8f50
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.16.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.14
+
+<!-- source-commit: 0c72f9aabd5c61f0a1b01ff9b39690e168195cdf version: 0.0.11-staging.14 -->
+Published 2026-11-30. Archive SHA-256 `8c05dc006ecc84e5539bed975cc7610cce952f35d05f68c1505d4da9dc736896`.
+
+- Change: Merge pull request #139 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@0c72f9aabd5c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/0c72f9aabd5c61f0a1b01ff9b39690e168195cdf)
+- Changes since 0.0.11-staging.13: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/71f446b4a1e4509de7ddfaff54cfc6749a6f36fd...0c72f9aabd5c61f0a1b01ff9b39690e168195cdf
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.14.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.13
+
+<!-- source-commit: 71f446b4a1e4509de7ddfaff54cfc6749a6f36fd version: 0.0.11-staging.13 -->
+Published 2026-11-30. Archive SHA-256 `d5f1a4e02fcdc17b477e0846a333f4e80925cfb56e16164dcf6b01f762ca4c0f`.
+
+- Change: Merge pull request #134 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@71f446b4a1e4](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/71f446b4a1e4509de7ddfaff54cfc6749a6f36fd)
+- Changes since 0.0.11-staging.11: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c8f35b1505910e7b3d81c9699ca653751972c14b...71f446b4a1e4509de7ddfaff54cfc6749a6f36fd
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.13.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.11
+
+<!-- source-commit: c8f35b1505910e7b3d81c9699ca653751972c14b version: 0.0.11-staging.11 -->
+Published 2026-11-30. Archive SHA-256 `1a65f6603d0945a32eb82863b2fcb66558330b8199a565a97cd7d512f946068d`.
+
+- Change: Merge pull request #130 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@c8f35b150591](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/c8f35b1505910e7b3d81c9699ca653751972c14b)
+- Changes since 0.0.11-staging.9: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/3cb9c74fe08de947d4a77231877618053deded4e...c8f35b1505910e7b3d81c9699ca653751972c14b
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.11.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-staging.9
+
+<!-- source-commit: 3cb9c74fe08de947d4a77231877618053deded4e version: 0.0.11-staging.9 -->
+Published 2026-11-29. Archive SHA-256 `f4f141d0c17aa501e7d94aea2fe6f5e03c7f15c44ae35f4b1e4d10dcc14c4bb4`.
+
+- Change: Merge pull request #128 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@3cb9c74fe08d](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/3cb9c74fe08de947d4a77231877618053deded4e)
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.9.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+

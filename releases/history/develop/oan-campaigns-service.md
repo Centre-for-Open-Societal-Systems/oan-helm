@@ -1,0 +1,174 @@
+# oan-campaigns-service: develop history
+
+Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
+
+## 0.0.0-develop.31
+
+<!-- source-commit: 90b0d9fb1f4489e4f25629024068879395cddb2b version: 0.0.0-develop.31 -->
+Published 2026-12-11. Archive SHA-256 `eccb539faccbd167ee11e2a8c4488e3644a108aaa1eb85cf0d93fdc40ae46f26`.
+
+- Change: feat(campaign): recount the people of a campaign's areas on demand (#30)
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@90b0d9fb1f44](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/90b0d9fb1f4489e4f25629024068879395cddb2b)
+- Changes since 0.0.0-develop.30: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/816a32248e5ab17dd8f86432c3ad29833f831cb6...90b0d9fb1f4489e4f25629024068879395cddb2b
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.31@sha256:b8e6e4776a42c55c55b3688109c78bdeed781b05cdf0a3e34215cf2327978143` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.31.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.30
+
+<!-- source-commit: 816a32248e5ab17dd8f86432c3ad29833f831cb6 version: 0.0.0-develop.30 -->
+Published 2026-12-10. Archive SHA-256 `29120036a6ba783ab53c4059b19459d91d34c7e27738f0eb0f95b1299acb1e4e`.
+
+- Change: Merge pull request #27 from arnavam/fix/fake-8028-service-links
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@816a32248e5a](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/816a32248e5ab17dd8f86432c3ad29833f831cb6)
+- Changes since 0.0.0-develop.29: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/816a32248e5ab17dd8f86432c3ad29833f831cb6...816a32248e5ab17dd8f86432c3ad29833f831cb6
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.30@sha256:aa5facfae57c5a1c9ec5641bee30636741b0831328b42701a4d24846bdcfe626` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.30.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.29
+
+<!-- source-commit: 816a32248e5ab17dd8f86432c3ad29833f831cb6 version: 0.0.0-develop.29 -->
+Published 2026-12-10. Archive SHA-256 `b34eb4ab9c4a47ae10f8ec030e075127175fc1fb865b3dcbfe75d377f3accf56`.
+
+- Change: Merge pull request #27 from arnavam/fix/fake-8028-service-links
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@816a32248e5a](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/816a32248e5ab17dd8f86432c3ad29833f831cb6)
+- Changes since 0.0.0-develop.28: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/8c1835114022a3f8649bac67e89b145b6796f6d5...816a32248e5ab17dd8f86432c3ad29833f831cb6
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.29@sha256:17e46f294067ac94662b8a972d41a6a56c537d5e6f03635041bf564127a52979` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.29.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.28
+
+<!-- source-commit: 8c1835114022a3f8649bac67e89b145b6796f6d5 version: 0.0.0-develop.28 -->
+Published 2026-12-10. Archive SHA-256 `fd96a19e002f77f579581545fd9b2a50453879350b17b9fd77ee1f2bf2bec848`.
+
+- Change: Merge pull request #26 from arnavam/feat/consent-manager-sms-integration
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@8c1835114022](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/8c1835114022a3f8649bac67e89b145b6796f6d5)
+- Changes since 0.0.0-develop.26: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4...8c1835114022a3f8649bac67e89b145b6796f6d5
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.28@sha256:792287d22ae57b04bae8f9c5374bb40bc00396b3f4a957e0f54810e3ac395bf3` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.28.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.26
+
+<!-- source-commit: df059b0d9aefe1886091ff7ff79c3f1ae1b788d4 version: 0.0.0-develop.26 -->
+Published 2026-12-10. Archive SHA-256 `70250d882f07dafbb3842fc156a753d05f2e8d4cd529f9bcd159438707ca650a`.
+
+- Change: Merge pull request #24 from arnavam/ci/use-oan-helm-main
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4)
+- Changes since 0.0.0-develop.25: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4...df059b0d9aefe1886091ff7ff79c3f1ae1b788d4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.26@sha256:91ef64e4784d39161cb4e8e58ef3efb42ee7a54c6af0194e771b38cda28d13ef` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.26.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.25
+
+<!-- source-commit: df059b0d9aefe1886091ff7ff79c3f1ae1b788d4 version: 0.0.0-develop.25 -->
+Published 2026-12-08. Archive SHA-256 `8a3fa170d053aa63b4936d1860be157855fb477b525bc99c74fc637d66e163ee`.
+
+- Change: Merge pull request #24 from arnavam/ci/use-oan-helm-main
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4)
+- Changes since 0.0.0-develop.24: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4...df059b0d9aefe1886091ff7ff79c3f1ae1b788d4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.25@sha256:e5959605aad66c3d51d58c5ab3eba3fa7779b5ce61e8488d5a1379ec96991b9b` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.25.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.24
+
+<!-- source-commit: df059b0d9aefe1886091ff7ff79c3f1ae1b788d4 version: 0.0.0-develop.24 -->
+Published 2026-12-08. Archive SHA-256 `8badc82dd51a97a911199680623f1f51d8b58ef0d113ca06c25434fa0134e4da`.
+
+- Change: Merge pull request #24 from arnavam/ci/use-oan-helm-main
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@df059b0d9aef](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/df059b0d9aefe1886091ff7ff79c3f1ae1b788d4)
+- Changes since 0.0.0-develop.23: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/931303b82c4b86f9359112a7f1dd2c208bc0f43a...df059b0d9aefe1886091ff7ff79c3f1ae1b788d4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.24@sha256:a8c3623daf2fe3791c9e811863b07e7c00d72a925c9b6d151dad1a7830720c73` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.24.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.23
+
+<!-- source-commit: 931303b82c4b86f9359112a7f1dd2c208bc0f43a version: 0.0.0-develop.23 -->
+Published 2026-12-08. Archive SHA-256 `8ec2a266f48ad55269054e92f8ccb0521ff1ee03252e830835230974d2893894`.
+
+- Change: Merge pull request #22 from arnavam/ci/publish-gateway-chart-staging
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@931303b82c4b](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/931303b82c4b86f9359112a7f1dd2c208bc0f43a)
+- Changes since 0.0.0-develop.22: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/5b7fa7f9157eb64c0117dd74d809e281e1b12da4...931303b82c4b86f9359112a7f1dd2c208bc0f43a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.23@sha256:9a910caa667da1d3d4b3a266151d2dcd9e930b43dc869c8493fe4e2d39effdf5` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.23.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.22
+
+<!-- source-commit: 5b7fa7f9157eb64c0117dd74d809e281e1b12da4 version: 0.0.0-develop.22 -->
+Published 2026-12-07. Archive SHA-256 `b75f8bf4ca4eaa08985b6c49e287d76546b5bccb56ce3f92d8819169d316fe25`.
+
+- Change: Merge pull request #20 from arnavam/ci/publish-charts-to-oan-helm
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@5b7fa7f9157e](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/5b7fa7f9157eb64c0117dd74d809e281e1b12da4)
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.22@sha256:78010e8aa2f02a3001b5690ed352513446c031140e3dd95008d77c944aeb03cc` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.22.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+

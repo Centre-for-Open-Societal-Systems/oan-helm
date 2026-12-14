@@ -20,6 +20,57 @@ partners:
       czgV7I15xTeR0H2GtNbbxb55UUe4ZZTKA4QAKGOyke/2gcOumz38IMb2OL/+NXOR
       /wIDAQAB
       -----END PUBLIC KEY-----
+  - partnerId: PARTNER_AGRI_COMPOSITE
+    name: agri-composite
+    orgName: OpenAgriNet
+    description: Agri Stack composite; registries verify its signed requests with this key
+    jwksUrl: http://agri-composite-api/.well-known/jwks.json
+
+  # The Farmer registry signs the answers it publishes to Crop's topic (its asynchronous DCI search response).
+  # Crop's Partner API checks that signature against this partner; its key is the one the Farmer partner API signs
+  # its DCI responses with (farmerReference.sourcePublicKey in cropsown.yaml). The sender id farmer-registry
+  # maps to PARTNER_FARMER_REGISTRY.
+  - partnerId: PARTNER_FARMER_REGISTRY
+    name: Farmer Registry (search answers)
+    orgName: OpenAgriNet
+    description: Signs the asynchronous search answers the Farmer Registry sends to the Crop registry
+    keyId: farmer-registry-dci-rsa
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn/5J/lCxcK7Ghs9VErrL
+      VNtLB8J/q1xQG5ggMQfZo+KQVe7bC7loLFnXwZqt4zBj/IYLKUJJehxpVNJZ0mqk
+      MIkNIb+tCStd/+YBtUL1zgKgE6jrglT9wATrjO5ucWThQP+L1pNPy16uTN23Hr5r
+      E1bW2RuAAuc+jNZKw1ACOb3yHDN3lpXKt3O4iNjUEvh9bDV3nJDlbhv7Y2tzsUjx
+      n/p5Bkr4ddvDVb67VC7HwvRGYWgwqR+YOKlmiMCHweESgEeAuGKLFBzFqi1IFhBl
+      779phPl8sUZENsF/2EdVLzlzlPjiUmVuThm3byWMCLdo4hUTrEerqfOOd1hJWSB5
+      1wIDAQAB
+      -----END PUBLIC KEY-----
+
+  # The sender ids Crop and Livestock put on their Farmer lookup (REGISTRY_FARMER_REFERENCE_SENDER_ID). The Consent
+  # Manager looks up the signing key under this id; the registry's partner API uses the PARTNER_ twin, which already
+  # holds the same public key. Without it, Submit fails with "Consent denied ... signature_invalid".
+  - partnerId: Crop_sown_partner_internal
+    name: Crop Sown Registry (Farmer lookup)
+    orgName: OpenAgriNet
+    description: Crop Sown Registry signs its Farmer lookup with this key
+    ensureKey: true
+    keyId: crop-lookup-ed25519-3a077466c8436fc2
+    algorithm: EdDSA
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MCowBQYDK2VwAyEASchz8XhrpE9J8HgeJbxcyD9yMZz4ECzgBKKK2e/scBo=
+      -----END PUBLIC KEY-----
+  - partnerId: Live_stock_partner_internal
+    name: Livestock Registry (Farmer lookup)
+    orgName: OpenAgriNet
+    description: Livestock Registry signs its Farmer lookup with this key
+    ensureKey: true
+    keyId: livestock-lookup-ed25519-9aff06b813c8ce29
+    algorithm: EdDSA
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MCowBQYDK2VwAyEAIPsQzyYFTfB33v29PKYIHw5A6q1H2v7sArlY7KQKJ98=
+      -----END PUBLIC KEY-----
 
 partnerManager:
   tokenUrl: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token

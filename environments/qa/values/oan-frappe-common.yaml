@@ -17,3 +17,6 @@ frappe-common:
   # leads-api staging (leads-api helm/environments/staging/leads-api.yaml), namespace leads.
   - name: leads_db
     user: leads_api
+  # Telephony lead-service on staging (leads-api helm/environments/staging/leads-api.yaml), namespace leads.
+  - name: lead_db
+    user: lead_service

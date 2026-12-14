@@ -5,6 +5,8 @@ platform/platform-services/partner-management/api-reference.md):
   GET  /partners/{partner_id}                      present?
   POST /partners/requests/onboarding               create it (status created, request created)
   POST /partners/requests/{request_id}/approve     activate it
+  GET  /partners/{partner_id}/keys                 keys of an active partner (ensure_key only)
+  POST /partners/requests/key-update               add a declared key it lacks (ensure_key only), then approve
   GET  /partners/requests?status=created&request_type=onboarding&partner_id=...
                                                    finish an onboarding a previous run left unapproved
 
@@ -12,8 +14,10 @@ A partner that is already active is left alone. A disabled partner, or one whose
 Job: turning it back on is a partner manager's decision. Partner Management onboards no partner without a public key
 ("At least one public key is required"), so each partner is onboarded with the public key its values declare. For a
 sender that signs nothing, like the staff portal, that key's private half was discarded when it was made: nobody can
-sign as the partner. No policies are added, and an existing partner's keys are not changed.
+sign as the partner. No policies are added. An existing partner's keys are not changed unless its entry sets
+ensure_key: then a declared kid the partner does not hold is added, and one that is held but not active stops the Job.
 """
+import base64
 import json
 import os
 import sys
@@ -75,6 +79,41 @@ def items(payload):
     return []
 
 
+def _b64url_decode(val):
+    return base64.urlsafe_b64decode(val + "=" * (-len(val) % 4))
+
+
+def _ec_p256_jwk_to_pem(jwk):
+    # SubjectPublicKeyInfo ASN.1 DER prefix for EC P-256 (prime256v1) uncompressed point.
+    spki_prefix = bytes.fromhex("3059301306072a8648ce3d020106082a8648ce3d03010703420004")
+    x = _b64url_decode(jwk["x"])
+    y = _b64url_decode(jwk["y"])
+    if len(x) != 32 or len(y) != 32:
+        raise ValueError("invalid P-256 coordinate length")
+    raw_b64 = base64.b64encode(spki_prefix + x + y).decode("ascii")
+    lines = "\n".join(raw_b64[i:i + 64] for i in range(0, len(raw_b64), 64))
+    return f"-----BEGIN PUBLIC KEY-----\n{lines}\n-----END PUBLIC KEY-----\n"
+
+
+def resolve_keys(wanted):
+    if wanted.get("keys"):
+        return wanted["keys"]
+    jwks_url = wanted.get("jwks_url")
+    if not jwks_url:
+        raise Refused(f"{wanted['partner_id']} has neither keys nor jwks_url")
+    status, payload = send("GET", jwks_url)
+    if status != 200 or not isinstance(payload, dict):
+        raise Retry(f"JWKS {jwks_url} answered HTTP {status}")
+    for jwk in payload.get("keys") or []:
+        if jwk.get("kty") == "EC" and jwk.get("crv") == "P-256" and jwk.get("kid"):
+            return [{
+                "public_key": _ec_p256_jwk_to_pem(jwk),
+                "kid": jwk["kid"],
+                "algorithm": jwk.get("alg") or "ES256",
+            }]
+    raise Retry(f"JWKS {jwks_url} returned no EC P-256 key")
+
+
 class PartnerManager:
     def __init__(self, config, secret):
         self.base = config["partnerManagerUrl"].rstrip("/")
@@ -114,13 +153,42 @@ class PartnerManager:
             raise Refused(f"request lookup for {partner_id} answered HTTP {status}")
         return [item for item in items(payload) if item.get("partner_id") in (None, partner_id)]
 
+    def ensure_key(self, wanted):
+        partner_id = wanted["partner_id"]
+        status, payload = self.call("GET", "/partners/" + quote(partner_id, safe="") + "/keys")
+        if status != 200:
+            raise Refused(f"key lookup of {partner_id} answered HTTP {status}")
+        # The admin listing returns keys of every status. Anything else is not read as "no keys": adding a kid on
+        # that basis could bring back a revoked key.
+        if not isinstance(payload, list) or not all(
+                isinstance(item, dict) and isinstance(item.get("kid"), str) and isinstance(item.get("status"), str)
+                for item in payload):
+            raise Refused(f"key lookup of {partner_id} answered an unreadable list")
+        missing = []
+        for key in resolve_keys(wanted):
+            states = {item["status"] for item in payload if item["kid"] == key["kid"]}
+            if not states:
+                missing.append(key)
+            elif "active" not in states:
+                raise Refused(f"key {key['kid']} of {partner_id} is {', '.join(sorted(states))}; "
+                              "a partner manager has to decide")
+        if not missing:
+            return "already active"
+        status, payload = self.call("POST", "/partners/requests/key-update", {
+            "partner_id": partner_id, "description": wanted["description"], "keys": missing})
+        if status >= 300 or not isinstance(payload, dict) or not payload.get("id"):
+            raise Refused(f"key update of {partner_id} answered HTTP {status} {sorted(error_codes(payload))}")
+        self.approve(partner_id, payload["id"])
+        return "key " + ", ".join(key["kid"] for key in missing) + " added"
+
     def ensure(self, wanted):
         partner_id = wanted["partner_id"]
         found = self.partner(partner_id)
         if found is None:
+            keys = resolve_keys(wanted)
             status, payload = self.call("POST", "/partners/requests/onboarding", {
                 "partner_id": partner_id, "name": wanted["name"], "org_name": wanted["org_name"],
-                "description": wanted["description"], "keys": wanted["keys"]})
+                "description": wanted["description"], "keys": keys})
             if status < 300 and isinstance(payload, dict) and payload.get("id"):
                 self.approve(partner_id, payload["id"])
                 return "onboarded and approved"
@@ -131,7 +199,7 @@ class PartnerManager:
                 raise Retry(f"{partner_id} reported as existing but not found")
         state = found.get("status")
         if state == "active":
-            return "already active"
+            return self.ensure_key(wanted) if wanted.get("ensure_key") else "already active"
         if state == "created":
             pending = self.open_onboarding(partner_id)
             if not pending:

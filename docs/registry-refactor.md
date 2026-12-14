@@ -14,10 +14,11 @@ rebuilt from an empty database when the schema or seed changes
 (`fresh-install` in the farmer-registry Jenkins job), so its chart renders and
 installs like any other and carries `oan.org/promotion-ready: 'true'`. Crop
 Sown followed once its refactor (native Farmer dependency through the signed
-DCI lookup, Kafka/WebSub update receiver and AWE routing) was proven end to end
-on the developer stack: its chart renders, installs and carries the
-`farmerReference` configuration described in its README. Livestock, whose
-refactor took the same native path, follows with the same configuration.
+DCI lookup and AWE routing) was proven end to end on the developer stack: its
+chart renders and installs, and its Farmer lookup settings are plain
+environment values described in its README ("Farmer lookup"). The Kafka/WebSub
+update receiver was retired when the registries reduced to a lookup-only
+Farmer check. Livestock, whose refactor took the same native path, follows.
 
 Registry repositories own domain models, schemas, registered services/widgets,
 metadata, translations, templates, native import mappings, thin images and

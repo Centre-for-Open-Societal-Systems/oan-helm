@@ -123,7 +123,7 @@ master-data:
     - agriculture
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
-      tag: 1.0.2-develop.3@sha256:d1240cb98040a4b77c4e4aa372b5317cfe50e065d8c58cabc31764ed11898777
+      tag: 1.0.2-develop.18@sha256:9266c06d44b515c5143186a8c1fff43bd1510b6ae51802f550793a0dc0192f37
     enabled: false
     autoPublish: false
     publishInitial: false
@@ -744,6 +744,9 @@ partner-management:
       helm.sh/hook: null
       helm.sh/hook-weight: null
       helm.sh/hook-delete-policy: null
+# Agri Stack composite. Off by default; an environment enables it and supplies the registries and use cases.
+openg2p-agri-composite:
+  enabled: false
 openg2p-consent-manager:
   enabled: true
   global:
@@ -753,7 +756,7 @@ openg2p-consent-manager:
     consentDBUserPasswordKey: consent-manager-db-user
     consentManagerHostname: 'consent-manager.{{ .Values.global.baseDomain }}'
     consentManagerPartnerHostname: 'consent-manager-partner.{{ .Values.global.baseDomain }}'
-    consentManagerBeneHostname: ''
+    consentManagerBeneHostname: 'consent-manager-bene.{{ .Values.global.baseDomain }}'
     partnerManagementApiUrl: http://commons-services-pm-partner-api
     partnerManagementAdminApiUrl: http://commons-services-pm-staff-portal-api
     pmSeedClientId: commons-services-staff-portal
@@ -786,7 +789,12 @@ openg2p-consent-manager:
       #    if OTP_PUBLISH_ENABLED is 'true'. A code that cannot be sent is refused.
       CONSENT_MANAGER_OAN_DELIVERY_ENABLED: 'false'
       CONSENT_MANAGER_OAN_BASE_URL: ''
+      CONSENT_MANAGER_OAN_AUTH_SCHEME: Bearer
       CONSENT_MANAGER_OAN_PHONE_RESOLVER: map
+      # Evidence S3 storage (Garage in commons). Empty endpoint answers 503 on uploads.
+      CONSENT_MANAGER_EVIDENCE_S3_ENDPOINT: http://commons-garage.commons.svc.cluster.local:3900
+      CONSENT_MANAGER_EVIDENCE_S3_BUCKET: consent-evidence
+      CONSENT_MANAGER_EVIDENCE_S3_REGION: us-east-1
       # 3) SMS straight to the 8028 gateway (no OAN Messaging Service). Set ENABLED to 'true'
       #    with the Secret below in place. Never together with OAN_DELIVERY_ENABLED: the code
       #    would be sent twice, so the Consent Manager refuses that combination. Like 2), the
@@ -810,6 +818,16 @@ openg2p-consent-manager:
         secretKeyRef:
           name: consent-manager-otp-dev
           key: otp-salt
+      CONSENT_MANAGER_EVIDENCE_S3_ACCESS_KEY:
+        secretKeyRef:
+          name: commons-minio
+          key: root-user
+          optional: true
+      CONSENT_MANAGER_EVIDENCE_S3_SECRET_KEY:
+        secretKeyRef:
+          name: commons-minio
+          key: root-password
+          optional: true
       # OAN SMS. Both are optional: the pod starts without them while SMS stays off.
       # Token: the OAN caller credential issued by the OAN operator, in Secret
       # `oan-caller-dpi-consent` key `token` (same name as the OAN test setup).
@@ -882,6 +900,9 @@ openg2p-consent-manager:
     signingKeyMounted: false
     hostname: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
     openapiRootPath: /api/consent-manager-bene
+    envVars:
+      CONSENT_MANAGER_AUTH_ISSUER: 'https://esignet.{{ .Values.global.baseDomain }}'
+      CONSENT_MANAGER_AUTH_JWKS_URL: 'https://esignet.{{ .Values.global.baseDomain }}/.well-known/jwks.json'
     istio:
       enabled: true
       virtualservice:
@@ -1343,7 +1364,7 @@ iamBenePortalApi:
     # Empty: <loginProvider.defaultRedirectUri>/favicon.ico.
     logoUri: ''
     claims: [name, given_name, family_name, gender, birthdate, phone_number, email, individual_id, address, picture]
-    acrValues: ['mosip:idp:acr:static-code']
+    acrValues: ['mosip:idp:acr:generated-code']
     keygenImage: python:3.11.14-slim
     dbJobImage: postgres:16-alpine
     imagePullSecrets: []

@@ -25,3 +25,8 @@ readSecret:
 # get/list Services in the APISIX namespace: the gateway deploy finds the release's Redis
 # there. Empty skips the grant.
 gatewayNamespace: api6-gateway
+
+# `get` on these Secrets of gatewayNamespace only (needs gatewayNamespace): APISIX consumer keys an
+# app's chart reads at install time to call another app through the gateway, so no copy is kept.
+# e.g. oan-ivr-vendor, the key leads-api sends to A2C's /v1/webhooks/leads.
+gatewayReadSecrets: []

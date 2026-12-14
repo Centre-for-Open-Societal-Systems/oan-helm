@@ -138,9 +138,18 @@ kubeconfig for Jenkins credential `staging-commons-deployer-kubeconfig` without 
 
 Creating the job, once: apply the RBAC file and upload both credentials, then
 `JENKINS_URL=https://jenkins.oanstaging.com JENKINS_USER=... JENKINS_TOKEN=... ci/jenkins/apply-job.sh oan-helm-staging-commons staging-commons-deployer-kubeconfig staging-commons-secret-values`.
+
 The script stops if either credential id is missing (it checks ids, never values). Creating the job scans the
 repository and builds `main`, which delivers only what differs from the records on staging. Later changes to the job
 are made in the XML and applied by the same command.
+
+### ODK bootstrap on staging
+
+`scripts/ci/deliver_staging_commons_odk_bootstrap.sh` (stage `Deliver ODK bootstrap` of `staging-commons.Jenkinsfile`, after
+Commons services) delivers `addons/odk-bootstrap` with `environments/staging/values/odk-bootstrap.yaml`, as on New Dev,
+and records it in ConfigMap `odk-bootstrap-delivery`. Its hook Job makes sure each registry's ODK Central project has the
+`OAN test submitter` app user on the registry's published forms and keeps the token in a Secret in `commons`
+(`odk-test-submitter-farmer`, `-crop`, `-livestock`). No ODK app user, role or QR code is made by hand.
 
 Before Commons services, every build of `main` runs `scripts/ci/deliver_staging_commons_base.sh` for the base
 release `commons` (chart `openg2p-commons-base`). No parameters, no click.

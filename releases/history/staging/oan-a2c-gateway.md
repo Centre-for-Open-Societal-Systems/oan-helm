@@ -2,6 +2,141 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.21
+
+<!-- source-commit: 94fba2a8b20646581a0caa94271c35355d6754ac version: 0.0.1-staging.21 -->
+Published 2026-12-14. Archive SHA-256 `7a2f2e7bae61a478e2a755ee047f4c3e9251206aaec0d7e60ee55407f21c48f0`.
+
+- Change: Merge pull request #229 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@94fba2a8b206](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/94fba2a8b20646581a0caa94271c35355d6754ac)
+- Changes since 0.0.1-staging.20: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/6e601a392fbac171c2ae73544a2923bc372dd59d...94fba2a8b20646581a0caa94271c35355d6754ac
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.21.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.20
+
+<!-- source-commit: 6e601a392fbac171c2ae73544a2923bc372dd59d version: 0.0.1-staging.20 -->
+Published 2026-12-13. Archive SHA-256 `74e9d09661033e88072b9256f0b5134bbb4e3bf95c5dc6b55533f8dcf0ef8ff5`.
+
+- Change: Merge pull request #227 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@6e601a392fba](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/6e601a392fbac171c2ae73544a2923bc372dd59d)
+- Changes since 0.0.1-staging.19: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/a3cf7f1df4fbeca68cc654622674f415165a1d03...6e601a392fbac171c2ae73544a2923bc372dd59d
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.20.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.19
+
+<!-- source-commit: a3cf7f1df4fbeca68cc654622674f415165a1d03 version: 0.0.1-staging.19 -->
+Published 2026-12-10. Archive SHA-256 `e67a2307bb0023f84e2edb4ebee8dc6f648de75af49a3402453b427ea3caf861`.
+
+- Change: Merge pull request #217 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@a3cf7f1df4fb](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/a3cf7f1df4fbeca68cc654622674f415165a1d03)
+- Changes since 0.0.1-staging.18: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae...a3cf7f1df4fbeca68cc654622674f415165a1d03
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.19.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.18
+
+<!-- source-commit: 943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae version: 0.0.1-staging.18 -->
+Published 2026-12-10. Archive SHA-256 `0bd0d03ed45d2947e67baa0bf5eee5284865bb2b9c4f77791b19ccfc2b2f3f98`.
+
+- Change: Merge pull request #195 from arnavam/promote/develop-through-2026-12-05
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@943d64f94ed7](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae)
+- Changes since 0.0.1-staging.17: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae...943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.18.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.17
+
+<!-- source-commit: 943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae version: 0.0.1-staging.17 -->
+Published 2026-12-07. Archive SHA-256 `ee5cd09acc1f802a84825ccc302fb9345439253c5cd75611fd977f6bc914cfeb`.
+
+- Change: Merge pull request #195 from arnavam/promote/develop-through-2026-12-05
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@943d64f94ed7](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae)
+- Changes since 0.0.1-staging.16: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/97afcc3b02d6d8e92407a74dde96472ceed6b044...943d64f94ed76f7f327bf2a1a9d6ec3bf564b3ae
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.17.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.16
+
+<!-- source-commit: 97afcc3b02d6d8e92407a74dde96472ceed6b044 version: 0.0.1-staging.16 -->
+Published 2026-12-04. Archive SHA-256 `f044ac8d7b32372084376d38d0c56ba6ec365bb0adb22ff88b2285f9d667afdf`.
+
+- Change: Merge pull request #186 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@97afcc3b02d6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/97afcc3b02d6d8e92407a74dde96472ceed6b044)
+- Changes since 0.0.1-staging.11: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/63553818cc2801fe10d0fb92f0209736991edf4e...97afcc3b02d6d8e92407a74dde96472ceed6b044
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.16.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.11
+
+<!-- source-commit: 63553818cc2801fe10d0fb92f0209736991edf4e version: 0.0.1-staging.11 -->
+Published 2026-12-01. Archive SHA-256 `08b1d4e6eebdb1858e9fea1209cdfdb29c5430efb1bd61d32270658037d452dd`.
+
+- Change: Merge pull request #179 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@63553818cc28](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/63553818cc2801fe10d0fb92f0209736991edf4e)
+- Changes since 0.0.1-staging.10: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/9f4883384a60d3e0262102c398f26f86974ef477...63553818cc2801fe10d0fb92f0209736991edf4e
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.11.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.10
+
+<!-- source-commit: 9f4883384a60d3e0262102c398f26f86974ef477 version: 0.0.1-staging.10 -->
+Published 2026-11-30. Archive SHA-256 `e99345a7820ddb4e6a0fcc3ce07fd8689715983e67280ba2a5b0c62a47ecd18f`.
+
+- Change: Merge pull request #176 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@9f4883384a60](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/9f4883384a60d3e0262102c398f26f86974ef477)
+- Changes since 0.0.1-staging.9: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/b6ef3ff75e23964a3307ccf4615b0095ca9f11e1...9f4883384a60d3e0262102c398f26f86974ef477
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.10.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.9
+
+<!-- source-commit: b6ef3ff75e23964a3307ccf4615b0095ca9f11e1 version: 0.0.1-staging.9 -->
+Published 2026-11-30. Archive SHA-256 `b8bc7ca013432cd22d4b77fe0240c5eb2d32682ed7bdb881b0bfa25438ca61e2`.
+
+- Change: Merge pull request #171 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@b6ef3ff75e23](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/b6ef3ff75e23964a3307ccf4615b0095ca9f11e1)
+- Changes since 0.0.1-staging.8: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/49ce592575833fef73bd506529b950fccab80c22...b6ef3ff75e23964a3307ccf4615b0095ca9f11e1
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.9.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.8
 
 <!-- source-commit: 49ce592575833fef73bd506529b950fccab80c22 version: 0.0.1-staging.8 -->

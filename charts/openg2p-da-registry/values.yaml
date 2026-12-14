@@ -152,6 +152,9 @@ registry:
         idTypes:
           da:
             idLength: 10
+          # The Staff register of the DA registry: its own pool, so a Staff ID is allocated after approval.
+          staff:
+            idLength: 10
       hostname: '{{ tpl .Values.global.idGeneratorHostname $ }}'
       istio:
         virtualservice:
