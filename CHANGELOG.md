@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-identitygovernance-ui 0.0.0-develop.13 (develop)
+
+- Merge pull request #11 from arnavam/feat/groups-and-application-urls (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@2153775e9771)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+### oan-a2c-service 0.0.1-develop.100 (develop)
+
+- Merge pull request #214 from arnavam/feat/lead-assignment-permissions (Centre-for-Open-Societal-Systems/oan_a2c@1bf52e837122)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-14
+
 ### oan-identitygovernance-gateway 0.0.0-develop.24 (develop)
 
 - Merge pull request #49 from arnavam/feat/keycloak-roles-groups (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@42471ed4a244)
