@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-da-registry 1.0.1-develop.17 (develop)
+
+- Replay the seed and build the images on pull requests, and start the version bump again (#110) (Centre-for-Open-Societal-Systems/da-registry@9c991c79f416)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.60 (develop)
 
 - Take the Gen1 form's location codes as sent (#433) (Centre-for-Open-Societal-Systems/farmer-registry@65ebdd8a2e71)
