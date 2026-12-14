@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-da-registry 1.0.1-develop.18 (develop)
+
+- Approvals as in OpenG2P's reference setup: named users plus admin, two stages (#111) (Centre-for-Open-Societal-Systems/da-registry@b5a6db7ab0f6)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.64 (develop)
 
 - Refuse an additional-farmer instance id at any level of payload wrapping (#437) (Centre-for-Open-Societal-Systems/farmer-registry@facbb50c0041)
