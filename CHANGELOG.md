@@ -8,6 +8,18 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-14
+
+### openg2p-farmer-registry 1.0.2-develop.58 (develop)
+
+- Use OpenG2P's seed layout: definitions as rows, data migrations in the app, checks in CI (#424) (Centre-for-Open-Societal-Systems/farmer-registry@794e5540d6cc)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+### openg2p-farmer-registry 1.0.2-develop.59 (develop)
+
+- fix(sample-data): a farmer loaded under the old 12-digit number is the same person (#430) (Centre-for-Open-Societal-Systems/farmer-registry@596c55dfce91)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
 ## 2026-12-13
 
 ### openg2p-farmer-registry 1.0.2-develop.57 (develop)
