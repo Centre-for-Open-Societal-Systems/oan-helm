@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.70 (develop)
+
+- Merge pull request #442 from Amen-Zelealem/feat/pula-dci-intake (Centre-for-Open-Societal-Systems/farmer-registry@8b1cb459f681)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### openg2p-cropsown-registry 1.0.0-develop.18 (develop)
 
 - Release Crop to production from main: prod pin, prod-dry-run and prod-deploy, rollback runbook (#378) (Centre-for-Open-Societal-Systems/cropsown-regsitry@2e65ee63420a)
