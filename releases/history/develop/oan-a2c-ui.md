@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.51
+
+<!-- source-commit: 1c3f65d487c8fec54bb09bdea53b87cf1e4741b9 version: 0.0.1-develop.51 -->
+Published 2026-12-14. Archive SHA-256 `e4275754091f6f3d365978fbdcfc0ea023c079f16b9133985f7fb8c89811abf1`.
+
+- Change: Merge pull request #169 from apoorvanengineer-cpu/fix/A2C-600-org-settings-email-phone
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@1c3f65d487c8](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/1c3f65d487c8fec54bb09bdea53b87cf1e4741b9)
+- Changes since 0.0.1-develop.50: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/e508a87231c347262fcb657d12bc5382be4b344d...1c3f65d487c8fec54bb09bdea53b87cf1e4741b9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.51@sha256:4e541a28a1f57ab4e53bcacfe5f3dfa34417372f181d7419faa4b1b914874329` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.51.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.50
 
 <!-- source-commit: e508a87231c347262fcb657d12bc5382be4b344d version: 0.0.1-develop.50 -->

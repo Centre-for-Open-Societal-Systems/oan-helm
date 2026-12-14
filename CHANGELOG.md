@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-ui 0.0.1-develop.51 (develop)
+
+- Merge pull request #169 from apoorvanengineer-cpu/fix/A2C-600-org-settings-email-phone (Centre-for-Open-Societal-Systems/oan_a2c_ui@1c3f65d487c8)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-14
+
 ### oan-a2c-ui 0.0.1-develop.50 (develop)
 
 - Merge pull request #175 from apoorvanengineer-cpu/fix/A2C-596-registration-postal-website-contact (Centre-for-Open-Societal-Systems/oan_a2c_ui@e508a87231c3)
