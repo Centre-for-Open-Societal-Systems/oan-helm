@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.116
+
+<!-- source-commit: 599314e59c79664cb615610d34c883603bb23445 version: 0.0.1-develop.116 -->
+Published 2026-12-14. Archive SHA-256 `84cda7afafb722d8209eada1b6b3b60e13b089cb6c5f486371c548b74db47f7f`.
+
+- Change: Crop Sown and Livestock reports: one registry intake screen (DA-629) (#161)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@599314e59c79](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/599314e59c79664cb615610d34c883603bb23445)
+- Changes since 0.0.1-develop.115: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/046fbb242771898d32784cd28a1cdc3eaf1d30fa...599314e59c79664cb615610d34c883603bb23445
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.116` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.116.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.115
 
 <!-- source-commit: 046fbb242771898d32784cd28a1cdc3eaf1d30fa version: 0.0.1-develop.115 -->

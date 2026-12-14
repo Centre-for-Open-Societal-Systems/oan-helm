@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-da-app-ui 0.0.1-develop.116 (develop)
+
+- Crop Sown and Livestock reports: one registry intake screen (DA-629) (#161) (Centre-for-Open-Societal-Systems/oan_da_app_ui@599314e59c79)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.74 (develop)
 
 - Merge pull request #444 from N5IZ/feat/imported-records-intake (Centre-for-Open-Societal-Systems/farmer-registry@ba2eee3e7310)
