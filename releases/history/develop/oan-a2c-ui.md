@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.48
+
+<!-- source-commit: 1b8c1cc5dbad96ed02d2a9a68ffc966fe53efcf6 version: 0.0.1-develop.48 -->
+Published 2026-12-14. Archive SHA-256 `7283e08ff2f23acab4a67086aa6d65a1492981ebf715bddc955a7d50cf401f34`.
+
+- Change: Merge pull request #167 from apoorvanengineer-cpu/fix/A2C-603-edit-loan-product-by-status
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@1b8c1cc5dbad](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/1b8c1cc5dbad96ed02d2a9a68ffc966fe53efcf6)
+- Changes since 0.0.1-develop.47: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/4c8748737364d50d264e650a6ac91193b92527b8...1b8c1cc5dbad96ed02d2a9a68ffc966fe53efcf6
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.48@sha256:282f4b6c0012cbcdee82fa37a3084bb2fb4d5cada944e5d76318c3efaa019152` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.48.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.47
 
 <!-- source-commit: 4c8748737364d50d264e650a6ac91193b92527b8 version: 0.0.1-develop.47 -->
