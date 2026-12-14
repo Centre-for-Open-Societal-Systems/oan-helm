@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-commons-services 1.0.0-dev.72
+
+Previous version: 1.0.0-dev.71.
+
+- Aggregation catalog: Farmer location is under demographic_info.place (#400) (8c5387aa)
+
+## 2026-12-14
+
 ### openg2p-commons-services 1.0.0-dev.71
 
 Previous version: 1.0.0-dev.70.
