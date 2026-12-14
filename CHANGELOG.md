@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-commons-services 1.0.0-dev.71
+
+Previous version: 1.0.0-dev.70.
+
+- Preserve scoped Farmer email and location in the aggregation catalog (#304) (a22475b1)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.78 (develop)
 
 - Intake save: staff cannot set a record's source (#447) (Centre-for-Open-Societal-Systems/farmer-registry@d8bb45a82f56)
