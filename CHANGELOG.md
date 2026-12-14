@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-ui 0.0.1-develop.43 (develop)
+
+- Merge pull request #160 from arnavam/feat/password-reset-otp (Centre-for-Open-Societal-Systems/oan_a2c_ui@4cfccebe2692)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.62 (develop)
 
 - fix(sample-data): crop, livestock and farm-input rows belong to the farmer (#435) (Centre-for-Open-Societal-Systems/farmer-registry@b23f98d54fb3)

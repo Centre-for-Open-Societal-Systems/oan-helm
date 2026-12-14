@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.43
+
+<!-- source-commit: 4cfccebe2692bb89910f329578ecd06694bd734e version: 0.0.1-develop.43 -->
+Published 2026-12-14. Archive SHA-256 `e304b76a1e1e2143e42afa4520d5c9c1bd13ddc4d4426cf18722f01691da2a0c`.
+
+- Change: Merge pull request #160 from arnavam/feat/password-reset-otp
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@4cfccebe2692](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/4cfccebe2692bb89910f329578ecd06694bd734e)
+- Changes since 0.0.1-develop.42: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ab991567c701125d9a8c78f6c440652edcf40501...4cfccebe2692bb89910f329578ecd06694bd734e
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.43@sha256:a31196d416e3942f2de2a9eb9b0f76f5a8079d0c80ffb02aeb0f76c1fa1b20d6` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.43.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.42
 
 <!-- source-commit: ab991567c701125d9a8c78f6c440652edcf40501 version: 0.0.1-develop.42 -->
