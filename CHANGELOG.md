@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-cropsown-registry 1.0.0-develop.16 (develop)
+
+- Build the images on pull requests and start the staging version bump again (#374) (Centre-for-Open-Societal-Systems/cropsown-regsitry@7709caa6c3fd)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-14
+
 ### openg2p-da-registry 1.0.1-develop.17 (develop)
 
 - Replay the seed and build the images on pull requests, and start the version bump again (#110) (Centre-for-Open-Societal-Systems/da-registry@9c991c79f416)
