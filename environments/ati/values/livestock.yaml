@@ -270,8 +270,9 @@ reporting:
     passwordKey: master-data-db-user-password
 dashboardApi:
   enabled: true
-  image:
-    digest: sha256:0e6a34e3413b317261a74f5dc878fec4573b173f435890ab957d170fc2a6120e
+  # image: the chart's own dashboard-api digest. rc.484 pinned an older build without API authentication, so this file
+  # overrode its digest; from 1.0.0-staging.N the chart pins the promoted build (eoan/livestock-registry), where the old
+  # digest does not exist (as staging did in oan-helm 1977216a, #364).
   auth:
     enabled: true
     issuer: https://keycloak-oan.{{ .Values.global.baseDomain }}/realms/staff
