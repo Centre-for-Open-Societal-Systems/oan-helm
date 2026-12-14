@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-ui 0.0.1-develop.47 (develop)
+
+- Merge pull request #165 from apoorvanengineer-cpu/fix/A2C-594-confirm-password-toggle (Centre-for-Open-Societal-Systems/oan_a2c_ui@4c8748737364)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-14
+
 ### oan-a2c-service 0.0.1-develop.98 (develop)
 
 - Merge pull request #228 from arnavam/fix/legacy-aggregation-crop-livestock-tables (Centre-for-Open-Societal-Systems/oan_a2c@0a19753e2212)
