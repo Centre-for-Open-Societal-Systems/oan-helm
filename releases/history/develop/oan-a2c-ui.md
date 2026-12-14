@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.42
+
+<!-- source-commit: ab991567c701125d9a8c78f6c440652edcf40501 version: 0.0.1-develop.42 -->
+Published 2026-12-14. Archive SHA-256 `711c798cf1ef44e2284bafd9e422b4772b0ba29f03c05a9b28748a25c38b97ed`.
+
+- Change: Merge pull request #164 from arnavam/fix/lead-ui-wrapping-and-otp-phone
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ab991567c701](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ab991567c701125d9a8c78f6c440652edcf40501)
+- Changes since 0.0.1-develop.41: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/cc5aa472a0393f0c0c07cf9716f4fe20b56e8f33...ab991567c701125d9a8c78f6c440652edcf40501
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.42@sha256:e07e8ed58f3f5db10a2ea18cebbee69f8a3e5a0af39bc33bcbbd309f7a91d954` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.42.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.41
 
 <!-- source-commit: cc5aa472a0393f0c0c07cf9716f4fe20b56e8f33 version: 0.0.1-develop.41 -->

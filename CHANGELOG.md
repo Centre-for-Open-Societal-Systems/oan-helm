@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-ui 0.0.1-develop.42 (develop)
+
+- Merge pull request #164 from arnavam/fix/lead-ui-wrapping-and-otp-phone (Centre-for-Open-Societal-Systems/oan_a2c_ui@ab991567c701)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-14
+
 ### oan-a2c-ui 0.0.1-develop.41 (develop)
 
 - Merge pull request #161 from arnavam/fix/farmer-photo-csp (Centre-for-Open-Societal-Systems/oan_a2c_ui@cc5aa472a039)
