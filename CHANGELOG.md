@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-cropsown-registry 1.0.0-develop.21 (develop)
+
+- Keep one pass-through enricher and record where our rules go (#379) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d371a21ce115)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-14
+
 ### openg2p-livestock-registry 1.0.0-develop.29 (develop)
 
 - Keep one pass-through enricher and record where our rules go (#320) (Centre-for-Open-Societal-Systems/livestock-registry@90a0036b351d)
