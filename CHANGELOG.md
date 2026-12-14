@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-da-app-ui 0.0.1-staging.21 (staging)
+
+- Merge pull request #163 from VSV-Coders/sync/staging-into-develop (Centre-for-Open-Societal-Systems/oan_da_app_ui (DA-629) (#161)'@d0923ab594a9)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-14
+
 ### oan-da-services 0.0.11-develop.139 (develop)
 
 - Merge pull request #200 from VSV-Coders/chore/sync-develop-with-staging (Centre-for-Open-Societal-Systems/oan_da_app_services@c6a3d11a73a4)
