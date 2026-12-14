@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.61 (develop)
+
+- Start the staging version bump again (#434) (Centre-for-Open-Societal-Systems/farmer-registry@f0bf7a11a47b)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### oan-a2c-gateway 0.0.1-develop.97 (develop)
 
 - Merge pull request #225 from dhruvbhatt701/fix/A2C-610-mask-fayda-id-for-da (Centre-for-Open-Societal-Systems/oan_a2c@edacb5dd3f60)
