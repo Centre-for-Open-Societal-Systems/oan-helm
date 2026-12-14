@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.138
+
+<!-- source-commit: ce4f1274284000bf6bbdbde1d9ee3ccfc3b93363 version: 0.0.11-develop.138 -->
+Published 2026-12-14. Archive SHA-256 `26f06bee42c281f84a6806ad39b68574885c3cfdf30682d05ba9feba58378ddd`.
+
+- Change: Merge pull request #198 from VSV-Coders/DA-629-cropsown-intake-form
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@ce4f12742840](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/ce4f1274284000bf6bbdbde1d9ee3ccfc3b93363)
+- Changes since 0.0.11-develop.137: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/913eea810103f420c508feaedc7d55509db183f5...ce4f1274284000bf6bbdbde1d9ee3ccfc3b93363
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.138` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.138.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.137
 
 <!-- source-commit: 913eea810103f420c508feaedc7d55509db183f5 version: 0.0.11-develop.137 -->

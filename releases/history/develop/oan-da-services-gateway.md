@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.138
+
+<!-- source-commit: ce4f1274284000bf6bbdbde1d9ee3ccfc3b93363 version: 0.0.11-develop.138 -->
+Published 2026-12-14. Archive SHA-256 `890d2c253d157b8c107588296a7539b98619d4d643e8e5aafc95f57e1f76429a`.
+
+- Change: Merge pull request #198 from VSV-Coders/DA-629-cropsown-intake-form
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@ce4f12742840](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/ce4f1274284000bf6bbdbde1d9ee3ccfc3b93363)
+- Changes since 0.0.11-develop.136: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/b429f741b5e521919c0f24db97f1727abb52453c...ce4f1274284000bf6bbdbde1d9ee3ccfc3b93363
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.138.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.136
 
 <!-- source-commit: b429f741b5e521919c0f24db97f1727abb52453c version: 0.0.11-develop.136 -->

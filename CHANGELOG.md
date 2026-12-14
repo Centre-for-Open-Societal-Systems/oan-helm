@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-da-services 0.0.11-develop.138 (develop)
+
+- Merge pull request #198 from VSV-Coders/DA-629-cropsown-intake-form (Centre-for-Open-Societal-Systems/oan_da_app_services@ce4f12742840)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.138 (develop)
+
+- Merge pull request #198 from VSV-Coders/DA-629-cropsown-intake-form (Centre-for-Open-Societal-Systems/oan_da_app_services@ce4f12742840)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-14
+
 ### oan-da-app-ui 0.0.1-develop.116 (develop)
 
 - Crop Sown and Livestock reports: one registry intake screen (DA-629) (#161) (Centre-for-Open-Societal-Systems/oan_da_app_ui@599314e59c79)
