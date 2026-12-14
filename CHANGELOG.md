@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.71 (develop)
+
+- Merge pull request #443 from EyuaelB/fix/land-sizes-float (Centre-for-Open-Societal-Systems/farmer-registry@0f900010ee1a)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### oan-a2c-ui 0.0.1-develop.51 (develop)
 
 - Merge pull request #169 from apoorvanengineer-cpu/fix/A2C-600-org-settings-email-phone (Centre-for-Open-Societal-Systems/oan_a2c_ui@1c3f65d487c8)
