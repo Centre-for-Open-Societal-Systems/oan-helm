@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-cropsown-registry 1.0.0-develop.17 (develop)
+
+- Approvals as in OpenG2P's reference setup: named users plus admin, two stages (#376) (Centre-for-Open-Societal-Systems/cropsown-regsitry@db49a615c010)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.65 (develop)
 
 - Approvals as in OpenG2P's reference setup: named users plus admin, two stages (#438) (Centre-for-Open-Societal-Systems/farmer-registry@48e52475bb62)
