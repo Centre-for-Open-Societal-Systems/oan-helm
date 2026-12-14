@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-grievance-ui 0.0.1-develop.86 (develop)
+
+- Merge pull request #116 from dhruvbhatt701/feature/STG-537-voice-response (Centre-for-Open-Societal-Systems/oan_grievance_ui@8699cff358ba)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.70 (develop)
 
 - Merge pull request #442 from Amen-Zelealem/feat/pula-dci-intake (Centre-for-Open-Societal-Systems/farmer-registry@8b1cb459f681)

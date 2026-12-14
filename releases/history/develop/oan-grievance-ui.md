@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.86
+
+<!-- source-commit: 8699cff358bab833cb664fe14e2b62b3c5ec42ff version: 0.0.1-develop.86 -->
+Published 2026-12-14. Archive SHA-256 `4d1ad8acc1f1d3f308942a3ff776ee2d9efdaf5cec22a2091e15c7db332bcc6b`.
+
+- Change: Merge pull request #116 from dhruvbhatt701/feature/STG-537-voice-response
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@8699cff358ba](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/8699cff358bab833cb664fe14e2b62b3c5ec42ff)
+- Changes since 0.0.1-develop.85: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/c64e6ac8cf00da2b7ce29324011f848f1ea9a7c8...8699cff358bab833cb664fe14e2b62b3c5ec42ff
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.86@sha256:847d9918c2a79fe940ed8b0c86e2bba6b146a6c8c5f2836acccf04d5a5199ae6` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.86.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.85
 
 <!-- source-commit: c64e6ac8cf00da2b7ce29324011f848f1ea9a7c8 version: 0.0.1-develop.85 -->
