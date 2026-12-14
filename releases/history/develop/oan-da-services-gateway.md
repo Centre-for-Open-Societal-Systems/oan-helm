@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.139
+
+<!-- source-commit: c6a3d11a73a430d0b154640876da7e38ad0f8d56 version: 0.0.11-develop.139 -->
+Published 2026-12-14. Archive SHA-256 `01cb9edfade4d029eff665d01aa8e6bfd77aa74c08e2e96e125856059a907b8c`.
+
+- Change: Merge pull request #200 from VSV-Coders/chore/sync-develop-with-staging
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@c6a3d11a73a4](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/c6a3d11a73a430d0b154640876da7e38ad0f8d56)
+- Changes since 0.0.11-develop.138: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/ce4f1274284000bf6bbdbde1d9ee3ccfc3b93363...c6a3d11a73a430d0b154640876da7e38ad0f8d56
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.139.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.138
 
 <!-- source-commit: ce4f1274284000bf6bbdbde1d9ee3ccfc3b93363 version: 0.0.11-develop.138 -->

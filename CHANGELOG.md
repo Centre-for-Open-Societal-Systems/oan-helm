@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-da-services 0.0.11-develop.139 (develop)
+
+- Merge pull request #200 from VSV-Coders/chore/sync-develop-with-staging (Centre-for-Open-Societal-Systems/oan_da_app_services@c6a3d11a73a4)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.139 (develop)
+
+- Merge pull request #200 from VSV-Coders/chore/sync-develop-with-staging (Centre-for-Open-Societal-Systems/oan_da_app_services@c6a3d11a73a4)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-14
+
 ### oan-da-services 0.0.11-staging.26 (staging)
 
 - test(visits): plan evidence-test visits for tomorrow so they never run past due (Centre-for-Open-Societal-Systems/oan_da_app_services@be0a54e9f6f8)
