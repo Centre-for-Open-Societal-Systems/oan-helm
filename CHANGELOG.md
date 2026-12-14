@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-livestock-registry 1.0.0-develop.28 (develop)
+
+- Release Livestock to production from main: prod pin, prod-dry-run and prod-deploy, rollback runbook (#318) (Centre-for-Open-Societal-Systems/livestock-registry@6fdee32820c1)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-14
+
 ### openg2p-livestock-registry 1.0.0-develop.27 (develop)
 
 - Audit read only, weight decimals, tab names, record name, validation text, format hints, dialog calendar (G2R-808, 843, 841, 837) (#319) (Centre-for-Open-Societal-Systems/livestock-registry@1b5e4a47cc02)
