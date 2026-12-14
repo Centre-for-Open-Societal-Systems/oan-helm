@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.45
+
+<!-- source-commit: 3e64d401864044b1fbfd9041c04579e4e53a7293 version: 0.0.1-develop.45 -->
+Published 2026-12-14. Archive SHA-256 `aa825d07dd924321a358c28e9284992b0fd422a5dd56ddaf71fe26e657e01d4a`.
+
+- Change: Merge pull request #162 from apoorvanengineer-cpu/fix/filter-popup-apply-hidden
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@3e64d4018640](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/3e64d401864044b1fbfd9041c04579e4e53a7293)
+- Changes since 0.0.1-develop.44: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/a02689a5a35f53ed8eadbcb4ec2e002fc4421fac...3e64d401864044b1fbfd9041c04579e4e53a7293
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.45@sha256:53c53aefceff9073f3c0ce70b788d9fa201a1dc97746ad12a25884bfd36198cb` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.45.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.44
 
 <!-- source-commit: a02689a5a35f53ed8eadbcb4ec2e002fc4421fac version: 0.0.1-develop.44 -->

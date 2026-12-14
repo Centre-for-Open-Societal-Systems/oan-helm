@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### oan-a2c-ui 0.0.1-develop.45 (develop)
+
+- Merge pull request #162 from apoorvanengineer-cpu/fix/filter-popup-apply-hidden (Centre-for-Open-Societal-Systems/oan_a2c_ui@3e64d4018640)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-14
+
 ### openg2p-cropsown-registry 1.0.0-develop.17 (develop)
 
 - Approvals as in OpenG2P's reference setup: named users plus admin, two stages (#376) (Centre-for-Open-Societal-Systems/cropsown-regsitry@db49a615c010)
