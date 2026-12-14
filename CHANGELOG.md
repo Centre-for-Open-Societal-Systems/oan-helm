@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.78 (develop)
+
+- Intake save: staff cannot set a record's source (#447) (Centre-for-Open-Societal-Systems/farmer-registry@d8bb45a82f56)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### openg2p-farmer-registry 1.0.2-develop.77 (develop)
 
 - Refuse bulk upload files that are not an xlsx or csv, or are too large (#385) (Centre-for-Open-Societal-Systems/farmer-registry@fd8b8b5ff0d3)
