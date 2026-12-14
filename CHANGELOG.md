@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-14
 
+### openg2p-farmer-registry 1.0.2-develop.66 (develop)
+
+- Carry the reference format through the deploy preparation (#439) (Centre-for-Open-Societal-Systems/farmer-registry@0480f167ec07)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-14
+
 ### oan-a2c-ui 0.0.1-develop.48 (develop)
 
 - Merge pull request #167 from apoorvanengineer-cpu/fix/A2C-603-edit-loan-product-by-status (Centre-for-Open-Societal-Systems/oan_a2c_ui@1b8c1cc5dbad)
