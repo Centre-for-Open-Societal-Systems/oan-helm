@@ -1,0 +1,20 @@
+# The Novu release this bootstraps (chart novu of the OpenG2P Helm repository), in the namespace of this release.
+novu:
+  # Service of the Novu API (<release>-novu-api).
+  apiService: ""
+  # Secret that holds the admin sign-in (admin-email, admin-password) and receives the Development API key (api-key).
+  secretName: ""
+  # The Novu API image: the Jobs run its Node.js. Keep it on the tag Novu runs.
+  image: ""
+
+# Loads the Novu workflows (files/workflow.json and files/email). The Job replaces every workflow of the same id, which would
+# wipe edits made in the Novu dashboard, so it is off and is switched on for one delivery at a time
+# (scripts/ci/deliver_dev_novu.sh, SEED_NOVU_WORKFLOWS).
+workflows:
+  enabled: false
+
+imagePullSecrets: []
+resources:
+  requests:
+    cpu: 20m
+    memory: 64Mi

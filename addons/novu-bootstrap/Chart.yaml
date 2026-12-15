@@ -1,0 +1,9 @@
+apiVersion: v2
+name: novu-bootstrap
+description: >-
+  Brings the standalone Novu release in Commons to the state the registries rely on, from values and without a manual
+  step: the Development API key is kept in the Novu Secret, and, only when asked, the notification workflows are loaded.
+  The scripts and the workflow definitions are the ones the OpenG2P Commons base chart (2.3.4) carries for its bundled Novu.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

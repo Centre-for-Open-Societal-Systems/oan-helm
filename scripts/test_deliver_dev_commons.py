@@ -70,11 +70,13 @@ class DeliverDevCommons(unittest.TestCase):
 
     def test_job_builds_main_only_with_the_dev_deployer(self):
         body = PIPELINE.read_text(encoding='utf-8').split('pipeline {', 1)[1]
-        self.assertNotIn('parameters', body)
+        # The one parameter is the opt-in to load the Novu workflows; it defaults to off.
+        self.assertEqual(body.count('parameters {'), 1)
+        self.assertEqual(body.count('booleanParam('), 1)
         self.assertNotIn('changeset', body)
         self.assertNotIn('staging', body)
-        self.assertEqual(body.count("credentialsId: 'dev-commons-deployer-kubeconfig'"), 3)
-        self.assertEqual(body.count("allOf { branch 'main'; not { changeRequest() } }"), 4)  # the gate and three deliveries
+        self.assertEqual(body.count("credentialsId: 'dev-commons-deployer-kubeconfig'"), 5)
+        self.assertEqual(body.count("allOf { branch 'main'; not { changeRequest() } }"), 6)  # the gate, Novu, the key copy and three deliveries
         job = read('ci/jenkins/jobs/oan-helm-dev-commons.xml')
         self.assertIn('<scriptPath>ci/jenkins/dev-commons.Jenkinsfile</scriptPath>', job)
         self.assertIn('<includes>main</includes>', job)

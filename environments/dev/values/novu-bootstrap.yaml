@@ -1,0 +1,8 @@
+# New Dev: bootstrap of the standalone Novu release (environments/dev/values/novu.yaml), addons/novu-bootstrap.
+# It keeps the Development API key in Secret commons-novu (key api-key), where the registries' copies come from, and loads the
+# workflows on request (SEED_NOVU_WORKFLOWS on the dev-commons job).
+novu:
+  apiService: novu-novu-api
+  secretName: commons-novu
+  # The Novu API image of environments/dev/values/novu.yaml (tag 3.19.0), by the same digest.
+  image: ghcr.io/novuhq/novu/api:3.19.0@sha256:5cd2a586888b48885cb9ad91fb3cd25a38e6f70bb99d38d48f4d475b57bf544a

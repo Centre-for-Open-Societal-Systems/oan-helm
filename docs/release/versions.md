@@ -156,12 +156,26 @@ dependency. Not verified: whether the two images behave the same.
 
 ## 4. Commons services
 
-Commons has two Helm releases per environment, both in the namespace `commons`:
+Commons has two Helm releases per environment, both in the namespace `commons` (New Dev has a third, the standalone Novu release, below):
 
 | Release | Chart | New Dev revision | Staging revision |
 | --- | --- | --- | --- |
 | `commons` (base: PostgreSQL, Keycloak, Kafka, Redis, MinIO; Garage from 2.3.4) | `openg2p-commons-base-2.3.3` (pin for 2.3.4 in `environments/dev/commons-base.chart`, not yet applied) | 4 | 9 |
 | `commons-services` | New Dev `openg2p-commons-services-1.0.0-dev.35`, staging `1.0.0-dev.41` (application version 2.3.4-rc.247) | 40 | 20 |
+
+New Dev runs Novu as a release of its own, `novu` in the namespace `commons` (chart `novu-3.19.0`, sha256 `596aa6ec...f23e`, pin in
+`environments/dev/novu.chart`; application 3.19.0), delivered from `main` by `scripts/ci/deliver_dev_novu.sh`. It is not part of the
+base release: the base chart's own Novu stays off on New Dev (`novu.enabled: false` in `environments/dev/values/commons-base.yaml`).
+
+**`openg2p-commons-base-2.3.4` was republished (found 15 Dec 2026).** The pinned archive (sha256 `734ebe01...989cf`, in
+`environments/dev/commons-base.chart` and `environments/staging/commons-base.chart`) is not what New Dev's release `commons` (revision 6)
+was installed from. Server-side dry runs of the pinned archive against New Dev show it would move Gateway and VirtualService
+`commons-keycloak` from `keycloak.development.oanstaging.com` on `istio-system/development` to `keycloak.commons-dev.oanstaging.com` with
+a gateway of its own, and VirtualServices `commons-garage-api` and `commons-kafka-ui` to a gateway `internal` that New Dev does not
+have; the chart has no values to keep the old routing. So New Dev is not delivered from this archive, and its base release stays a
+reviewed manual upgrade. The archive is unchanged since the pins were taken (21 Nov for New Dev, 26 Nov for staging): the sha256 of
+today's download from the OpenG2P repository is the pinned one. Staging: see the answer in `docs/release/environments.md`
+(Commons base on staging).
 
 Source: live reading `helm list -A` (revisions and versions on 12 Nov 2026); the image lists of both environments were compared line by line.
 Before 12 Nov every image in the namespace `commons` was the same on both environments; staging now runs

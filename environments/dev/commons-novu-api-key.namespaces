@@ -1,0 +1,8 @@
+# Namespaces that get a copy of the Novu API key (Secret commons-novu, key api-key) from namespace commons, made by
+# scripts/ci/copy_dev_novu_api_key.sh: farmer, crop sown, livestock and Development Agent. Their charts read the key
+# from Secret commons-novu in their own namespace; the base chart writes it only in commons. One name per line.
+# Each namespace also needs the Role in environments/dev/rbac/commons-novu-api-key-rbac.yaml.
+farmer
+crop
+livestock
+da-registry
