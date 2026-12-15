@@ -6,6 +6,7 @@
 # openg2p-geo, odk-central and default. The public S3 host (minio-farmer.development.oanstaging.com) is routed to
 # Garage by the commons-services chart, because the base chart's own Garage route uses a gateway New Dev lacks.
 global:
+  baseDomain: development.oanstaging.com
   # Only used for the base chart's own Garage route (gateway "internal", which New Dev does not have), so it carries
   # no traffic. The real route is in commons-services.
   garageHostname: garage.development.oanstaging.com
