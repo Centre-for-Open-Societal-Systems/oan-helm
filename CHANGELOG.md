@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-livestock-registry 1.0.1-staging.11 (staging)
+
+- chore: bump release version to 1.0.1 (Centre-for-Open-Societal-Systems/livestock-registry@fc9993705c5e)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2026-12-15
+
 ### openg2p-cropsown-registry 1.0.1-develop.23 (develop)
 
 - chore: bump release version to 1.0.1 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1b248311165b)
