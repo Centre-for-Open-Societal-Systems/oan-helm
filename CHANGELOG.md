@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-farmer-registry 1.0.5-develop.86 (develop)
+
+- Poverty score: take the arguments the platform's score worker passes (#459) (Centre-for-Open-Societal-Systems/farmer-registry@25d8e0ed1005)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-staging.13 (staging)
 
 - chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/livestock-registry@a08cc482e90d)
