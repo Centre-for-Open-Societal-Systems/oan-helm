@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-livestock-registry 1.0.2-develop.42 (develop)
+
+- Localize change request section labels (#339) (Centre-for-Open-Societal-Systems/livestock-registry@22907a2c6bab)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-15
+
 ### openg2p-da-registry 1.0.1-develop.23 (develop)
 
 - Localize the DA staff UI page not found (#120) (Centre-for-Open-Societal-Systems/da-registry@aaefdae06d44)
