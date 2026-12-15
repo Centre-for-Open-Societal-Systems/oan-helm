@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-farmer-registry 1.0.5-staging.16 (staging)
+
+- Poverty score: take the arguments the platform's score worker passes (#459) (Centre-for-Open-Societal-Systems/farmer-registry@25d8e0ed1005)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-15
+
 ### oan-identitygovernance-ui 0.0.0-staging.9 (staging)
 
 - Merge pull request #11 from arnavam/feat/groups-and-application-urls (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@2153775e9771)
