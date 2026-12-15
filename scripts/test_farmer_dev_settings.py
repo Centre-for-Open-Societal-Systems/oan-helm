@@ -33,24 +33,28 @@ class FarmerDevSettingsTests(unittest.TestCase):
                 self.assertEqual(worker[name], value)
         self.assertIn("--concurrency=4", worker["CELERY_OPTS"].split())
 
-    def test_new_dev_enables_novu_for_registry_workloads(self):
+    def test_new_dev_keeps_notifications_off_until_novu_is_installed(self):
         values = farmer_values("dev")
-        provider_url = "http://commons-novu-api:3000"
-        self.assertIs(values["global"]["notificationEnabled"], True)
-        self.assertEqual(values["global"]["notificationProviderUrl"], provider_url)
+        self.assertIs(values["global"]["notificationEnabled"], False)
+        self.assertEqual(values["global"]["notificationProviderUrl"], "")
         for workload in ("staffApi", "partnerApi", "celeryWorker", "celeryBeat"):
             with self.subTest(workload=workload):
                 config = values["registry"][workload]["envVars"]
-                self.assertEqual(config["NOTIFICATION_ENABLED"], "true")
-                self.assertEqual(config["NOTIFICATION_PROVIDER_URL"], provider_url)
+                self.assertEqual(config["NOTIFICATION_ENABLED"], "false")
+                self.assertEqual(config["NOTIFICATION_PROVIDER_URL"], "")
                 self.assertNotIn("NOTIFICATION_PROVIDER_API_KEY", config)
+                self.assertNotIn("NOTIFICATION_PROVIDER_API_KEY",
+                                 values["registry"][workload].get("envVarsFrom", {}))
 
     def test_new_dev_keeps_authenticated_dashboard_api(self):
         dashboard = farmer_values("dev")["dashboardApi"]
         self.assertIs(dashboard["enabled"], True)
         self.assertEqual(dashboard["env"], DASHBOARD_AUTH)
         self.assertEqual(dashboard["image"]["tag"], "1.0.5-develop.89")
-        self.assertIsNone(dashboard["image"]["digest"])
+        self.assertEqual(
+            dashboard["image"]["digest"],
+            "sha256:fee4d5bfefd6cb16b1be0f4558b5170b21f0fdd3ac37c2789b4450d0a1385a97",
+        )
 
     def test_staging_farmer_does_not_use_new_dev_worker_settings(self):
         worker = farmer_values("staging")["registry"]["celeryWorker"]["envVars"]
