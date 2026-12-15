@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.3-develop.32 (develop)
+
+- chore: bump release version to 1.0.3 (Centre-for-Open-Societal-Systems/cropsown-regsitry@3d5673560c2b)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-develop.36 (develop)
 
 - Accept only 10-digit Farmer IDs (#326) (Centre-for-Open-Societal-Systems/livestock-registry@7f99cac2342e)
