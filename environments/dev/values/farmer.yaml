@@ -51,11 +51,6 @@ registry:
       postgresql:
         host: commons-postgresql.commons.svc.cluster.local
     idGenerator:
-      # Keep the image New Dev runs today.
-      image:
-        repository: registry.gitlab.com/openg2p/platform-services/id-generator/openg2p-id-generator
-        tag: 0.0.0-develop.42
-        pullPolicy: IfNotPresent
       hostname: '{{ tpl .Values.global.idGeneratorHostname $ }}'
       istio:
         virtualservice:
