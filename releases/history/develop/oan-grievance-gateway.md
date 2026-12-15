@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.148
+
+<!-- source-commit: ffabeddd9c718b455cc15d207663c4f72f1be02a version: 0.0.1-develop.148 -->
+Published 2026-12-15. Archive SHA-256 `5c7c27b54fe55aa0c4734ec0233cf3482a9af78990679d1b67342bbedb205ba9`.
+
+- Change: Merge pull request #193 from dhruvbhatt701/feature/STG-540-charts-da-registry-scope
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@ffabeddd9c71](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/ffabeddd9c718b455cc15d207663c4f72f1be02a)
+- Changes since 0.0.1-develop.147: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/4767f546602f0f6bea81b62cc627bd5023ae9690...ffabeddd9c718b455cc15d207663c4f72f1be02a
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.148.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.147
 
 <!-- source-commit: 4767f546602f0f6bea81b62cc627bd5023ae9690 version: 0.0.1-develop.147 -->

@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### oan-grievance-gateway 0.0.1-develop.148 (develop)
+
+- Merge pull request #193 from dhruvbhatt701/feature/STG-540-charts-da-registry-scope (Centre-for-Open-Societal-Systems/oan_grievance_service@ffabeddd9c71)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.148 (develop)
+
+- Merge pull request #193 from dhruvbhatt701/feature/STG-540-charts-da-registry-scope (Centre-for-Open-Societal-Systems/oan_grievance_service@ffabeddd9c71)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-15
+
 ### oan-a2c-ui 0.0.1-staging.10 (staging)
 
 - Merge pull request #177 from arnavam/feat/farmer-search-area-warning (Centre-for-Open-Societal-Systems/oan_a2c_ui@fe7690270cb8)
