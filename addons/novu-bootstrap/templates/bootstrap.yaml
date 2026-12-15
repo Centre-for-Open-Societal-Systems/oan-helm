@@ -1,0 +1,153 @@
+{{- $secret := required "novu.secretName is required" .Values.novu.secretName }}
+{{- $api := required "novu.apiService is required" .Values.novu.apiService }}
+{{- $image := required "novu.image is required" .Values.novu.image }}
+# Rights of the Jobs: read and change the one Novu Secret, in this namespace.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Release.Name }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .Release.Name }}
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: [{{ $secret | quote }}]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ .Release.Name }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ .Release.Name }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Release.Name }}
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-api-key
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation
+data:
+  api-key.js: |
+    {{- .Files.Get "files/api-key.js" | nindent 4 }}
+---
+# Every delivery; it does nothing when the Secret already has an api-key.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-api-key
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    # Kept until the next delivery, so a failed run's log can be read. The script prints no key.
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: 8
+  activeDeadlineSeconds: 1800
+  template:
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: {{ .Release.Name }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: api-key
+          image: {{ $image | quote }}
+          command: ["node", "/script/api-key.js"]
+          env:
+            - name: NOVU_HOST
+              value: {{ $api | quote }}
+            - name: SECRET_NAME
+              value: {{ $secret | quote }}
+          volumeMounts:
+            - name: script
+              mountPath: /script
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: script
+          configMap:
+            name: {{ .Release.Name }}-api-key
+{{- if .Values.workflows.enabled }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-workflows
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation
+data:
+  workflows.js: |
+    {{- .Files.Get "files/workflows.js" | nindent 4 }}
+  workflow.json: |-
+    {{- .Files.Get "files/workflow.json" | nindent 4 }}
+  {{- range $path, $_ := .Files.Glob "files/email/*.html" }}
+  {{ base $path }}: |-
+    {{- $.Files.Get $path | nindent 4 }}
+  {{- end }}
+---
+# Loaded after the API key is stored (the workflows are created with that key).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-workflows
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "5"
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: 8
+  activeDeadlineSeconds: 1800
+  template:
+    spec:
+      restartPolicy: OnFailure
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: workflows
+          image: {{ $image | quote }}
+          command: ["node", "/workflows/workflows.js"]
+          env:
+            - name: NOVU_HOST
+              value: {{ $api | quote }}
+            - name: NOVU_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secret | quote }}
+                  key: api-key
+          volumeMounts:
+            - name: workflows
+              mountPath: /workflows
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: workflows
+          configMap:
+            name: {{ .Release.Name }}-workflows
+{{- end }}

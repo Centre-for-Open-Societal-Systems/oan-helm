@@ -26,11 +26,7 @@ garage:
       size: 1Gi
   deployment:
     replicaCount: 1
+# Novu is not part of the base release on New Dev: it is the standalone release `novu` (environments/dev/values/novu.yaml,
+# scripts/ci/deliver_dev_novu.sh). Keep this off, so a base upgrade never creates a second Novu next to it.
 novu:
-  enabled: true
-  istio:
-    enabled: false
-  # Enable once via protected deployment values when Novu is first provisioned.
-  # Keep disabled for subsequent upgrades: the upstream job replaces workflows.
-  workflowsJob:
-    enabled: false
+  enabled: false

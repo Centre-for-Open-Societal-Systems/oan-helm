@@ -1,0 +1,89 @@
+# New Dev values for the standalone OpenG2P Novu release `novu` in namespace commons (chart pin: environments/dev/novu.chart,
+# delivered by scripts/ci/deliver_dev_novu.sh). It is a release of its own, not part of the Commons base release `commons`,
+# so the base chart is never upgraded for Novu. The release cannot be called `commons` (that name is the base release), so the
+# Novu workloads are named novu-novu-api, novu-novu-worker, novu-novu-ws and novu-novu-dashboard.
+#
+# The three Secrets below already exist in commons; this release only reads them and does not create or change them:
+#   commons-novu                  keys jwt-secret, store-encryption-key, novu-secret-key, admin-email, admin-password
+#                                 (api-key is added by the novu-bootstrap release, addons/novu-bootstrap)
+#   commons-novu-mongodb          keys mongodb-root-password, mongodb-passwords, mongoUrl
+#   commons-novu-redis-password   key redis-password
+# Every name that the Secrets' contents depend on (the MongoDB and Redis host names inside mongoUrl and the Redis Service)
+# is kept as Commons base names it: commons-mongodb and commons-novu-redis.
+fullnameOverride: commons-novu
+existingSecret: commons-novu
+
+# Images by digest (the chart's own tag, 3.19.0, as published on 15 Dec 2026), so a republished tag cannot change what runs.
+api:
+  image:
+    digest: sha256:5cd2a586888b48885cb9ad91fb3cd25a38e6f70bb99d38d48f4d475b57bf544a
+  env:
+    DISABLE_USER_REGISTRATION: false
+    API_ROOT_URL: https://novu-api.development.oanstaging.com
+    FRONT_BASE_URL: https://novu.development.oanstaging.com
+  # Garage (Commons object store) through its S3 port; the keys are the ones the Garage init Job keeps in Secret commons-minio.
+  extraEnvVars: &garageEnv
+    - name: S3_LOCAL_STACK
+      value: http://commons-garage:3900
+    - name: AWS_ACCESS_KEY_ID
+      valueFrom:
+        secretKeyRef:
+          name: commons-minio
+          key: root-user
+    - name: AWS_SECRET_ACCESS_KEY
+      valueFrom:
+        secretKeyRef:
+          name: commons-minio
+          key: root-password
+  # Routes use the existing New Dev gateway; this release makes none of its own.
+  istio:
+    enabled: true
+    virtualservice:
+      enabled: true
+      gateway: istio-system/development
+worker:
+  image:
+    digest: sha256:2fa72651958986570f3929df0079908a6a4c65f945cf8fa69d973c707ce4ac81
+  extraEnvVars: *garageEnv
+ws:
+  image:
+    digest: sha256:00aa8b9f080da2af443269af672c00b7561556d7adb4b097b4e54c2127de61e5
+  istio:
+    enabled: true
+    virtualservice:
+      enabled: true
+      gateway: istio-system/development
+dashboard:
+  enabled: true
+  image:
+    digest: sha256:15a7773e01658f671e56fb9f0ddc8f043008bb0cfea2d6c5d1a0a60c722bf6e1
+  apiExternalEndpoint: https://novu-api.development.oanstaging.com
+  wsExternalEndpoint: https://novu-ws.development.oanstaging.com
+  istio:
+    enabled: true
+    virtualservice:
+      enabled: true
+      gateway: istio-system/development
+
+# The Secrets above are made by an admin, not by this release: the chart must not render a second copy of them.
+mongodb:
+  fullnameOverride: commons-mongodb
+  auth:
+    manageSecret: false
+    existingSecret: commons-novu-mongodb
+redis:
+  fullnameOverride: commons-novu-redis
+  existingSecret: commons-novu-redis-password
+  auth:
+    existingSecret: commons-novu-redis-password
+    existingSecretPasswordKey: redis-password
+
+# Bucket `default` is one that the Garage init Job creates (documents, templates, import-files, export-files, openg2p-geo,
+# odk-central, default); `novu`, the Commons base chart's name, is not among them.
+externalS3:
+  storageService: s3
+  endpoint: http://commons-garage:3900
+  bucketName: default
+  region: us-east-1
+  accessKey: unused
+  secretKey: unused

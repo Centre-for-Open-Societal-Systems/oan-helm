@@ -1,9 +1,8 @@
-// Commons on New Dev follows main, the counterpart of ci/jenkins/staging-commons.Jenkinsfile. Every build of main runs, in order:
-// scripts/ci/deliver_dev_commons_base.sh for the base release (commons: pinned OpenG2P chart in environments/dev/commons-base.chart,
-// --reuse-values over the saved values with environments/dev/values/commons-base.yaml, record commons-base-delivery; it refuses
-// a chart version change, which stays a reviewed manual upgrade); scripts/ci/copy_dev_novu_api_key.sh, which copies the Novu API key
-// from commons to the registry namespaces (never printed); then
-// scripts/ci/deliver_dev_commons.sh, which compares what New Dev runs (ConfigMap commons-services-delivery: pinned chart
+// Commons on New Dev follows main, the counterpart of ci/jenkins/staging-commons.Jenkinsfile. Every build of main runs
+// scripts/ci/deliver_dev_novu.sh (the standalone Novu release, release novu, pinned OpenG2P chart in environments/dev/novu.chart,
+// and addons/novu-bootstrap: the Development API key, and the workflows when asked; record novu-delivery);
+// scripts/ci/copy_dev_novu_api_key.sh, which copies the Novu API key from commons to the registry namespaces (never printed);
+// then scripts/ci/deliver_dev_commons.sh, which compares what New Dev runs (ConfigMap commons-services-delivery: pinned chart
 // environments/dev/commons-services.chart, sha256 of environments/dev/values/commons-services.yaml and of the secret
 // values) with this commit and delivers only when they differ (helm upgrade --reset-values --atomic), then
 // scripts/ci/deliver_dev_odk_bootstrap.sh (addons/odk-bootstrap, record odk-bootstrap-delivery) and
@@ -12,11 +11,11 @@
 // therefore retried by the next build of main. Pull requests never deliver.
 //
 // One parameter, SEED_NOVU_WORKFLOWS (boolean, default false): a person starts a build with it on to load the Novu workflows once
-// (the base chart's job replaces workflows of the same id, so it must not run on every build). It applies to that build only; the
-// next build, which sets nothing, renders the job off again (see docs/release/environments.md).
+// (the Job replaces workflows of the same id, so it must not run on every build). It applies to that build only: the next build,
+// which sets nothing, delivers the bootstrap without it (see docs/release/environments.md).
 //
-// The saved values of the base release (passwords) cannot be rebuilt from git, which is why it is delivered with --reuse-values.
-// oan-dashboards is not delivered here: it has no New Dev values in git.
+// New Dev's Commons base release (commons) and oan-dashboards are not delivered here: they have no New Dev values in
+// git, and their saved values (passwords) cannot be rebuilt from git. Novu is not part of the base release on New Dev.
 //
 // Jenkins: multibranch job oan-helm-dev-commons on Centre-for-Open-Societal-Systems/oan-helm, branch main only,
 // defined in ci/jenkins/jobs/oan-helm-dev-commons.xml and created or updated by ci/jenkins/apply-job.sh. Credentials:
@@ -43,16 +42,16 @@ pipeline {
                 }
             }
         }
-        // The Commons base release comes first: Garage, Novu and the other base services are used by Commons services.
-        stage('Deliver Commons base') {
+        // The Novu release comes first: the registries use it. It is not part of the Commons base release.
+        stage('Deliver Novu') {
             when { allOf { branch 'main'; not { changeRequest() } } }
             steps {
                 withCredentials([file(credentialsId: 'dev-commons-deployer-kubeconfig', variable: 'KUBECONFIG')]) {
-                    sh 'bash scripts/ci/deliver_dev_commons_base.sh'
+                    sh 'bash scripts/ci/deliver_dev_novu.sh'
                 }
             }
         }
-        // The registries read the Novu API key from their own namespace; the base chart writes it in commons only.
+        // The registries read the Novu API key from their own namespace; the bootstrap Job stores it in commons only.
         stage('Copy Novu API key') {
             when { allOf { branch 'main'; not { changeRequest() } } }
             steps {

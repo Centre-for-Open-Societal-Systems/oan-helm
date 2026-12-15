@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Copy the Novu API key to the New Dev registry namespaces. Run by ci/jenkins/dev-commons.Jenkinsfile after the Commons
-# base release.
+# Copy the Novu API key to the New Dev registry namespaces. Run by ci/jenkins/dev-commons.Jenkinsfile after the Novu release
+# (scripts/ci/deliver_dev_novu.sh).
 #
-# The registries read Secret commons-novu, key api-key, in their own namespace. The base chart (openg2p-commons-base)
-# creates the key in namespace commons only, by its api-key Job, and has no value to put it elsewhere. So this script
-# copies that one key to Secret commons-novu in each namespace listed in environments/dev/commons-novu-api-key.namespaces.
+# The registries read Secret commons-novu, key api-key, in their own namespace. The Novu release keeps the key in namespace
+# commons only (its bootstrap Job, addons/novu-bootstrap, stores it there). So this script copies that one key to Secret
+# commons-novu in each namespace listed in environments/dev/commons-novu-api-key.namespaces.
 # Nothing else of the Secret is copied (not the admin password or the signing keys).
 #
 # The key moves from one kubectl to the next through a pipe and is never printed, put in a variable, a file or an
@@ -12,7 +12,7 @@
 # The copy is applied every run, so it follows the source; the registry pods read it when they start.
 #
 # Needs KUBECONFIG, kubectl and python3. The deployer needs the Roles of environments/dev/rbac/commons-novu-api-key-rbac.yaml.
-# NOVU_KEY_TIMEOUT (seconds, default 600) is how long to wait for the base chart's Job to write the key.
+# NOVU_KEY_TIMEOUT (seconds, default 600) is how long to wait for the bootstrap Job to write the key.
 set -euo pipefail
 set +x
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -25,7 +25,7 @@ has_key() {  # has_key <namespace>: yes when the Secret holds a non-empty key; n
 waited=0
 until [ "$(has_key "$source_namespace")" = yes ]; do
   if [ "$waited" -ge "${NOVU_KEY_TIMEOUT:-600}" ]; then
-    echo "$secret in $source_namespace has no $key yet: the base chart's api-key Job has not stored it" >&2
+    echo "$secret in $source_namespace has no $key yet: the novu-bootstrap api-key Job has not stored it" >&2
     exit 1
   fi
   sleep 10
