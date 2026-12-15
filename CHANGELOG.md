@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.1-develop.24 (develop)
+
+- Keep the calendar popup fully visible in the crop forms (#385) (Centre-for-Open-Societal-Systems/cropsown-regsitry@13812574d0c9)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-da-registry 1.0.1-develop.20 (develop)
 
 - Offer the bulk upload sample file in the Import from file dialog (#114) (Centre-for-Open-Societal-Systems/da-registry@672622d351c0)
