@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.1-develop.26 (develop)
+
+- Merge pull request #387 from asmitonweb/staging-fresh-install (Centre-for-Open-Societal-Systems/cropsown-regsitry@59c8a55a3bcb)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-farmer-registry 1.0.4-develop.82 (develop)
 
 - Land kebele name: Master Data returns the level in lower case (#455) (Centre-for-Open-Societal-Systems/farmer-registry@2b85ef827def)
