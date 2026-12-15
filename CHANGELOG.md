@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### oan-identitygovernance-ui 0.0.0-develop.14 (develop)
+
+- Merge pull request #14 from meghamishra0708/fix/G2R-779-reenable-client (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@d0599d30bf3f)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+### oan-identitygovernance-ui 0.0.0-staging.10 (staging)
+
+- Merge pull request #11 from arnavam/feat/groups-and-application-urls (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@2153775e9771)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2026-12-15
+
 ### oan-a2c-gateway 0.0.1-develop.102 (develop)
 
 - Merge pull request #231 from dhruvbhatt701/fix/A2C-562-farmer-save-draft (Centre-for-Open-Societal-Systems/oan_a2c@87723b752b27)
