@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.3-staging.16 (staging)
+
+- Configure connector issuer at runtime (#396) (Centre-for-Open-Societal-Systems/cropsown-regsitry@aa051a534aa0)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-cropsown-registry 1.0.3-develop.34 (develop)
 
 - Bind a register-level approval policy for Crop intake forms (#398) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9d143e7582f4)
