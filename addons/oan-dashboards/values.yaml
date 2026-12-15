@@ -35,6 +35,55 @@ dashboardServices:
   # directly); set /v1/charts when the URL is A2C's Kong gateway.
   A2C_DASHBOARD_API_CHARTS_PATH: ""
 
+# Master Data base URL (MASTER_DATA_URL). All map geography is read from its
+# public catalogue (/public/geography/levels/<level>/boundaries.geojson); the
+# image bundles none. Without it the map layers are empty.
+masterData:
+  url: ""   # e.g. http://master-data.<namespace>
+  cacheSeconds: 3600
+
+# Service-to-service authentication to the dashboard services. The services
+# run with AUTH_ENABLED=true and accept only a Keycloak token holding their
+# role. On: the gateway gets client-credentials tokens as its own Keycloak
+# client (clientId) and sends them on every call (DASHBOARD_API_AUTH).
+# Off (default): no credentials are sent.
+dashboardApiAuth:
+  enabled: false
+  # Keycloak token endpoint of the realm the dashboard services trust (their
+  # AUTH_IAM_URL), e.g. https://<keycloak>/realms/<realm>/protocol/openid-connect/token.
+  # Empty: derived from iamSetup.keycloak.url and .realm.
+  tokenUrl: ""
+  # The gateway's own Keycloak client (DASHBOARD_CLIENT_ID).
+  clientId: oan-dashboards
+  # The role every dashboard service requires (their AUTH_ROLE).
+  role: charts:read
+  # The dashboard services' Keycloak clients (their AUTH_AUDIENCE); the
+  # gateway's service account is granted `role` on each.
+  apiClientIds:
+    - farmer-registry-dashboard-api
+    - cropsown-registry-dashboard-api
+    - livestock-registry-dashboard-api
+  # Secret holding clientId's client secret (DASHBOARD_CLIENT_SECRET). Empty
+  # name: the release generates and keeps one (<release>-client).
+  clientSecret:
+    name: ""
+    key: client_secret
+
+# Creates the gateway's Keycloak client and grants its service account the
+# role on each dashboard service's client (post-install/upgrade job; runs
+# iam/keycloak-setup.mjs from the image). Needs dashboardApiAuth.enabled.
+iamSetup:
+  enabled: false
+  keycloak:
+    url: ""     # Keycloak base URL, as reachable from the job
+    realm: ""   # the realm the dashboard services trust
+    # Master-realm admin.
+    admin:
+      user: admin
+      secret:
+        name: commons-keycloak
+        key: admin-password
+
 # Seconds a dashboard service response is cached (and the warm-up interval).
 cacheTtlSeconds: 900
 

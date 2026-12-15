@@ -94,3 +94,29 @@ template:
         emptyDir:
           medium: Memory
 {{- end -}}
+
+{{/* Secret holding the gateway's Keycloak client secret: dashboardApiAuth.clientSecret.name, else the release's own. */}}
+{{- define "oan-dashboards.clientSecretName" -}}
+{{- .Values.dashboardApiAuth.clientSecret.name | default (printf "%s-client" (include "oan-dashboards.fullname" .)) -}}
+{{- end -}}
+
+{{/* Token endpoint: dashboardApiAuth.tokenUrl, else derived from the Keycloak url and realm. */}}
+{{- define "oan-dashboards.tokenUrl" -}}
+{{- if .Values.dashboardApiAuth.tokenUrl -}}
+{{- .Values.dashboardApiAuth.tokenUrl -}}
+{{- else -}}
+{{- printf "%s/realms/%s/protocol/openid-connect/token" (required "dashboardApiAuth.tokenUrl, or iamSetup.keycloak.url and .realm, is required when dashboardApiAuth.enabled" .Values.iamSetup.keycloak.url | trimSuffix "/") (required "iamSetup.keycloak.realm is required to derive the token URL" .Values.iamSetup.keycloak.realm) -}}
+{{- end -}}
+{{- end -}}
+
+{{/* imagePullSecrets: the release's ECR pull secret first, then any others. */}}
+{{- define "oan-dashboards.imagePullSecrets" -}}
+{{- $pullSecrets := .Values.imagePullSecrets }}
+{{- if .Values.ecrPullSecret.enabled }}
+{{- $pullSecrets = prepend $pullSecrets (dict "name" .Values.ecrPullSecret.name) }}
+{{- end }}
+{{- with $pullSecrets }}
+imagePullSecrets:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end -}}
