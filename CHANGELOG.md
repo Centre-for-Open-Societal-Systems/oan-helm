@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### leads-api 0.1.0-develop.13 (develop)
+
+- Merge pull request #49 from pavanns/feat/staging-grievance-via-leads-api (Centre-for-Open-Societal-Systems/leads-api@86a3cb7a96ba)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+### oan-leads-gateway 0.1.0-develop.13 (develop)
+
+- Merge pull request #49 from pavanns/feat/staging-grievance-via-leads-api (Centre-for-Open-Societal-Systems/leads-api@86a3cb7a96ba)
+- Images and rollback: [releases/history/develop/oan-leads-gateway.md](releases/history/develop/oan-leads-gateway.md)
+
+## 2026-12-15
+
 ### oan-identitygovernance-gateway 0.0.0-develop.25 (develop)
 
 - Merge pull request #50 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c5ed97569309)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.1.0-develop.13
+
+<!-- source-commit: 86a3cb7a96ba0a3f7fd567c348d7740a8bcf6db8 version: 0.1.0-develop.13 -->
+Published 2026-12-15. Archive SHA-256 `9d99489b81416e97dea537f80bfdc07b8fb1d2647b59b852f558f92bf1446ffb`.
+
+- Change: Merge pull request #49 from pavanns/feat/staging-grievance-via-leads-api
+- Source: [Centre-for-Open-Societal-Systems/leads-api@86a3cb7a96ba](https://github.com/Centre-for-Open-Societal-Systems/leads-api/commit/86a3cb7a96ba0a3f7fd567c348d7740a8bcf6db8)
+- Changes since 0.1.0-develop.12: https://github.com/Centre-for-Open-Societal-Systems/leads-api/compare/d3a3b04cacfac5f8c77d9157e4cf90122b99c8af...86a3cb7a96ba0a3f7fd567c348d7740a8bcf6db8
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/leads-api/leads-api:0.1.0-develop.13-86a3cb7@sha256:e27892c3c44b461415c9cd48d40f432745403e387695c3f2a3d2ae3886b83e98` |
+
+Return to this version:
+
+```sh
+helm upgrade leads-api https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/leads-api-0.1.0-develop.13.tgz -n leads --reset-values -f helm/environments/dev/leads-api.yaml --wait --timeout 15m
+```
+
 ## 0.1.0-develop.12
 
 <!-- source-commit: d3a3b04cacfac5f8c77d9157e4cf90122b99c8af version: 0.1.0-develop.12 -->
