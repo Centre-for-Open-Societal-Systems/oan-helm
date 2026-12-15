@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-farmer-registry 1.0.5-develop.85 (develop)
+
+- chore: bump release version to 1.0.5 (Centre-for-Open-Societal-Systems/farmer-registry@658111fa0d49)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-15
+
 ### openg2p-da-registry 1.0.1-staging.5 (staging)
 
 - Offer the bulk upload sample file in the Import from file dialog (#114) (Centre-for-Open-Societal-Systems/da-registry@672622d351c0)
