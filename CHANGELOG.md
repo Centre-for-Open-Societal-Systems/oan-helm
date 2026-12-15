@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-da-registry 1.0.1-develop.24 (develop)
+
+- Merge pull request #122 from yash7473/fix/keycloak-role-name-and-invite (Centre-for-Open-Societal-Systems/da-registry@55fc61583e97)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-15
+
 ### openg2p-cropsown-registry 1.0.3-develop.39 (develop)
 
 - Translate record status in Crop change requests (#408) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0dceac55cd88)
