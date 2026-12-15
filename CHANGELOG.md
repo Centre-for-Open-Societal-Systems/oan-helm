@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-da-registry 1.0.1-staging.5 (staging)
+
+- Offer the bulk upload sample file in the Import from file dialog (#114) (Centre-for-Open-Societal-Systems/da-registry@672622d351c0)
+- Images and rollback: [releases/history/staging/openg2p-da-registry.md](releases/history/staging/openg2p-da-registry.md)
+
+## 2026-12-15
+
 ### openg2p-farmer-registry 1.0.4-develop.84 (develop)
 
 - Keep one head row when the farmer's details change after the members were saved (#451) (Centre-for-Open-Societal-Systems/farmer-registry@65269d3e4ccb)
