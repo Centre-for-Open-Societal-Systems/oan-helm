@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-livestock-registry 1.0.2-staging.15 (staging)
+
+- chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/livestock-registry@a08cc482e90d)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2026-12-15
+
 ### oan-a2c-ui 0.0.1-develop.53 (develop)
 
 - Merge pull request #177 from arnavam/feat/farmer-search-area-warning (Centre-for-Open-Societal-Systems/oan_a2c_ui@fe7690270cb8)
