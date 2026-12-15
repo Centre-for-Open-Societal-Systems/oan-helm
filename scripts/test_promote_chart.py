@@ -129,6 +129,12 @@ class SourceTreeTests(unittest.TestCase):
     def test_a_commit_that_cannot_be_fetched_is_skipped(self):
         self.assertIsNone(promote_chart.source_tree("f" * 40))
 
+    def test_a_malformed_commit_is_skipped_without_calling_git(self):
+        for commit in ("--upload-pack=touch /tmp/x", "abc123", self.develop[0][:39], self.develop[0] + "0", ""):
+            with self.subTest(commit=commit), mock.patch.object(promote_chart.subprocess, "run") as run:
+                self.assertIsNone(promote_chart.source_tree(commit))
+                run.assert_not_called()
+
     def test_the_chart_after_an_unfetchable_commit_is_still_found(self):
         entries = [{"version": "3", "commit": "f" * 40}, {"version": "2", "commit": self.develop[0]}]
         entry = promote_chart.built_from_tree(entries, self.trees[0], promote_chart.source_tree)
