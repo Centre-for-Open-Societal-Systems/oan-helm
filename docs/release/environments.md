@@ -124,7 +124,7 @@ the branches `dev`, `main`, `develop` and `staging`. Deploy stages run on the ag
 | Registry dashboards | inside the registry jobs on New Dev (`ci/dashboard/deploy-ui.sh`) | New Dev | staging script `scripts/ci/deliver_staging_dashboards.sh` | - |
 | Farmer connector on staging | script `scripts/ci/deliver_staging_farmer_connector.sh` | - | staging | - |
 | Commons services | `ci/jenkins/staging-commons.Jenkinsfile` on `main` (Jenkins job `Helm-and-Data/oan-helm-staging-commons`, defined in `ci/jenkins/jobs/oan-helm-staging-commons.xml` and created by `ci/jenkins/apply-job.sh`; until it exists, Commons upgrades are by hand: the last were services revision 20 = 1.0.0-dev.41 and base revision 9 on 12 Nov 2026) | - | staging, release `commons-services`, namespace `commons`, through `scripts/ci/deliver_staging_commons.sh` | `staging-commons-deployer-kubeconfig` (ServiceAccount `commons/commons-deployer`, `environments/staging/rbac/commons-deployer-rbac.yaml`); `staging-commons-secret-values` |
-| Commons services, ODK bootstrap and OAN Messaging on New Dev | `ci/jenkins/dev-commons.Jenkinsfile` on `main` (Jenkins job `Helm-and-Data/oan-helm-dev-commons`, defined in `ci/jenkins/jobs/oan-helm-dev-commons.xml` and created by `ci/jenkins/apply-job.sh`; until it exists, New Dev Commons upgrades are by hand: the last was services revision 45 = 1.0.0-dev.41 on 16 Nov 2026) | New Dev, releases `commons-services`, `odk-bootstrap` and `oan-messaging`, namespace `commons`, through `scripts/ci/deliver_dev_commons.sh`, `scripts/ci/deliver_dev_odk_bootstrap.sh` and `scripts/ci/deliver_dev_oan_messaging.sh` | - | `dev-commons-deployer-kubeconfig` (ServiceAccount `commons/commons-deployer` on New Dev, `environments/dev/rbac/commons-deployer-rbac.yaml`); `dev-commons-secret-values` |
+| Commons base, Commons services, ODK bootstrap and OAN Messaging on New Dev | `ci/jenkins/dev-commons.Jenkinsfile` on `main` (Jenkins job `Helm-and-Data/oan-helm-dev-commons`, defined in `ci/jenkins/jobs/oan-helm-dev-commons.xml` and created by `ci/jenkins/apply-job.sh`; until it exists, New Dev Commons upgrades are by hand: the last was services revision 45 = 1.0.0-dev.41 on 16 Nov 2026) | New Dev, releases `commons` (base), `commons-services`, `odk-bootstrap` and `oan-messaging`, namespace `commons`, through `scripts/ci/deliver_dev_commons_base.sh`, `scripts/ci/deliver_dev_commons.sh`, `scripts/ci/deliver_dev_odk_bootstrap.sh` and `scripts/ci/deliver_dev_oan_messaging.sh` | - | `dev-commons-deployer-kubeconfig` (ServiceAccount `commons/commons-deployer` on New Dev, `environments/dev/rbac/commons-deployer-rbac.yaml`); `dev-commons-secret-values` |
 | Leads API and telephony on oan_dev (10.0.1.131) | `Jenkinsfile` of Centre-for-Open-Societal-Systems/leads-api (multibranch job `oan-package/leads-api`, branch `dev`: every build, leads namespace only), stage `Deploy (Helm → leads namespace)`; other branches opt in with the build parameter `DEPLOY_LEADS_NS`; Helm runs on `oan-ci-deploy` through `ci/deploy-leads-helm.sh` | oan_dev, release `leads-api` (leads-api + telephony subchart), namespace `leads` | - (staging leads-api is ArgoCD, oan-kustomize overlay `staging`, namespace `platform`) | `oan-dev-kubeconfig` (ServiceAccount `a2c/jenkins-a2c-deployer`, `admin` in `leads` through `deployNamespaces` in `environments/dev/values/oan-cluster-access.yaml`); `dev-leads-secret-values` |
 
 ### Commons base on staging
@@ -209,14 +209,35 @@ print(json.dumps(out))' > commons-secret-values.yaml
 
 Every build of `main` runs, in job `oan-helm-dev-commons`:
 
-1. `scripts/ci/deliver_dev_commons.sh`: the same steps as Commons services on staging, with
+1. `scripts/ci/deliver_dev_commons_base.sh`: the Commons base release `commons`, the same steps as Commons base on
+   staging (shared script `scripts/ci/deliver_commons_base.sh`), with `environments/dev/commons-base.chart`,
+   `environments/dev/values/commons-base.yaml` and the New Dev record `commons-base-delivery`. The release keeps its
+   saved values (the passwords, not rebuildable from git) and the overlay is applied over them with `--reuse-values`.
+   It stops if New Dev runs another chart version than the pin: that upgrade stays a reviewed manual step.
+2. `scripts/ci/copy_dev_novu_api_key.sh`: the registries (`farmer`, `crop`, `livestock`, `da-registry`) read Secret
+   `commons-novu`, key `api-key`, in their own namespace, but the base chart's API-key Job writes it in `commons` only
+   and has no value to put it elsewhere. The script copies that one key (never the admin password or the other keys)
+   into each namespace listed in `environments/dev/commons-novu-api-key.namespaces`, key to key through a pipe, never
+   printed. It waits up to 10 minutes for the Job to store the key. Once, as the cluster admin, apply
+   `environments/dev/rbac/commons-novu-api-key-rbac.yaml`, which lets `commons-deployer` write that one Secret in those
+   namespaces.
+3. `scripts/ci/deliver_dev_commons.sh`: the same steps as Commons services on staging, with
    `environments/dev/commons-services.chart`, `environments/dev/values/commons-services.yaml`,
    `environments/dev/commons-services.retired-keys` and the New Dev record `commons-services-delivery`.
-2. `scripts/ci/deliver_dev_odk_bootstrap.sh`: `addons/odk-bootstrap` with `environments/dev/values/odk-bootstrap.yaml`,
+4. `scripts/ci/deliver_dev_odk_bootstrap.sh`: `addons/odk-bootstrap` with `environments/dev/values/odk-bootstrap.yaml`,
    record `odk-bootstrap-delivery`. Its hook Job keeps each registry's ODK test-submitter token in a Secret in `commons`.
 
-New Dev's Commons base release (`commons`) and `oan-dashboards` stay out of the job: they have no New Dev values in
-git.
+`oan-dashboards` stays out of the job: it has no New Dev values in git.
+
+**Novu workflows are loaded once, on request.** The base chart's workflows Job deletes and recreates every workflow of
+the same id, so it would wipe edits made in the Novu dashboard if it ran on every delivery. The overlay therefore keeps
+`novu.workflowsJob.enabled: false`. To load the workflows, start the job with the boolean parameter
+`SEED_NOVU_WORKFLOWS` on (it defaults to off, and a build from a push or a scan never sets it). That run applies
+`--set novu.workflowsJob.enabled=true` on top of the overlay, waits for the Job and prints its log if it fails, and
+records `novu-workflows=seed` in `commons-base-delivery`. The next normal build finds a different record, applies the
+overlay again with `--reuse-values`, and the overlay's `false` replaces the value saved by the seed run, so the Job
+is not rendered. `--set` values passed with `--reuse-values` are saved with the release; the overlay is what turns it
+back off, so never delete `workflowsJob` from the overlay. Run a seed again by running a normal build first.
 
 **New Dev follows the newest commons-services release by itself.** The release workflow's step
 `scripts/ci/pin_dev_chart.py` writes the released chart into `environments/dev/commons-services.chart` in the same

@@ -55,7 +55,8 @@ class DeliverStagingCommons(unittest.TestCase):
         self.assertRegex(sha, r'^[0-9a-f]{64}$')
 
     def test_base_delivery_keeps_saved_values_and_never_changes_the_chart_version(self):
-        script = (ROOT / 'scripts/ci/deliver_staging_commons_base.sh').read_text(encoding='utf-8')
+        script = (ROOT / 'scripts/ci/deliver_commons_base.sh').read_text(encoding='utf-8')
+        self.assertIn('deliver_commons_base.sh" staging', (ROOT / 'scripts/ci/deliver_staging_commons_base.sh').read_text(encoding='utf-8'))
         # The base release's saved values hold its passwords and cannot be rebuilt from git.
         (flags,) = [line for line in script.splitlines() if line.startswith('flags=')]
         self.assertIn('--reuse-values', flags)

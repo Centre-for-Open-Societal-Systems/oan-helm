@@ -1,0 +1,118 @@
+# Lets the New Dev Commons deployer (ServiceAccount commons-deployer in namespace commons, used by
+# ci/jenkins/dev-commons.Jenkinsfile) write Secret commons-novu in each registry namespace, so
+# scripts/ci/copy_dev_novu_api_key.sh can put the Novu API key where the registries read it. Apply once, with cluster-admin:
+#   kubectl apply -f environments/dev/rbac/commons-novu-api-key-rbac.yaml
+# create cannot be limited to a name by Kubernetes; reading and changing is limited to commons-novu. The deployer cannot
+# read any other Secret in these namespaces. Keep the namespaces in step with environments/dev/commons-novu-api-key.namespaces.
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: commons-novu-api-key
+  namespace: farmer
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["create"]
+- apiGroups: [""]
+  resources: ["secrets"]
+  resourceNames: ["commons-novu"]
+  verbs: ["get", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: commons-novu-api-key
+  namespace: farmer
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: commons-novu-api-key
+subjects:
+- kind: ServiceAccount
+  name: commons-deployer
+  namespace: commons
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: commons-novu-api-key
+  namespace: crop
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["create"]
+- apiGroups: [""]
+  resources: ["secrets"]
+  resourceNames: ["commons-novu"]
+  verbs: ["get", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: commons-novu-api-key
+  namespace: crop
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: commons-novu-api-key
+subjects:
+- kind: ServiceAccount
+  name: commons-deployer
+  namespace: commons
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: commons-novu-api-key
+  namespace: livestock
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["create"]
+- apiGroups: [""]
+  resources: ["secrets"]
+  resourceNames: ["commons-novu"]
+  verbs: ["get", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: commons-novu-api-key
+  namespace: livestock
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: commons-novu-api-key
+subjects:
+- kind: ServiceAccount
+  name: commons-deployer
+  namespace: commons
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: commons-novu-api-key
+  namespace: da-registry
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["create"]
+- apiGroups: [""]
+  resources: ["secrets"]
+  resourceNames: ["commons-novu"]
+  verbs: ["get", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: commons-novu-api-key
+  namespace: da-registry
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: commons-novu-api-key
+subjects:
+- kind: ServiceAccount
+  name: commons-deployer
+  namespace: commons
