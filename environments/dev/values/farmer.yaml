@@ -43,6 +43,10 @@ registry:
     postgresql:
       host: commons-postgresql.commons.svc.cluster.local
   idgenerator:
+    # New Dev's ID generator database predates the chart default; keep its name and user so ID sequences continue.
+    global:
+      idGeneratorDB: farmer_registry_idgen
+      idGeneratorDBUser: farmer_registry_idgen_user
     postgres-init:
       postgresql:
         host: commons-postgresql.commons.svc.cluster.local
