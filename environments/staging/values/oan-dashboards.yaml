@@ -9,6 +9,16 @@ dashboardServices:
   LIVESTOCK_REGISTRY_DASHBOARD_API_URL: http://livestock-registry-dashboard-api.live
   A2C_DASHBOARD_API_URL: https://a2c-develop-gateway.oanstaging.com
   A2C_DASHBOARD_API_CHARTS_PATH: /v1/charts
+masterData:
+  url: http://commons-services-master-data-api.commons
+dashboardApiAuth:
+  enabled: false
+  tokenUrl: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+iamSetup:
+  enabled: false
+  keycloak:
+    url: http://commons-keycloak.commons
+    realm: staff
 ingress:
   private:
     enabled: true
