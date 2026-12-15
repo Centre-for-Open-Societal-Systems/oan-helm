@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-livestock-registry 1.0.2-develop.39 (develop)
+
+- Apply each Farmer delivery once (#331) (Centre-for-Open-Societal-Systems/livestock-registry@6e2f088c2b77)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-develop.38 (develop)
 
 - Reject unresolvable livestock kebele codes (#332) (Centre-for-Open-Societal-Systems/livestock-registry@a4fb9533892d)
