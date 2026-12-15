@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### oan-a2c-gateway 0.0.1-develop.102 (develop)
+
+- Merge pull request #231 from dhruvbhatt701/fix/A2C-562-farmer-save-draft (Centre-for-Open-Societal-Systems/oan_a2c@87723b752b27)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.102 (develop)
+
+- Merge pull request #231 from dhruvbhatt701/fix/A2C-562-farmer-save-draft (Centre-for-Open-Societal-Systems/oan_a2c@87723b752b27)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### openg2p-cropsown-registry 1.0.3-develop.36 (develop)
+
+- Staging fresh install: read the ID-generator database from the release (#402) (Centre-for-Open-Societal-Systems/cropsown-regsitry@51f88df1a791)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-develop.40 (develop)
 
 - Bind a register-level approval policy for Livestock intake forms (#333) (Centre-for-Open-Societal-Systems/livestock-registry@3bcc2ac28078)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.102
+
+<!-- source-commit: 87723b752b27b1a4fe4ef7afa01f256da956a0bf version: 0.0.1-develop.102 -->
+Published 2026-12-15. Archive SHA-256 `41c3aff16f2d88e7f47493167be356dc925e7934af460b3712c8f5adbd1e4e59`.
+
+- Change: Merge pull request #231 from dhruvbhatt701/fix/A2C-562-farmer-save-draft
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@87723b752b27](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/87723b752b27b1a4fe4ef7afa01f256da956a0bf)
+- Changes since 0.0.1-develop.101: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/881a623bb5169b36a3a6bf66460a9bdb798ca82c...87723b752b27b1a4fe4ef7afa01f256da956a0bf
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.102` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.102.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.101
 
 <!-- source-commit: 881a623bb5169b36a3a6bf66460a9bdb798ca82c version: 0.0.1-develop.101 -->
