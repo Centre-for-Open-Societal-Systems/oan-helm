@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### oan-a2c-ui 0.0.1-develop.52 (develop)
+
+- Merge pull request #177 from arnavam/feat/farmer-search-area-warning (Centre-for-Open-Societal-Systems/oan_a2c_ui@fe7690270cb8)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-15
+
 ### oan-a2c-gateway 0.0.1-develop.101 (develop)
 
 - Merge pull request #230 from arnavam/feat/da-kebele-warning (Centre-for-Open-Societal-Systems/oan_a2c@881a623bb516)
