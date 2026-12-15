@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### oan-a2c-ui 0.0.1-staging.10 (staging)
+
+- Merge pull request #177 from arnavam/feat/farmer-search-area-warning (Centre-for-Open-Societal-Systems/oan_a2c_ui@fe7690270cb8)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-15
+
 ### openg2p-cropsown-registry 1.0.3-develop.37 (develop)
 
 - Make a failed startup migration fail the staff-api and partner-api pods (#404) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6268d4fa9603)
