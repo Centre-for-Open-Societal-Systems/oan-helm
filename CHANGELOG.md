@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-15
+
+### openg2p-farmer-registry 1.0.3-develop.79 (develop)
+
+- chore: bump release version to 1.0.3 (Centre-for-Open-Societal-Systems/farmer-registry@356956ceeffd)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
 ## 2026-12-14
 
 ### openg2p-cropsown-registry 1.0.0-develop.21 (develop)
