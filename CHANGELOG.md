@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-livestock-registry 1.0.2-develop.41 (develop)
+
+- File import: readable Farmer ID error (#334) (Centre-for-Open-Societal-Systems/livestock-registry@825d8304b4bd)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-15
+
 ### oan-da-app-ui 0.0.1-develop.117 (develop)
 
 - Merge pull request #164 from meghamishra0708/fix/farmers-kb-grievance-dashboard-fixes (Centre-for-Open-Societal-Systems/oan_da_app_ui@3aa4e9324b4b)
