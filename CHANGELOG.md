@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-da-registry 1.0.1-develop.20 (develop)
+
+- Offer the bulk upload sample file in the Import from file dialog (#114) (Centre-for-Open-Societal-Systems/da-registry@672622d351c0)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-15
+
 ### openg2p-farmer-registry 1.0.4-develop.81 (develop)
 
 - Refuse digits and symbols in the cooperative and union names (#452) (Centre-for-Open-Societal-Systems/farmer-registry@9e8eab9fb1b0)
