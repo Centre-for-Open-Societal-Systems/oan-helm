@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-farmer-registry 1.0.4-develop.83 (develop)
+
+- Merge pull request #456 from asmitonweb/farmer-profile-topic-setting (Centre-for-Open-Societal-Systems/farmer-registry@0b0787be0f3d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.1-develop.32 (develop)
 
 - Merge pull request #323 from asmitonweb/staging-fresh-install (Centre-for-Open-Societal-Systems/livestock-registry@9780c006aed5)
