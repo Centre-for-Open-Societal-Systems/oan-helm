@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-farmer-registry 1.0.6-develop.106 (develop)
+
+- Sample loader: save the photo with the identity section, the farmer form has no photo section (#477) (Centre-for-Open-Societal-Systems/farmer-registry@af5ab2d48fb5)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-15
+
 ### openg2p-da-registry 1.0.1-develop.24 (develop)
 
 - Merge pull request #122 from yash7473/fix/keycloak-role-name-and-invite (Centre-for-Open-Societal-Systems/da-registry@55fc61583e97)
