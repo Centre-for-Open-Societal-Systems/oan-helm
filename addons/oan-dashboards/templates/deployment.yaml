@@ -42,6 +42,25 @@ spec:
             - name: {{ $name }}
               value: {{ tpl (toString $url) $ | quote }}
             {{- end }}
+            {{- with .Values.masterData.url }}
+            - name: MASTER_DATA_URL
+              value: {{ tpl (toString .) $ | quote }}
+            - name: MASTER_DATA_CACHE_SECONDS
+              value: {{ $.Values.masterData.cacheSeconds | quote }}
+            {{- end }}
+            {{- if .Values.dashboardApiAuth.enabled }}
+            - name: DASHBOARD_API_AUTH
+              value: client-credentials
+            - name: OIDC_TOKEN_URL
+              value: {{ include "oan-dashboards.tokenUrl" . | quote }}
+            - name: DASHBOARD_CLIENT_ID
+              value: {{ .Values.dashboardApiAuth.clientId | quote }}
+            - name: DASHBOARD_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "oan-dashboards.clientSecretName" . }}
+                  key: {{ .Values.dashboardApiAuth.clientSecret.key }}
+            {{- end }}
             - name: DASHBOARD_CACHE_TTL_SECONDS
               value: {{ .Values.cacheTtlSeconds | quote }}
             {{- range $name, $value := .Values.env }}

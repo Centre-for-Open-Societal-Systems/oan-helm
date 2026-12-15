@@ -1,0 +1,75 @@
+{{- /*
+After every install and upgrade, from the gateway image: iam/keycloak-setup.mjs
+creates the Keycloak client dashboardApiAuth.clientId (service account only) and
+grants that service account dashboardApiAuth.role on each client in
+dashboardApiAuth.apiClientIds (the dashboard services' clients, created when
+missing). Idempotent. Needs the Keycloak master-realm admin password Secret.
+*/ -}}
+{{- if and .Values.dashboardApiAuth.enabled .Values.iamSetup.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "oan-dashboards.fullname" . }}-iam-setup
+  labels:
+    {{- include "oan-dashboards.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: oan-dashboards-iam-setup
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      serviceAccountName: {{ include "oan-dashboards.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      {{- include "oan-dashboards.imagePullSecrets" . | nindent 6 }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: iam-setup
+          image: "{{ required "image.repository is required" .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["node", "iam/keycloak-setup.mjs"]
+          env:
+            - name: KEYCLOAK_URL
+              value: {{ required "iamSetup.keycloak.url is required" .Values.iamSetup.keycloak.url | quote }}
+            - name: KEYCLOAK_REALM
+              value: {{ required "iamSetup.keycloak.realm is required" .Values.iamSetup.keycloak.realm | quote }}
+            - name: KEYCLOAK_ADMIN
+              value: {{ .Values.iamSetup.keycloak.admin.user | quote }}
+            - name: KEYCLOAK_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.iamSetup.keycloak.admin.secret.name }}
+                  key: {{ .Values.iamSetup.keycloak.admin.secret.key }}
+            - name: DASHBOARD_CLIENT_ID
+              value: {{ .Values.dashboardApiAuth.clientId | quote }}
+            - name: DASHBOARD_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "oan-dashboards.clientSecretName" . }}
+                  key: {{ .Values.dashboardApiAuth.clientSecret.key }}
+            - name: DASHBOARD_API_CLIENT_IDS
+              value: {{ join " " .Values.dashboardApiAuth.apiClientIds | quote }}
+            - name: DASHBOARD_API_ROLE
+              value: {{ .Values.dashboardApiAuth.role | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              memory: 192Mi
+{{- end }}
