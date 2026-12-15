@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.3-develop.34 (develop)
+
+- Bind a register-level approval policy for Crop intake forms (#398) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9d143e7582f4)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### leads-api 0.1.0-develop.13 (develop)
 
 - Merge pull request #49 from pavanns/feat/staging-grievance-via-leads-api (Centre-for-Open-Societal-Systems/leads-api@86a3cb7a96ba)
