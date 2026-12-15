@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.2-develop.31 (develop)
+
+- Accept only 10-digit Farmer IDs (#390) (Centre-for-Open-Societal-Systems/cropsown-regsitry@83a5effe30d6)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-cropsown-registry 1.0.2-develop.30 (develop)
 
 - Translate register and intake field labels into Amharic (#381) (Centre-for-Open-Societal-Systems/cropsown-regsitry@882592968317)
