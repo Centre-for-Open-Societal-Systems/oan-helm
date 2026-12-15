@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-farmer-registry 1.0.5-develop.89 (develop)
+
+- Refuse a member marked as head who contradicts the farmer's Household Head answer (#448) (Centre-for-Open-Societal-Systems/farmer-registry@93c18d94e939)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-15
+
 ### openg2p-cropsown-registry 1.0.2-develop.31 (develop)
 
 - Accept only 10-digit Farmer IDs (#390) (Centre-for-Open-Societal-Systems/cropsown-regsitry@83a5effe30d6)
