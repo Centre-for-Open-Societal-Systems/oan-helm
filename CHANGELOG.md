@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### oan-a2c-gateway 0.0.1-staging.22 (staging)
+
+- Merge pull request #232 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@a683978b0054)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.22 (staging)
+
+- Merge pull request #232 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@a683978b0054)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-staging.15 (staging)
 
 - chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/livestock-registry@a08cc482e90d)
