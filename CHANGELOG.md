@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### leads-api 0.1.0-staging.10 (staging)
+
+- Merge pull request #50 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@988638c777ba)
+- Images and rollback: [releases/history/staging/leads-api.md](releases/history/staging/leads-api.md)
+
+### oan-leads-gateway 0.1.0-staging.10 (staging)
+
+- Merge pull request #50 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@988638c777ba)
+- Images and rollback: [releases/history/staging/oan-leads-gateway.md](releases/history/staging/oan-leads-gateway.md)
+
+## 2026-12-15
+
 ### openg2p-da-registry 1.0.1-develop.22 (develop)
 
 - Merge pull request #119 from yash7473/fix/keycloak-users-no-stall (Centre-for-Open-Societal-Systems/da-registry@5e0bfd108b22)
