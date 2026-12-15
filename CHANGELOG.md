@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.3-develop.38 (develop)
+
+- File import: readable Farmer ID error (#405) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5e6067aab245)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-develop.41 (develop)
 
 - File import: readable Farmer ID error (#334) (Centre-for-Open-Societal-Systems/livestock-registry@825d8304b4bd)
