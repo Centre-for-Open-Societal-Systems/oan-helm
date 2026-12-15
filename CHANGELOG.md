@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-farmer-registry 1.0.4-develop.81 (develop)
+
+- Refuse digits and symbols in the cooperative and union names (#452) (Centre-for-Open-Societal-Systems/farmer-registry@9e8eab9fb1b0)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.1-staging.11 (staging)
 
 - chore: bump release version to 1.0.1 (Centre-for-Open-Societal-Systems/livestock-registry@fc9993705c5e)
