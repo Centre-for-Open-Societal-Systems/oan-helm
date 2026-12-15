@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.101
+
+<!-- source-commit: 881a623bb5169b36a3a6bf66460a9bdb798ca82c version: 0.0.1-develop.101 -->
+Published 2026-12-15. Archive SHA-256 `a869112c9d3783a68916c37701d1e8e607dbacb562d7e48f94ab2f483395941d`.
+
+- Change: Merge pull request #230 from arnavam/feat/da-kebele-warning
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@881a623bb516](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/881a623bb5169b36a3a6bf66460a9bdb798ca82c)
+- Changes since 0.0.1-develop.99: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/d1d98d84db1a9a6947c6ba08ee6afe75242c3e01...881a623bb5169b36a3a6bf66460a9bdb798ca82c
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.101.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.99
 
 <!-- source-commit: d1d98d84db1a9a6947c6ba08ee6afe75242c3e01 version: 0.0.1-develop.99 -->
