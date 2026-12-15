@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### oan-identitygovernance-gateway 0.0.0-staging.19 (staging)
+
+- Merge pull request #51 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@bef2026537af)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.19 (staging)
+
+- Merge pull request #51 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@bef2026537af)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-develop.39 (develop)
 
 - Apply each Farmer delivery once (#331) (Centre-for-Open-Societal-Systems/livestock-registry@6e2f088c2b77)
