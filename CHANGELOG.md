@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.3-develop.39 (develop)
+
+- Translate record status in Crop change requests (#408) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0dceac55cd88)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-develop.42 (develop)
 
 - Localize change request section labels (#339) (Centre-for-Open-Societal-Systems/livestock-registry@22907a2c6bab)
