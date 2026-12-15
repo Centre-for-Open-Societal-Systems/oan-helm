@@ -432,13 +432,14 @@ consentPartnerPortal:
     digest: sha256:35a3a72e8616ad955d68c25ab4f4beee6eb41704787a348d18ef8998ff7f0420
     repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-partner-portal-1.0.2
 # Commons object store: Garage replaced MinIO (base chart 2.3.4, environments/dev/commons-base.chart). The public S3 host
-# keeps its old name, so registries and presigned URLs are unchanged; it now routes to Garage.
+# keeps its old name for existing presigned URLs. Registry db-seed jobs upload templates through the Garage hostname.
 objectStore:
   enabled: true
   route:
     enabled: true
     hosts:
     - minio-farmer.development.oanstaging.com
+    - garage.development.oanstaging.com
     gateway: istio-system/development
   credentialsSync:
     enabled: true
