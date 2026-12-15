@@ -113,6 +113,13 @@ class DeliverDevCommonsBase(unittest.TestCase):
         normal = self.run_script('deliver_dev_commons_base.sh')
         self.assertIn('delivering commons', normal.stdout)
         self.assertNotIn('--set', self.upgrades()[-1])
+        # Re-seeding: after the normal run recorded itself, a seeded run differs from the record and loads the workflows again.
+        normal_record = (self.tmp / 'recorded').read_text().split('delivered=', 1)[1].split(' --from-literal=commit=', 1)[0]
+        self.assertNotIn('novu-workflows', normal_record)
+        (self.tmp / 'record').write_text(normal_record)
+        reseed = self.run_script('deliver_dev_commons_base.sh', SEED_NOVU_WORKFLOWS='true')
+        self.assertIn('delivering commons', reseed.stdout)
+        self.assertIn('--set novu.workflowsJob.enabled=true', self.upgrades()[-1])
 
     def test_a_chart_version_change_is_refused_and_the_opt_in_is_for_new_dev_only(self):
         pin = self.repo / 'environments/dev/commons-base.chart'
@@ -180,6 +187,13 @@ class DevCommonsBaseFiles(unittest.TestCase):
         # No create on Secrets: the admin makes the empty ones, so the deployer cannot mint a token Secret.
         self.assertNotIn('"create"', rbac)
         self.assertNotIn('"list"', rbac)
+
+    def test_base_release_cluster_read_rights_are_named_and_read_only(self):
+        rbac = (ROOT / 'environments/dev/rbac/commons-deployer-base-cluster-rbac.yaml').read_text(encoding='utf-8')
+        self.assertEqual(rbac.count('verbs: ["get"]'), 2)
+        self.assertEqual(rbac.count('resourceNames:'), 2)
+        for name in ('manage-crds-commons-commons', 'allow-crds-for-commons-commons'):
+            self.assertIn(name, rbac)
 
     def test_docs_pin_new_dev_base_at_the_pinned_version(self):
         version = (ROOT / 'environments/dev/commons-base.chart').read_text(encoding='utf-8').split()[0]

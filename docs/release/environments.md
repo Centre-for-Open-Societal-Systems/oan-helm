@@ -237,7 +237,16 @@ the same id, so it would wipe edits made in the Novu dashboard if it ran on ever
 records `novu-workflows=seed` in `commons-base-delivery`. The next normal build finds a different record, applies the
 overlay again with `--reuse-values`, and the overlay's `false` replaces the value saved by the seed run, so the Job
 is not rendered. `--set` values passed with `--reuse-values` are saved with the release; the overlay is what turns it
-back off, so never delete `workflowsJob` from the overlay. Run a seed again by running a normal build first.
+back off, so never delete `workflowsJob` from the overlay.
+
+The seed is once only: a second build with `SEED_NOVU_WORKFLOWS` on, started while the record still says
+`novu-workflows=seed`, stops with "nothing to deliver". To load the workflows again (this replaces them), run a normal
+build first (parameter off), then a build with the parameter on.
+
+The base stage runs `helm upgrade` as `commons-deployer`. The Role in `commons-deployer-rbac.yaml` covers every kind the
+chart renders in `commons`, but the Garage subchart also renders a ClusterRole and a ClusterRoleBinding, which Helm reads
+before upgrading. The cluster admin applies `environments/dev/rbac/commons-deployer-base-cluster-rbac.yaml` once: read
+(`get`) on those two named objects only.
 
 **New Dev follows the newest commons-services release by itself.** The release workflow's step
 `scripts/ci/pin_dev_chart.py` writes the released chart into `environments/dev/commons-services.chart` in the same
