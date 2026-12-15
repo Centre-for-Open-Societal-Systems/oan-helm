@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.1-develop.27 (develop)
+
+- Fix the pipeline approval install and remove unused code (#388) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c294eafe55a2)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.1-develop.33 (develop)
 
 - Fix the pipeline approval install and remove unused code (#324) (Centre-for-Open-Societal-Systems/livestock-registry@4a06cc2021a5)
