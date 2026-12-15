@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-da-registry 1.0.1-develop.23 (develop)
+
+- Localize the DA staff UI page not found (#120) (Centre-for-Open-Societal-Systems/da-registry@aaefdae06d44)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-15
+
 ### openg2p-cropsown-registry 1.0.3-develop.38 (develop)
 
 - File import: readable Farmer ID error (#405) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5e6067aab245)
