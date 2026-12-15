@@ -26,6 +26,7 @@ global:
     }}.svc.cluster.local/v1
   idGeneratorApiUrl: http://{{ .Release.Name }}-id-generator.{{ .Release.Namespace
     }}.svc.cluster.local/v1
+  # Enable notifications when the Commons Novu release is installed (oan-helm #407, Service novu-novu-api).
   notificationEnabled: false
   notificationApiHostname: ''
   notificationWsHostname: ''
@@ -143,6 +144,11 @@ registry:
       REGISTRY_CELERY_WORKERS_PARTNER_MGMT_API_URL: http://commons-services-pm-partner-api.commons.svc.cluster.local
       REGISTRY_CELERY_WORKERS_PARTNER_MGMT_ADMIN_API_URL: http://commons-services-pm-staff-portal-api.commons.svc.cluster.local
       REGISTRY_CELERY_WORKERS_PARTNER_MGMT_ADMIN_TOKEN_URL: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/token
+      CELERY_OPTS: worker -Q registry_worker_queue --loglevel=info --concurrency=4
+      REGISTRY_CELERY_WORKERS_AWE_ENABLED: '{{ .Values.global.aweEnabled }}'
+      REGISTRY_CELERY_WORKERS_AWE_CLIENT_ID: '{{ tpl .Values.global.authClientId $ }}'
+      REGISTRY_CELERY_WORKERS_AWE_CALLBACK_SECRET_ID: '{{ tpl .Values.global.aweCallbackSecretId $ }}'
+      REGISTRY_CELERY_WORKERS_AWE_HTTP_TIMEOUT_SECONDS: '{{ .Values.global.aweHttpTimeoutSeconds }}'
       REGISTRY_CELERY_WORKERS_AWE_BASE_URL: http://commons-services-awe.commons.svc.cluster.local
       REGISTRY_CELERY_WORKERS_AWE_DEFAULT_CALLBACK_URL: http://{{ .Release.Name }}-staff-portal-api.{{
         .Release.Namespace }}.svc.cluster.local/awe/webhooks/decision
@@ -181,6 +187,19 @@ registrantAuth:
   # identity system accepts the code 111111 and sends nothing; a real Fayda
   # eSignet sends it.
   acrValues: ['mosip:idp:acr:generated-code', 'mosip:idp:acr:static-code']
+
+# The Registry release owns the private API consumed by the shared dashboard.
+dashboardApi:
+  enabled: true
+  image:
+    repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/dashboard-api
+    tag: 1.0.5-develop.89
+    digest: sha256:fee4d5bfefd6cb16b1be0f4558b5170b21f0fdd3ac37c2789b4450d0a1385a97
+  env:
+    AUTH_ENABLED: 'true'
+    AUTH_AUDIENCE: farmer-registry-dashboard-api
+    AUTH_IAM_URL: http://commons-services-iam-staff-portal-api.commons.svc.cluster.local
+    AUTH_ROLE: charts:read
 
 # ECR pull secret created and refreshed by this release. The pods run as the
 # namespace default ServiceAccount, which the release patches to use the secret
