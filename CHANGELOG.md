@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-cropsown-registry 1.0.3-develop.33 (develop)
+
+- Configure connector issuer at runtime (#396) (Centre-for-Open-Societal-Systems/cropsown-regsitry@aa051a534aa0)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-15
+
 ### openg2p-livestock-registry 1.0.2-develop.37 (develop)
 
 - Configure connector issuer at runtime (#330) (Centre-for-Open-Societal-Systems/livestock-registry@d36936c27eff)
