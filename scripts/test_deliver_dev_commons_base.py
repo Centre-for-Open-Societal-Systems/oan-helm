@@ -175,8 +175,10 @@ class DevCommonsBaseFiles(unittest.TestCase):
                  if line and not line.startswith('#')]
         rbac = (ROOT / 'environments/dev/rbac/commons-novu-api-key-rbac.yaml').read_text(encoding='utf-8')
         for name in names:
-            self.assertEqual(rbac.count(f'  namespace: {name}\n'), 2, name)
+            self.assertEqual(rbac.count(f'  namespace: {name}\n'), 3, name)  # Role, RoleBinding, empty Secret
         self.assertEqual(rbac.count('resourceNames: ["commons-novu"]'), len(names))
+        # No create on Secrets: the admin makes the empty ones, so the deployer cannot mint a token Secret.
+        self.assertNotIn('"create"', rbac)
         self.assertNotIn('"list"', rbac)
 
     def test_docs_pin_new_dev_base_at_the_pinned_version(self):

@@ -1,9 +1,10 @@
 # Lets the New Dev Commons deployer (ServiceAccount commons-deployer in namespace commons, used by
-# ci/jenkins/dev-commons.Jenkinsfile) write Secret commons-novu in each registry namespace, so
+# ci/jenkins/dev-commons.Jenkinsfile) fill Secret commons-novu in each registry namespace, so
 # scripts/ci/copy_dev_novu_api_key.sh can put the Novu API key where the registries read it. Apply once, with cluster-admin:
 #   kubectl apply -f environments/dev/rbac/commons-novu-api-key-rbac.yaml
-# create cannot be limited to a name by Kubernetes; reading and changing is limited to commons-novu. The deployer cannot
-# read any other Secret in these namespaces. Keep the namespaces in step with environments/dev/commons-novu-api-key.namespaces.
+# The empty Secrets are made here, by the admin, so the deployer gets no create right on Secrets in these namespaces (an
+# unrestricted create would let it make a service-account-token Secret for any account there). It can only read and
+# change the one Secret commons-novu. Keep the namespaces in step with environments/dev/commons-novu-api-key.namespaces.
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -11,9 +12,6 @@ metadata:
   name: commons-novu-api-key
   namespace: farmer
 rules:
-- apiGroups: [""]
-  resources: ["secrets"]
-  verbs: ["create"]
 - apiGroups: [""]
   resources: ["secrets"]
   resourceNames: ["commons-novu"]
@@ -33,15 +31,19 @@ subjects:
   name: commons-deployer
   namespace: commons
 ---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: commons-novu
+  namespace: farmer
+type: Opaque
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: commons-novu-api-key
   namespace: crop
 rules:
-- apiGroups: [""]
-  resources: ["secrets"]
-  verbs: ["create"]
 - apiGroups: [""]
   resources: ["secrets"]
   resourceNames: ["commons-novu"]
@@ -60,6 +62,13 @@ subjects:
 - kind: ServiceAccount
   name: commons-deployer
   namespace: commons
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: commons-novu
+  namespace: crop
+type: Opaque
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -69,9 +78,6 @@ metadata:
 rules:
 - apiGroups: [""]
   resources: ["secrets"]
-  verbs: ["create"]
-- apiGroups: [""]
-  resources: ["secrets"]
   resourceNames: ["commons-novu"]
   verbs: ["get", "patch", "update"]
 ---
@@ -89,15 +95,19 @@ subjects:
   name: commons-deployer
   namespace: commons
 ---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: commons-novu
+  namespace: livestock
+type: Opaque
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: commons-novu-api-key
   namespace: da-registry
 rules:
-- apiGroups: [""]
-  resources: ["secrets"]
-  verbs: ["create"]
 - apiGroups: [""]
   resources: ["secrets"]
   resourceNames: ["commons-novu"]
@@ -116,3 +126,10 @@ subjects:
 - kind: ServiceAccount
   name: commons-deployer
   namespace: commons
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: commons-novu
+  namespace: da-registry
+type: Opaque

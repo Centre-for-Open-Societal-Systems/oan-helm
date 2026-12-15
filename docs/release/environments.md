@@ -219,8 +219,8 @@ Every build of `main` runs, in job `oan-helm-dev-commons`:
    and has no value to put it elsewhere. The script copies that one key (never the admin password or the other keys)
    into each namespace listed in `environments/dev/commons-novu-api-key.namespaces`, key to key through a pipe, never
    printed. It waits up to 10 minutes for the Job to store the key. Once, as the cluster admin, apply
-   `environments/dev/rbac/commons-novu-api-key-rbac.yaml`, which lets `commons-deployer` write that one Secret in those
-   namespaces.
+   `environments/dev/rbac/commons-novu-api-key-rbac.yaml`, which makes the empty Secret in those namespaces and lets
+   `commons-deployer` read and change that one Secret only (no create right on Secrets).
 3. `scripts/ci/deliver_dev_commons.sh`: the same steps as Commons services on staging, with
    `environments/dev/commons-services.chart`, `environments/dev/values/commons-services.yaml`,
    `environments/dev/commons-services.retired-keys` and the New Dev record `commons-services-delivery`.
