@@ -40,6 +40,7 @@ CHART_SOURCE = "https://github.com/Centre-for-Open-Societal-Systems/oan-helm.git
 CHANNEL = "https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/%s/repository/develop/"
 ECR = re.compile(r"^(?P<host>\d{12}\.dkr\.ecr\.(?P<region>[a-z0-9-]+)\.amazonaws\.com)/(?P<name>.+)$")
 PINNED_TAG = re.compile(r"""^(?P<lead>\s*tag:\s*)["']?(?P<tag>[^"'@\s]+)@(?P<digest>sha256:[0-9a-f]{64})["']?\s*$""")
+COMMIT = re.compile(r"[0-9a-fA-F]{40}")
 REPOSITORY = re.compile(r"""^\s*repository:\s*["']?(?P<repository>[^"'\s]+)["']?\s*$""")
 
 
@@ -74,6 +75,28 @@ def built_from_tree(entries, tree, tree_of):
         if tree_of(entry["commit"]) == tree:
             return entry
     raise ValueError("no develop chart was built from this source tree: run the develop build first, nothing is rebuilt here")
+
+
+def source_tree(commit):
+    """The source tree of `commit`, or None when it cannot be had. The checkout of a staging build holds the staging
+    branch and may be shallow, so a develop commit is fetched from origin when it is missing. One that cannot be
+    fetched, such as a commit that only lived on a pull request branch, is skipped: it cannot be the tree being promoted.
+    The value comes from a published index, so only a full 40-character hash is passed to git."""
+    if not COMMIT.fullmatch(commit):
+        print("skipping source commit %r: not a 40-character commit hash" % commit)
+        return None
+    for fetch in (False, True):
+        if fetch:
+            fetched = subprocess.run(["git", "fetch", "--quiet", "--no-tags", "--depth", "1", "origin", "--", commit],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if fetched.returncode:
+                break
+        found = subprocess.run(["git", "rev-parse", "--verify", "--quiet", commit + "^{tree}"],
+                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True)
+        if found.returncode == 0:
+            return found.stdout.strip()
+    print("skipping source commit %s: not in this checkout and not fetchable from origin" % commit)
+    return None
 
 
 def pinned_images(values):
@@ -142,13 +165,7 @@ def promote(args):
     source = channel()
     index = urllib.request.urlopen(source + "index.yaml", timeout=60).read().decode("utf-8")
 
-    def tree_of(commit):
-        try:
-            return run(["git", "rev-parse", commit + "^{tree}"]).strip()
-        except subprocess.CalledProcessError:
-            return None
-
-    entry = built_from_tree(index_entries(index, args.chart), tree, tree_of)
+    entry = built_from_tree(index_entries(index, args.chart), tree, source_tree)
     work = Path(tempfile.mkdtemp(prefix="promote-"))
     output = Path(args.output)
     try:

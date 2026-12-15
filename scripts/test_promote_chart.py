@@ -1,6 +1,7 @@
 import importlib.util
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -88,6 +89,56 @@ class TreeTests(unittest.TestCase):
     def test_a_tree_develop_never_built_is_refused(self):
         with self.assertRaises(ValueError):
             promote_chart.built_from_tree(self.ENTRIES, "tree-c", {"a": "tree-a", "b": "tree-b"}.get)
+
+
+class SourceTreeTests(unittest.TestCase):
+    """A staging checkout holds only the staging branch, shallow: most source commits of the develop charts are absent."""
+
+    def setUp(self):
+        start = os.getcwd()
+        self.scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(self.scratch.cleanup)
+        self.addCleanup(os.chdir, start)
+        self.origin = Path(self.scratch.name) / "origin"
+        self.origin.mkdir()
+        self.git(self.origin, "init", "--quiet", "--initial-branch=develop")
+        self.develop = [self.commit("one"), self.commit("two")]
+        self.trees = [self.git(self.origin, "rev-parse", sha + "^{tree}") for sha in self.develop]
+        self.checkout = Path(self.scratch.name) / "checkout"
+        subprocess.run(["git", "clone", "--quiet", "--depth", "1", "--branch", "develop", self.origin.as_uri(),
+                        str(self.checkout)], check=True)
+        os.chdir(str(self.checkout))
+
+    @staticmethod
+    def git(folder, *command):
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.org",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.org")
+        return subprocess.run(["git", "-C", str(folder)] + list(command), check=True, env=env, stdout=subprocess.PIPE,
+                              universal_newlines=True).stdout.strip()
+
+    def commit(self, name):
+        (self.origin / "file").write_text(name)
+        self.git(self.origin, "add", "file")
+        self.git(self.origin, "commit", "--quiet", "-m", name)
+        return self.git(self.origin, "rev-parse", "HEAD")
+
+    def test_a_commit_missing_from_the_checkout_is_fetched(self):
+        self.assertEqual(subprocess.run(["git", "rev-parse", "--verify", "--quiet", self.develop[0] + "^{commit}"]).returncode, 1)
+        self.assertEqual(promote_chart.source_tree(self.develop[0]), self.trees[0])
+
+    def test_a_commit_that_cannot_be_fetched_is_skipped(self):
+        self.assertIsNone(promote_chart.source_tree("f" * 40))
+
+    def test_a_malformed_commit_is_skipped_without_calling_git(self):
+        for commit in ("--upload-pack=touch /tmp/x", "abc123", self.develop[0][:39], self.develop[0] + "0", ""):
+            with self.subTest(commit=commit), mock.patch.object(promote_chart.subprocess, "run") as run:
+                self.assertIsNone(promote_chart.source_tree(commit))
+                run.assert_not_called()
+
+    def test_the_chart_after_an_unfetchable_commit_is_still_found(self):
+        entries = [{"version": "3", "commit": "f" * 40}, {"version": "2", "commit": self.develop[0]}]
+        entry = promote_chart.built_from_tree(entries, self.trees[0], promote_chart.source_tree)
+        self.assertEqual(entry["version"], "2")
 
 
 class ImageTests(unittest.TestCase):
