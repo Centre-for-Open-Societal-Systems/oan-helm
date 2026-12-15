@@ -34,3 +34,10 @@ novu:
   # Keep disabled for subsequent upgrades: the upstream job replaces workflows.
   workflowsJob:
     enabled: false
+keycloak:
+  image:
+    registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
+    repository: eoan/keycloak-themes/keycloak-24.0.5
+    tag: 0.0.0-develop.3
+    pullSecrets:
+      - ecr-pull-secret
