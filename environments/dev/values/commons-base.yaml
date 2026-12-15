@@ -27,4 +27,10 @@ garage:
   deployment:
     replicaCount: 1
 novu:
-  enabled: false
+  enabled: true
+  istio:
+    enabled: false
+  # Enable once via protected deployment values when Novu is first provisioned.
+  # Keep disabled for subsequent upgrades: the upstream job replaces workflows.
+  workflowsJob:
+    enabled: false
