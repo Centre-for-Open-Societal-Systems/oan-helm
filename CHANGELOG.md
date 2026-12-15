@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### oan-da-app-ui 0.0.1-develop.117 (develop)
+
+- Merge pull request #164 from meghamishra0708/fix/farmers-kb-grievance-dashboard-fixes (Centre-for-Open-Societal-Systems/oan_da_app_ui@3aa4e9324b4b)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-15
+
 ### leads-api 0.1.0-staging.10 (staging)
 
 - Merge pull request #50 from pavanns/promote/develop-to-staging (Centre-for-Open-Societal-Systems/leads-api@988638c777ba)
