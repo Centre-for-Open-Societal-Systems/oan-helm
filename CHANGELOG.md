@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-livestock-registry 1.0.1-develop.32 (develop)
+
+- Merge pull request #323 from asmitonweb/staging-fresh-install (Centre-for-Open-Societal-Systems/livestock-registry@9780c006aed5)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-15
+
 ### openg2p-cropsown-registry 1.0.1-develop.26 (develop)
 
 - Merge pull request #387 from asmitonweb/staging-fresh-install (Centre-for-Open-Societal-Systems/cropsown-regsitry@59c8a55a3bcb)
