@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-15
 
+### openg2p-da-registry 1.0.1-develop.22 (develop)
+
+- Merge pull request #119 from yash7473/fix/keycloak-users-no-stall (Centre-for-Open-Societal-Systems/da-registry@5e0bfd108b22)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-15
+
 ### oan-grievance-gateway 0.0.1-develop.148 (develop)
 
 - Merge pull request #193 from dhruvbhatt701/feature/STG-540-charts-da-registry-scope (Centre-for-Open-Societal-Systems/oan_grievance_service@ffabeddd9c71)
