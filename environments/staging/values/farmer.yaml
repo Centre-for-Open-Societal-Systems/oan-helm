@@ -189,12 +189,9 @@ registrantAuth:
   # identity system accepts the code 111111 and sends nothing; a real Fayda
   # eSignet sends it.
   acrValues: ['mosip:idp:acr:generated-code', 'mosip:idp:acr:static-code']
-# Farmer dashboard API, the develop image. The dashboard UI and oan-dashboards read it inside the cluster.
+# Farmer dashboard API: the image of the promoted chart (the develop build's digest), like Crop and Livestock. The dashboard UI and oan-dashboards read it inside the cluster.
 dashboardApi:
   enabled: true
-  image:
-    repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/farmer-registry/dashboard-api
-    digest: sha256:7148aa3011907d9830e007f9adea1677174ada071582ecb2defb17877484870b
   env:
     AUTH_ENABLED: 'true'
     AUTH_AUDIENCE: farmer-registry-dashboard-api
