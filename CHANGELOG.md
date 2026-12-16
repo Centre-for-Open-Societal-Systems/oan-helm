@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-livestock-registry 1.0.2-develop.44 (develop)
+
+- Guard extension Python growth in pull requests (#341) (Centre-for-Open-Societal-Systems/livestock-registry@33a224f2987d)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-16
+
 ### openg2p-da-registry 1.0.1-develop.29 (develop)
 
 - Guard extension Python growth in pull requests (#121) (Centre-for-Open-Societal-Systems/da-registry@a5d677109e41)
