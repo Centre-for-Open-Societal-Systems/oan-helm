@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-a2c-ui 0.0.1-develop.56 (develop)
+
+- Merge pull request #182 from apoorvanengineer-cpu/fix/A2C-595-signup-name-email-limits (Centre-for-Open-Societal-Systems/oan_a2c_ui@1565d9e0a6a8)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-16
+
 ### openg2p-farmer-registry 1.0.6-develop.122 (develop)
 
 - Disable the ODK survey ID and the import source once they hold a value (#495) (Centre-for-Open-Societal-Systems/farmer-registry@fbbdd2150178)
