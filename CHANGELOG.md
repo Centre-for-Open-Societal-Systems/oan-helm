@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-da-app-ui 0.0.1-develop.118 (develop)
+
+- Merge pull request #166 from meghamishra0708/fix/approvals-inbox-profile-kb (Centre-for-Open-Societal-Systems/oan_da_app_ui@2fcc77282c78)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-16
+
 ### oan-import-external-records 0.1.0-dev.1
 
 First published version.
