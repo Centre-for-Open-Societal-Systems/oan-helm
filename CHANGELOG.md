@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-a2c-service 0.0.1-develop.103 (develop)
+
+- Merge pull request #235 from dhruvbhatt701/fix/A2C-576-reactivated-bank-products (Centre-for-Open-Societal-Systems/oan_a2c@96940b3fb275)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-16
+
 ### openg2p-farmer-registry 1.0.6-develop.116 (develop)
 
 - Show the ODK survey ID and import source only when they hold a value (#487) (Centre-for-Open-Societal-Systems/farmer-registry@ff0d9fb3ec68)
