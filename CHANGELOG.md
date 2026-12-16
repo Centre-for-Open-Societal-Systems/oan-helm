@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.126 (develop)
+
+- Merge pull request #497 from anteneh1621/feat/odk_with_intake_alignment (Centre-for-Open-Societal-Systems/farmer-registry@2a37e9e71975)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### oan-da-app-ui 0.0.1-develop.119 (develop)
 
 - Merge pull request #167 from VSV-Coders/fix/da-marital-status-attribute (Centre-for-Open-Societal-Systems/oan_da_app_ui@7f0ca2868ffe)
