@@ -1,0 +1,48 @@
+# Staging: the namespace farmer-services and the Farmer deployer's rights in it, for the NRLAIS land service
+# (release oan-land-api-integration, chart charts/oan-nrlais-integration, values
+# environments/staging/values/oan-nrlais-integration.yaml).
+#
+# The oan-land-api-integration Jenkinsfile deploys staging as ServiceAccount farmer/farmer-ci (Jenkins credential
+# staging-farmer-kubeconfig, the one the Farmer Registry's staging delivery uses). farmer-ci is namespaced and may
+# not create namespaces, so the namespace is made here, with a Role carrying the same object rights farmer-ci has
+# in farmer: core, apps, batch, Istio, networking and policy objects, plus the Roles and RoleBindings of the
+# chart's ECR pull secret refresh. No bind or escalate: Kubernetes refuses any Role or RoleBinding that grants
+# more than farmer-ci already holds here, so this cannot widen its access. Nothing in farmer changes.
+#
+# Apply once as the cluster admin on the staging box (safe to re-apply):
+#   sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml apply -f farmer-services-deployer-rbac.yaml
+# Check:
+#   sudo ... kubectl auth can-i create deployments -n farmer-services --as=system:serviceaccount:farmer:farmer-ci           # yes
+#   sudo ... kubectl auth can-i create virtualservices.networking.istio.io -n farmer-services --as=system:serviceaccount:farmer:farmer-ci   # yes
+#   sudo ... kubectl auth can-i create namespaces --as=system:serviceaccount:farmer:farmer-ci                                # no
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: farmer-services
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: farmer-services-deployer
+  namespace: farmer-services
+rules:
+  - apiGroups: ["", "apps", "batch", "networking.istio.io", "networking.k8s.io", "policy"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["roles", "rolebindings"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: farmer-services-deployer
+  namespace: farmer-services
+subjects:
+  - kind: ServiceAccount
+    name: farmer-ci
+    namespace: farmer
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: farmer-services-deployer

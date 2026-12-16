@@ -61,6 +61,19 @@ helm upgrade --install oan-land-api-integration charts/oan-nrlais-integration -n
   --set image.tag=<version>-develop.<build> --set image.digest=<digest>
 ```
 
+On `staging` (a merge from develop), nothing is built: the Jenkinsfile looks up the image develop published from
+the same source tree (ECR tag `tree-<git tree hash>`) and deploys it to staging (QA) with
+`environments/staging/values/oan-nrlais-integration.yaml`, `--reset-values` and `--atomic`. The build fails if
+develop never built that tree, so merge into staging only after develop's build has finished.
+
+| | dev | staging (QA) |
+| --- | --- | --- |
+| Values | `environments/dev/values/oan-nrlais-integration.yaml` | `environments/staging/values/oan-nrlais-integration.yaml` |
+| Jenkins credential (ServiceAccount farmer/farmer-ci) | `farmer-dev-kubeconfig` | `staging-farmer-kubeconfig` |
+| Namespace and deployer rights | oan-pula-integration `ci/k8s/farmer-services-deploy-rbac.yaml` | `environments/staging/rbac/farmer-services-deployer-rbac.yaml` |
+| Public route | `https://nrlais.development.oanstaging.com/v1/lookups` | `https://nrlais.qa.oanstaging.com/v1/lookups` |
+| Partner key id | `nrlais-dev-1` | `nrlais-staging-1` |
+
 The release name stays `oan-land-api-integration` (resource names derive from it). After a deploy:
 `kubectl -n farmer-services get pods -l app.kubernetes.io/instance=oan-land-api-integration`, and the API log has
 `GET /readyz ... 200`.

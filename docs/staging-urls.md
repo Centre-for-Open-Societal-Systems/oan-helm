@@ -37,6 +37,7 @@ Anything marked `# staging: confirm` is not yet decided (see [Open points](#open
 | farmerPartner | `https://partner-farmer.qa.oanstaging.com` |
 | farmerId | `https://idgenerator-farmer.qa.oanstaging.com` |
 | farmerConnector | `https://connector-farmer-registry.qa.oanstaging.com` |
+| nrlais | `https://nrlais.qa.oanstaging.com` (only `POST /v1/lookups`) |
 
 Hosts that already exist on staging today (`farmer-registry`, `keycloak`, `odk-central`, the Crop and
 Livestock registries) keep their names. `odk-central.oanstaging.com` pointed at the retired
@@ -52,6 +53,10 @@ ODK VM; it moves to the Commons ODK Central when the fresh install switches the 
 - Farmer registry (`openg2p-farmer-registry`, release `farmer-registry`, namespace `farmer`), installed
   fresh beside the legacy `far` release. Sample data and images are off; the db-seed image supplies
   configuration and the ETH-OAN pack only.
+- NRLAIS land service (`oan-nrlais-integration`, release `oan-land-api-integration`, namespace
+  `farmer-services`), deployed by the oan-land-api-integration Jenkinsfile on its `staging` branch with
+  `environments/staging/values/oan-nrlais-integration.yaml`. Namespace and deployer rights:
+  `environments/staging/rbac/farmer-services-deployer-rbac.yaml`.
 
 The Keycloak client redirect URIs are applied when a client is first created (`keycloak-init` skips a
 client that exists). On a rebuilt Commons that is correct; on a Keycloak that already has clients,
