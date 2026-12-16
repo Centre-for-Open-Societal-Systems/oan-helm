@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.141
+
+<!-- source-commit: 0aff7db91f57f41e0eed6b8e6a0cbb20535883fa version: 0.0.11-develop.141 -->
+Published 2026-12-16. Archive SHA-256 `067cba2069916bf7e3a349a89fdf388492ef8d718968bd89d16532e571649638`.
+
+- Change: Merge pull request #193 from pushkar-srivastava-oan/DA-517-da-reg-ser-edit-profile-executive-upload-profile-photo-error-message-on-click-of-save-button
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@0aff7db91f57](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/0aff7db91f57f41e0eed6b8e6a0cbb20535883fa)
+- Changes since 0.0.11-develop.140: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/f7be561ad22aff313c4fdbdc6947c706f40971ee...0aff7db91f57f41e0eed6b8e6a0cbb20535883fa
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.141` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.141.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.140
 
 <!-- source-commit: f7be561ad22aff313c4fdbdc6947c706f40971ee version: 0.0.11-develop.140 -->
