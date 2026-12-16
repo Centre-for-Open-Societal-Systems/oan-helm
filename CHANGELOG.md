@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.122 (develop)
+
+- Disable the ODK survey ID and the import source once they hold a value (#495) (Centre-for-Open-Societal-Systems/farmer-registry@fbbdd2150178)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### openg2p-farmer-registry 1.0.6-develop.121 (develop)
 
 - Ask disability, its type and severity on the web intake as Gen 1 does (#494) (Centre-for-Open-Societal-Systems/farmer-registry@e620529e454c)
