@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-da-services 0.0.11-develop.142 (develop)
+
+- Merge pull request #202 from pushkar-srivastava-oan/feat/grievance-contact-email (Centre-for-Open-Societal-Systems/oan_da_app_services@41d9e6e85926)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.142 (develop)
+
+- Merge pull request #202 from pushkar-srivastava-oan/feat/grievance-contact-email (Centre-for-Open-Societal-Systems/oan_da_app_services@41d9e6e85926)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-16
+
 ### oan-nidp-integration 0.1.0-dev.1
 
 First published version.
