@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-livestock-registry 1.0.2-develop.45 (develop)
+
+- Read the Livestock approver resolver credential from a Secret (#335) (Centre-for-Open-Societal-Systems/livestock-registry@903a94d99393)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-16
+
 ### openg2p-farmer-registry 1.0.6-develop.113 (develop)
 
 - Merge pull request #479 from anteneh1621/feat/intake-match-odk-sections (Centre-for-Open-Societal-Systems/farmer-registry@34711cc2ba57)
