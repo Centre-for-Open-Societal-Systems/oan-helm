@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-da-registry 1.0.1-develop.30 (develop)
+
+- fix(staff-ui): smaller header logo and full OAN wordmark as tab icon (#126) (Centre-for-Open-Societal-Systems/da-registry@7646b335bd63)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-16
+
 ### oan-sandbox 1.0.0-develop.66 (develop)
 
 - Merge pull request #38 from pavanns/fix/staging-enable-apisix-pull (Centre-for-Open-Societal-Systems/sandbox-platform@e5ca3a225d17)
