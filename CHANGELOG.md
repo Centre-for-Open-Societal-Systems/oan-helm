@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-cropsown-registry 1.0.3-develop.40 (develop)
+
+- Merge pull request #407 from pavanns/ci/dashboard-prod-from-main (Centre-for-Open-Societal-Systems/cropsown-regsitry@6ea07c43ca23)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-16
+
 ### openg2p-da-registry 1.0.1-staging.6 (staging)
 
 - Merge pull request #123 from yash7473/feature/da-record-status (Centre-for-Open-Societal-Systems/da-registry@b514a0752e12)
