@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-da-registry 1.0.2-develop.32 (develop)
+
+- chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/da-registry@d17b942eb2a9)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-16
+
 ### openg2p-da-registry 1.0.1-develop.31 (develop)
 
 - Merge pull request #127 from yash7473/fix/da-import-sheet-and-grandfather-name (Centre-for-Open-Societal-Systems/da-registry@2a8d61c40f64)
