@@ -1,6 +1,7 @@
 {
   "helm": "v3.19.0+g3d8990f",
   "chartVersions": {
+    "oan-import-external-records": "0.1.0-dev.1",
     "oan-leads-api": "0.1.0-dev.1",
     "oan-nidp-integration": "0.1.0-dev.1",
     "oan-sandbox": "1.0.0-dev.20",
@@ -9,6 +10,25 @@
   },
   "clusterAccess": false,
   "charts": {
+    "oan-import-external-records": {
+      "lint": "strict passed",
+      "resources": 14,
+      "namespaces": [
+        "verify-a",
+        "verify-b"
+      ],
+      "preservation": "upstream resource identities, selectors and Secret references match baseline",
+      "baselineScope": "new chart in 0.1.0-dev.1 for oan-import-external-records (Odoo 17 with the Imported Records modules): Odoo Deployment with init containers that write odoo.conf and install or upgrade the modules, filestore PersistentVolumeClaim (kept), PostgreSQL StatefulSet, settings ConfigMap and ECR pull-secret refresher (hook Job + CronJob) by default; the Secret oan-import-external-records referenced for POSTGRES_PASSWORD, ODOO_MASTER_PASSWORD and ODOO_ADMIN_PASSWORD",
+      "optionalWorkloads": "enabled/disabled, digest, pull Secret, envFrom and missing-image/invalid-digest rejection passed",
+      "defaultImageReferences": [
+        "379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/import-external-records/odoo:17.0.1.1.0-develop.1",
+        "alpine/k8s:1.31.1",
+        "amazon/aws-cli:2.36.43",
+        "postgres:16-alpine"
+      ],
+      "devExample": "examples/dev/oan-import-external-records.yaml: strict lint and render passed",
+      "devEndpointMigration": "canonical verified hosts; no legacy environment hosts in workloads, routes or encoded login-provider configuration"
+    },
     "oan-leads-api": {
       "lint": "strict passed",
       "resources": 14,
@@ -138,8 +158,8 @@
   },
   "upstreamResolution": "not attempted",
   "offlineResolution": "All chart locks resolved from dependencies bundled with verified source packages",
-  "packages": 206,
-  "currentPackages": 5,
+  "packages": 207,
+  "currentPackages": 6,
   "historicalPackages": 201,
   "unreleasedCharts": [],
   "index": "Relative URLs, SHA-256, HTTP download, exact Helm version selection and repository-based renders verified against loopback server"

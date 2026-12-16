@@ -386,6 +386,41 @@ entries:
     urls:
     - oan-frappe-service-0.0.1-develop.1.tgz
     version: 0.0.1-develop.1
+  oan-import-external-records:
+  - annotations:
+      catalog.cattle.io/display-name: OAN Import External Records
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan-helm/tree/main/charts/oan-import-external-records
+      oan.org/owner: OpenAgriNet (OAN)
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+    apiVersion: v2
+    appVersion: 17.0.1.1.0
+    created: "2026-12-16T13:47:46.35051338Z"
+    description: OAN Import External Records for OpenAgriNet (OAN), developed in the
+      OAN oan-import-external-records repository; Odoo 17 with the Imported Records
+      modules, which review imported farmer records (8028 and NMIS), turn them into
+      farmer drafts and send approved ones to the Gen 2 Farmer Registry, with its
+      own PostgreSQL. Sending to the registry is off until it is turned on in the
+      application's Settings.
+    digest: 66d0f09e52bbcb432ffd6be2f8fb8edc0c9c96e134026d1118a95cd9316832be
+    home: https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+    keywords:
+    - oan
+    - openagrinet
+    - odoo
+    - import
+    - farmer-registry
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: oan-import-external-records
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    type: application
+    urls:
+    - oan-import-external-records-0.1.0-dev.1.tgz
+    version: 0.1.0-dev.1
   oan-leads-api:
   - annotations:
       catalog.cattle.io/display-name: OAN Leads API
@@ -13266,4 +13301,4 @@ entries:
     urls:
     - openg2p-livestock-registry-1.0.0-dev.1.tgz
     version: 1.0.0-dev.1
-generated: "2026-12-16T12:14:39.050919905Z"
+generated: "2026-12-16T13:47:46.349488533Z"

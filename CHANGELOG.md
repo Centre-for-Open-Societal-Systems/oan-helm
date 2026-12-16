@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-import-external-records 0.1.0-dev.1
+
+First published version.
+
+- feat(import-external-records): add the OAN Import External Records chart, with dev and staging values (9a210a5a)
+
+## 2026-12-16
+
 ### oan-da-services 0.0.11-develop.143 (develop)
 
 - Merge pull request #203 from VSV-Coders/DA-529 (Centre-for-Open-Societal-Systems/oan_da_app_services@824b0ed42980)
