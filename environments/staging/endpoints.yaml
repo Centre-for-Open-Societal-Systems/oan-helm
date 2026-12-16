@@ -4,6 +4,9 @@ checkedAt: 2026-11-12T19:02:00Z  # read-only check: every public host below has 
 # 25 Nov 2026, 21:43 UTC: the Garage host and route (garage below) were added after a read-only check of the live
 # cluster: VirtualService commons-services-object-store-api on istio-system/staging; HTTPS answers 403 (S3 needs a
 # signature). The other entries were not re-read then.
+# 16 Dec 2026, 07:30 UTC: the NRLAIS host and route (nrlais below) were added after a check of the live cluster:
+# VirtualService farmer-services/oan-land-api-integration on istio-system/staging, prefix /v1/lookups only; HTTPS
+# POST /v1/lookups answers 401 without the API key, every other path 404. The other entries were not re-read then.
 server: 52.66.116.220  # staging: confirm (single-node RKE2 box today)
 publicHosts:
   keycloak: keycloak.qa.oanstaging.com
@@ -274,6 +277,12 @@ verifiedRoutes:
   name: farmer-registry-staff-portal-ui
   hosts:
   - farmer-registry.qa.oanstaging.com
+  gateways:
+  - istio-system/staging
+- namespace: farmer-services
+  name: oan-land-api-integration
+  hosts:
+  - nrlais.qa.oanstaging.com
   gateways:
   - istio-system/staging
 - namespace: live
