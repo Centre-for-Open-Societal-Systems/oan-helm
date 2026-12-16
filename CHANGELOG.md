@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.117 (develop)
+
+- Make no farm input row when no input, resource or finance question was answered (#489) (Centre-for-Open-Societal-Systems/farmer-registry@c5e1a9e9e9ce)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### oan-a2c-service 0.0.1-develop.103 (develop)
 
 - Merge pull request #235 from dhruvbhatt701/fix/A2C-576-reactivated-bank-products (Centre-for-Open-Societal-Systems/oan_a2c@96940b3fb275)
