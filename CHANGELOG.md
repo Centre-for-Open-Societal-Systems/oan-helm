@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.118 (develop)
+
+- Make no farm input row when no input, resource or finance question was answered (#489) (Centre-for-Open-Societal-Systems/farmer-registry@c5e1a9e9e9ce)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### openg2p-farmer-registry 1.0.6-develop.117 (develop)
 
 - Make no farm input row when no input, resource or finance question was answered (#489) (Centre-for-Open-Societal-Systems/farmer-registry@c5e1a9e9e9ce)
