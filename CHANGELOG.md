@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-sandbox 1.0.0-develop.66 (develop)
+
+- Merge pull request #38 from pavanns/fix/staging-enable-apisix-pull (Centre-for-Open-Societal-Systems/sandbox-platform@e5ca3a225d17)
+- Images and rollback: [releases/history/develop/oan-sandbox.md](releases/history/develop/oan-sandbox.md)
+
+## 2026-12-16
+
 ### oan-a2c-ui 0.0.1-develop.55 (develop)
 
 - Merge pull request #180 from apoorvanengineer-cpu/fix/A2C-562-ui-save-draft (Centre-for-Open-Societal-Systems/oan_a2c_ui@ed1c9e392e02)
