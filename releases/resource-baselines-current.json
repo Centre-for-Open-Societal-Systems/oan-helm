@@ -3090,5 +3090,121 @@
         }
       }
     }
+  },
+  "oan-nidp-integration": {
+    "sourceCommit": "c6c9efa34e68295f5769cf5b479e7d55b0eb0002",
+    "scope": "new chart in 0.1.0-dev.1 for oan-nidp-integration (farmer profile dedup): API Deployment with its in-process background workers, PostgreSQL StatefulSet, settings ConfigMap and ECR pull-secret refresher (hook Job + CronJob) by default; the Secret oan-nidp-integration referenced by envFrom, POSTGRES_PASSWORD and the optional signing-key volume",
+    "resourceIdentities": [
+      [
+        "apps/v1",
+        "Deployment",
+        "verify-a",
+        "verify-api"
+      ],
+      [
+        "apps/v1",
+        "StatefulSet",
+        "verify-a",
+        "verify-postgres"
+      ],
+      [
+        "batch/v1",
+        "CronJob",
+        "verify-a",
+        "verify-ecr-refresh"
+      ],
+      [
+        "batch/v1",
+        "Job",
+        "verify-a",
+        "verify-ecr-refresh-init"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "Role",
+        "verify-a",
+        "verify-ecr-refresh"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "Role",
+        "verify-a",
+        "verify-ecr-refresh-init"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "RoleBinding",
+        "verify-a",
+        "verify-ecr-refresh"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "RoleBinding",
+        "verify-a",
+        "verify-ecr-refresh-init"
+      ],
+      [
+        "v1",
+        "ConfigMap",
+        "verify-a",
+        "verify"
+      ],
+      [
+        "v1",
+        "Service",
+        "verify-a",
+        "verify-api"
+      ],
+      [
+        "v1",
+        "Service",
+        "verify-a",
+        "verify-postgres"
+      ],
+      [
+        "v1",
+        "ServiceAccount",
+        "verify-a",
+        "verify-ecr-refresh"
+      ],
+      [
+        "v1",
+        "ServiceAccount",
+        "verify-a",
+        "verify-ecr-refresh-init"
+      ]
+    ],
+    "secretKeyReferences": [
+      [
+        "oan-nidp-integration",
+        "POSTGRES_PASSWORD"
+      ]
+    ],
+    "selectors": {
+      "Service/verify-api": {
+        "app.kubernetes.io/name": "oan-nidp-integration",
+        "app.kubernetes.io/instance": "verify",
+        "app.kubernetes.io/component": "api"
+      },
+      "Service/verify-postgres": {
+        "app.kubernetes.io/name": "oan-nidp-integration",
+        "app.kubernetes.io/instance": "verify",
+        "app.kubernetes.io/component": "postgres"
+      },
+      "Deployment/verify-api": {
+        "matchLabels": {
+          "app.kubernetes.io/name": "oan-nidp-integration",
+          "app.kubernetes.io/instance": "verify",
+          "app.kubernetes.io/component": "api"
+        }
+      },
+      "StatefulSet/verify-postgres": {
+        "matchLabels": {
+          "app.kubernetes.io/name": "oan-nidp-integration",
+          "app.kubernetes.io/instance": "verify",
+          "app.kubernetes.io/component": "postgres"
+        }
+      }
+    }
   }
 }

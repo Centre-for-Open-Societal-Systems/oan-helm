@@ -1,0 +1,18 @@
+# Values for the oan-nidp-integration chart on oan_dev. Release `oan-nidp-integration`, namespace `farmer-services`,
+# next to oan-pula-integration and oan-land-api-integration, the dev Farmer Registry (namespace farmer) and the
+# Commons services (namespace commons). Deployed by the oan-nidp-integration Jenkinsfile on develop, which also
+# passes the image it just published. Credentials are in the Secret oan-nidp-integration
+# (charts/oan-nidp-integration/README.md), never here.
+#
+# Nothing here writes to the registry: the Gen 2 retries stay off (FARMER_DEDUP_GEN2_BACKGROUND_ENABLED in the
+# chart's values) until the registry accounts below exist and it is agreed. These settings are ready for then.
+env:
+  # The registry's Partner API; it accepts NIDP_FAYDA_UPDATE only from the partner nidp-dedup-partner.
+  FARMER_DEDUP_GEN2_PARTNER_API_URL: http://farmer-registry-partner-api.farmer.svc.cluster.local
+  FARMER_DEDUP_GEN2_PARTNER_ID: nidp-dedup-partner
+  FARMER_DEDUP_GEN2_SIGNING_KEY_ID: nidp-dev-1
+  FARMER_DEDUP_GEN2_STAFF_API_URL: http://farmer-registry-staff-portal-api.farmer.svc.cluster.local
+  FARMER_DEDUP_GEN2_AWE_TOKEN_URL: http://commons-keycloak.commons.svc.cluster.local/realms/staff/protocol/openid-connect/token
+
+postgres:
+  storage: 5Gi
