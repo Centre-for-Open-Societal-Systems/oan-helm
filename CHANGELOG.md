@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-grievance-gateway 0.0.1-develop.149 (develop)
+
+- Merge pull request #194 from arnavam/fix/ivr-skip-jurisdiction-check (Centre-for-Open-Societal-Systems/oan_grievance_service@6ced27b04346)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.149 (develop)
+
+- Merge pull request #194 from arnavam/fix/ivr-skip-jurisdiction-check (Centre-for-Open-Societal-Systems/oan_grievance_service@6ced27b04346)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-16
+
 ### openg2p-da-registry 1.0.2-staging.7 (staging)
 
 - chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/da-registry@d17b942eb2a9)

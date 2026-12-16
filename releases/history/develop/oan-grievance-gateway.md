@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.149
+
+<!-- source-commit: 6ced27b04346cfe3a2aceca5a128e2c9e8861902 version: 0.0.1-develop.149 -->
+Published 2026-12-16. Archive SHA-256 `74ab845914d6429b61a8a4420c6854196573a0b543d1a224e6d52f1b51e0f5d8`.
+
+- Change: Merge pull request #194 from arnavam/fix/ivr-skip-jurisdiction-check
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@6ced27b04346](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/6ced27b04346cfe3a2aceca5a128e2c9e8861902)
+- Changes since 0.0.1-develop.148: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ffabeddd9c718b455cc15d207663c4f72f1be02a...6ced27b04346cfe3a2aceca5a128e2c9e8861902
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.149.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.148
 
 <!-- source-commit: ffabeddd9c718b455cc15d207663c4f72f1be02a version: 0.0.1-develop.148 -->

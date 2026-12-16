@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.149
+
+<!-- source-commit: 6ced27b04346cfe3a2aceca5a128e2c9e8861902 version: 0.0.1-develop.149 -->
+Published 2026-12-16. Archive SHA-256 `83f3867efe6ff52d5ec86d8d9087388d8c7c67310cbe0d2cf55bf78628d54602`.
+
+- Change: Merge pull request #194 from arnavam/fix/ivr-skip-jurisdiction-check
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@6ced27b04346](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/6ced27b04346cfe3a2aceca5a128e2c9e8861902)
+- Changes since 0.0.1-develop.148: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ffabeddd9c718b455cc15d207663c4f72f1be02a...6ced27b04346cfe3a2aceca5a128e2c9e8861902
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-develop.149` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-service-0.0.1-develop.149.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.148
 
 <!-- source-commit: ffabeddd9c718b455cc15d207663c4f72f1be02a version: 0.0.1-develop.148 -->
