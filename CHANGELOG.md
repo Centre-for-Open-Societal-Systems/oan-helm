@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-da-app-ui 0.0.1-develop.119 (develop)
+
+- Merge pull request #167 from VSV-Coders/fix/da-marital-status-attribute (Centre-for-Open-Societal-Systems/oan_da_app_ui@7f0ca2868ffe)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-16
+
 ### openg2p-farmer-registry 1.0.6-develop.124 (develop)
 
 - Revert the intake rules from #491, #492, #494 and #495 (#496) (Centre-for-Open-Societal-Systems/farmer-registry@1077497c5bce)

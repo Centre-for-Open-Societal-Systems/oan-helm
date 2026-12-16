@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.119
+
+<!-- source-commit: 7f0ca2868ffef2051ff3f726cc70ea28fb85e43c version: 0.0.1-develop.119 -->
+Published 2026-12-16. Archive SHA-256 `e2a4c29e8b7f14092d938116707c582a69366ba4a5e05a159b5c9dabdba96e28`.
+
+- Change: Merge pull request #167 from VSV-Coders/fix/da-marital-status-attribute
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@7f0ca2868ffe](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/7f0ca2868ffef2051ff3f726cc70ea28fb85e43c)
+- Changes since 0.0.1-develop.118: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/2fcc77282c783c904cfb86c1bd01b4afb8dd5c04...7f0ca2868ffef2051ff3f726cc70ea28fb85e43c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.119` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.119.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.118
 
 <!-- source-commit: 2fcc77282c783c904cfb86c1bd01b4afb8dd5c04 version: 0.0.1-develop.118 -->
