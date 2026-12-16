@@ -1,0 +1,28 @@
+apiVersion: v2
+name: oan-nrlais-integration
+description: OAN NRLAIS integration for OpenAgriNet (OAN), developed in the OAN oan-land-api-integration
+  repository; looks up the Farmer Registry's land records in NRLAIS and sends them to its Partner API, with the
+  operator UI/API, lookup and control Celery workers, beat, its own Redis and PostgreSQL, and an optional
+  Istio route.
+type: application
+version: 0.1.0-dev.1
+appVersion: 0.1.0-develop
+keywords:
+- oan
+- openagrinet
+- nrlais
+- land
+- farmer-registry
+home: https://github.com/Centre-for-Open-Societal-Systems/oan-land-api-integration
+sources:
+- https://github.com/Centre-for-Open-Societal-Systems/oan-land-api-integration
+- https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+annotations:
+  catalog.cattle.io/display-name: OAN NRLAIS Integration
+  oan.org/owner: OpenAgriNet (OAN)
+  oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan-land-api-integration
+  oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan-helm/tree/main/charts/oan-nrlais-integration
+  org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/oan-land-api-integration
+maintainers:
+- name: OpenAgriNet (OAN)
+  url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm

@@ -1,0 +1,26 @@
+# OAN NRLAIS Integration: dev enablement checklist (public values only).
+# Steps, in order:
+#   1. Publish the image from oan-land-api-integration (Jenkinsfile, develop builds):
+#      379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/land-api-integration/land-api-service:0.1.0-develop.<build>.
+#      The node IAM role must be able to pull eoan/land-api-integration/*; the release keeps the pull secret
+#      oan-land-api-integration-ecr fresh.
+#   2. Registry accounts: Keycloak client nrlais-reader (realm staff, farmer-registry-staff-portal "Data Supervisor"),
+#      Partner Management partner nrlais-land-partner (RS256, key id nrlais-dev-1), registry DB login oan_land_reader
+#      (SELECT on oan_land_enrichment_candidates only).
+#   3. The Secret oan-land-api-integration in the namespace with the keys in the chart README (never committed).
+#   4. helm upgrade --install oan-land-api-integration charts/oan-nrlais-integration -n farmer-services \
+#        -f environments/dev/values/oan-nrlais-integration.yaml --set-file mapping=<app repo>/mapping.yaml
+#   5. kubectl -n farmer-services get pods -l app.kubernetes.io/instance=oan-land-api-integration; the API log shows
+#      GET /readyz 200. Only POST /v1/lookups is public on https://nrlais.development.oanstaging.com.
+
+image:
+  repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/land-api-integration/land-api-service
+  tag: 0.1.0-develop.3
+  digest: sha256:584bd9d43bdd6483905780148c7c159b782610fcc4f23782a09fa6b19ebce8c0
+
+virtualService:
+  enabled: true
+  host: nrlais.development.oanstaging.com
+  gateway: istio-system/development
+  paths:
+    - /v1/lookups

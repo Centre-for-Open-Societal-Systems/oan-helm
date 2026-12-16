@@ -1,0 +1,36 @@
+# Staging (QA, the registry-qa box) values for the oan-nrlais-integration chart. Release
+# `oan-land-api-integration`, namespace `farmer-services`, next to the staging Farmer Registry (namespace farmer)
+# and Commons (namespace commons). Deployed by the oan-land-api-integration Jenkinsfile on `staging`: a merge
+# from develop deploys the image develop built from the same source tree (nothing is rebuilt), with these
+# values, the repository's mapping.yaml, --reset-values and --atomic. The deployer is farmer/farmer-ci (Jenkins
+# credential staging-farmer-kubeconfig), allowed in the namespace by
+# environments/staging/rbac/farmer-services-deployer-rbac.yaml.
+# Credentials are in the Secret oan-land-api-integration (charts/oan-nrlais-integration/README.md), never here.
+env:
+  # NRLAIS public API, spec V1.2: <host>/pub-api/v1. Until this and LAND_SVC_NRLAIS_API_KEY are set, the pods
+  # run and every lookup task fails with "Missing required env vars"; nothing is sent to the registry.
+  LAND_SVC_NRLAIS_BASE_URL: ""
+  LAND_SVC_PARTNER_API_URL: http://farmer-registry-partner-api.farmer.svc.cluster.local
+  LAND_SVC_PARTNER_SENDER_ID: nrlais-land-partner
+  LAND_SVC_PARTNER_SIGNING_KID: nrlais-staging-1
+  LAND_SVC_STAFF_API_URL: http://farmer-registry-staff-portal-api.farmer.svc.cluster.local
+  LAND_SVC_KEYCLOAK_TOKEN_URL: http://commons-keycloak.commons.svc.cluster.local/realms/staff/protocol/openid-connect/token
+  LAND_SVC_KEYCLOAK_CLIENT_ID: nrlais-reader
+  # The approver stays off until it is agreed; it must never be on in two services at once.
+  LAND_SVC_APPROVER_ENABLED: "false"
+  LAND_SVC_AWE_URL: http://commons-services-awe.commons.svc.cluster.local
+  LAND_SVC_APPROVER_TOKEN_URL: http://commons-keycloak.commons.svc.cluster.local/realms/staff/protocol/openid-connect/token
+  LAND_SVC_APPROVER_CLIENT_ID: nrlais-approver
+
+# https://nrlais.qa.oanstaging.com/v1/lookups (API key). The wildcard DNS and certificate (services-qa APISIX,
+# which hands every host it does not route itself to this box's Istio ingress) and the staging Gateway already
+# cover the name; anything but /v1/lookups on it gets 404. The dashboard stays internal.
+virtualService:
+  enabled: true
+  host: nrlais.qa.oanstaging.com
+  gateway: istio-system/staging
+  paths:
+    - /v1/lookups
+
+postgres:
+  storage: 5Gi
