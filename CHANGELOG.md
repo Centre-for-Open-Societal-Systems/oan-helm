@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-sandbox 1.0.0-develop.68 (develop)
+
+- Merge pull request #41 from arnavam/feat/deploy-partner-gateway (Centre-for-Open-Societal-Systems/sandbox-platform@6a024808499a)
+- Images and rollback: [releases/history/develop/oan-sandbox.md](releases/history/develop/oan-sandbox.md)
+
+## 2026-12-16
+
 ### openg2p-farmer-registry 1.0.6-develop.126 (develop)
 
 - Merge pull request #497 from anteneh1621/feat/odk_with_intake_alignment (Centre-for-Open-Societal-Systems/farmer-registry@2a37e9e71975)
