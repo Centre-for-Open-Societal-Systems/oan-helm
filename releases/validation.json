@@ -2,6 +2,7 @@
   "helm": "v3.19.0+g3d8990f",
   "chartVersions": {
     "oan-leads-api": "0.1.0-dev.1",
+    "oan-nidp-integration": "0.1.0-dev.1",
     "oan-sandbox": "1.0.0-dev.20",
     "openg2p-commons-services": "1.0.0-dev.72",
     "openg2p-da-registry": "1.0.0-dev.24"
@@ -25,6 +26,25 @@
         "docker.io/library/redis@sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446"
       ],
       "devExample": "examples/dev/oan-leads-api.yaml: strict lint and render passed",
+      "devEndpointMigration": "canonical verified hosts; no legacy environment hosts in workloads, routes or encoded login-provider configuration"
+    },
+    "oan-nidp-integration": {
+      "lint": "strict passed",
+      "resources": 13,
+      "namespaces": [
+        "verify-a",
+        "verify-b"
+      ],
+      "preservation": "upstream resource identities, selectors and Secret references match baseline",
+      "baselineScope": "new chart in 0.1.0-dev.1 for oan-nidp-integration (farmer profile dedup): API Deployment with its in-process background workers, PostgreSQL StatefulSet, settings ConfigMap and ECR pull-secret refresher (hook Job + CronJob) by default; the Secret oan-nidp-integration referenced by envFrom, POSTGRES_PASSWORD and the optional signing-key volume",
+      "optionalWorkloads": "enabled/disabled, digest, pull Secret, envFrom and missing-image/invalid-digest rejection passed",
+      "defaultImageReferences": [
+        "379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/nidp-integration/farmer-profile-dedup:0.1.0-develop.1",
+        "alpine/k8s:1.31.1",
+        "amazon/aws-cli:2.36.43",
+        "postgres:16-alpine"
+      ],
+      "devExample": "examples/dev/oan-nidp-integration.yaml: strict lint and render passed",
       "devEndpointMigration": "canonical verified hosts; no legacy environment hosts in workloads, routes or encoded login-provider configuration"
     },
     "oan-sandbox": {
@@ -118,8 +138,8 @@
   },
   "upstreamResolution": "not attempted",
   "offlineResolution": "All chart locks resolved from dependencies bundled with verified source packages",
-  "packages": 205,
-  "currentPackages": 4,
+  "packages": 206,
+  "currentPackages": 5,
   "historicalPackages": 201,
   "unreleasedCharts": [],
   "index": "Relative URLs, SHA-256, HTTP download, exact Helm version selection and repository-based renders verified against loopback server"

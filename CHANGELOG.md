@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-nidp-integration 0.1.0-dev.1
+
+First published version.
+
+- feat(nidp): add the OAN NIDP integration chart, with dev and staging values (d8d2258e)
+
+## 2026-12-16
+
 ### oan-identitygovernance-ui 0.0.0-staging.11 (staging)
 
 - Merge pull request #14 from meghamishra0708/fix/G2R-779-reenable-client (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@d0599d30bf3f)
