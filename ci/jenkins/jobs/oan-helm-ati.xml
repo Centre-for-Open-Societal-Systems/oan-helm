@@ -1,0 +1,58 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<!--
+  Jenkins job Helm-and-Data/oan-helm-ati: a multibranch pipeline on Centre-for-Open-Societal-Systems/oan-helm that
+  builds main only and runs ci/jenkins/ati.Jenkinsfile (ati-platform and Commons on ATI, by a person, with approval).
+  Created and updated from this file by ci/jenkins/apply-job.sh; never edited in the Jenkins UI.
+  Same source settings as the other multibranch jobs on jenkins.oanstaging.com (GitHub App credential oan-ci-app,
+  branch discovery, scan every 4 hours plus the GitHub App's push events). Builds start on push events and scans; only a build started by a person delivers, after an admin approves.
+-->
+<org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject>
+  <actions/>
+  <description>ATI (oan-cluster): ati-platform and Commons from oan-helm main pins, by a person with admin approval (ci/jenkins/ati.Jenkinsfile). Defined in git: ci/jenkins/jobs/oan-helm-ati.xml.</description>
+  <properties/>
+  <orphanedItemStrategy class="com.cloudbees.hudson.plugins.folder.computed.DefaultOrphanedItemStrategy">
+    <pruneDeadBranches>true</pruneDeadBranches>
+    <daysToKeep>-1</daysToKeep>
+    <numToKeep>-1</numToKeep>
+    <abortBuilds>false</abortBuilds>
+  </orphanedItemStrategy>
+  <triggers>
+    <com.cloudbees.hudson.plugins.folder.computed.PeriodicFolderTrigger>
+      <spec>H H/4 * * *</spec>
+      <interval>86400000</interval>
+    </com.cloudbees.hudson.plugins.folder.computed.PeriodicFolderTrigger>
+  </triggers>
+  <disabled>false</disabled>
+  <sources class="jenkins.branch.MultiBranchProject$BranchSourceList">
+    <data>
+      <jenkins.branch.BranchSource>
+        <source class="org.jenkinsci.plugins.github_branch_source.GitHubSCMSource">
+          <id>oan-helm-ati</id>
+          <apiUri>https://api.github.com</apiUri>
+          <credentialsId>oan-ci-app</credentialsId>
+          <repoOwner>Centre-for-Open-Societal-Systems</repoOwner>
+          <repository>oan-helm</repository>
+          <traits>
+            <!-- Branches only (no pull requests, no forks): pull requests never deliver. -->
+            <org.jenkinsci.plugins.github__branch__source.BranchDiscoveryTrait>
+              <strategyId>3</strategyId>
+            </org.jenkinsci.plugins.github__branch__source.BranchDiscoveryTrait>
+            <jenkins.scm.impl.trait.WildcardSCMHeadFilterTrait>
+              <includes>main</includes>
+              <excludes></excludes>
+            </jenkins.scm.impl.trait.WildcardSCMHeadFilterTrait>
+          </traits>
+        </source>
+        <!-- Builds start on push events and scans; ci/jenkins/ati.Jenkinsfile delivers only in a build started by a person. -->
+        <strategy class="jenkins.branch.DefaultBranchPropertyStrategy">
+          <properties class="empty-list"/>
+        </strategy>
+      </jenkins.branch.BranchSource>
+    </data>
+    <owner class="org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject" reference="../.."/>
+  </sources>
+  <factory class="org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory">
+    <owner class="org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject" reference="../.."/>
+    <scriptPath>ci/jenkins/ati.Jenkinsfile</scriptPath>
+  </factory>
+</org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject>
