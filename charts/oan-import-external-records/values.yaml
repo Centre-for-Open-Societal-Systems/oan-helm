@@ -1,0 +1,82 @@
+# OAN Import External Records: Odoo 17 with the Imported Records modules of oan-import-external-records
+# (g2p_draft_publish, g2p_ati_integrations, g2p_ati_gen2_publish). Reviewers turn imported farmer records into farmer
+# drafts, approve them, and the approved ones are sent to the Gen 2 Farmer Registry's Partner API.
+# Source: https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+# Its Jenkinsfile publishes the image and deploys this chart (release oan-import-external-records, namespace
+# farmer-services).
+
+# Labels and selectors use this name (default oan-import-external-records). Do not change it on an existing release.
+nameOverride: ""
+
+# Published by the oan-import-external-records Jenkinsfile as <module version>-develop.<build>; its deploy passes the
+# build it just published (tag and digest), so this default only names the repository.
+image:
+  repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/import-external-records/odoo
+  tag: 17.0.1.1.0-develop.1
+  digest: ""
+  pullPolicy: IfNotPresent
+# ECR pull secret, created and refreshed by the release (a pre-install/pre-upgrade hook Job, then a CronJob) from
+# the node's IAM role, as oan-nidp-integration's chart does. ECR tokens last 12 hours.
+ecrPullSecret:
+  enabled: true
+  name: oan-import-external-records-ecr
+  registry: ""            # default: the host part of image.repository
+  schedule: "0 */6 * * *"
+  awsCliImage: amazon/aws-cli:2.36.43
+  kubectlImage: alpine/k8s:1.31.1
+# Further pull secrets for every pod, as [{name: ...}].
+imagePullSecrets: []
+
+# The Secret with the passwords (README.md). Only these keys are read:
+#   POSTGRES_PASSWORD      the bundled PostgreSQL (Odoo's db_password)
+#   ODOO_MASTER_PASSWORD   Odoo's master password (admin_passwd), which guards the database service
+#   ODOO_ADMIN_PASSWORD    the password the user "admin" gets when the database is first created; later changes are
+#                          made in Odoo, not here
+existingSecret: oan-import-external-records
+
+odoo:
+  # The one database this Odoo serves (db_name and dbfilter); the database manager is off (list_db = False).
+  database: oan
+  # Installed when the database has no g2p_ati_gen2_publish yet; it installs the other two modules.
+  install: g2p_ati_gen2_publish
+  # Upgraded on every start of the pod (a deploy of a new image), before Odoo serves. Empty: no upgrade.
+  update: g2p_draft_publish,g2p_ati_integrations,g2p_ati_gen2_publish
+  # System parameters (ir.config_parameter) set on start only when they have no value yet, so a change made in
+  # Settings is kept. Sending stays off until g2p_ati_gen2_publish.enabled is turned on in Settings.
+  settings: {}
+  # Further odoo.conf options, as option: value.
+  config: {}
+  port: 8069
+  # Odoo's sessions and attachments (data_dir /var/lib/odoo). Kept when the release is uninstalled.
+  filestore:
+    storage: 5Gi
+    storageClass: ""      # the cluster default
+  resources:
+    requests: {cpu: 100m, memory: 512Mi}
+    limits: {memory: 2Gi}
+  service:
+    type: ClusterIP
+    port: 8069
+
+# Optional public route through the Istio Gateway. The host must be one of the environment's agreed public hosts
+# (environments/<env>/endpoints.yaml); with it on, Odoo trusts the proxy's X-Forwarded headers (proxy_mode).
+virtualService:
+  enabled: false
+  host: ""
+  gateway: istio-system/development
+
+# Given to every pod of the service.
+podAnnotations:
+  sidecar.istio.io/inject: "false"
+
+# Odoo's own database. Never the registry's.
+postgres:
+  image: postgres:16-alpine
+  user: odoo
+  storage: 10Gi
+  storageClass: ""        # the cluster default
+  resources: {}
+
+nodeSelector: {}
+affinity: {}
+tolerations: []

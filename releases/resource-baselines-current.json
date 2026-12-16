@@ -3206,5 +3206,135 @@
         }
       }
     }
+  },
+  "oan-import-external-records": {
+    "sourceCommit": "9387d86d7199ba73ac82564463490b6b23bdd18c",
+    "scope": "new chart in 0.1.0-dev.1 for oan-import-external-records (Odoo 17 with the Imported Records modules): Odoo Deployment with init containers that write odoo.conf and install or upgrade the modules, filestore PersistentVolumeClaim (kept), PostgreSQL StatefulSet, settings ConfigMap and ECR pull-secret refresher (hook Job + CronJob) by default; the Secret oan-import-external-records referenced for POSTGRES_PASSWORD, ODOO_MASTER_PASSWORD and ODOO_ADMIN_PASSWORD",
+    "resourceIdentities": [
+      [
+        "apps/v1",
+        "Deployment",
+        "verify-a",
+        "verify-odoo"
+      ],
+      [
+        "apps/v1",
+        "StatefulSet",
+        "verify-a",
+        "verify-postgres"
+      ],
+      [
+        "batch/v1",
+        "CronJob",
+        "verify-a",
+        "verify-ecr-refresh"
+      ],
+      [
+        "batch/v1",
+        "Job",
+        "verify-a",
+        "verify-ecr-refresh-init"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "Role",
+        "verify-a",
+        "verify-ecr-refresh"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "Role",
+        "verify-a",
+        "verify-ecr-refresh-init"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "RoleBinding",
+        "verify-a",
+        "verify-ecr-refresh"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "RoleBinding",
+        "verify-a",
+        "verify-ecr-refresh-init"
+      ],
+      [
+        "v1",
+        "ConfigMap",
+        "verify-a",
+        "verify"
+      ],
+      [
+        "v1",
+        "PersistentVolumeClaim",
+        "verify-a",
+        "verify-filestore"
+      ],
+      [
+        "v1",
+        "Service",
+        "verify-a",
+        "verify-odoo"
+      ],
+      [
+        "v1",
+        "Service",
+        "verify-a",
+        "verify-postgres"
+      ],
+      [
+        "v1",
+        "ServiceAccount",
+        "verify-a",
+        "verify-ecr-refresh"
+      ],
+      [
+        "v1",
+        "ServiceAccount",
+        "verify-a",
+        "verify-ecr-refresh-init"
+      ]
+    ],
+    "secretKeyReferences": [
+      [
+        "oan-import-external-records",
+        "ODOO_ADMIN_PASSWORD"
+      ],
+      [
+        "oan-import-external-records",
+        "ODOO_MASTER_PASSWORD"
+      ],
+      [
+        "oan-import-external-records",
+        "POSTGRES_PASSWORD"
+      ]
+    ],
+    "selectors": {
+      "Service/verify-odoo": {
+        "app.kubernetes.io/name": "oan-import-external-records",
+        "app.kubernetes.io/instance": "verify",
+        "app.kubernetes.io/component": "odoo"
+      },
+      "Service/verify-postgres": {
+        "app.kubernetes.io/name": "oan-import-external-records",
+        "app.kubernetes.io/instance": "verify",
+        "app.kubernetes.io/component": "postgres"
+      },
+      "Deployment/verify-odoo": {
+        "matchLabels": {
+          "app.kubernetes.io/name": "oan-import-external-records",
+          "app.kubernetes.io/instance": "verify",
+          "app.kubernetes.io/component": "odoo"
+        }
+      },
+      "StatefulSet/verify-postgres": {
+        "matchLabels": {
+          "app.kubernetes.io/name": "oan-import-external-records",
+          "app.kubernetes.io/instance": "verify",
+          "app.kubernetes.io/component": "postgres"
+        }
+      }
+    }
   }
 }

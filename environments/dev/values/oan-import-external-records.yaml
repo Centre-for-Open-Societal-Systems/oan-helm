@@ -1,0 +1,15 @@
+# Values for the oan-import-external-records chart on oan_dev. Release `oan-import-external-records`, namespace
+# `farmer-services`, next to oan-nidp-integration, oan-pula-integration and oan-land-api-integration, the dev Farmer
+# Registry (namespace farmer) and the Commons services (namespace commons). Deployed by the
+# oan-import-external-records Jenkinsfile on develop, which also passes the image it just published. Passwords are in
+# the Secret oan-import-external-records (charts/oan-import-external-records/README.md), never here.
+#
+# Nothing here sends to the registry: Send farmers to the Registry (g2p_ati_gen2_publish.enabled) is off at install
+# and is turned on in Imported Records -> Configurations -> Settings once agreed. The Partner API URL below is only
+# filled in when the parameter has no value yet. No public route: reach Odoo with kubectl port-forward.
+odoo:
+  settings:
+    g2p_ati_gen2_publish.partner_api_url: http://farmer-registry-partner-api.farmer.svc.cluster.local
+
+postgres:
+  storage: 10Gi
