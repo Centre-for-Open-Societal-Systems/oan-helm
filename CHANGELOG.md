@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-a2c-ui 0.0.1-develop.54 (develop)
+
+- Merge pull request #179 from apoorvanengineer-cpu/fix/A2C-563-restore-otp-consent (Centre-for-Open-Societal-Systems/oan_a2c_ui@2a2a5de80f08)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-16
+
 ### openg2p-livestock-registry 1.0.2-develop.45 (develop)
 
 - Read the Livestock approver resolver credential from a Secret (#335) (Centre-for-Open-Societal-Systems/livestock-registry@903a94d99393)
