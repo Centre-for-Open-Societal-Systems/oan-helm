@@ -143,16 +143,11 @@ that Deployment and whether it serves traffic (a VirtualService `livestock-dashb
 
 | Environment | Id generator image | Redis image |
 | --- | --- | --- |
-| New Dev (Farmer, Crop sown, Livestock) | `registry.gitlab.com/openg2p/platform-services/id-generator/openg2p-id-generator:0.0.0-develop.42` | `docker.io/openg2p/redis:7.2.5-debian-12-r4` |
-| New Dev (Development Agent) | `openg2p/openg2p-id-generator:1.1.2` | same |
-| Staging (Farmer, Livestock, Development Agent) | `openg2p/openg2p-id-generator:1.1.2` | same |
-| Staging (Crop sown) | `registry.gitlab.com/openg2p/platform-services/id-generator/openg2p-id-generator:0.0.0-develop.42` | same |
+| New Dev (Farmer, Crop sown, Livestock, Development Agent) | `openg2p/openg2p-id-generator:1.1.2` | `docker.io/openg2p/redis:7.2.5-debian-12-r4` |
+| Staging (Farmer, Crop sown, Livestock, Development Agent) | `openg2p/openg2p-id-generator:1.1.2` | same |
 
-Drift: three New Dev registries and staging Crop sown pull the id generator from GitLab. Staging
-Farmer, Livestock and Development Agent, and New Dev Development Agent, use the published
-`openg2p/openg2p-id-generator:1.1.2`. The OpenG2P versions repository lists `id-generator` 1.1.2 as the latest
-release. The GitLab path depends on a registry the project no longer controls; moving to 1.1.2 removes that
-dependency. Not verified: whether the two images behave the same.
+Every environment uses the published `openg2p/openg2p-id-generator:1.1.2`, the latest `id-generator` release in the
+OpenG2P versions repository. Images and charts come from the published `openg2p/*` repositories.
 
 ## 4. Commons services
 
@@ -220,7 +215,6 @@ release `da-registry` in the namespace `da-registry` on both clusters.
 | 2 | Development Agent on staging: only id generator and Redis run | Staging has no Development Agent |
 | 3 | Farmer connector: staging image older than New Dev | Staging connector lacks the admin login |
 | 4 | Platform pin: Farmer rc.625, others rc.614, latest rc.681 | Registries diverge in platform behavior |
-| 5 | Id generator: GitLab image on New Dev and staging Crop sown | Dependency on a registry outside the project |
 | 6 | Livestock dashboard API digest differs; staging runs a Docker Hub dashboard user interface | Unreviewed image on staging |
 | 7 | Rancher and Kubernetes versions differ | Staging rehearsals do not prove New Dev behavior for platform changes |
 | 8 | Staging has no Crop sown dashboard, yet `oan-dashboards` on staging is configured to read the Crop sown dashboard API | The Crop sown tile on the staging shared dashboard has no source |
