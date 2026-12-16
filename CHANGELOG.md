@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-farmer-app-service 0.0.1-staging.7 (staging)
+
+- Merge pull request #20 from arnavam/feat/a2c-consent-request-routes (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a0c9c5fd5b7b)
+- Images and rollback: [releases/history/staging/oan-farmer-app-service.md](releases/history/staging/oan-farmer-app-service.md)
+
+## 2026-12-16
+
 ### oan-da-services 0.0.11-develop.140 (develop)
 
 - Merge pull request #197 from pushkar-srivastava-oan/feat/dashboard-geography-breakdown (Centre-for-Open-Societal-Systems/oan_da_app_services@f7be561ad22a)
