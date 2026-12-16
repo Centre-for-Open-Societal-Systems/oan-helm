@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-cropsown-registry 1.0.3-develop.41 (develop)
+
+- Guard extension Python growth in pull requests (#409) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c199b4866f5b)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-16
+
 ### openg2p-livestock-registry 1.0.2-develop.44 (develop)
 
 - Guard extension Python growth in pull requests (#341) (Centre-for-Open-Societal-Systems/livestock-registry@33a224f2987d)
