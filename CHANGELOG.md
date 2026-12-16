@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.121 (develop)
+
+- Ask disability, its type and severity on the web intake as Gen 1 does (#494) (Centre-for-Open-Societal-Systems/farmer-registry@e620529e454c)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### oan-grievance-gateway 0.0.1-develop.149 (develop)
 
 - Merge pull request #194 from arnavam/fix/ivr-skip-jurisdiction-check (Centre-for-Open-Societal-Systems/oan_grievance_service@6ced27b04346)
