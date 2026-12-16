@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.140
+
+<!-- source-commit: f7be561ad22aff313c4fdbdc6947c706f40971ee version: 0.0.11-develop.140 -->
+Published 2026-12-16. Archive SHA-256 `e8e6aae62c095647911d1001713f1bc7dbbe94805fc676cc4f22f1da76350702`.
+
+- Change: Merge pull request #197 from pushkar-srivastava-oan/feat/dashboard-geography-breakdown
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@f7be561ad22a](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/f7be561ad22aff313c4fdbdc6947c706f40971ee)
+- Changes since 0.0.11-develop.139: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c6a3d11a73a430d0b154640876da7e38ad0f8d56...f7be561ad22aff313c4fdbdc6947c706f40971ee
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.140` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.140.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.139
 
 <!-- source-commit: c6a3d11a73a430d0b154640876da7e38ad0f8d56 version: 0.0.11-develop.139 -->

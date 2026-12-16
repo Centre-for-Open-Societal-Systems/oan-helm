@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-da-services 0.0.11-develop.140 (develop)
+
+- Merge pull request #197 from pushkar-srivastava-oan/feat/dashboard-geography-breakdown (Centre-for-Open-Societal-Systems/oan_da_app_services@f7be561ad22a)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.140 (develop)
+
+- Merge pull request #197 from pushkar-srivastava-oan/feat/dashboard-geography-breakdown (Centre-for-Open-Societal-Systems/oan_da_app_services@f7be561ad22a)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-16
+
 ### openg2p-da-registry 1.0.1-develop.28 (develop)
 
 - Release bot: do not require the workflow on the default branch (#125) (Centre-for-Open-Societal-Systems/da-registry@282b4a311441)
