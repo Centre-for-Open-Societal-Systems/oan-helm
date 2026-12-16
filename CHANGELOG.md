@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.120 (develop)
+
+- Take only the Gen1 2.4.6 name and phone formats in the staff form (#492) (Centre-for-Open-Societal-Systems/farmer-registry@72c720b2d610)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### openg2p-da-registry 1.0.2-develop.32 (develop)
 
 - chore: bump release version to 1.0.2 (Centre-for-Open-Societal-Systems/da-registry@d17b942eb2a9)
