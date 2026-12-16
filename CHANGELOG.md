@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-da-app-ui 0.0.1-develop.120 (develop)
+
+- Merge pull request #165 from Nikky-05/fix/broadcast-changes (Centre-for-Open-Societal-Systems/oan_da_app_ui@2e33a4a4857a)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-16
+
 ### oan-da-services 0.0.11-develop.144 (develop)
 
 - Merge pull request #201 from Nikky-05/feat/broadcast-sent-list (Centre-for-Open-Societal-Systems/oan_da_app_services@45efc68b4495)
