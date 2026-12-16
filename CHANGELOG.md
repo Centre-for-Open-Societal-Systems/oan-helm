@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.113 (develop)
+
+- Merge pull request #479 from anteneh1621/feat/intake-match-odk-sections (Centre-for-Open-Societal-Systems/farmer-registry@34711cc2ba57)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### openg2p-cropsown-registry 1.0.3-develop.41 (develop)
 
 - Guard extension Python growth in pull requests (#409) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c199b4866f5b)
