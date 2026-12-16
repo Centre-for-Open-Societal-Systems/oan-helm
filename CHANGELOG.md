@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-da-registry 1.0.1-develop.27 (develop)
+
+- Merge pull request #123 from yash7473/feature/da-record-status (Centre-for-Open-Societal-Systems/da-registry@b514a0752e12)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-16
+
 ### openg2p-farmer-registry 1.0.6-develop.110 (develop)
 
 - Sample members answer their relationship to the head; test applies conditional rules (#480) (Centre-for-Open-Societal-Systems/farmer-registry@815e53cac9c4)
