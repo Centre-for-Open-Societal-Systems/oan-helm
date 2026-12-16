@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-da-services 0.0.11-develop.144 (develop)
+
+- Merge pull request #201 from Nikky-05/feat/broadcast-sent-list (Centre-for-Open-Societal-Systems/oan_da_app_services@45efc68b4495)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.144 (develop)
+
+- Merge pull request #201 from Nikky-05/feat/broadcast-sent-list (Centre-for-Open-Societal-Systems/oan_da_app_services@45efc68b4495)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-16
+
 ### oan-sandbox 1.0.0-develop.68 (develop)
 
 - Merge pull request #41 from arnavam/feat/deploy-partner-gateway (Centre-for-Open-Societal-Systems/sandbox-platform@6a024808499a)

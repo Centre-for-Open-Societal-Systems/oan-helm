@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.144
+
+<!-- source-commit: 45efc68b4495d70f3d25ab046f6ddbc80a62685d version: 0.0.11-develop.144 -->
+Published 2026-12-16. Archive SHA-256 `1aa7ab000fc8378c5e5782f34624d5aaf12199624626ea7bece38bb5bb1b79d3`.
+
+- Change: Merge pull request #201 from Nikky-05/feat/broadcast-sent-list
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@45efc68b4495](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/45efc68b4495d70f3d25ab046f6ddbc80a62685d)
+- Changes since 0.0.11-develop.143: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/824b0ed4298070b27d82e0fb1fe73a58c9cc144d...45efc68b4495d70f3d25ab046f6ddbc80a62685d
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.144.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.143
 
 <!-- source-commit: 824b0ed4298070b27d82e0fb1fe73a58c9cc144d version: 0.0.11-develop.143 -->
