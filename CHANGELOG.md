@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-identitygovernance-ui 0.0.0-staging.11 (staging)
+
+- Merge pull request #14 from meghamishra0708/fix/G2R-779-reenable-client (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@d0599d30bf3f)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2026-12-16
+
 ### oan-a2c-ui 0.0.1-develop.56 (develop)
 
 - Merge pull request #182 from apoorvanengineer-cpu/fix/A2C-595-signup-name-email-limits (Centre-for-Open-Societal-Systems/oan_a2c_ui@1565d9e0a6a8)
