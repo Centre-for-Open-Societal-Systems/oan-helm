@@ -1,0 +1,20 @@
+{{- if .Values.virtualService.enabled }}
+# Optional public route to Odoo through the environment's Istio Gateway (off by default).
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ include "importer.fullname" . }}
+  labels:
+    {{- include "importer.labels" . | nindent 4 }}
+spec:
+  hosts:
+    - {{ required "virtualService.host is required" .Values.virtualService.host | quote }}
+  gateways:
+    - {{ required "virtualService.gateway is required" .Values.virtualService.gateway | quote }}
+  http:
+    - route:
+        - destination:
+            host: {{ include "importer.fullname" . }}-odoo
+            port:
+              number: {{ .Values.odoo.service.port }}
+{{- end }}

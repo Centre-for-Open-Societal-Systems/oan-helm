@@ -1,0 +1,163 @@
+{{- $secret := .Values.existingSecret }}
+{{- $fullname := include "importer.fullname" . }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $fullname }}-odoo
+  labels:
+    {{- include "importer.labels" . | nindent 4 }}
+    app.kubernetes.io/component: odoo
+spec:
+  # One replica: Odoo runs its scheduled actions in-process, and the filestore volume is ReadWriteOnce. Recreate, so
+  # the old pod has let go of the volume before the new one upgrades the modules.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "importer.selector" (dict "root" . "component" "odoo") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "importer.labels" . | nindent 8 }}
+        app.kubernetes.io/component: odoo
+      annotations:
+        {{- include "importer.podAnnotations" . | nindent 8 }}
+    spec:
+      {{- include "importer.scheduling" . | nindent 6 }}
+      securityContext:
+        # The image runs as user odoo; the volume's group lets it write the filestore.
+        fsGroup: 101
+        fsGroupChangePolicy: OnRootMismatch
+      initContainers:
+        # odoo.conf with the passwords, in memory only.
+        - name: config
+          image: {{ include "importer.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -eu
+              { cat /config/odoo.conf; printf 'db_password = %s\nadmin_passwd = %s\n' "$DB_PASSWORD" "$MASTER_PASSWORD"; } > /etc/odoo-run/odoo.conf
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: {{ $secret }}, key: POSTGRES_PASSWORD}
+            - name: MASTER_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: {{ $secret }}, key: ODOO_MASTER_PASSWORD}
+          volumeMounts:
+            - {name: config, mountPath: /config, readOnly: true}
+            - {name: run-config, mountPath: /etc/odoo-run}
+          resources:
+            {{- toYaml .Values.odoo.resources | nindent 12 }}
+        # Install the modules into a new database, or upgrade them, before Odoo serves (configmap.yaml, modules.sh).
+        - name: modules
+          image: {{ include "importer.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/bash", "/config/modules.sh"]
+          env:
+            - name: ODOO_RC
+              value: /etc/odoo-run/odoo.conf
+            - name: DB_HOST
+              value: {{ printf "%s-postgres" $fullname | quote }}
+            - name: DB_USER
+              value: {{ .Values.postgres.user | quote }}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: {{ $secret }}, key: POSTGRES_PASSWORD}
+            - name: ODOO_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: {{ $secret }}, key: ODOO_ADMIN_PASSWORD}
+            - name: ODOO_DATABASE
+              value: {{ .Values.odoo.database | quote }}
+            - name: ODOO_INSTALL
+              value: {{ required "odoo.install is required" .Values.odoo.install | quote }}
+            - name: ODOO_UPDATE
+              value: {{ .Values.odoo.update | quote }}
+            - name: ODOO_SETTINGS
+              value: {{ .Values.odoo.settings | default dict | toJson | quote }}
+          volumeMounts:
+            - {name: config, mountPath: /config, readOnly: true}
+            - {name: run-config, mountPath: /etc/odoo-run, readOnly: true}
+            - {name: filestore, mountPath: /var/lib/odoo}
+          resources:
+            {{- toYaml .Values.odoo.resources | nindent 12 }}
+      containers:
+        - name: odoo
+          image: {{ include "importer.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            # The image's entrypoint reads the database settings from this file too.
+            - name: ODOO_RC
+              value: /etc/odoo-run/odoo.conf
+          ports:
+            - name: http
+              containerPort: {{ .Values.odoo.port }}
+          # /web/health answers without a database or a login.
+          startupProbe:
+            httpGet: {path: /web/health, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /web/health, port: http}
+            periodSeconds: 15
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /web/health, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 6
+          volumeMounts:
+            - {name: run-config, mountPath: /etc/odoo-run, readOnly: true}
+            - {name: filestore, mountPath: /var/lib/odoo}
+          resources:
+            {{- toYaml .Values.odoo.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ $fullname }}
+        - name: run-config
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
+        - name: filestore
+          persistentVolumeClaim:
+            claimName: {{ $fullname }}-filestore
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullname }}-odoo
+  labels:
+    {{- include "importer.labels" . | nindent 4 }}
+    app.kubernetes.io/component: odoo
+spec:
+  type: {{ .Values.odoo.service.type }}
+  selector:
+    {{- include "importer.selector" (dict "root" . "component" "odoo") | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.odoo.service.port }}
+      targetPort: http
+---
+# Odoo's sessions and attachments. Kept by Helm when the release is uninstalled, as the database volume is.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $fullname }}-filestore
+  labels:
+    {{- include "importer.labels" . | nindent 4 }}
+    app.kubernetes.io/component: odoo
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: ["ReadWriteOnce"]
+  {{- with .Values.odoo.filestore.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.odoo.filestore.storage }}
