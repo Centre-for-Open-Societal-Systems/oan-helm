@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.115 (develop)
+
+- Merge pull request #481 from anteneh1621/feat/intake-odk-languages-water-sources-and-dropdowns (Centre-for-Open-Societal-Systems/farmer-registry@8f1d9db78027)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### oan-sandbox 1.0.0-staging.4 (staging)
 
 - Merge pull request #39 from pavanns/promote/develop-to-staging-38 (Centre-for-Open-Societal-Systems/sandbox-platform@8481ca71abe7)
