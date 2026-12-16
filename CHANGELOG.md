@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-da-registry 1.0.1-develop.28 (develop)
+
+- Release bot: do not require the workflow on the default branch (#125) (Centre-for-Open-Societal-Systems/da-registry@282b4a311441)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-16
+
 ### openg2p-cropsown-registry 1.0.3-develop.40 (develop)
 
 - Merge pull request #407 from pavanns/ci/dashboard-prod-from-main (Centre-for-Open-Societal-Systems/cropsown-regsitry@6ea07c43ca23)
