@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-da-registry 1.0.1-develop.29 (develop)
+
+- Guard extension Python growth in pull requests (#121) (Centre-for-Open-Societal-Systems/da-registry@a5d677109e41)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-16
+
 ### oan-farmer-app-service 0.0.1-staging.7 (staging)
 
 - Merge pull request #20 from arnavam/feat/a2c-consent-request-routes (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a0c9c5fd5b7b)
