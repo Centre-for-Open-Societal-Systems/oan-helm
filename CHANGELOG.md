@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### oan-a2c-ui 0.0.1-develop.55 (develop)
+
+- Merge pull request #180 from apoorvanengineer-cpu/fix/A2C-562-ui-save-draft (Centre-for-Open-Societal-Systems/oan_a2c_ui@ed1c9e392e02)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-16
+
 ### oan-a2c-ui 0.0.1-develop.54 (develop)
 
 - Merge pull request #179 from apoorvanengineer-cpu/fix/A2C-563-restore-otp-consent (Centre-for-Open-Societal-Systems/oan_a2c_ui@2a2a5de80f08)
