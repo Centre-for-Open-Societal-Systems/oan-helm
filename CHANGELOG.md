@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-da-registry 1.0.1-staging.6 (staging)
+
+- Merge pull request #123 from yash7473/feature/da-record-status (Centre-for-Open-Societal-Systems/da-registry@b514a0752e12)
+- Images and rollback: [releases/history/staging/openg2p-da-registry.md](releases/history/staging/openg2p-da-registry.md)
+
+## 2026-12-16
+
 ### openg2p-livestock-registry 1.0.2-develop.43 (develop)
 
 - Merge pull request #340 from pavanns/ci/dashboard-prod-from-main (Centre-for-Open-Societal-Systems/livestock-registry@44903af1166a)
