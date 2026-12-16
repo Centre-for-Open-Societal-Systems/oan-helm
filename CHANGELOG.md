@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-16
 
+### openg2p-farmer-registry 1.0.6-develop.119 (develop)
+
+- Require the Amharic names when the Local Language is Amharic (#491) (Centre-for-Open-Societal-Systems/farmer-registry@4311cc0adf87)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-16
+
 ### oan-da-services 0.0.11-develop.141 (develop)
 
 - Merge pull request #193 from pushkar-srivastava-oan/DA-517-da-reg-ser-edit-profile-executive-upload-profile-photo-error-message-on-click-of-save-button (Centre-for-Open-Societal-Systems/oan_da_app_services@0aff7db91f57)
