@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-16
+
+### openg2p-farmer-registry 1.0.6-develop.110 (develop)
+
+- Sample members answer their relationship to the head; test applies conditional rules (#480) (Centre-for-Open-Societal-Systems/farmer-registry@815e53cac9c4)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
 ## 2026-12-15
 
 ### openg2p-farmer-registry 1.0.6-develop.106 (develop)
