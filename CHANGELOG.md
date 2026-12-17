@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-services 0.0.11-staging.29 (staging)
+
+- Merge pull request #212 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@8d3085c57194)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.29 (staging)
+
+- Merge pull request #212 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@8d3085c57194)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-17
+
 ### oan-da-services 0.0.11-develop.150 (develop)
 
 - Merge pull request #211 from VSV-Coders/chore/apisix-gateway-routes (Centre-for-Open-Societal-Systems/oan_da_app_services@bbf6fc303910)
