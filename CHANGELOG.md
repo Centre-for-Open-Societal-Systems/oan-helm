@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-app-ui 0.0.1-develop.125 (develop)
+
+- Merge pull request #175 from meghamishra0708/feature/visit-farmer-mobile (Centre-for-Open-Societal-Systems/oan_da_app_ui@c80a5eeef99e)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.141 (develop)
 
 - fix(land): drop the dependent reporting views before converting year_of_acquisition (Centre-for-Open-Societal-Systems/farmer-registry@bbd714bde235)

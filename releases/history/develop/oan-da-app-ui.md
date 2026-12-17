@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.125
+
+<!-- source-commit: c80a5eeef99e1c488fb6c13949711d1983ce4e91 version: 0.0.1-develop.125 -->
+Published 2026-12-17. Archive SHA-256 `2cdfa3233c34923a048f0b6db03519b1042ec3548653749255140d1d82d1530b`.
+
+- Change: Merge pull request #175 from meghamishra0708/feature/visit-farmer-mobile
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@c80a5eeef99e](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/c80a5eeef99e1c488fb6c13949711d1983ce4e91)
+- Changes since 0.0.1-develop.124: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/e7841aaf5065f7bb7af416650f7163bd1f715dae...c80a5eeef99e1c488fb6c13949711d1983ce4e91
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.125` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.125.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.124
 
 <!-- source-commit: e7841aaf5065f7bb7af416650f7163bd1f715dae version: 0.0.1-develop.124 -->
