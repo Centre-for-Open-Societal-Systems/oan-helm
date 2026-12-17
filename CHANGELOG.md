@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-identitygovernance-gateway 0.0.0-develop.28 (develop)
+
+- Merge pull request #57 from arnavam/feat/role-description (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@0d4061b3ea45)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.28 (develop)
+
+- Merge pull request #57 from arnavam/feat/role-description (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@0d4061b3ea45)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.136 (develop)
 
 - chore: track .claude/skills so the team shares the same skill set (Centre-for-Open-Societal-Systems/farmer-registry@3e69e062bb51)
