@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-services 0.0.11-staging.27 (staging)
+
+- Merge pull request #207 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@14405f3a732e)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.27 (staging)
+
+- Merge pull request #207 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@14405f3a732e)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.135 (develop)
 
 - Show the map pin latitude with its decimals and the member ODK id in the Household members table (#510) (Centre-for-Open-Societal-Systems/farmer-registry@3a5e215db428)
