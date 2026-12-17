@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.131 (develop)
+
+- Poll the Gen1 form farmer_profile_test from git in the dev connector definitions (#506) (Centre-for-Open-Societal-Systems/farmer-registry@800bbf966a32)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### oan-pula-integration 0.1.0-staging.3 (staging)
 
 - Merge pull request #14 from pavanns/promote/develop-to-staging-13 (Centre-for-Open-Societal-Systems/oan-pula-integration@bd682d3b90b2)
