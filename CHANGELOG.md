@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-sandbox 1.0.0-develop.69 (develop)
+
+- Merge pull request #45 from snehaldeshpandeoas-rgb/feat/apisix-base-url-develop (Centre-for-Open-Societal-Systems/sandbox-platform@d06c1567c8ab)
+- Images and rollback: [releases/history/develop/oan-sandbox.md](releases/history/develop/oan-sandbox.md)
+
+## 2026-12-17
+
 ### oan-da-app-ui 0.0.1-staging.23 (staging)
 
 - Merge pull request #171 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@30c709b05184)

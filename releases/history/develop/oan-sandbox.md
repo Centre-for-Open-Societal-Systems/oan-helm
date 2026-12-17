@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.0-develop.69
+
+<!-- source-commit: d06c1567c8aba8eae4aad5593730924743dbc335 version: 1.0.0-develop.69 -->
+Published 2026-12-17. Archive SHA-256 `dd03788abff5f1867306a49f0efc301afcd89131b828ebb60964550bc9493258`.
+
+- Change: Merge pull request #45 from snehaldeshpandeoas-rgb/feat/apisix-base-url-develop
+- Source: [Centre-for-Open-Societal-Systems/sandbox-platform@d06c1567c8ab](https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform/commit/d06c1567c8aba8eae4aad5593730924743dbc335)
+- Changes since 1.0.0-develop.68: https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform/compare/6a024808499a91979f285f80df04551ad25be675...d06c1567c8aba8eae4aad5593730924743dbc335
+
+| Values path | Image |
+| --- | --- |
+| `api.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/sandbox-platform/oan-sandbox-api:1.0.0-develop.69` |
+| `web.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/sandbox-platform/oan-sandbox-web:1.0.0-develop.69` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-sandbox-1-1794475648 https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-sandbox-1.0.0-develop.69.tgz -n sandbox --reset-values -f helm/environments/dev/oan-sandbox.yaml --wait --timeout 15m
+```
+
 ## 1.0.0-develop.68
 
 <!-- source-commit: 6a024808499a91979f285f80df04551ad25be675 version: 1.0.0-develop.68 -->
