@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-identitygovernance-ui 0.0.0-develop.15 (develop)
+
+- Merge pull request #16 from arnavam/feat/iam-permission-catalogue (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@6080fa7739bb)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+## 2026-12-17
+
 ### oan-identitygovernance-ui 0.0.0-staging.12 (staging)
 
 - Merge pull request #14 from meghamishra0708/fix/G2R-779-reenable-client (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@d0599d30bf3f)
