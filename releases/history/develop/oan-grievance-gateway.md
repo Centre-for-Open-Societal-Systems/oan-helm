@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.153
+
+<!-- source-commit: 7bec3e9c3c08232e94d1075694806b07ecb9f1cc version: 0.0.1-develop.153 -->
+Published 2026-12-17. Archive SHA-256 `b01ddc77d59ed7f52c6e5670d08887d4876b72fce16a19c66d4a22c9f46ae2e7`.
+
+- Change: Merge pull request #198 from arnavam/fix/socketio-webserver-config
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@7bec3e9c3c08](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/7bec3e9c3c08232e94d1075694806b07ecb9f1cc)
+- Changes since 0.0.1-develop.149: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/6ced27b04346cfe3a2aceca5a128e2c9e8861902...7bec3e9c3c08232e94d1075694806b07ecb9f1cc
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.153.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.149
 
 <!-- source-commit: 6ced27b04346cfe3a2aceca5a128e2c9e8861902 version: 0.0.1-develop.149 -->
