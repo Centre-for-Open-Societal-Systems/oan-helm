@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-identitygovernance-ui 0.0.0-staging.14 (staging)
+
+- Merge pull request #20 from arnavam/fix/align-ui-develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@c68bb92d9a71)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2026-12-17
+
 ### oan-sandbox 1.0.0-staging.7 (staging)
 
 - Merge pull request #49 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/sandbox-platform@9d5a29bf673b)
