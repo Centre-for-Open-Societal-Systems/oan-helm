@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-cropsown-registry 1.0.4-develop.42 (develop)
+
+- chore: bump release version to 1.0.4 (Centre-for-Open-Societal-Systems/cropsown-regsitry@32c761b01e14)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-17
+
 ### oan-da-services 0.0.11-develop.145 (develop)
 
 - Merge pull request #205 from VSV-Coders/feat/da-kebele-assignment (Centre-for-Open-Societal-Systems/oan_da_app_services@eca9c5d7e9e3)
