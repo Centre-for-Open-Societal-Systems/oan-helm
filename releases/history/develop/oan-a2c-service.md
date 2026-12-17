@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.106
+
+<!-- source-commit: 86cff6df32416cfc16f0f9608da55f29dc1858e9 version: 0.0.1-develop.106 -->
+Published 2026-12-17. Archive SHA-256 `b7700e93fe583f198055d13ada385246c51b46623b7b0c138d2c1ed327eef850`.
+
+- Change: Merge pull request #239 from arnavam/fix/socketio-webserver-config
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@86cff6df3241](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/86cff6df32416cfc16f0f9608da55f29dc1858e9)
+- Changes since 0.0.1-develop.103: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/96940b3fb2757769c8be5717922ffd46bf9b6070...86cff6df32416cfc16f0f9608da55f29dc1858e9
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.106` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.106.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.103
 
 <!-- source-commit: 96940b3fb2757769c8be5717922ffd46bf9b6070 version: 0.0.1-develop.103 -->

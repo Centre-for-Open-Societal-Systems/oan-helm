@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-identitygovernance-gateway 0.0.0-develop.27 (develop)
+
+- Merge pull request #53 from arnavam/feat/registry-permission-catalogue (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1091e3a6aa36)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.27 (develop)
+
+- Merge pull request #53 from arnavam/feat/registry-permission-catalogue (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1091e3a6aa36)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+### oan-a2c-service 0.0.1-develop.106 (develop)
+
+- Merge pull request #239 from arnavam/fix/socketio-webserver-config (Centre-for-Open-Societal-Systems/oan_a2c@86cff6df3241)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-17
+
 ### oan-grievance-gateway 0.0.1-develop.153 (develop)
 
 - Merge pull request #198 from arnavam/fix/socketio-webserver-config (Centre-for-Open-Societal-Systems/oan_grievance_service@7bec3e9c3c08)
