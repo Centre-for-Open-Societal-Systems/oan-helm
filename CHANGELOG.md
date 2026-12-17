@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.143 (develop)
+
+- Label the land's year of acquisition as a date of acquisition (#514) (Centre-for-Open-Societal-Systems/farmer-registry@42f3103d4df0)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.142 (develop)
 
 - fix(land): label Date of acquisition and send dates from the sample loader (#513) (Centre-for-Open-Societal-Systems/farmer-registry@ca8479df39f0)
