@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.141 (develop)
+
+- fix(land): drop the dependent reporting views before converting year_of_acquisition (Centre-for-Open-Societal-Systems/farmer-registry@bbd714bde235)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### oan-da-services 0.0.11-develop.149 (develop)
 
 - Merge pull request #209 from pushkar-srivastava-oan/feat/visit-gathering-inline-sms-queue (Centre-for-Open-Societal-Systems/oan_da_app_services@6e78359b3d4c)
