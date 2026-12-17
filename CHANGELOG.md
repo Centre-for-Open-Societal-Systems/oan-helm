@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-identitygovernance-gateway 0.0.0-develop.26 (develop)
+
+- Merge pull request #53 from arnavam/feat/registry-permission-catalogue (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1091e3a6aa36)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.26 (develop)
+
+- Merge pull request #53 from arnavam/feat/registry-permission-catalogue (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1091e3a6aa36)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+### oan-a2c-ui 0.0.1-staging.12 (staging)
+
+- Merge pull request #181 from arnavam/feat/da-farmer-linked-leads (Centre-for-Open-Societal-Systems/oan_a2c_ui@85ca577a3222)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-17
+
 ### oan-a2c-ui 0.0.1-develop.57 (develop)
 
 - Merge pull request #181 from arnavam/feat/da-farmer-linked-leads (Centre-for-Open-Societal-Systems/oan_a2c_ui@85ca577a3222)
