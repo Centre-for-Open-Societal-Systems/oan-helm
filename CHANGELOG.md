@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-services 0.0.11-develop.148 (develop)
+
+- Merge pull request #208 from VSV-Coders/DA-529 (Centre-for-Open-Societal-Systems/oan_da_app_services@940acd36ef53)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.148 (develop)
+
+- Merge pull request #208 from VSV-Coders/DA-529 (Centre-for-Open-Societal-Systems/oan_da_app_services@940acd36ef53)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-17
+
 ### oan-da-app-ui 0.0.1-develop.124 (develop)
 
 - Merge pull request #173 from VSV-Coders/fix/geo-area-tree (Centre-for-Open-Societal-Systems/oan_da_app_ui@e7841aaf5065)
