@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.130 (develop)
+
+- Restore the Farmer odk_member_id column (#503) (Centre-for-Open-Societal-Systems/farmer-registry@b8710ba2a2a7)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### oan-pula-integration 0.1.0-develop.8 (develop)
 
 - Merge pull request #13 from pavanns/ci/publish-chart-channels (Centre-for-Open-Societal-Systems/oan-pula-integration@3ad6c344710f)
