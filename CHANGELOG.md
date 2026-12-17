@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.135 (develop)
+
+- Show the map pin latitude with its decimals and the member ODK id in the Household members table (#510) (Centre-for-Open-Societal-Systems/farmer-registry@3a5e215db428)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### oan-sandbox 1.0.0-staging.6 (staging)
 
 - Merge pull request #47 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/sandbox-platform@5f96db76fb08)
