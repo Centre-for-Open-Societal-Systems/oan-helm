@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.147
+
+<!-- source-commit: a5b9500af41c3f04fb36e9d24a458fa251709abb version: 0.0.11-develop.147 -->
+Published 2026-12-17. Archive SHA-256 `1fed0ac2156043057819dd67a4224151ed52e834093cf2670f1fc752b57c4b9b`.
+
+- Change: Merge pull request #204 from pushkar-srivastava-oan/feat/broadcast-garage-evidence
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@a5b9500af41c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/a5b9500af41c3f04fb36e9d24a458fa251709abb)
+- Changes since 0.0.11-develop.146: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/5790f9646dc4dd5e5c53f622787b2f080bb7c6a6...a5b9500af41c3f04fb36e9d24a458fa251709abb
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.147` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.147.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.146
 
 <!-- source-commit: 5790f9646dc4dd5e5c53f622787b2f080bb7c6a6 version: 0.0.11-develop.146 -->

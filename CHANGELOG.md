@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-services 0.0.11-develop.147 (develop)
+
+- Merge pull request #204 from pushkar-srivastava-oan/feat/broadcast-garage-evidence (Centre-for-Open-Societal-Systems/oan_da_app_services@a5b9500af41c)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.147 (develop)
+
+- Merge pull request #204 from pushkar-srivastava-oan/feat/broadcast-garage-evidence (Centre-for-Open-Societal-Systems/oan_da_app_services@a5b9500af41c)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.132 (develop)
 
 - Add synthetic submissions of the Gen1 form 2.4.4 and run them through the ODK transform (#508) (Centre-for-Open-Societal-Systems/farmer-registry@c03dfe80f40c)
