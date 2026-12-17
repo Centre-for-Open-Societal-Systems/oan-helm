@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.133 (develop)
+
+- Show the migration check fields read-only in the Data migration related section (#507) (Centre-for-Open-Societal-Systems/farmer-registry@99cc1f2b2de6)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### oan-identitygovernance-ui 0.0.0-develop.15 (develop)
 
 - Merge pull request #16 from arnavam/feat/iam-permission-catalogue (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@6080fa7739bb)
