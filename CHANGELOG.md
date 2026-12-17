@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-grievance-ui 0.0.1-staging.12 (staging)
+
+- Merge pull request #116 from dhruvbhatt701/feature/STG-537-voice-response (Centre-for-Open-Societal-Systems/oan_grievance_ui@8699cff358ba)
+- Images and rollback: [releases/history/staging/oan-grievance-ui.md](releases/history/staging/oan-grievance-ui.md)
+
+## 2026-12-17
+
 ### oan-da-services 0.0.11-develop.146 (develop)
 
 - Merge pull request #206 from VSV-Coders/DA-529 (Centre-for-Open-Societal-Systems/oan_da_app_services@5790f9646dc4)

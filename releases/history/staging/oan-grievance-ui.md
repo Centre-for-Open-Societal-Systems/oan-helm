@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.12
+
+<!-- source-commit: 8699cff358bab833cb664fe14e2b62b3c5ec42ff version: 0.0.1-staging.12 -->
+Published 2026-12-17. Archive SHA-256 `72fb041c220ecc2dda0b6b172a172e0c4da4e4431dd655b3f1279fe0a4f90ad8`.
+
+- Change: Merge pull request #116 from dhruvbhatt701/feature/STG-537-voice-response
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@8699cff358ba](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/8699cff358bab833cb664fe14e2b62b3c5ec42ff)
+- Changes since 0.0.1-staging.11: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/983818100090fcf60b91ae0131ea02bc8da72e10...8699cff358bab833cb664fe14e2b62b3c5ec42ff
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-staging.12@sha256:847d9918c2a79fe940ed8b0c86e2bba6b146a6c8c5f2836acccf04d5a5199ae6` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-ui-0.0.1-staging.12.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.11
 
 <!-- source-commit: 983818100090fcf60b91ae0131ea02bc8da72e10 version: 0.0.1-staging.11 -->
