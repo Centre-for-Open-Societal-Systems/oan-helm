@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-app-ui 0.0.1-develop.123 (develop)
+
+- Merge pull request #172 from meghamishra0708/feature/broadcast-evidence-dashboard-profile (Centre-for-Open-Societal-Systems/oan_da_app_ui@b63c556e0a8d)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-17
+
 ### oan-da-services 0.0.11-staging.27 (staging)
 
 - Merge pull request #207 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@14405f3a732e)

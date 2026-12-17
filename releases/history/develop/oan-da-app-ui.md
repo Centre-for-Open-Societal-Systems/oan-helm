@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.123
+
+<!-- source-commit: b63c556e0a8dcfbfe0d1bbd42bc13c449fe0ff6e version: 0.0.1-develop.123 -->
+Published 2026-12-17. Archive SHA-256 `652b2266197f0edf1316077f5520ce4e854d52fc84f79cd16439088b3dea850b`.
+
+- Change: Merge pull request #172 from meghamishra0708/feature/broadcast-evidence-dashboard-profile
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@b63c556e0a8d](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/b63c556e0a8dcfbfe0d1bbd42bc13c449fe0ff6e)
+- Changes since 0.0.1-develop.122: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/c9516ebdfec965235c48f977126697cfb09fead9...b63c556e0a8dcfbfe0d1bbd42bc13c449fe0ff6e
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.123` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.123.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.122
 
 <!-- source-commit: c9516ebdfec965235c48f977126697cfb09fead9 version: 0.0.1-develop.122 -->
