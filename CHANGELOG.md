@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-services 0.0.11-develop.145 (develop)
+
+- Merge pull request #205 from VSV-Coders/feat/da-kebele-assignment (Centre-for-Open-Societal-Systems/oan_da_app_services@eca9c5d7e9e3)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-17
+
 ### oan-da-app-ui 0.0.1-staging.22 (staging)
 
 - Merge pull request #168 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@bd1c39b1654a)
