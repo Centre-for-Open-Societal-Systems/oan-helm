@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-services 0.0.11-develop.149 (develop)
+
+- Merge pull request #209 from pushkar-srivastava-oan/feat/visit-gathering-inline-sms-queue (Centre-for-Open-Societal-Systems/oan_da_app_services@6e78359b3d4c)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.149 (develop)
+
+- Merge pull request #209 from pushkar-srivastava-oan/feat/visit-gathering-inline-sms-queue (Centre-for-Open-Societal-Systems/oan_da_app_services@6e78359b3d4c)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-17
+
 ### oan-da-app-ui 0.0.1-staging.24 (staging)
 
 - Merge pull request #174 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@36325e31fb2e)
