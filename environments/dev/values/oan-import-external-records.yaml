@@ -6,10 +6,15 @@
 #
 # Nothing here sends to the registry: Send farmers to the Registry (g2p_ati_gen2_publish.enabled) is off at install
 # and is turned on in Imported Records -> Configurations -> Settings once agreed. The Partner API URL below is only
-# filled in when the parameter has no value yet. No public route: reach Odoo with kubectl port-forward.
+# filled in when the parameter has no value yet. Odoo is public at virtualService.host below, through the dev
+# Istio Gateway (chart default istio-system/development); the host is listed in environments/dev/endpoints.yaml.
 odoo:
   settings:
     g2p_ati_gen2_publish.partner_api_url: http://farmer-registry-partner-api.farmer.svc.cluster.local
 
 postgres:
   storage: 10Gi
+
+virtualService:
+  enabled: true
+  host: import-external-records.development.oanstaging.com
