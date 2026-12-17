@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-services 0.0.11-develop.150 (develop)
+
+- Merge pull request #211 from VSV-Coders/chore/apisix-gateway-routes (Centre-for-Open-Societal-Systems/oan_da_app_services@bbf6fc303910)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.150 (develop)
+
+- Merge pull request #211 from VSV-Coders/chore/apisix-gateway-routes (Centre-for-Open-Societal-Systems/oan_da_app_services@bbf6fc303910)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.143 (develop)
 
 - Label the land's year of acquisition as a date of acquisition (#514) (Centre-for-Open-Societal-Systems/farmer-registry@42f3103d4df0)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.150
+
+<!-- source-commit: bbf6fc303910108c80f8e0a7f8efe63b48046b1b version: 0.0.11-develop.150 -->
+Published 2026-12-17. Archive SHA-256 `90358d99a14c80b9752dc26f06e328bad37c586a21dc1146b10a3b3dfa459b21`.
+
+- Change: Merge pull request #211 from VSV-Coders/chore/apisix-gateway-routes
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@bbf6fc303910](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/bbf6fc303910108c80f8e0a7f8efe63b48046b1b)
+- Changes since 0.0.11-develop.149: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6e78359b3d4c08ffeafb05dbbbb32502da3049eb...bbf6fc303910108c80f8e0a7f8efe63b48046b1b
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.150` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.150.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.149
 
 <!-- source-commit: 6e78359b3d4c08ffeafb05dbbbb32502da3049eb version: 0.0.11-develop.149 -->
