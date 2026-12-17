@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.122
+
+<!-- source-commit: c9516ebdfec965235c48f977126697cfb09fead9 version: 0.0.1-develop.122 -->
+Published 2026-12-17. Archive SHA-256 `f3b68e157cae8da7c11c663530daed15b31ed35432b7aa2752332ead32525735`.
+
+- Change: Merge pull request #169 from meghamishra0708/fix/grievance-email-profile-education
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@c9516ebdfec9](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/c9516ebdfec965235c48f977126697cfb09fead9)
+- Changes since 0.0.1-develop.121: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/c6db0a293595dc741b533643b243f1817c3cf063...c9516ebdfec965235c48f977126697cfb09fead9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.122` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.122.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.121
 
 <!-- source-commit: c6db0a293595dc741b533643b243f1817c3cf063 version: 0.0.1-develop.121 -->
