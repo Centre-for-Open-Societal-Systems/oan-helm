@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-app-ui 0.0.1-develop.124 (develop)
+
+- Merge pull request #173 from VSV-Coders/fix/geo-area-tree (Centre-for-Open-Societal-Systems/oan_da_app_ui@e7841aaf5065)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-17
+
 ### oan-identitygovernance-ui 0.0.0-staging.14 (staging)
 
 - Merge pull request #20 from arnavam/fix/align-ui-develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@c68bb92d9a71)
