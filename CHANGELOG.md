@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-import-external-records 0.1.0-staging.2 (staging)
+
+- Merge pull request #5 from pavanns/ci/publish-chart-channels (Centre-for-Open-Societal-Systems/oan-import-external-records@c209b1ceb295)
+- Images and rollback: [releases/history/staging/oan-import-external-records.md](releases/history/staging/oan-import-external-records.md)
+
+## 2026-12-17
+
 ### oan-da-app-ui 0.0.1-develop.122 (develop)
 
 - Merge pull request #169 from meghamishra0708/fix/grievance-email-profile-education (Centre-for-Open-Societal-Systems/oan_da_app_ui@c9516ebdfec9)
