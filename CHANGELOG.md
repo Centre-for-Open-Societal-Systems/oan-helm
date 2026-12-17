@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.134 (develop)
+
+- Let an ODK other farmer's intake be submitted with the answers the form gave (#509) (Centre-for-Open-Societal-Systems/farmer-registry@1d70345c9eba)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### oan-sandbox 1.0.0-develop.69 (develop)
 
 - Merge pull request #45 from snehaldeshpandeoas-rgb/feat/apisix-base-url-develop (Centre-for-Open-Societal-Systems/sandbox-platform@d06c1567c8ab)
