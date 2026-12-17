@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.132 (develop)
+
+- Add synthetic submissions of the Gen1 form 2.4.4 and run them through the ODK transform (#508) (Centre-for-Open-Societal-Systems/farmer-registry@c03dfe80f40c)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### oan-da-app-ui 0.0.1-develop.121 (develop)
 
 - Merge pull request #170 from VSV-Coders/fix/geo-names-everywhere (Centre-for-Open-Societal-Systems/oan_da_app_ui@c6db0a293595)
