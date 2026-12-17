@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-farmer-registry 1.0.7-develop.142 (develop)
+
+- fix(land): label Date of acquisition and send dates from the sample loader (#513) (Centre-for-Open-Societal-Systems/farmer-registry@ca8479df39f0)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-17
+
 ### oan-da-services 0.0.11-staging.28 (staging)
 
 - Merge pull request #210 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@325fb5ac8df1)
