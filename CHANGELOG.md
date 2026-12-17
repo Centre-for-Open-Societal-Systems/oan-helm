@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-app-ui 0.0.1-staging.23 (staging)
+
+- Merge pull request #171 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@30c709b05184)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-17
+
 ### oan-import-external-records 0.1.0-staging.2 (staging)
 
 - Merge pull request #5 from pavanns/ci/publish-chart-channels (Centre-for-Open-Societal-Systems/oan-import-external-records@c209b1ceb295)
