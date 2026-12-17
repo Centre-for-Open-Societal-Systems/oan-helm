@@ -10,7 +10,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.08
-    created: "2026-12-08T16:23:05.09207+05:30"
+    created: "2026-12-16T11:59:52.8132196Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       read-write/read-only to PgBouncer on each DB VM, one Service per database server,
@@ -36,7 +36,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.08
-    created: "2026-12-08T16:23:05.095585+05:30"
+    created: "2026-12-16T11:59:53.499084099Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       read-write/read-only to PgBouncer on each DB VM, one Service per database server,
@@ -62,7 +62,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.04
-    created: "2026-12-08T16:23:05.09507+05:30"
+    created: "2026-12-16T11:59:53.435772951Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       read-write/read-only to PgBouncer on each DB VM, one Service per database server,
@@ -87,7 +87,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.03
-    created: "2026-12-08T16:23:05.094704+05:30"
+    created: "2026-12-16T11:59:53.381150323Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       read-write/read-only to PgBouncer on each DB VM, one Service per database server,
@@ -112,7 +112,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.02
-    created: "2026-12-08T16:23:05.094343+05:30"
+    created: "2026-12-16T11:59:53.26882516Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       read-write/read-only to PgBouncer on each DB VM, Garage S3), the Commons names
@@ -136,7 +136,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.02
-    created: "2026-12-08T16:23:05.094001+05:30"
+    created: "2026-12-16T11:59:53.2155586Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       read-write/read-only to PgBouncer on each DB VM, Garage S3), the Commons names
@@ -160,7 +160,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.02
-    created: "2026-12-08T16:23:05.09365+05:30"
+    created: "2026-12-16T11:59:53.13418Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       RW/RO/PgBouncer, Garage S3), the Commons names the OpenG2P charts expect (commons-garage,
@@ -184,7 +184,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.01
-    created: "2026-12-08T16:23:05.093261+05:30"
+    created: "2026-12-16T11:59:53.0414176Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       RW/RO/PgBouncer, Garage S3), the Commons names the OpenG2P charts expect (commons-garage,
@@ -208,7 +208,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.01
-    created: "2026-12-08T16:23:05.092582+05:30"
+    created: "2026-12-16T11:59:52.9675117Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       RW/RO/PgBouncer, Garage S3), the Commons names the OpenG2P charts expect (commons-garage,
@@ -231,7 +231,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: 2026.12.01
-    created: "2026-12-08T16:23:05.092346+05:30"
+    created: "2026-12-16T11:59:52.8690547Z"
     description: 'ATI oan-cluster platform glue: Services for the VMs outside Kubernetes
       (registry PostgreSQL, Garage), the HAProxy proxy in front of them (PostgreSQL
       RW/RO/PgBouncer, Garage S3), the Commons names the OpenG2P charts expect (commons-garage,
@@ -254,7 +254,7 @@ entries:
       oan.org/environment: ati
     apiVersion: v2
     appVersion: v0.14.0
-    created: "2026-12-08T16:23:05.095851+05:30"
+    created: "2026-12-16T11:59:53.548824515Z"
     description: 'Read-only web view of the ATI Garage object store (Noooste/garage-ui)
       with the staff Keycloak login: the UI, its Secrets (generated on the first install
       and kept), its web route on the Istio ingress Gateway, and a Job that makes
@@ -269,4 +269,16 @@ entries:
     urls:
     - garage-ui-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-08T16:23:05.091329+05:30"
+  oan-pula-integration:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-16T11:59:53.586360003Z"
+    description: Pula (Mavuno) farmer batches into the OAN Farmer Registry. API, Celery
+      worker and beat, with their own Redis and PostgreSQL.
+    digest: 36a46be61f312fe91055baf216ce5ea4880c3cbf987aeb9ff2cff67b7987e421
+    name: oan-pula-integration
+    type: application
+    urls:
+    - oan-pula-integration-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-16T11:59:52.7652483Z"
