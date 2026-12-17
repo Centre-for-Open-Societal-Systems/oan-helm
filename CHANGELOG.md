@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-pula-integration 0.1.0-develop.8 (develop)
+
+- Merge pull request #13 from pavanns/ci/publish-chart-channels (Centre-for-Open-Societal-Systems/oan-pula-integration@3ad6c344710f)
+- Images and rollback: [releases/history/develop/oan-pula-integration.md](releases/history/develop/oan-pula-integration.md)
+
+## 2026-12-17
+
 ### oan-identitygovernance-gateway 0.0.0-develop.27 (develop)
 
 - Merge pull request #53 from arnavam/feat/registry-permission-catalogue (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1091e3a6aa36)
