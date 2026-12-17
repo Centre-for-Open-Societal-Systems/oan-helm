@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.121
+
+<!-- source-commit: c6db0a293595dc741b533643b243f1817c3cf063 version: 0.0.1-develop.121 -->
+Published 2026-12-17. Archive SHA-256 `320f56d289b05ddd46b4c30c23e4ec5493620c1c7829280f366e5a0c83a30909`.
+
+- Change: Merge pull request #170 from VSV-Coders/fix/geo-names-everywhere
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@c6db0a293595](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/c6db0a293595dc741b533643b243f1817c3cf063)
+- Changes since 0.0.1-develop.120: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/2e33a4a4857aa4685857a2efd2670823406d776b...c6db0a293595dc741b533643b243f1817c3cf063
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.121` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.121.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.120
 
 <!-- source-commit: 2e33a4a4857aa4685857a2efd2670823406d776b version: 0.0.1-develop.120 -->

@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-da-app-ui 0.0.1-develop.121 (develop)
+
+- Merge pull request #170 from VSV-Coders/fix/geo-names-everywhere (Centre-for-Open-Societal-Systems/oan_da_app_ui@c6db0a293595)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-17
+
 ### oan-a2c-gateway 0.0.1-staging.24 (staging)
 
 - Merge pull request #241 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c@832350f90b3e)
