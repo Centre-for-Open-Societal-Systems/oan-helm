@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-sandbox 1.0.0-develop.70 (develop)
+
+- Merge pull request #48 from snehaldeshpandeoas-rgb/feat/my-apps-try-link (Centre-for-Open-Societal-Systems/sandbox-platform@27006a13a7fb)
+- Images and rollback: [releases/history/develop/oan-sandbox.md](releases/history/develop/oan-sandbox.md)
+
+## 2026-12-17
+
 ### oan-da-app-ui 0.0.1-develop.123 (develop)
 
 - Merge pull request #172 from meghamishra0708/feature/broadcast-evidence-dashboard-profile (Centre-for-Open-Societal-Systems/oan_da_app_ui@b63c556e0a8d)

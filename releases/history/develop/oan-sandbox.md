@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.0-develop.70
+
+<!-- source-commit: 27006a13a7fb4e3bf4367417dad8a3e585bb3815 version: 1.0.0-develop.70 -->
+Published 2026-12-17. Archive SHA-256 `657b18329b50a5b22a841d5faeafe9e2f8694cdc1ac3e7c9358f26becd3d5f49`.
+
+- Change: Merge pull request #48 from snehaldeshpandeoas-rgb/feat/my-apps-try-link
+- Source: [Centre-for-Open-Societal-Systems/sandbox-platform@27006a13a7fb](https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform/commit/27006a13a7fb4e3bf4367417dad8a3e585bb3815)
+- Changes since 1.0.0-develop.69: https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform/compare/d06c1567c8aba8eae4aad5593730924743dbc335...27006a13a7fb4e3bf4367417dad8a3e585bb3815
+
+| Values path | Image |
+| --- | --- |
+| `api.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/sandbox-platform/oan-sandbox-api:1.0.0-develop.70` |
+| `web.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/sandbox-platform/oan-sandbox-web:1.0.0-develop.70` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-sandbox-1-1794475648 https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-sandbox-1.0.0-develop.70.tgz -n sandbox --reset-values -f helm/environments/dev/oan-sandbox.yaml --wait --timeout 15m
+```
+
 ## 1.0.0-develop.69
 
 <!-- source-commit: d06c1567c8aba8eae4aad5593730924743dbc335 version: 1.0.0-develop.69 -->
