@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-identitygovernance-ui 0.0.0-staging.12 (staging)
+
+- Merge pull request #14 from meghamishra0708/fix/G2R-779-reenable-client (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@d0599d30bf3f)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2026-12-17
+
 ### oan-da-services 0.0.11-develop.147 (develop)
 
 - Merge pull request #204 from pushkar-srivastava-oan/feat/broadcast-garage-evidence (Centre-for-Open-Societal-Systems/oan_da_app_services@a5b9500af41c)

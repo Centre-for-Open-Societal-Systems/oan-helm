@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.12
+
+<!-- source-commit: d0599d30bf3f6ac620155a0adaf47ea6050a35d1 version: 0.0.0-staging.12 -->
+Published 2026-12-17. Archive SHA-256 `cd5604b518887dee53c96fc722c68c1a2f256386d73bd5155d9c0fb7ef21e44e`.
+
+- Change: Merge pull request #14 from meghamishra0708/fix/G2R-779-reenable-client
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@d0599d30bf3f](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/d0599d30bf3f6ac620155a0adaf47ea6050a35d1)
+- Changes since 0.0.0-staging.11: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/d0599d30bf3f6ac620155a0adaf47ea6050a35d1...d0599d30bf3f6ac620155a0adaf47ea6050a35d1
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-staging.12@sha256:071b9afe443589ded5e835c0d738011a7c2be70cc359e2deb0f5475ae93b51bd` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-ui-0.0.0-staging.12.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.11
 
 <!-- source-commit: d0599d30bf3f6ac620155a0adaf47ea6050a35d1 version: 0.0.0-staging.11 -->
