@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-cropsown-registry 1.0.5-develop.49 (develop)
+
+- Fill a blank Farmer name when the intake is submitted, so the list and task cards show it (#422) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d7e5dfd45f59)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-17
+
 ### openg2p-cropsown-registry 1.0.5-staging.19 (staging)
 
 - Refuse a Land ID over 50 characters on the server; seed check by label too (#421) (Centre-for-Open-Societal-Systems/cropsown-regsitry@54b59ac12efe)
