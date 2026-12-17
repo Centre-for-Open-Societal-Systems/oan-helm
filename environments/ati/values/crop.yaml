@@ -103,14 +103,11 @@ registry:
       gateway:
         host: crop-registry-oan.{{ .Values.global.baseDomain }}
   staffApi:
-    # Farmer reference (chart README "Farmer reference"): the public files from the chart's ConfigMap (record contract,
-    # the farmer partner API's DCI signing public key), the Crop lookup key (Secret crop-farmer-lookup-signing-ed25519, registered in
-    # Partner Management as Crop_sown_partner_internal) and the AWE client secret (the chart's cropsown-registry-staff-portal), all
-    # read-only. The anchors repeat the same wiring on the partner API, celery worker and celery beat.
+    # Farmer lookup (chart README "Farmer lookup"): the Crop lookup key (Secret crop-farmer-lookup-signing-ed25519, registered in
+    # Partner Management as Crop_sown_partner_internal) and the AWE client secret (the chart's cropsown-registry-staff-portal), both
+    # read-only files. From 1.0.0-staging.1 the chart renders no farmer-reference ConfigMap: the farmer public key is set inline
+    # below. The anchors repeat the same wiring on the partner API, celery worker and celery beat.
     extraVolumes: &farmerReferenceVolumes
-      - name: farmer-reference
-        configMap:
-          name: cropsown-registry-farmer-reference
       - name: farmer-reference-key
         secret:
           secretName: crop-farmer-lookup-signing-ed25519
@@ -118,9 +115,6 @@ registry:
         secret:
           secretName: cropsown-registry-staff-portal
     extraVolumeMounts: &farmerReferenceMounts
-      - name: farmer-reference
-        mountPath: /etc/farmer-reference/source
-        readOnly: true
       - name: farmer-reference-key
         mountPath: /etc/farmer-reference/lookup-signing-key
         readOnly: true
@@ -135,17 +129,24 @@ registry:
         REGISTRY_FARMER_REFERENCE_SIGNING_KEY_FILE: /etc/farmer-reference/lookup-signing-key/private-key.pem
         REGISTRY_FARMER_REFERENCE_SIGNING_KID: crop-lookup-ed25519-9e31e54b3e3adc20
         REGISTRY_FARMER_REFERENCE_SIGNING_ALGORITHM: EdDSA
-        REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY_FILE: /etc/farmer-reference/source/source-public-key.pem
+        # The farmer partner API's DCI response-signing PUBLIC key (farmer-registry's dciSigning, ConfigMap
+        # farmer/farmer-registry-dci-signing-public, kid farmer-registry-dci-rsa, generated 2026-12-08; FARMER.md).
+        REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY: |
+          -----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApEdnMDNyIWZL7ocQVHxJ
+          VJgvE7p3tALvgN+AlOhx7V7NzSyotRjCGZpx4cc44AXrfdBbmh01A7cAU7sB/HTd
+          RLpenSGXETcNHMvxQa5Z960KMYMUHOw3hJrNO7ec7dkZw2VbVkdMaJh6I7HH4AOy
+          v7BU56y6XowJTL3JwOiJo/3SmG4B6ZgcTQ1yACYEg+1UBB2roJO+ZU4836jWqNxt
+          +0a00aCh/wNvUey6dp0pk5J8B8o+lRITz/gWw2sH52r1zyCJsCYq1eh99sjzRbxN
+          y1EsY+AgiHoqYNvJF0eR4DW13wW2JSj7J9+eOj7C0M48ire2c5JMZiniJNVzwlSR
+          UQIDAQAB
+          -----END PUBLIC KEY-----
         REGISTRY_FARMER_REFERENCE_SOURCE_KID: farmer-registry-dci-rsa
         REGISTRY_FARMER_REFERENCE_SOURCE_ALGORITHM: RS256
         REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: crop-registry
         REGISTRY_FARMER_REFERENCE_CONSENT_CONTROLLER: farmer-registry
         REGISTRY_FARMER_REFERENCE_CONSENT_PURPOSE: registry_intake
         REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer_personal_details,farmer_reference
-        REGISTRY_FARMER_REFERENCE_RECORD_CONTRACT_FILE: /etc/farmer-reference/source/record-contract.json
-        # Partner id stamped on the Farmer reference the lookup stages; the reference ingestion accepts only this value.
-        # Equal to REGISTRY_FARMER_REFERENCE_SENDER_ID.
-        REGISTRY_FARMER_REFERENCE_SOURCE_PARTNER_ID: Crop_sown_partner_internal
         REGISTRY_FARMER_REFERENCE_AWE_TOKEN_URL: https://keycloak-oan.{{ .Values.global.baseDomain }}/realms/staff/protocol/openid-connect/token
         REGISTRY_FARMER_REFERENCE_AWE_CLIENT_ID: cropsown-registry-staff-portal
         REGISTRY_FARMER_REFERENCE_AWE_CLIENT_SECRET_FILE: /etc/farmer-reference/awe-client/client_secret
@@ -279,21 +280,6 @@ dashboardApi:
     iamUrl: https://staff-iam-oan.{{ .Values.global.baseDomain }}
     audience: cropsown-registry-dashboard-api
     role: charts:read
-# Farmer reference: the farmer partner API's DCI response-signing public key (farmer-registry's dciSigning, ConfigMap
-# farmer/farmer-registry-dci-signing-public, kid farmer-registry-dci-rsa, generated 2026-12-08; FARMER.md) and the
-# record contract from the chart defaults.
-farmerReference:
-  enabled: true
-  sourcePublicKey: |
-    -----BEGIN PUBLIC KEY-----
-    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApEdnMDNyIWZL7ocQVHxJ
-    VJgvE7p3tALvgN+AlOhx7V7NzSyotRjCGZpx4cc44AXrfdBbmh01A7cAU7sB/HTd
-    RLpenSGXETcNHMvxQa5Z960KMYMUHOw3hJrNO7ec7dkZw2VbVkdMaJh6I7HH4AOy
-    v7BU56y6XowJTL3JwOiJo/3SmG4B6ZgcTQ1yACYEg+1UBB2roJO+ZU4836jWqNxt
-    +0a00aCh/wNvUey6dp0pk5J8B8o+lRITz/gWw2sH52r1zyCJsCYq1eh99sjzRbxN
-    y1EsY+AgiHoqYNvJF0eR4DW13wW2JSj7J9+eOj7C0M48ire2c5JMZiniJNVzwlSR
-    UQIDAQAB
-    -----END PUBLIC KEY-----
 ecrPullSecret:
   enabled: false
 sampleApproverPassword:
