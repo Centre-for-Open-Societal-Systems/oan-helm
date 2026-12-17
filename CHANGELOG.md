@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-cropsown-registry 1.0.4-develop.44 (develop)
+
+- Refuse a section when its Production season cannot be found or read (#414) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c3e266062135)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-17
+
 ### openg2p-cropsown-registry 1.0.4-develop.43 (develop)
 
 - Run the Python growth check only on pull requests into develop (Centre-for-Open-Societal-Systems/cropsown-regsitry@5147ebed995f)
