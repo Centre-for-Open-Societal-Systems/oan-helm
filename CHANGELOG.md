@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-a2c-ui 0.0.1-develop.57 (develop)
+
+- Merge pull request #181 from arnavam/feat/da-farmer-linked-leads (Centre-for-Open-Societal-Systems/oan_a2c_ui@85ca577a3222)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.127 (develop)
 
 - chore: bump release version to 1.0.7 (Centre-for-Open-Societal-Systems/farmer-registry@bd75fb31e98c)

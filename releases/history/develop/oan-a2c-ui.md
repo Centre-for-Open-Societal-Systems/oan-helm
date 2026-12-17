@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.57
+
+<!-- source-commit: 85ca577a3222c4e111bd4773e725a24d0f66a4fa version: 0.0.1-develop.57 -->
+Published 2026-12-17. Archive SHA-256 `07abb0bfa7414b6e7ff1723d8fd53ef1dafbc9b411b7119f79af5b3c8eb861c9`.
+
+- Change: Merge pull request #181 from arnavam/feat/da-farmer-linked-leads
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@85ca577a3222](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/85ca577a3222c4e111bd4773e725a24d0f66a4fa)
+- Changes since 0.0.1-develop.56: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1565d9e0a6a8be1b530cf5f0d04caa85bdf40ea8...85ca577a3222c4e111bd4773e725a24d0f66a4fa
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.57@sha256:331108ec3c35a06e0709ffaab1db123c08714e02fc47ead37eef2917ff78fb35` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.57.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.56
 
 <!-- source-commit: 1565d9e0a6a8be1b530cf5f0d04caa85bdf40ea8 version: 0.0.1-develop.56 -->
