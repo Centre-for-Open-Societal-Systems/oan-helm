@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-import-external-records 0.1.0-dev.2
+
+Previous version: 0.1.0-dev.1.
+
+- fix(oan-import-external-records): version label without the pinned digest (2771afd7)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.133 (develop)
 
 - Show the migration check fields read-only in the Data migration related section (#507) (Centre-for-Open-Societal-Systems/farmer-registry@99cc1f2b2de6)
