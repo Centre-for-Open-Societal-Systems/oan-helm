@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-sandbox 1.0.0-staging.6 (staging)
+
+- Merge pull request #47 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/sandbox-platform@5f96db76fb08)
+- Images and rollback: [releases/history/staging/oan-sandbox.md](releases/history/staging/oan-sandbox.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.134 (develop)
 
 - Let an ODK other farmer's intake be submitted with the answers the form gave (#509) (Centre-for-Open-Societal-Systems/farmer-registry@1d70345c9eba)
