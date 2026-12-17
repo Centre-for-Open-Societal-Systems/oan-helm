@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### oan-pula-integration 0.1.0-staging.3 (staging)
+
+- Merge pull request #14 from pavanns/promote/develop-to-staging-13 (Centre-for-Open-Societal-Systems/oan-pula-integration@bd682d3b90b2)
+- Images and rollback: [releases/history/staging/oan-pula-integration.md](releases/history/staging/oan-pula-integration.md)
+
+## 2026-12-17
+
 ### openg2p-farmer-registry 1.0.7-develop.130 (develop)
 
 - Restore the Farmer odk_member_id column (#503) (Centre-for-Open-Societal-Systems/farmer-registry@b8710ba2a2a7)
