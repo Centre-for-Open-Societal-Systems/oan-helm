@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-17
+
+### oan-da-app-ui 0.0.1-staging.22 (staging)
+
+- Merge pull request #168 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@bd1c39b1654a)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
 ## 2026-12-16
 
 ### oan-da-app-ui 0.0.1-develop.120 (develop)
