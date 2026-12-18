@@ -229,12 +229,12 @@ openg2p-staff-portal-ui:
       virtualservice:
         gateway: istio-system/staging
 openg2p-audit-manager:
-  global:
-    auditManagerHostname: auditmanager.qa.oanstaging.com
   auditManager:
     istio:
       virtualservice:
-        gateway: istio-system/staging
+        # No public route: Audit Manager has no authentication, and OpenG2P does not support exposing it. The
+        # registries post to http://commons-services-auditmanager.commons.svc.cluster.local.
+        enabled: false
 partner-management:
   # Pinned back to the 1.0.2 images: the chart is newer, the images are the old Partner Management (the database keeps
   # the migrated schema, which the old code reads, see scripts/migrate-partner-management-db.sql).
