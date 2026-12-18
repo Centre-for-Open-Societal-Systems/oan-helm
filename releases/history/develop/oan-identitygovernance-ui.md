@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.17
+
+<!-- source-commit: c68bb92d9a718ef94851f88b6bfb4fccff252ba8 version: 0.0.0-develop.17 -->
+Published 2026-12-18. Archive SHA-256 `e3f362410c41be6415fb097ad1ec5471ca12df2d5a64a78759b1a621d3730f8e`.
+
+- Change: Merge pull request #20 from arnavam/fix/align-ui-develop
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@c68bb92d9a71](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/c68bb92d9a718ef94851f88b6bfb4fccff252ba8)
+- Changes since 0.0.0-develop.16: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/c68bb92d9a718ef94851f88b6bfb4fccff252ba8...c68bb92d9a718ef94851f88b6bfb4fccff252ba8
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.17@sha256:dfd7df4b60711631ab4b053063b053b24437d35fbb22e005f4d3381211de95bd` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.17.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.16
 
 <!-- source-commit: c68bb92d9a718ef94851f88b6bfb4fccff252ba8 version: 0.0.0-develop.16 -->
