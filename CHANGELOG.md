@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.7-develop.64 (develop)
+
+- Document the staff UI overrides kept as technical debt (#439) (Centre-for-Open-Societal-Systems/cropsown-regsitry@3ef01af2ffd0)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.63 (develop)
 
 - Translate the Crop portal into Amharic, Afaan Oromoo and Tigrinya (#438) (Centre-for-Open-Societal-Systems/cropsown-regsitry@abe7fe22ac53)
