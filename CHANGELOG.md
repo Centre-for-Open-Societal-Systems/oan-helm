@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.6-develop.53 (develop)
+
+- iFarm datashare: updates and deletes, cluster sections, current codes (#348) (Centre-for-Open-Societal-Systems/cropsown-regsitry@13bad639273b)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### openg2p-farmer-registry 1.0.7-develop.144 (develop)
 
 - Merge pull request #515 from anteneh1621/fix/land_dialog_fields (Centre-for-Open-Societal-Systems/farmer-registry@399a42a737d5)
