@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-17
 
+### openg2p-cropsown-registry 1.0.5-develop.51 (develop)
+
+- Bound Area sown by the Planning land area when Cultivation has no row (#424) (Centre-for-Open-Societal-Systems/cropsown-regsitry@84ffb08eddae)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-17
+
 ### openg2p-cropsown-registry 1.0.5-develop.50 (develop)
 
 - Show the Crop section names in change requests as words (#423) (Centre-for-Open-Societal-Systems/cropsown-regsitry@439cf621d014)
