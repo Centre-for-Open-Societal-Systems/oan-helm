@@ -11,8 +11,13 @@ gets the staging version as a tag on the same digest, and the chart is packaged 
 
 The staging version is <version>-staging.<BUILD_NUMBER> with version from init.yaml at the root of the checkout
 (oan_version.py), e.g. 1.0.0-staging.12. A repository without init.yaml keeps the older <line>.<next>-rc.<n> of
-derive-version.sh until it adopts the naming standard (docs/release/naming-standard.md). There is no moving tag:
-an image is only ever referenced by its version and digest.
+derive-version.sh until it adopts the naming standard (docs/release/naming-standard.md). There is no moving tag.
+
+A develop chart that pins its images (<tag>@sha256:<digest>, as the registries' package_chart.py writes) keeps the pin:
+the staging chart names <version>@<digest>. A chart that names its images by tag only (app_chart.py) stays that way:
+the staging chart names <version> only, as public charts do, and its images outside ECR are left as they are. The
+ECR repositories have immutable tags, so a tag cannot later name another image; the staging tag is read back after it
+is added and must name the digest the develop tag (or the block's digest key) named.
 Dependencies stay as they were vendored. publish_chart.py then adds the archive to repository/staging/.
 
 Needs the aws CLI with credentials for ECR. DRY_RUN=1 tags nothing. Standard library only: it runs on the stock
@@ -41,6 +46,8 @@ CHART_SOURCE = "https://github.com/Centre-for-Open-Societal-Systems/oan-helm.git
 CHANNEL = "https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/%s/repository/develop/"
 ECR = re.compile(r"^(?P<host>\d{12}\.dkr\.ecr\.(?P<region>[a-z0-9-]+)\.amazonaws\.com)/(?P<name>.+)$")
 PINNED_TAG = re.compile(r"""^(?P<lead>\s*tag:\s*)["']?(?P<tag>[^"'@\s]+)@(?P<digest>sha256:[0-9a-f]{64})["']?\s*$""")
+TAG = re.compile(r"""^(?P<lead>\s*tag:\s*)["']?(?P<tag>[^"'@\s]+)["']?\s*$""")
+DIGEST = re.compile(r"""^(?P<lead>\s*digest:\s*)["']?(?P<digest>sha256:[0-9a-f]{64})?["']?\s*$""")
 COMMIT = re.compile(r"[0-9a-fA-F]{40}")
 REPOSITORY = re.compile(r"""^\s*repository:\s*["']?(?P<repository>[^"'\s]+)["']?\s*$""")
 
@@ -170,6 +177,49 @@ def with_version_tag(values, version):
     return "\n".join(lines)
 
 
+def image_blocks(lines):
+    """The ECR image blocks of the values lines: for each mapping with an ECR repository key, {"repository", "tag",
+    "digest"}, where tag and digest are (line index, match) or None. Keys are grouped by the mapping they sit in."""
+    blocks, parents = {}, []
+    for index, line in enumerate(lines):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip())
+        while parents and parents[-1][0] >= indent:
+            parents.pop()
+        block = blocks.setdefault(parents[-1][1] if parents else None, {"repository": None, "tag": None, "digest": None})
+        parents.append((indent, index))
+        found = REPOSITORY.match(line)
+        if found:
+            block["repository"] = found.group("repository")
+        for key, pattern in (("tag", TAG), ("digest", DIGEST)):
+            found = pattern.match(line)
+            if found:
+                block[key] = (index, found)
+    return [block for block in blocks.values()
+            if block["repository"] and ECR.match(block["repository"]) and block["tag"] is not None]
+
+
+def tagged_images(values):
+    """The (repository, tag, digest or None) of every ECR image named by tag only. The digest is the block's digest
+    key, which some charts carry next to the tag."""
+    return [(block["repository"], block["tag"][1].group("tag"), block["digest"] and block["digest"][1].group("digest"))
+            for block in image_blocks(values.split("\n"))]
+
+
+def with_plain_version_tag(values, version):
+    """The values with each ECR image tag renamed to `version` and its digest key emptied, so the chart names the image
+    by tag only. Images outside ECR stay as they are."""
+    lines = values.split("\n")
+    for block in image_blocks(lines):
+        index, found = block["tag"]
+        lines[index] = "%s%s" % (found.group("lead"), json.dumps(version))
+        if block["digest"] is not None:
+            index, found = block["digest"]
+            lines[index] = "%s%s" % (found.group("lead"), json.dumps(""))
+    return "\n".join(lines)
+
+
 def run(command, cwd=None):
     return subprocess.run([str(part) for part in command], cwd=cwd and str(cwd), check=True,
                           stdout=subprocess.PIPE, universal_newlines=True).stdout
@@ -191,6 +241,34 @@ def add_tag(repository, digest, tag):
     if result.returncode and "ImageAlreadyExistsException" not in result.stderr:
         raise ValueError("%s: could not add tag %s: %s" % (repository, tag, result.stderr.strip()[:300]))
     return True
+
+
+def get_image(base, name, image_id):
+    """The batch-get-image entry of `image_id` (imageDigest=... or imageTag=...), or None when there is no such image."""
+    images = json.loads(run(base + ["batch-get-image"] + name + ["--image-ids", image_id, "--output", "json"]))["images"]
+    return images[0] if images else None
+
+
+def add_tag_by_tag(repository, source, tag):
+    """Add `tag` to the ECR image at `source` (a tag, or a sha256 digest) and return its digest. The tag is read back
+    afterwards and must name that digest."""
+    found = ECR.match(repository)
+    base = ["aws", "ecr", "--region", found.group("region")]
+    name = ["--repository-name", found.group("name")]
+    image = get_image(base, name, ("imageDigest=" if source.startswith("sha256:") else "imageTag=") + source)
+    if image is None:
+        raise ValueError("%s has no image %s" % (repository, source))
+    digest = image["imageId"]["imageDigest"]
+    command = base + ["put-image"] + name + ["--image-tag", tag, "--image-manifest", image["imageManifest"]]
+    if image.get("imageManifestMediaType"):
+        command += ["--image-manifest-media-type", image["imageManifestMediaType"]]
+    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+    if result.returncode and "ImageAlreadyExistsException" not in result.stderr:
+        raise ValueError("%s: could not add tag %s: %s" % (repository, tag, result.stderr.strip()[:300]))
+    tagged = get_image(base, name, "imageTag=" + tag)
+    if tagged is None or tagged["imageId"]["imageDigest"] != digest:
+        raise ValueError("%s:%s does not name %s" % (repository, tag, digest))
+    return digest
 
 
 def download(url, target, digest):
@@ -231,13 +309,22 @@ def promote(args):
         chart = work / args.chart
         values = (chart / "values.yaml").read_text(encoding="utf-8")
         images = pinned_images(values)
-        if not images:
-            raise ValueError("%s %s has no images pinned to a digest" % (args.chart, entry["version"]))
-        for repository, _, digest in images:
-            print("%s@%s -> %s" % (repository, digest, version))
-            if os.environ.get("DRY_RUN") != "1":
-                add_tag(repository, digest, version)
-        (chart / "values.yaml").write_text(with_version_tag(values, version), encoding="utf-8")
+        if images:
+            for repository, _, digest in images:
+                print("%s@%s -> %s" % (repository, digest, version))
+                if os.environ.get("DRY_RUN") != "1":
+                    add_tag(repository, digest, version)
+            (chart / "values.yaml").write_text(with_version_tag(values, version), encoding="utf-8")
+        else:
+            images = tagged_images(values)
+            if not images:
+                raise ValueError("%s %s has no ECR image" % (args.chart, entry["version"]))
+            for repository, tag, digest in images:
+                if os.environ.get("DRY_RUN") == "1":
+                    print("%s:%s -> %s" % (repository, tag, version))
+                else:
+                    print("%s:%s -> %s (%s)" % (repository, tag, version, add_tag_by_tag(repository, digest or tag, version)))
+            (chart / "values.yaml").write_text(with_plain_version_tag(values, version), encoding="utf-8")
         metadata = chart / "Chart.yaml"
         text = metadata.read_text(encoding="utf-8")
         for key in ("release-name", "release-namespace", "values-overlay"):
