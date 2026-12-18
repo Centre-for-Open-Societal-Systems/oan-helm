@@ -62,12 +62,14 @@ master-data:
       codelists: false
       samples: false
   masterDataUi:
-    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at d1eb13ededad.
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at 4c978426e8d1.
+    # Since d1eb13ededad: the New entry dialog refuses a code another entry already has (G2R-814), and entry
+    # errors name the field (G2R-810, G2R-812).
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
-      tag: d1eb13ededad
-      digest: sha256:68231228b06ef45efb46b75962f2e403fb815e37a25762309b5dd4f4b7c0835d
+      tag: 4c978426e8d1
+      digest: sha256:c35b402600f5b96a020f75417e2b350fbc4c1e79e8b057a9ef89418e9fddc3b3
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
@@ -83,14 +85,16 @@ master-data:
       virtualservice:
         gateway: istio-system/development
   masterDataAPI:
-    # OAN master-data-api from mds develop at d1eb13ededad: upstream master-data-api 0.0.0-develop.130 plus the
+    # OAN master-data-api from mds develop at 4c978426e8d1: upstream master-data-api 0.0.0-develop.130 plus the
     # COSS API hook (sitecustomize.py at /opt/mds-hooks, PYTHONPATH set in the image; mds docker/api.Dockerfile).
+    # Since d1eb13ededad the hook refuses a new entry (create_only) whose code is already in the draft, with 409,
+    # instead of updating that entry (G2R-814); CSV import still updates by code.
     # No ConfigMap or PYTHONPATH override is needed here; one would hide the image's hook.
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-api
-      tag: d1eb13ededad
-      digest: sha256:6540c025be67ba37c43b1eae085bc36519856377de05ba68921dea7960d62af3
+      tag: 4c978426e8d1
+      digest: sha256:1d97bf0d39b7284427fd3264e3623d5da140e7b86e39297f6e9efafe3477fa5b
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
