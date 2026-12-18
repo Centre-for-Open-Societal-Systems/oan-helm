@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-pula-integration 0.1.0-develop.9 (develop)
+
+- Merge pull request #12 from Rediet-Ferew/fix/registry-form-fields (Centre-for-Open-Societal-Systems/oan-pula-integration@cf1e8b288ffe)
+- Images and rollback: [releases/history/develop/oan-pula-integration.md](releases/history/develop/oan-pula-integration.md)
+
+## 2026-12-18
+
 ### openg2p-farmer-registry 1.0.7-develop.146 (develop)
 
 - Show the RID like the Fayda ID in National ID Information (#516) (Centre-for-Open-Societal-Systems/farmer-registry@c76482f427e9)
