@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-da-registry 1.0.3-develop.35 (develop)
+
+- chore: bump release version to 1.0.3 (Centre-for-Open-Societal-Systems/da-registry@2c1558628d26)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-18
+
 ### openg2p-da-registry 1.0.2-develop.34 (develop)
 
 - Merge pull request #130 from yash7473/fix/id-generator-restart-on-id-types (Centre-for-Open-Societal-Systems/da-registry@172f934ac2c0)
