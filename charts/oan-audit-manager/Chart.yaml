@@ -1,0 +1,30 @@
+apiVersion: v2
+name: oan-audit-manager
+description: OpenG2P Audit Manager for an OAN cluster, internal only, with its own single-node Kafka; deploys the
+  openg2p-audit-manager and kafka charts.
+type: application
+version: 0.0.1-develop.1
+appVersion: 1.2.0
+keywords:
+- oan
+- openagrinet
+- openg2p
+- audit
+- kafka
+home: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+sources:
+- https://github.com/OpenG2P/openg2p-audit-manager
+- https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+maintainers:
+- name: OpenAgriNet (OAN)
+  url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+dependencies:
+- name: kafka
+  repository: https://charts.bitnami.com/bitnami
+  version: 29.3.14
+- name: openg2p-audit-manager
+  repository: https://openg2p.github.io/openg2p-helm
+  version: 1.2.0
+annotations:
+  oan.org/owner: OpenAgriNet (OAN)
+  oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan-helm/tree/main/charts/oan-audit-manager

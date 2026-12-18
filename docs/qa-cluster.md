@@ -43,6 +43,13 @@ helm -n a2c upgrade --install oan-cluster-access oan-helm/oan-cluster-access --d
 # 5. The node log agent, shipping to the central Loki and Grafana (docs/logging.md).
 helm -n observability upgrade --install oan-logging oan-helm/oan-logging --devel \
   -f environments/qa/values/oan-logging.yaml
+
+# 6. Audit Manager with its own Kafka, internal only. Its init Job logs in to the shared PostgreSQL with a copy of
+#    the postgres password to create the audit_manager database.
+kubectl -n frappe-common get secret oan-frappe-common-db -o json \
+  | jq '{apiVersion, kind, type, data, metadata: {name: .metadata.name}}' | kubectl -n audit apply -f -
+helm -n audit upgrade --install audit-manager oan-helm/oan-audit-manager --devel \
+  -f environments/qa/values/oan-audit-manager.yaml
 ```
 
 Pin `--version` to the chart versions you tested instead of `--devel` once they are released.
@@ -53,7 +60,8 @@ Pin `--version` to the chart versions you tested instead of `--devel` once they 
 |---|---|---|---|
 | `api6-gateway` | APISIX, its etcd and Redis | anywhere (the edge) | `privileged`: hostPort 80/443 |
 | `observability` | the oan-logging agent | its own pods and Prometheus | `privileged`: hostPath `/var/log/pods` |
-| `frappe-common` | the shared PostgreSQL | a2c, grievance, da-app, farmer-app, sandbox, leads, campaigns | `baseline` |
+| `frappe-common` | the shared PostgreSQL | a2c, grievance, da-app, farmer-app, sandbox, leads, campaigns, audit | `baseline` |
+| `audit` | Audit Manager and its Kafka (no route) | identitygovernance | `baseline` |
 | `a2c`, `grievance`, `da-app`, `farmer-app`, `leads`, `sandbox` | the services (Jenkins) | APISIX | `baseline` |
 
 Every guarded namespace also accepts its own pods and `cattle-monitoring-system`. Egress is open.
