@@ -126,7 +126,9 @@ openg2p-audit-manager:
   auditManager:
     istio:
       virtualservice:
-        gateway: istio-system/oan
+        # No public route: Audit Manager has no authentication, and OpenG2P does not support exposing it. Services
+        # post to http://commons-services-auditmanager.commons.svc.cluster.local.
+        enabled: false
 
 partner-management:
   staffPortalUi:
