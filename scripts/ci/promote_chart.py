@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.request
 
 HERE = Path(__file__).resolve().parent
@@ -75,6 +76,51 @@ def built_from_tree(entries, tree, tree_of):
         if tree_of(entry["commit"]) == tree:
             return entry
     raise ValueError("no develop chart was built from this source tree: run the develop build first, nothing is rebuilt here")
+
+
+def _tree_on_develop(tree, root="."):
+    """True if `tree` appears in recent commits of origin/develop (fetching it if absent)."""
+    for fetch in (False, True):
+        if fetch:
+            fetched = subprocess.run(
+                ["git", "fetch", "--quiet", "--no-tags", "origin", "+refs/heads/develop:refs/remotes/origin/develop"],
+                cwd=str(root), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            if fetched.returncode:
+                return False
+        listed = subprocess.run(
+            ["git", "log", "-n", "20", "--format=%T", "origin/develop"],
+            cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True,
+        )
+        if listed.returncode == 0:
+            return tree in listed.stdout.splitlines()
+    return False
+
+
+def wait_for_tree(chart, tree, tree_of, root=".", wait_seconds=None, poll_seconds=None):
+    """Return (channel_url, entry) for `tree`, polling index.yaml if `tree` is on origin/develop."""
+    def lookup():
+        source = channel()
+        index = urllib.request.urlopen(source + "index.yaml", timeout=60).read().decode("utf-8")
+        return source, built_from_tree(index_entries(index, chart), tree, tree_of)
+
+    try:
+        return lookup()
+    except ValueError as initial_error:
+        if not _tree_on_develop(tree, root=root):
+            raise initial_error
+
+    wait = int(os.environ.get("WAIT_DEVELOP_SECONDS", "900")) if wait_seconds is None else wait_seconds
+    poll = int(os.environ.get("POLL_DEVELOP_SECONDS", "30")) if poll_seconds is None else poll_seconds
+    deadline = time.monotonic() + wait
+    while time.monotonic() < deadline:
+        print("waiting %ds for develop chart of tree %s to be published..." % (poll, tree[:12]), flush=True)
+        time.sleep(poll)
+        try:
+            return lookup()
+        except ValueError:
+            pass
+    raise ValueError("timed out after %ds waiting for develop chart of tree %s" % (wait, tree[:12]))
 
 
 def source_tree(commit):
@@ -162,10 +208,7 @@ def staging_version(root="."):
 def promote(args):
     version = staging_version()
     tree = run(["git", "rev-parse", "HEAD^{tree}"]).strip()
-    source = channel()
-    index = urllib.request.urlopen(source + "index.yaml", timeout=60).read().decode("utf-8")
-
-    entry = built_from_tree(index_entries(index, args.chart), tree, source_tree)
+    source, entry = wait_for_tree(args.chart, tree, source_tree)
     work = Path(tempfile.mkdtemp(prefix="promote-"))
     output = Path(args.output)
     try:
