@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-farmer-registry 1.0.9-develop.153 (develop)
+
+- Pick dates in the Gregorian calendar and fill the Ethiopian date at once (#524) (Centre-for-Open-Societal-Systems/farmer-registry@d88c6927aa37)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.67 (develop)
 
 - Choose the earlier Total land area the same way every time (#442) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ae599c912d63)
