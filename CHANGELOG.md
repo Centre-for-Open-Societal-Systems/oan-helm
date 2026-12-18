@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.7-develop.59 (develop)
+
+- Add planning, cultivation and harvest reporting views (#432) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0669812423fe)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.58 (develop)
 
 - Take land ownership from planning rows in the crop dashboard views (#431) (Centre-for-Open-Societal-Systems/cropsown-regsitry@dcf4bd7feafb)
