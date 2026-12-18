@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-livestock-registry 1.0.2-develop.46 (develop)
+
+- Publish the 10-digit Farmer ID rule as Livestock ODK form v14 (#346) (Centre-for-Open-Societal-Systems/livestock-registry@5cccb6aff2dc)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-staging.21 (staging)
 
 - Refuse a Sowing crop that Cultivation did not record for the land (#443) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c3edb9dd35b0)
