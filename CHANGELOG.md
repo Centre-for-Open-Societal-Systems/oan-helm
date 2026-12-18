@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.7-develop.61 (develop)
+
+- Refuse crop intakes and reopenings for inactive farmers (#434) (Centre-for-Open-Societal-Systems/cropsown-regsitry@2176bf5b4da8)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### oan-audit-manager 0.0.1-develop.1
 
 First published version.
