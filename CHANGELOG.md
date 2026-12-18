@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.7-develop.57 (develop)
+
+- Merge pull request #430 from asmitonweb/sync-staging-into-develop (Centre-for-Open-Societal-Systems/cropsown-regsitry@05aa9fe1b773)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.56 (develop)
 
 - chore: bump release version to 1.0.7 (Centre-for-Open-Societal-Systems/cropsown-regsitry@527baf90a4c0)
