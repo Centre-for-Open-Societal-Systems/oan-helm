@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.6-develop.54 (develop)
+
+- Fill empty Cultivation details from the matching Planning row on save, whatever the answer to Is planning record created (#426) (Centre-for-Open-Societal-Systems/cropsown-regsitry@4282433f7cf4)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.6-develop.53 (develop)
 
 - iFarm datashare: updates and deletes, cluster sections, current codes (#348) (Centre-for-Open-Societal-Systems/cropsown-regsitry@13bad639273b)
