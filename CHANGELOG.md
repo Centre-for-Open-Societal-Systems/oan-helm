@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-farmer-registry 1.0.7-develop.146 (develop)
+
+- Show the RID like the Fayda ID in National ID Information (#516) (Centre-for-Open-Societal-Systems/farmer-registry@c76482f427e9)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-18
+
 ### oan-a2c-ui 0.0.1-staging.18 (staging)
 
 - Merge pull request #190 from apoorvanengineer-cpu/fix/A2C-596-card-bank-name (Centre-for-Open-Societal-Systems/oan_a2c_ui@57a6391d333d)
