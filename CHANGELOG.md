@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.6-develop.55 (develop)
+
+- Follow the Farmer Registry status from the Farmer profile notice (#427) (Centre-for-Open-Societal-Systems/cropsown-regsitry@62a956ed3c23)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### oan-a2c-ui 0.0.1-develop.58 (develop)
 
 - Merge pull request #184 from arnavam/fix/loan-type-on-product-create (Centre-for-Open-Societal-Systems/oan_a2c_ui@8fbbafb34c51)
