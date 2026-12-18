@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-a2c-ui 0.0.1-staging.16 (staging)
+
+- Merge pull request #187 from apoorvanengineer-cpu/test/A2C-605-status-picker (Centre-for-Open-Societal-Systems/oan_a2c_ui@ac05889adc8a)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.61 (develop)
 
 - Refuse crop intakes and reopenings for inactive farmers (#434) (Centre-for-Open-Societal-Systems/cropsown-regsitry@2176bf5b4da8)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.16
+
+<!-- source-commit: ac05889adc8aa6ade1592b9254f06dd55ac05488 version: 0.0.1-staging.16 -->
+Published 2026-12-18. Archive SHA-256 `84ec07d5f90fe041ebb79419abe285a8be4e2a750a646df03dd3a26e53f9c222`.
+
+- Change: Merge pull request #187 from apoorvanengineer-cpu/test/A2C-605-status-picker
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ac05889adc8a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ac05889adc8aa6ade1592b9254f06dd55ac05488)
+- Changes since 0.0.1-staging.14: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/8fbbafb34c510ebef22e18e74283b40d06297601...ac05889adc8aa6ade1592b9254f06dd55ac05488
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.16@sha256:a5106855024a2c3143d656b9c71005f1dbef225bb282ccef93f39c1027e1cc92` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.16.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.14
 
 <!-- source-commit: 8fbbafb34c510ebef22e18e74283b40d06297601 version: 0.0.1-staging.14 -->
