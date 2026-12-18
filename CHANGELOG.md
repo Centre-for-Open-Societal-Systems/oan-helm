@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-a2c-service 0.0.1-develop.107 (develop)
+
+- Merge pull request #243 from arnavam/fix/staging-wait-for-develop (Centre-for-Open-Societal-Systems/oan_a2c_service@d65ee1df2a9f)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-18
+
 ### oan-pula-integration 0.1.0-develop.9 (develop)
 
 - Merge pull request #12 from Rediet-Ferew/fix/registry-form-fields (Centre-for-Open-Societal-Systems/oan-pula-integration@cf1e8b288ffe)
