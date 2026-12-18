@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.154
+
+<!-- source-commit: 0a488db0c6fbcee6db03d18e508a676a4c585bc6 version: 0.0.1-develop.154 -->
+Published 2026-12-18. Archive SHA-256 `cd97f721ff1b6dc0acaba3da5c20a18e81d3f5572715ca19aeb1d1ccad912a94`.
+
+- Change: Merge pull request #201 from arnavam/ci/migrate-to-app-chart
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@0a488db0c6fb](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/0a488db0c6fbcee6db03d18e508a676a4c585bc6)
+- Changes since 0.0.1-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/7bec3e9c3c08232e94d1075694806b07ecb9f1cc...0a488db0c6fbcee6db03d18e508a676a4c585bc6
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.154.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.153
 
 <!-- source-commit: 7bec3e9c3c08232e94d1075694806b07ecb9f1cc version: 0.0.1-develop.153 -->

@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-grievance-gateway 0.0.1-develop.154 (develop)
+
+- Merge pull request #201 from arnavam/ci/migrate-to-app-chart (Centre-for-Open-Societal-Systems/oan_grievance_service@0a488db0c6fb)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.154 (develop)
+
+- Merge pull request #201 from arnavam/ci/migrate-to-app-chart (Centre-for-Open-Societal-Systems/oan_grievance_service@0a488db0c6fb)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-18
+
 ### oan-a2c-service 0.0.1-develop.107 (develop)
 
 - Merge pull request #243 from arnavam/fix/staging-wait-for-develop (Centre-for-Open-Societal-Systems/oan_a2c_service@d65ee1df2a9f)
