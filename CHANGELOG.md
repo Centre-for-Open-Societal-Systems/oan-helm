@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-da-registry 1.0.2-develop.34 (develop)
+
+- Merge pull request #130 from yash7473/fix/id-generator-restart-on-id-types (Centre-for-Open-Societal-Systems/da-registry@172f934ac2c0)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-18
+
 ### oan-grievance-gateway 0.0.1-develop.154 (develop)
 
 - Merge pull request #201 from arnavam/ci/migrate-to-app-chart (Centre-for-Open-Societal-Systems/oan_grievance_service@0a488db0c6fb)
