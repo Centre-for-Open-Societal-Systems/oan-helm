@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.7-staging.21 (staging)
+
+- Refuse a Sowing crop that Cultivation did not record for the land (#443) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c3edb9dd35b0)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.68 (develop)
 
 - Refuse a Sowing crop that Cultivation did not record for the land (#443) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c3edb9dd35b0)
