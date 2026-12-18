@@ -290,6 +290,17 @@ entries:
     urls:
     - oan-cluster-access-0.0.1-develop.1.tgz
     version: 0.0.1-develop.1
+  oan-dashboards:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-18T05:51:31.601182914Z"
+    description: OAN Dashboards web application and backend-for-frontend.
+    digest: 7f0a2c8059ea1b8cbc8a61cdf0400002b5823829b773fab50cdb851e3cc548a6
+    name: oan-dashboards
+    type: application
+    urls:
+    - oan-dashboards-0.1.0.tgz
+    version: 0.1.0
   oan-frappe-common:
   - annotations:
       oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan-helm/tree/main/charts/oan-frappe-common
@@ -13335,4 +13346,4 @@ entries:
     urls:
     - openg2p-livestock-registry-1.0.0-dev.1.tgz
     version: 1.0.0-dev.1
-generated: "2026-12-17T09:30:31.791488939Z"
+generated: "2026-12-18T05:51:31.600666066Z"

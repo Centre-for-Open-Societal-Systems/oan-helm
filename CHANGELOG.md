@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-dashboards 0.1.0
+
+First published version.
+
+- chore(oan-dashboards): first release to the oan-helm repository (#427) (4b772ceb)
+- oan-dashboards: authenticate to the dashboard services and read map geography from Master Data (#402) (cb24a123)
+- oan-dashboards: version label from the tag part of a digest-pinned image (#182) (e3a600cb)
+- Use the .development New Dev hostnames in live settings and docs (#145) (a9aba38b)
+- Keep oan-dashboards outside the registry dashboard folder (d909525e)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.57 (develop)
 
 - Merge pull request #430 from asmitonweb/sync-staging-into-develop (Centre-for-Open-Societal-Systems/cropsown-regsitry@05aa9fe1b773)
