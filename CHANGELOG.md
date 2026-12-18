@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-da-registry 1.0.2-develop.33 (develop)
+
+- Give the Staff register its ID type in the chart, so a Staff record gets its Staff ID (#129) (Centre-for-Open-Societal-Systems/da-registry@28264abb1f0b)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-18
+
 ### oan-identitygovernance-gateway 0.0.0-staging.22 (staging)
 
 - Merge pull request #58 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@62b759921e37)
