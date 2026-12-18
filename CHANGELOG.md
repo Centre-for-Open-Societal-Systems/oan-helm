@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-da-registry 1.0.3-staging.8 (staging)
+
+- chore: bump release version to 1.0.3 (Centre-for-Open-Societal-Systems/da-registry@2c1558628d26)
+- Images and rollback: [releases/history/staging/openg2p-da-registry.md](releases/history/staging/openg2p-da-registry.md)
+
+## 2026-12-18
+
 ### openg2p-da-registry 1.0.3-develop.35 (develop)
 
 - chore: bump release version to 1.0.3 (Centre-for-Open-Societal-Systems/da-registry@2c1558628d26)
