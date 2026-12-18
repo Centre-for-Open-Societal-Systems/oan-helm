@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.29
+
+<!-- source-commit: c7db2c81234e6184fdf1da7d086437f1eaaec6dd version: 0.0.0-develop.29 -->
+Published 2026-12-18. Archive SHA-256 `6effb4efcc0a6bbc60c206bdc83461d6d3c5355342fafe654fe07f6b3cacf613`.
+
+- Change: Merge pull request #59 from arnavam/feat/audit-manager-internal
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c7db2c81234e](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/c7db2c81234e6184fdf1da7d086437f1eaaec6dd)
+- Changes since 0.0.0-develop.28: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/0d4061b3ea45896493a837c4622ddda37f8eed60...c7db2c81234e6184fdf1da7d086437f1eaaec6dd
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.29.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.28
 
 <!-- source-commit: 0d4061b3ea45896493a837c4622ddda37f8eed60 version: 0.0.0-develop.28 -->

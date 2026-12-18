@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-identitygovernance-gateway 0.0.0-develop.29 (develop)
+
+- Merge pull request #59 from arnavam/feat/audit-manager-internal (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c7db2c81234e)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.29 (develop)
+
+- Merge pull request #59 from arnavam/feat/audit-manager-internal (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c7db2c81234e)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+### oan-a2c-ui 0.0.1-develop.61 (develop)
+
+- Merge pull request #189 from apoorvanengineer-cpu/fix/A2C-603-edit-prefill-optional-zero (Centre-for-Open-Societal-Systems/oan_a2c_ui@ebc4bd08641a)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-18
+
 ### oan-a2c-ui 0.0.1-staging.16 (staging)
 
 - Merge pull request #187 from apoorvanengineer-cpu/test/A2C-605-status-picker (Centre-for-Open-Societal-Systems/oan_a2c_ui@ac05889adc8a)
