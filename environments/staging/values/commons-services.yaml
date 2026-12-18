@@ -296,7 +296,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
+        tag: 0.0.0-develop.12@sha256:60addfa8444f171674c259119c7e18674b5c3df8770ff277ed64262fdc75aaf2
       istio:
         enabled: true
         virtualservice:
@@ -323,7 +323,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
+        tag: 0.0.0-develop.12@sha256:60addfa8444f171674c259119c7e18674b5c3df8770ff277ed64262fdc75aaf2
       istio:
         enabled: true
         virtualservice:
@@ -347,7 +347,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
+      tag: 0.0.0-develop.12@sha256:60addfa8444f171674c259119c7e18674b5c3df8770ff277ed64262fdc75aaf2
     envVars:
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1), as on dev. An empty
       # endpoint URL means AWS. Keys: Secret consent-manager-otp-dev (minio-access-key and
@@ -409,7 +409,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-ui-1.0.2
-      tag: 0.0.0-develop.1@sha256:04976008185366d222b371a21c08a02f22b614f2ec9543d613a46dbd8f4612dd
+      tag: 0.0.0-develop.12@sha256:d504505207df43ffa1204b7f082a8bf3af8daebe7dbf5251bd8a12e602e9b9a5
     istio:
       virtualservice:
         gateway: istio-system/staging
@@ -417,7 +417,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-sanity-1.0.2
-      tag: 0.0.0-develop.1@sha256:15489d965bee588ec6da68bd4f8cad146f3f9b6f3a3be775464b8bfd37069ef5
+      tag: 0.0.0-develop.12@sha256:5e573212976ba1a6e3cd2a2a4783bc41ac6eb4e753073308f19025dc9eed4cbf
 keymanager:
   istio:
     virtualservice:
@@ -641,7 +641,7 @@ aggregationStaffGrant:
 consentPartnerPortal:
   enabled: true
   image:
-    digest: sha256:35a3a72e8616ad955d68c25ab4f4beee6eb41704787a348d18ef8998ff7f0420
+    digest: sha256:1213a41db920a5103e655a4e21eaf786d8573d2988ebb34658eb4ecd53e6482a
     repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-partner-portal-1.0.2
   virtualService:
     gateway: istio-system/staging
