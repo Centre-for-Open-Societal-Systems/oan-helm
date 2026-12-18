@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.59
+
+<!-- source-commit: ae783195701a2afeb0a859f540aea760f3a613cb version: 0.0.1-develop.59 -->
+Published 2026-12-18. Archive SHA-256 `cdbef540d3775b7ac71f5ea065157f01d0470eb9e997d8dbf4c145a983cb5568`.
+
+- Change: Merge pull request #186 from apoorvanengineer-cpu/fix/A2C-596-bank-registration-validation
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ae783195701a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ae783195701a2afeb0a859f540aea760f3a613cb)
+- Changes since 0.0.1-develop.58: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/8fbbafb34c510ebef22e18e74283b40d06297601...ae783195701a2afeb0a859f540aea760f3a613cb
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.59@sha256:65f4fd2de745d18f8110484285116095da2629c25cb514f0cfe66327b5f8650f` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.59.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.58
 
 <!-- source-commit: 8fbbafb34c510ebef22e18e74283b40d06297601 version: 0.0.1-develop.58 -->

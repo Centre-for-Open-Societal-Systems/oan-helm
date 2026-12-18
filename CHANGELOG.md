@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-a2c-ui 0.0.1-develop.59 (develop)
+
+- Merge pull request #186 from apoorvanengineer-cpu/fix/A2C-596-bank-registration-validation (Centre-for-Open-Societal-Systems/oan_a2c_ui@ae783195701a)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-18
+
 ### oan-a2c-ui 0.0.1-staging.14 (staging)
 
 - Merge pull request #184 from arnavam/fix/loan-type-on-product-create (Centre-for-Open-Societal-Systems/oan_a2c_ui@8fbbafb34c51)
