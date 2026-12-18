@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.14
+
+<!-- source-commit: 8fbbafb34c510ebef22e18e74283b40d06297601 version: 0.0.1-staging.14 -->
+Published 2026-12-18. Archive SHA-256 `8e2bc558d4386aab5a421582e7aada68ba24c3c46d73503330e563b93c20283d`.
+
+- Change: Merge pull request #184 from arnavam/fix/loan-type-on-product-create
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@8fbbafb34c51](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/8fbbafb34c510ebef22e18e74283b40d06297601)
+- Changes since 0.0.1-staging.12: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/85ca577a3222c4e111bd4773e725a24d0f66a4fa...8fbbafb34c510ebef22e18e74283b40d06297601
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.14@sha256:6a4a63b46de7bab002b792e1a675e5cb781d91234f04efc805aab0ffa095ec8b` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.14.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.12
 
 <!-- source-commit: 85ca577a3222c4e111bd4773e725a24d0f66a4fa version: 0.0.1-staging.12 -->
