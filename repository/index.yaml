@@ -188,6 +188,41 @@ entries:
     urls:
     - oan-apisix-gateway-0.0.1-develop.1.tgz
     version: 0.0.1-develop.1
+  oan-audit-manager:
+  - annotations:
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan-helm/tree/main/charts/oan-audit-manager
+      oan.org/owner: OpenAgriNet (OAN)
+    apiVersion: v2
+    appVersion: 1.2.0
+    created: "2026-12-18T07:45:04.716184699Z"
+    dependencies:
+    - name: kafka
+      repository: https://charts.bitnami.com/bitnami
+      version: 29.3.14
+    - name: openg2p-audit-manager
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.2.0
+    description: OpenG2P Audit Manager for an OAN cluster, internal only, with its
+      own single-node Kafka; deploys the openg2p-audit-manager and kafka charts.
+    digest: 4b0b7749299999b8af4336115ce02802d588f33bae00a79074de72715b4d5668
+    home: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    keywords:
+    - oan
+    - openagrinet
+    - openg2p
+    - audit
+    - kafka
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: oan-audit-manager
+    sources:
+    - https://github.com/OpenG2P/openg2p-audit-manager
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    type: application
+    urls:
+    - oan-audit-manager-0.0.1-develop.1.tgz
+    version: 0.0.1-develop.1
   oan-clamav:
   - annotations:
       oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan-helm/tree/main/charts/oan-clamav
@@ -13346,4 +13381,4 @@ entries:
     urls:
     - openg2p-livestock-registry-1.0.0-dev.1.tgz
     version: 1.0.0-dev.1
-generated: "2026-12-18T05:51:31.600666066Z"
+generated: "2026-12-18T07:45:04.706684879Z"

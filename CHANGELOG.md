@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-audit-manager 0.0.1-develop.1
+
+First published version.
+
+- feat(audit): internal Audit Manager with its own Kafka for the OAN clusters, no public Audit Manager route (66dc114b)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.60 (develop)
 
 - Sum clustered sowing area per land and season against cultivated area (#433) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c4dffea41677)
