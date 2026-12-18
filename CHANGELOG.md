@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-farmer-registry 1.0.8-develop.149 (develop)
+
+- Merge pull request #520 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/farmer-registry@74a516ac37d3)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.62 (develop)
 
 - Remove dev Keycloak defaults from Crop Helm chart (#437) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ef2398499929)
