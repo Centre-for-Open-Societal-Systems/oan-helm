@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.7-develop.67 (develop)
+
+- Choose the earlier Total land area the same way every time (#442) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ae599c912d63)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.66 (develop)
 
 - Refuse a Total land area that differs from the earlier crop stage (#441) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b3906106ef22)
