@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### oan-a2c-ui 0.0.1-staging.18 (staging)
+
+- Merge pull request #190 from apoorvanengineer-cpu/fix/A2C-596-card-bank-name (Centre-for-Open-Societal-Systems/oan_a2c_ui@57a6391d333d)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-18
+
 ### oan-identitygovernance-ui 0.0.0-staging.15 (staging)
 
 - Merge pull request #20 from arnavam/fix/align-ui-develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@c68bb92d9a71)

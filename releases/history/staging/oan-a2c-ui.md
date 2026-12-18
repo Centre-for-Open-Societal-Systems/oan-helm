@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.18
+
+<!-- source-commit: 57a6391d333d57a1693271ed57383cc1861c9549 version: 0.0.1-staging.18 -->
+Published 2026-12-18. Archive SHA-256 `c0e33fc695f9e6e2abd47cd4e82d4a63372b9e2181d66ab88cb66cb21de6de56`.
+
+- Change: Merge pull request #190 from apoorvanengineer-cpu/fix/A2C-596-card-bank-name
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@57a6391d333d](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/57a6391d333d57a1693271ed57383cc1861c9549)
+- Changes since 0.0.1-staging.16: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ac05889adc8aa6ade1592b9254f06dd55ac05488...57a6391d333d57a1693271ed57383cc1861c9549
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.18@sha256:62649df7b9f76f4a8c7597fa5f4e32f88d4c2557bbb69b31eb46e6f0c8f2fcf0` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.18.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.16
 
 <!-- source-commit: ac05889adc8aa6ade1592b9254f06dd55ac05488 version: 0.0.1-staging.16 -->
