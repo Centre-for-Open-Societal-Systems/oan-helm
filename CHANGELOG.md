@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-farmer-registry 1.0.9-develop.151 (develop)
+
+- Merge pull request #522 from simretyibeltal-commits/develop (Centre-for-Open-Societal-Systems/farmer-registry@09e7c83e658a)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-18
+
 ### openg2p-farmer-registry 1.0.9-develop.150 (develop)
 
 - chore: bump release version to 1.0.9 (Centre-for-Open-Societal-Systems/farmer-registry@7720fa4c15e7)
