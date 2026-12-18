@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-18
 
+### openg2p-cropsown-registry 1.0.7-develop.66 (develop)
+
+- Refuse a Total land area that differs from the earlier crop stage (#441) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b3906106ef22)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-18
+
 ### openg2p-cropsown-registry 1.0.7-develop.65 (develop)
 
 - Sign ODK connector deliveries as the Crop partner (#440) (Centre-for-Open-Societal-Systems/cropsown-regsitry@7e6a8a34c73f)
