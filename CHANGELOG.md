@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-cropsown-registry 1.0.11-develop.81 (develop)
+
+- Test Sowing and Harvest date checks for every Clustered and Independent pairing (#459) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ddc7d3ccddf9)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-19
+
 ### openg2p-cropsown-registry 1.0.10-develop.80 (develop)
 
 - Compare Sowing and Harvest dates by Land ID, clustered or independent, and list the cluster name (#458) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f556a8cfc8e4)
