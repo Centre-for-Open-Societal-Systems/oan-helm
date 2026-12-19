@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### oan-identitygovernance-gateway 0.0.0-staging.23 (staging)
+
+- Merge pull request #60 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@b84a82953546)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.23 (staging)
+
+- Merge pull request #60 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@b84a82953546)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
+## 2026-12-19
+
 ### openg2p-cropsown-registry 1.0.8-staging.22 (staging)
 
 - chore: bump release version to 1.0.8 (Centre-for-Open-Societal-Systems/cropsown-regsitry@6d46f6b88fb4)
