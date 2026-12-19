@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-cropsown-registry 1.0.7-develop.70 (develop)
+
+- Name crops by label in the Sowing date validation messages (#445) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6ff85f27c0c3)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-19
+
 ### openg2p-cropsown-registry 1.0.7-develop.69 (develop)
 
 - Name crops by label in the Harvest validation messages (#444) (Centre-for-Open-Societal-Systems/cropsown-regsitry@7aceb06cb52f)
