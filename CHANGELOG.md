@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-cropsown-registry 1.0.11-staging.25 (staging)
+
+- Test Sowing and Harvest date checks for every Clustered and Independent pairing (#459) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ddc7d3ccddf9)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-19
+
 ### openg2p-cropsown-registry 1.0.11-develop.81 (develop)
 
 - Test Sowing and Harvest date checks for every Clustered and Independent pairing (#459) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ddc7d3ccddf9)
