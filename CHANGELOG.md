@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-farmer-registry 1.0.9-develop.154 (develop)
+
+- Align the Farmer intake forms: one layout, photo and FIN details, Yes/No answers (#525) (Centre-for-Open-Societal-Systems/farmer-registry@1be09832c7a0)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-19
+
 ### openg2p-cropsown-registry 1.0.8-develop.72 (develop)
 
 - Name single-word crop codes by label in validation messages (#448) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d606699e300f)
