@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-cropsown-registry 1.0.9-develop.78 (develop)
+
+- Show estimated crop damage in the Infestation table (#455) (Centre-for-Open-Societal-Systems/cropsown-regsitry@abc89a2e4ed1)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-19
+
 ### oan-a2c-gateway 0.0.1-develop.108 (develop)
 
 - Merge pull request #242 from arnavam/feat/dashboard-access-check (Centre-for-Open-Societal-Systems/oan_a2c_service@bdb40066e6be)
