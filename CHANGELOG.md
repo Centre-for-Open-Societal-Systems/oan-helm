@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-cropsown-registry 1.0.8-develop.73 (develop)
+
+- Refuse non-numeric estimated crop damage from ODK (#449) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c57d0a73eac1)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-19
+
 ### openg2p-farmer-registry 1.0.9-develop.154 (develop)
 
 - Align the Farmer intake forms: one layout, photo and FIN details, Yes/No answers (#525) (Centre-for-Open-Societal-Systems/farmer-registry@1be09832c7a0)
