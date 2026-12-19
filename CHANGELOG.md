@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-cropsown-registry 1.0.8-develop.74 (develop)
+
+- Require on the Crop ODK forms what the registry refuses blank (#447) (Centre-for-Open-Societal-Systems/cropsown-regsitry@2cbd5844b1e7)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-19
+
 ### openg2p-cropsown-registry 1.0.8-develop.73 (develop)
 
 - Refuse non-numeric estimated crop damage from ODK (#449) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c57d0a73eac1)
