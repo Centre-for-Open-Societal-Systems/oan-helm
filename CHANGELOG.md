@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-cropsown-registry 1.0.8-develop.72 (develop)
+
+- Name single-word crop codes by label in validation messages (#448) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d606699e300f)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-19
+
 ### oan-identitygovernance-gateway 0.0.0-develop.30 (develop)
 
 - Merge pull request #61 from arnavam/ci/migrate-to-app-chart (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@9dd5d230175a)
