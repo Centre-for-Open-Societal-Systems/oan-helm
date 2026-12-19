@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.108
+
+<!-- source-commit: bdb40066e6bec783dcdba1014b2d27cd43bea744 version: 0.0.1-develop.108 -->
+Published 2026-12-19. Archive SHA-256 `2b6b74de8445dc6050437df726099351316090c47ef2746767307fe6e7074134`.
+
+- Change: Merge pull request #242 from arnavam/feat/dashboard-access-check
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@bdb40066e6be](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/bdb40066e6bec783dcdba1014b2d27cd43bea744)
+- Changes since 0.0.1-develop.102: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/87723b752b27b1a4fe4ef7afa01f256da956a0bf...bdb40066e6bec783dcdba1014b2d27cd43bea744
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.108.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.102
 
 <!-- source-commit: 87723b752b27b1a4fe4ef7afa01f256da956a0bf version: 0.0.1-develop.102 -->

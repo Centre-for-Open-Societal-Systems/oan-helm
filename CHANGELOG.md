@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### oan-a2c-gateway 0.0.1-develop.108 (develop)
+
+- Merge pull request #242 from arnavam/feat/dashboard-access-check (Centre-for-Open-Societal-Systems/oan_a2c_service@bdb40066e6be)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.108 (develop)
+
+- Merge pull request #242 from arnavam/feat/dashboard-access-check (Centre-for-Open-Societal-Systems/oan_a2c_service@bdb40066e6be)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-19
+
 ### openg2p-cropsown-registry 1.0.9-staging.23 (staging)
 
 - chore: bump release version to 1.0.9 (Centre-for-Open-Societal-Systems/cropsown-regsitry@16d78afa36df)
