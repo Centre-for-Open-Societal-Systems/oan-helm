@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-19
+
+### openg2p-cropsown-registry 1.0.7-develop.69 (develop)
+
+- Name crops by label in the Harvest validation messages (#444) (Centre-for-Open-Societal-Systems/cropsown-regsitry@7aceb06cb52f)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
 ## 2026-12-18
 
 ### openg2p-livestock-registry 1.0.2-develop.46 (develop)
