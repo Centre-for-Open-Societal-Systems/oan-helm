@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-19
 
+### openg2p-cropsown-registry 1.0.9-develop.77 (develop)
+
+- chore: bump release version to 1.0.9 (Centre-for-Open-Societal-Systems/cropsown-regsitry@16d78afa36df)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-19
+
 ### openg2p-cropsown-registry 1.0.8-develop.76 (develop)
 
 - Match a crop by one form in every crop check (#451) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c7ea5494da78)
