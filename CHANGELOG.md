@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### oan-sandbox 1.0.0-develop.72 (develop)
+
+- Merge pull request #50 from snehaldeshpandeoas-rgb/fix/sandbox-193-terms-broken-image-develop (Centre-for-Open-Societal-Systems/sandbox-platform@9a7c750fa16f)
+- Images and rollback: [releases/history/develop/oan-sandbox.md](releases/history/develop/oan-sandbox.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.12-staging.26 (staging)
 
 - Show Ethiopian calendar labels for Crop year (#463) (Centre-for-Open-Societal-Systems/cropsown-regsitry@7b73829bc80e)
