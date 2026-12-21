@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.10-develop.161 (develop)
+
+- Include registration_date and record_status_reason in farmer profile notice (#533) (Centre-for-Open-Societal-Systems/farmer-registry@405ff58c05e7)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.14-develop.90 (develop)
 
 - Keep what a Planning row fills into a Cultivation row when the staff portal saves it (#472) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9fe198a75338)
