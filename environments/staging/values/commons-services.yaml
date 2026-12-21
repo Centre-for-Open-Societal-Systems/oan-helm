@@ -519,7 +519,6 @@ aggregation-api:
           match_fields:
           - foundational_id
           - link_foundational_id
-          - fayda_fin
           - fayda_fan_id
         binding:
           audience: agg-layer-livestock
@@ -596,7 +595,6 @@ aggregation-api:
           match_fields:
           - foundational_id
           - link_foundational_id
-          - fayda_fin
           - fayda_fan_id
         binding:
           audience: agg-layer-cropsown
