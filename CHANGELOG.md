@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.11-develop.82 (develop)
+
+- Crop location: show Latitude and Longitude once (Centre-for-Open-Societal-Systems/cropsown-regsitry@878fdfc8999a)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### openg2p-livestock-registry 1.0.2-develop.47 (develop)
 
 - Remove scripts and probes that nothing runs (Centre-for-Open-Societal-Systems/livestock-registry@8c9ecb36ec7b)
