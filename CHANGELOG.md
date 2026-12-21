@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.12-develop.168 (develop)
+
+- chore: bump release version to 1.0.12 (Centre-for-Open-Societal-Systems/farmer-registry@8696f0d5f4f7)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.11-develop.167 (develop)
 
 - Align Farmer deduplication weights and birth date matching with OpenG2P docs (#537) (Centre-for-Open-Societal-Systems/farmer-registry@cc6b27ed5c25)
