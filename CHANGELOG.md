@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.15-develop.92 (develop)
+
+- Raise only the Record status request on Farmer status-only notices (#475) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5779b46b37e0)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### oan-campaigns-gateway 0.0.0-staging.14 (staging)
 
 - Merge pull request #39 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@6e2c4f537613)
