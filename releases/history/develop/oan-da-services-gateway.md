@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.154
+
+<!-- source-commit: 8c97905c7d6816864d30a92041530debb0a9cca8 version: 0.0.11-develop.154 -->
+Published 2026-12-21. Archive SHA-256 `51a2fe263928a087e0705c67c5e25e48b0330f760a10c463ee0f859b0607872d`.
+
+- Change: Merge pull request #218 from VSV-Coders/refactor/farmer-count-woreda-jobs
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@8c97905c7d68](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/8c97905c7d6816864d30a92041530debb0a9cca8)
+- Changes since 0.0.11-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/211301e9dd0f6be3aa47de03d86e0852f55aaf51...8c97905c7d6816864d30a92041530debb0a9cca8
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.154.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.153
 
 <!-- source-commit: 211301e9dd0f6be3aa47de03d86e0852f55aaf51 version: 0.0.11-develop.153 -->

@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### oan-da-services 0.0.11-develop.154 (develop)
+
+- Merge pull request #218 from VSV-Coders/refactor/farmer-count-woreda-jobs (Centre-for-Open-Societal-Systems/oan_da_app_services@8c97905c7d68)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.154 (develop)
+
+- Merge pull request #218 from VSV-Coders/refactor/farmer-count-woreda-jobs (Centre-for-Open-Societal-Systems/oan_da_app_services@8c97905c7d68)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-21
+
 ### oan-campaigns-gateway 0.0.0-develop.34 (develop)
 
 - Merge pull request #37 from arnavam/fix/pin-frappe-docker-and-perms (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@43bb2f02f340)
