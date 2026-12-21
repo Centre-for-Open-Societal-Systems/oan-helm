@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.10-develop.158 (develop)
+
+- Register the Farmer outgoing topics after a fresh install (Centre-for-Open-Societal-Systems/farmer-registry@8f42fc87b1bb)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.11-develop.84 (develop)
 
 - Require verified TLS for registry seed and connector requests (#462) (Centre-for-Open-Societal-Systems/cropsown-regsitry@aa8727cd31a1)
