@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.15
+
+<!-- source-commit: 6e2c4f537613855972eafc56b5163f185f1d9935 version: 0.0.0-staging.15 -->
+Published 2026-12-21. Archive SHA-256 `dcadee390e19909a25135030f31788413fb93644c985ed42e39beb6343940658`.
+
+- Change: Merge pull request #39 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@6e2c4f537613](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/6e2c4f537613855972eafc56b5163f185f1d9935)
+- Changes since 0.0.0-staging.14: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/6e2c4f537613855972eafc56b5163f185f1d9935...6e2c4f537613855972eafc56b5163f185f1d9935
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-campaigns-gateway-0.0.0-staging.15.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.14
 
 <!-- source-commit: 6e2c4f537613855972eafc56b5163f185f1d9935 version: 0.0.0-staging.14 -->

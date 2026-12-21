@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### oan-campaigns-gateway 0.0.0-staging.15 (staging)
+
+- Merge pull request #39 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@6e2c4f537613)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.15 (staging)
+
+- Merge pull request #37 from arnavam/fix/pin-frappe-docker-and-perms (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@43bb2f02f340)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.12-staging.29 (staging)
 
 - chore: bump release version to 1.0.12 (Centre-for-Open-Societal-Systems/farmer-registry@8696f0d5f4f7)
