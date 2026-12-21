@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.16-develop.94 (develop)
+
+- Remove fayda_fin from CropSown search results and search text (#477) (Centre-for-Open-Societal-Systems/cropsown-regsitry@95d8403d332a)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### openg2p-livestock-registry 1.0.2-develop.52 (develop)
 
 - Remove fayda_fin from staff search results and search text (#350) (Centre-for-Open-Societal-Systems/livestock-registry@1e2b07b17672)
