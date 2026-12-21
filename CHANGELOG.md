@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-participant-registry 0.1.0-develop.5 (develop)
+
+- Merge pull request #2 from nirmalnr/first-install-history (Centre-for-Open-Societal-Systems/participant-registry@cb2dd02e35d2)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.16-develop.93 (develop)
 
 - chore: bump release version to 1.0.16 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1c6976a86063)
