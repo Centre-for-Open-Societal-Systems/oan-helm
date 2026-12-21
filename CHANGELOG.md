@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.13-develop.87 (develop)
+
+- chore: bump release version to 1.0.13 (Centre-for-Open-Societal-Systems/cropsown-regsitry@ca3c2dcb6771)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### oan-sandbox 1.0.0-staging.9 (staging)
 
 - Merge pull request #51 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/sandbox-platform@2a2647d45ce4)
