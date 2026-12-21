@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-21
+
+### openg2p-livestock-registry 1.0.2-develop.47 (develop)
+
+- Remove scripts and probes that nothing runs (Centre-for-Open-Societal-Systems/livestock-registry@8c9ecb36ec7b)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
 ## 2026-12-20
 
 ### openg2p-farmer-registry 1.0.10-staging.26 (staging)
