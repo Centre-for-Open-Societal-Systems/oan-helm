@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.33
+
+<!-- source-commit: 43bb2f02f340546ab13000381c770e599e9465d0 version: 0.0.0-develop.33 -->
+Published 2026-12-21. Archive SHA-256 `7b00dbc87186b81d3a47f7c41d0479a056c270990076695c2c7790d9f8a36847`.
+
+- Change: Merge pull request #37 from arnavam/fix/pin-frappe-docker-and-perms
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@43bb2f02f340](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/43bb2f02f340546ab13000381c770e599e9465d0)
+- Changes since 0.0.0-develop.31: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/90b0d9fb1f4489e4f25629024068879395cddb2b...43bb2f02f340546ab13000381c770e599e9465d0
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.33@sha256:4a9b3c1161c0c170b2bfc6955332f7c923e4b08da710dc4f245eb8e006f9d7ac` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.33.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.31
 
 <!-- source-commit: 90b0d9fb1f4489e4f25629024068879395cddb2b version: 0.0.0-develop.31 -->

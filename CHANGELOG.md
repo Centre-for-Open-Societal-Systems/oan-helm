@@ -10,6 +10,28 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### oan-campaigns-gateway 0.0.0-develop.33 (develop)
+
+- Merge pull request #37 from arnavam/fix/pin-frappe-docker-and-perms (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@43bb2f02f340)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.33 (develop)
+
+- Merge pull request #37 from arnavam/fix/pin-frappe-docker-and-perms (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@43bb2f02f340)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+### frappe-service 0.0.0-develop.59 (develop)
+
+- No description recorded. (unknown source@unknown)
+- Images and rollback: [releases/history/develop/frappe-service.md](releases/history/develop/frappe-service.md)
+
+### openg2p-cropsown-registry 1.0.15-develop.91 (develop)
+
+- Include fayda_fin in CropSown and Farmer construct_search_text (#473) (Centre-for-Open-Societal-Systems/cropsown-regsitry@bee60ddb0dd3)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.10-develop.161 (develop)
 
 - Include registration_date and record_status_reason in farmer profile notice (#533) (Centre-for-Open-Societal-Systems/farmer-registry@405ff58c05e7)
