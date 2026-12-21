@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### oan-sandbox 1.0.0-staging.9 (staging)
+
+- Merge pull request #51 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/sandbox-platform@2a2647d45ce4)
+- Images and rollback: [releases/history/staging/oan-sandbox.md](releases/history/staging/oan-sandbox.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.12-develop.86 (develop)
 
 - Raise Farmer status change requests from the Celery worker and preserve registration date (#465) (Centre-for-Open-Societal-Systems/cropsown-regsitry@8cb530105401)

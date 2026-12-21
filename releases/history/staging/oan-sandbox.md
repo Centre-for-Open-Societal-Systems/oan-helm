@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.0-staging.9
+
+<!-- source-commit: 2a2647d45ce41a45f69a0ac20a8f026a5b6d9aa0 version: 1.0.0-staging.9 -->
+Published 2026-12-21. Archive SHA-256 `ec8fc1731b5c687e3f9bb9c805d6a785935516e20ba846ea3d8e6df73e81e6fc`.
+
+- Change: Merge pull request #51 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/sandbox-platform@2a2647d45ce4](https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform/commit/2a2647d45ce41a45f69a0ac20a8f026a5b6d9aa0)
+- Changes since 1.0.0-staging.7: https://github.com/Centre-for-Open-Societal-Systems/sandbox-platform/compare/9d5a29bf673bb830ad4b193ad42629973fbdc855...2a2647d45ce41a45f69a0ac20a8f026a5b6d9aa0
+
+| Values path | Image |
+| --- | --- |
+| `api.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/sandbox-platform/oan-sandbox-api:1.0.0-staging.9` |
+| `web.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/sandbox-platform/oan-sandbox-web:1.0.0-staging.9` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-sandbox https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-sandbox-1.0.0-staging.9.tgz -n sandbox --reset-values -f helm/environments/staging/oan-sandbox.yaml --wait --timeout 15m
+```
+
 ## 1.0.0-staging.7
 
 <!-- source-commit: 9d5a29bf673bb830ad4b193ad42629973fbdc855 version: 1.0.0-staging.7 -->
