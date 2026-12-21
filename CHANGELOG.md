@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.14-develop.90 (develop)
+
+- Keep what a Planning row fills into a Cultivation row when the staff portal saves it (#472) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9fe198a75338)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### openg2p-livestock-registry 1.0.2-develop.50 (develop)
 
 - Include Fayda FIN and FAN in search results and Livestock search_text (#349) (Centre-for-Open-Societal-Systems/livestock-registry@7358a0b7d150)
