@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.11-develop.84 (develop)
+
+- Require verified TLS for registry seed and connector requests (#462) (Centre-for-Open-Societal-Systems/cropsown-regsitry@aa8727cd31a1)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### openg2p-livestock-registry 1.0.2-develop.48 (develop)
 
 - Fix the stale GitLab comment in the dev pipeline (Centre-for-Open-Societal-Systems/livestock-registry@6523a965c6f7)
