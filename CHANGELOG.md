@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.14-develop.89 (develop)
+
+- Sync staging into develop (Centre-for-Open-Societal-Systems/cropsown-regsitry@766c3778a830)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.10-develop.159 (develop)
 
 - Fix intake layout findings: Personal Information rows, short labels, … (#528) (Centre-for-Open-Societal-Systems/farmer-registry@18c285e8104e)
