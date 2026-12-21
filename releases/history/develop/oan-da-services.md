@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.151
+
+<!-- source-commit: 18d1aa89161d3944c0cbc1f9f2f228f9857f74b6 version: 0.0.11-develop.151 -->
+Published 2026-12-21. Archive SHA-256 `64eb3c74e9342ac37fda5af59be4662974afb77dc74ca8fb31ae25be274db0f5`.
+
+- Change: Merge pull request #215 from pushkar-srivastava-oan/feat/broadcast-approval-and-send-roles
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@18d1aa89161d](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/18d1aa89161d3944c0cbc1f9f2f228f9857f74b6)
+- Changes since 0.0.11-develop.150: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/bbf6fc303910108c80f8e0a7f8efe63b48046b1b...18d1aa89161d3944c0cbc1f9f2f228f9857f74b6
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.151` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.151.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.150
 
 <!-- source-commit: bbf6fc303910108c80f8e0a7f8efe63b48046b1b version: 0.0.11-develop.150 -->

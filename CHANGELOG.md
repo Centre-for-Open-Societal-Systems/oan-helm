@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### oan-da-services 0.0.11-develop.151 (develop)
+
+- Merge pull request #215 from pushkar-srivastava-oan/feat/broadcast-approval-and-send-roles (Centre-for-Open-Societal-Systems/oan_da_app_services@18d1aa89161d)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.151 (develop)
+
+- Merge pull request #215 from pushkar-srivastava-oan/feat/broadcast-approval-and-send-roles (Centre-for-Open-Societal-Systems/oan_da_app_services@18d1aa89161d)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.10-develop.156 (develop)
 
 - Remove the performance testing tree (#482) (Centre-for-Open-Societal-Systems/farmer-registry@4ee01277f9fc)
