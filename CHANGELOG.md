@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.11-develop.165 (develop)
+
+- Show on the Farmer record what the intake forms ask (#535) (Centre-for-Open-Societal-Systems/farmer-registry@7056a4cce6d9)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.16-develop.94 (develop)
 
 - Remove fayda_fin from CropSown search results and search text (#477) (Centre-for-Open-Societal-Systems/cropsown-regsitry@95d8403d332a)
