@@ -6,6 +6,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts/ci'))
 import commons_values_guard as guard
@@ -86,6 +88,9 @@ class DeliverDevCommons(unittest.TestCase):
                     'name: oan-dashboards-service-keys',
                     'key: DA_DASHBOARD_CLIENT_SECRET'):
             self.assertIn(key, values)
+        parsed = yaml.safe_load(values)
+        self.assertEqual(parsed['imagePullSecrets'], [{'name': 'ecr-pull-secret'}])
+        self.assertIs(parsed['ecrPullSecret']['enabled'], False)
 
     def test_oan_messaging_delivery_comes_last_and_never_reuses_values(self):
         script = read('scripts/ci/deliver_dev_oan_messaging.sh')
