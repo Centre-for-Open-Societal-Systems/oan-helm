@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.153
+
+<!-- source-commit: 211301e9dd0f6be3aa47de03d86e0852f55aaf51 version: 0.0.11-develop.153 -->
+Published 2026-12-21. Archive SHA-256 `6da310322600102a86bce7d7dd6b5e3438e0c698fb74d906c3f4e5863d677e06`.
+
+- Change: Merge pull request #213 from Nikky-05/feat/model-farmer-eligibility
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@211301e9dd0f](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/211301e9dd0f6be3aa47de03d86e0852f55aaf51)
+- Changes since 0.0.11-develop.152: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/8a21de1bb251bb8ab4bfb14302c46d457eac130d...211301e9dd0f6be3aa47de03d86e0852f55aaf51
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.153.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.152
 
 <!-- source-commit: 8a21de1bb251bb8ab4bfb14302c46d457eac130d version: 0.0.11-develop.152 -->

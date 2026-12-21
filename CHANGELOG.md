@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### oan-da-services 0.0.11-develop.153 (develop)
+
+- Merge pull request #213 from Nikky-05/feat/model-farmer-eligibility (Centre-for-Open-Societal-Systems/oan_da_app_services@211301e9dd0f)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.153 (develop)
+
+- Merge pull request #213 from Nikky-05/feat/model-farmer-eligibility (Centre-for-Open-Societal-Systems/oan_da_app_services@211301e9dd0f)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.11-develop.165 (develop)
 
 - Show on the Farmer record what the intake forms ask (#535) (Centre-for-Open-Societal-Systems/farmer-registry@7056a4cce6d9)
