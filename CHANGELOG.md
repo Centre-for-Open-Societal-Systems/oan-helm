@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.12-develop.85 (develop)
+
+- Show Ethiopian calendar labels for Crop year (#463) (Centre-for-Open-Societal-Systems/cropsown-regsitry@7b73829bc80e)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.10-develop.158 (develop)
 
 - Register the Farmer outgoing topics after a fresh install (Centre-for-Open-Societal-Systems/farmer-registry@8f42fc87b1bb)
