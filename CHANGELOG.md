@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-livestock-registry 1.0.2-develop.48 (develop)
+
+- Fix the stale GitLab comment in the dev pipeline (Centre-for-Open-Societal-Systems/livestock-registry@6523a965c6f7)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.10-develop.157 (develop)
 
 - Cover partner signature and connector TLS verification (#529) (Centre-for-Open-Societal-Systems/farmer-registry@cd386f5c11de)
