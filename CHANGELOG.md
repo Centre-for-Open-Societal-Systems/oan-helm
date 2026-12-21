@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.10-develop.163 (develop)
+
+- Sync staging into develop (Centre-for-Open-Societal-Systems/farmer-registry@780d5a0c6268)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.15-develop.92 (develop)
 
 - Raise only the Record status request on Farmer status-only notices (#475) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5779b46b37e0)
