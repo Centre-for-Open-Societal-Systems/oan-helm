@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.34
+
+<!-- source-commit: 43bb2f02f340546ab13000381c770e599e9465d0 version: 0.0.0-develop.34 -->
+Published 2026-12-21. Archive SHA-256 `09f4cf4adf0487debce1295451d69883b61313248e286b87b6cba70e98d13000`.
+
+- Change: Merge pull request #37 from arnavam/fix/pin-frappe-docker-and-perms
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@43bb2f02f340](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/43bb2f02f340546ab13000381c770e599e9465d0)
+- Changes since 0.0.0-develop.33: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/43bb2f02f340546ab13000381c770e599e9465d0...43bb2f02f340546ab13000381c770e599e9465d0
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.34.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.33
 
 <!-- source-commit: 43bb2f02f340546ab13000381c770e599e9465d0 version: 0.0.0-develop.33 -->
