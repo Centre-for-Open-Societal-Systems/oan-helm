@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### oan-da-app-ui 0.0.1-develop.126 (develop)
+
+- Merge pull request #177 from Nikky-05/feat/model-farmer-eligibility (Centre-for-Open-Societal-Systems/oan_da_app_ui@a8175dc4fec6)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.11-develop.166 (develop)
 
 - Drop the default answer of Other land owner so Next accepts the choice (#536) (Centre-for-Open-Societal-Systems/farmer-registry@fdfec13b084d)
