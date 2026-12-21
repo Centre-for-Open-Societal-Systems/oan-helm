@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.152
+
+<!-- source-commit: 8a21de1bb251bb8ab4bfb14302c46d457eac130d version: 0.0.11-develop.152 -->
+Published 2026-12-21. Archive SHA-256 `1b513d5e052bf7839799312a5b47b46312f830dac5c953c60619e33ca68b304a`.
+
+- Change: Merge pull request #216 from pushkar-srivastava-oan/gathering-sms-skip-unregistered-mobile
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@8a21de1bb251](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/8a21de1bb251bb8ab4bfb14302c46d457eac130d)
+- Changes since 0.0.11-develop.151: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/18d1aa89161d3944c0cbc1f9f2f228f9857f74b6...8a21de1bb251bb8ab4bfb14302c46d457eac130d
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.152.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.151
 
 <!-- source-commit: 18d1aa89161d3944c0cbc1f9f2f228f9857f74b6 version: 0.0.11-develop.151 -->
