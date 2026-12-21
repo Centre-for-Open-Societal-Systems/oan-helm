@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.10-develop.156 (develop)
+
+- Remove the performance testing tree (#482) (Centre-for-Open-Societal-Systems/farmer-registry@4ee01277f9fc)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.11-develop.82 (develop)
 
 - Crop location: show Latitude and Longitude once (Centre-for-Open-Societal-Systems/cropsown-regsitry@878fdfc8999a)
