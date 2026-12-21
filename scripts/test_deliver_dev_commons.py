@@ -60,6 +60,33 @@ class DeliverDevCommons(unittest.TestCase):
         self.assertLess(pipeline.index("sh 'bash scripts/ci/deliver_dev_commons.sh"),
                         pipeline.index("sh 'bash scripts/ci/deliver_dev_odk_bootstrap.sh'"))
 
+    def test_oan_dashboards_delivery_follows_odk_bootstrap_and_never_reuses_values(self):
+        script = read('scripts/ci/deliver_dev_oan_dashboards.sh')
+        self.assertIn('record=oan-dashboards-delivery', script)
+        self.assertIn('addons/oan-dashboards', script)
+        self.assertIn('environments/dev/values/oan-dashboards.yaml', script)
+        self.assertNotIn('environments/staging', script)
+        self.assertIn('--reset-values', script)
+        self.assertNotIn('--reuse-values', script)
+        self.assertLess(script.index('--atomic --wait'), script.index('kubectl create configmap'))
+        pipeline = PIPELINE.read_text(encoding='utf-8')
+        self.assertLess(pipeline.index("sh 'bash scripts/ci/deliver_dev_odk_bootstrap.sh'"),
+                        pipeline.index("sh 'bash scripts/ci/deliver_dev_oan_dashboards.sh'"))
+        self.assertLess(pipeline.index("sh 'bash scripts/ci/deliver_dev_oan_dashboards.sh'"),
+                        pipeline.index("sh 'bash scripts/ci/deliver_dev_oan_messaging.sh'"))
+        values = read('environments/dev/values/oan-dashboards.yaml')
+        self.assertIn('A2C_DASHBOARD_API_URL: https://a2c-service.development.oanstaging.com', values)
+        self.assertNotIn('a2c-develop-gateway.oanstaging.com', values)
+        for key in ('FARMER_REGISTRY_DASHBOARD_API_URL', 'CROPSOWN_REGISTRY_DASHBOARD_API_URL',
+                    'LIVESTOCK_REGISTRY_DASHBOARD_API_URL', 'A2C_DASHBOARD_API_CHARTS_PATH',
+                    'DA_DASHBOARD_API_URL: ""',
+                    'DA_DASHBOARD_TOKEN_URL: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/token',
+                    'DA_DASHBOARD_CLIENT_ID: oan-dashboards',
+                    'DA_DASHBOARD_VIEWER_ROLES: da-dashboard-viewer',
+                    'name: oan-dashboards-service-keys',
+                    'key: DA_DASHBOARD_CLIENT_SECRET'):
+            self.assertIn(key, values)
+
     def test_oan_messaging_delivery_comes_last_and_never_reuses_values(self):
         script = read('scripts/ci/deliver_dev_oan_messaging.sh')
         self.assertIn('record=oan-messaging-delivery', script)
@@ -69,7 +96,7 @@ class DeliverDevCommons(unittest.TestCase):
         self.assertNotIn('--reuse-values', script)
         self.assertLess(script.index('--atomic --wait'), script.index('kubectl create configmap'))
         pipeline = PIPELINE.read_text(encoding='utf-8')
-        self.assertLess(pipeline.index("sh 'bash scripts/ci/deliver_dev_odk_bootstrap.sh'"),
+        self.assertLess(pipeline.index("sh 'bash scripts/ci/deliver_dev_oan_dashboards.sh'"),
                         pipeline.index("sh 'bash scripts/ci/deliver_dev_oan_messaging.sh'"))
 
     def test_job_builds_main_only_with_the_dev_deployer(self):
@@ -77,8 +104,8 @@ class DeliverDevCommons(unittest.TestCase):
         self.assertNotIn('parameters', body)
         self.assertNotIn('changeset', body)
         self.assertNotIn('staging', body)
-        self.assertEqual(body.count("credentialsId: 'dev-commons-deployer-kubeconfig'"), 3)
-        self.assertEqual(body.count("allOf { branch 'main'; not { changeRequest() } }"), 4)  # the gate and three deliveries
+        self.assertEqual(body.count("credentialsId: 'dev-commons-deployer-kubeconfig'"), 4)
+        self.assertEqual(body.count("allOf { branch 'main'; not { changeRequest() } }"), 5)  # the gate and four deliveries
         job = read('ci/jenkins/jobs/oan-helm-dev-commons.xml')
         self.assertIn('<scriptPath>ci/jenkins/dev-commons.Jenkinsfile</scriptPath>', job)
         self.assertIn('<includes>main</includes>', job)

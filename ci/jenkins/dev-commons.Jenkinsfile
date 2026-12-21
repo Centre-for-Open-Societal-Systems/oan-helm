@@ -2,13 +2,14 @@
 // scripts/ci/deliver_dev_commons.sh, which compares what New Dev runs (ConfigMap commons-services-delivery: pinned chart
 // environments/dev/commons-services.chart, sha256 of environments/dev/values/commons-services.yaml and of the secret
 // values) with this commit and delivers only when they differ (helm upgrade --reset-values --atomic), then
-// scripts/ci/deliver_dev_odk_bootstrap.sh (addons/odk-bootstrap, record odk-bootstrap-delivery) and
+// scripts/ci/deliver_dev_odk_bootstrap.sh (addons/odk-bootstrap, record odk-bootstrap-delivery),
+// scripts/ci/deliver_dev_oan_dashboards.sh (addons/oan-dashboards, record oan-dashboards-delivery) and
 // scripts/ci/deliver_dev_oan_messaging.sh (addons/oan-messaging, record oan-messaging-delivery; its image tags are moved by the
 // oan-messaging-service and oan-messaging-ui jobs through pull requests). A failed delivery is
 // therefore retried by the next build of main. No parameters, no click; pull requests never deliver.
 //
-// New Dev's Commons base release (commons) and oan-dashboards are not delivered here: they have no New Dev values in
-// git, and their saved values (passwords) cannot be rebuilt from git.
+// New Dev's Commons base release (commons) is not delivered here: it has no New Dev values in
+// git, and its saved values (passwords) cannot be rebuilt from git.
 //
 // Jenkins: multibranch job oan-helm-dev-commons on Centre-for-Open-Societal-Systems/oan-helm, branch main only,
 // defined in ci/jenkins/jobs/oan-helm-dev-commons.xml and created or updated by ci/jenkins/apply-job.sh. Credentials:
@@ -49,6 +50,15 @@ pipeline {
             steps {
                 withCredentials([file(credentialsId: 'dev-commons-deployer-kubeconfig', variable: 'KUBECONFIG')]) {
                     sh 'bash scripts/ci/deliver_dev_odk_bootstrap.sh'
+                }
+            }
+        }
+        // The shared dashboard no registry owns (scripts/ci/deliver_dev_oan_dashboards.sh, record oan-dashboards-delivery).
+        stage('Deliver oan-dashboards') {
+            when { allOf { branch 'main'; not { changeRequest() } } }
+            steps {
+                withCredentials([file(credentialsId: 'dev-commons-deployer-kubeconfig', variable: 'KUBECONFIG')]) {
+                    sh 'bash scripts/ci/deliver_dev_oan_dashboards.sh'
                 }
             }
         }

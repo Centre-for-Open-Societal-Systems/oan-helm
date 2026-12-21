@@ -1,7 +1,8 @@
 # New Dev shared dashboard (release oan-dashboards, namespace commons): the oan_dashboards image reading each registry's dashboard API in the cluster.
+# Delivered from main by ci/jenkins/dev-commons.Jenkinsfile (scripts/ci/deliver_dev_oan_dashboards.sh).
 # The image tag is the one installed on New Dev; move it to the build that carries the service-token and Master Data map code
 # (oan_dashboards PR "authenticate to dashboard services and serve map boundaries from Master Data"), then turn on
-# dashboardApiAuth and iamSetup below in the same upgrade.
+# dashboardApiAuth (and iamSetup only if not already provisioned in Keycloak) in the same upgrade.
 image:
   repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/oan-dashboards
   tag: 3aecc3171303@sha256:a90465b3226732e780b64f9f7438addaca528c32086f61a6128eed2fd9de05e9
@@ -9,18 +10,28 @@ dashboardServices:
   FARMER_REGISTRY_DASHBOARD_API_URL: http://farmer-registry-dashboard-api.farmer
   CROPSOWN_REGISTRY_DASHBOARD_API_URL: http://cropsown-registry-dashboard-api.crop
   LIVESTOCK_REGISTRY_DASHBOARD_API_URL: http://livestock-registry-dashboard-api.livestock
-  A2C_DASHBOARD_API_URL: https://a2c-develop-gateway.oanstaging.com
+  A2C_DASHBOARD_API_URL: https://a2c-service.development.oanstaging.com
   A2C_DASHBOARD_API_CHARTS_PATH: /v1/charts
+  DA_DASHBOARD_API_URL: ""
+  DA_DASHBOARD_TOKEN_URL: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/token
+  DA_DASHBOARD_CLIENT_ID: oan-dashboards
+  DA_DASHBOARD_VIEWER_ROLES: da-dashboard-viewer
 masterData:
   url: http://commons-services-master-data-api.commons
 dashboardApiAuth:
   enabled: false
   tokenUrl: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/token
+  clientSecret:
+    name: oan-dashboards-service-keys
+    key: DA_DASHBOARD_CLIENT_SECRET
 iamSetup:
   enabled: false
   keycloak:
     url: http://commons-keycloak.commons
     realm: staff
+envFrom:
+  - secretRef:
+      name: oan-dashboards-service-keys
 ingress:
   private:
     enabled: true
