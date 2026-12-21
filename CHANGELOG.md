@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.10-develop.160 (develop)
+
+- Emit only ten-digit Farmer IDs in DCI templates and use them in sanity tests (#531) (Centre-for-Open-Societal-Systems/farmer-registry@70088c52b1bb)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.14-staging.28 (staging)
 
 - Sync staging into develop (Centre-for-Open-Societal-Systems/cropsown-regsitry@766c3778a830)
