@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-livestock-registry 1.0.2-develop.50 (develop)
+
+- Include Fayda FIN and FAN in search results and Livestock search_text (#349) (Centre-for-Open-Societal-Systems/livestock-registry@7358a0b7d150)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.10-develop.160 (develop)
 
 - Emit only ten-digit Farmer IDs in DCI templates and use them in sanity tests (#531) (Centre-for-Open-Societal-Systems/farmer-registry@70088c52b1bb)
