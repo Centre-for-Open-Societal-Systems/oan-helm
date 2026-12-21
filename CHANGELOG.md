@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.10-develop.162 (develop)
+
+- Make every field optional on the data migration form, except consent (#532) (Centre-for-Open-Societal-Systems/farmer-registry@b241b04d3569)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-cropsown-registry 1.0.15-staging.29 (staging)
 
 - Include fayda_fin in CropSown and Farmer construct_search_text (#473) (Centre-for-Open-Societal-Systems/cropsown-regsitry@bee60ddb0dd3)
