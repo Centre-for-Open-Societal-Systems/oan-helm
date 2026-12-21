@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-farmer-registry 1.0.11-staging.28 (staging)
+
+- chore: bump release version to 1.0.11 (Centre-for-Open-Societal-Systems/farmer-registry@3a7e808c2006)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-21
+
 ### openg2p-farmer-registry 1.0.11-develop.164 (develop)
 
 - chore: bump release version to 1.0.11 (Centre-for-Open-Societal-Systems/farmer-registry@3a7e808c2006)
