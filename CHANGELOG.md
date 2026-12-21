@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-21
 
+### openg2p-cropsown-registry 1.0.15-staging.29 (staging)
+
+- Include fayda_fin in CropSown and Farmer construct_search_text (#473) (Centre-for-Open-Societal-Systems/cropsown-regsitry@bee60ddb0dd3)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-21
+
 ### oan-campaigns-gateway 0.0.0-develop.33 (develop)
 
 - Merge pull request #37 from arnavam/fix/pin-frappe-docker-and-perms (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@43bb2f02f340)
