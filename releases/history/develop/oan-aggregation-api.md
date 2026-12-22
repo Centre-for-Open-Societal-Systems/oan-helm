@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.22
+
+<!-- source-commit: 8779f12b64a314c2b0fc28ff2acf6957112a6914 version: 0.0.0-develop.22 -->
+Published 2026-12-22. Archive SHA-256 `a99389ce47151742eef16f11a7c60c53ccd3a2efb2f380d4bb50af0d31dc3775`.
+
+- Change: Merge pull request #13 from asmitonweb/fix/DC-464-consent-farmer-allowlist
+- Source: [Centre-for-Open-Societal-Systems/oan-aggregation-api@8779f12b64a3](https://github.com/Centre-for-Open-Societal-Systems/oan-aggregation-api/commit/8779f12b64a314c2b0fc28ff2acf6957112a6914)
+- Changes since 0.0.0-develop.20: https://github.com/Centre-for-Open-Societal-Systems/oan-aggregation-api/compare/125ba647acb5bf3a0290b023793a9f6f32d93162...8779f12b64a314c2b0fc28ff2acf6957112a6914
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-aggregation-api/aggregation-api:0.0.0-develop.3@sha256:4690477ee9a7076455e0196214a8b4de359faab3a0880042a58260597b811a5c` |
+
+Return to this version:
+
+```sh
+helm upgrade commons-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-aggregation-api-0.0.0-develop.22.tgz -n commons --reset-values -f helm/oan-aggregation-api/values-dev.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.20
 
 <!-- source-commit: 125ba647acb5bf3a0290b023793a9f6f32d93162 version: 0.0.0-develop.20 -->

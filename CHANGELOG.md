@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-aggregation-api 0.0.0-develop.22 (develop)
+
+- Merge pull request #13 from asmitonweb/fix/DC-464-consent-farmer-allowlist (Centre-for-Open-Societal-Systems/oan-aggregation-api@8779f12b64a3)
+- Images and rollback: [releases/history/develop/oan-aggregation-api.md](releases/history/develop/oan-aggregation-api.md)
+
+## 2026-12-22
+
 ### openg2p-livestock-registry 1.0.3-develop.57 (develop)
 
 - Drop the saved approver resolver literal when the dev deploy reuses live values (#344) (Centre-for-Open-Societal-Systems/livestock-registry@7537ccd1dde8)
