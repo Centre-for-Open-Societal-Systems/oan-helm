@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-da-registry 1.0.3-develop.36 (develop)
+
+- Make a failed startup migration stop the DA pods (#116) (Centre-for-Open-Societal-Systems/da-registry@8f4f8db7f0bf)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.104 (develop)
 
 - Ask for either the Farmer ID or the FAN, and name the number Fayda Alias Number (#484) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b8d0bd51e25a)
