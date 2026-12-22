@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-da-registry 1.0.3-develop.37 (develop)
+
+- Test the ID generator database the chart renders (#118) (Centre-for-Open-Societal-Systems/da-registry@2d7c0f962ff7)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-22
+
 ### oan-aggregation-api 0.0.0-develop.22 (develop)
 
 - Merge pull request #13 from asmitonweb/fix/DC-464-consent-farmer-allowlist (Centre-for-Open-Societal-Systems/oan-aggregation-api@8779f12b64a3)
