@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-farmer-registry 1.0.12-develop.170 (develop)
+
+- Test the ID generator database the chart renders (#468) (Centre-for-Open-Societal-Systems/farmer-registry@9ee4ffe67adb)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-22
+
 ### openg2p-farmer-registry 1.0.12-develop.169 (develop)
 
 - Name the Fayda number "Fayda Alias Number" in the Farmer registry (#539) (Centre-for-Open-Societal-Systems/farmer-registry@e7f8a2f9aca6)
