@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-a2c-ui 0.0.1-develop.63 (develop)
+
+- Merge pull request #192 from arnavam/develop (Centre-for-Open-Societal-Systems/oan_a2c_ui@965e728b7993)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-22
+
 ### oan-aggregation-api 0.0.0-develop.26 (develop)
 
 - Merge pull request #16 from asmitonweb/fix/staff-search-display-fields (Centre-for-Open-Societal-Systems/oan-aggregation-api@24a15e89932b)
