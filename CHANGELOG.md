@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.98 (develop)
+
+- Pin openg2p-data to the crop category lists and rebuild the Crop ODK forms (#483) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9e6495772a80)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### openg2p-farmer-registry 1.0.12-develop.170 (develop)
 
 - Test the ID generator database the chart renders (#468) (Centre-for-Open-Societal-Systems/farmer-registry@9ee4ffe67adb)
