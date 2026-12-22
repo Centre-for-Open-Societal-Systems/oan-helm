@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.101 (develop)
+
+- Log the error type, not its text, in two intake and ingestion warnings (#486) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6b3f7c77e85e)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.100 (develop)
 
 - Remove dead crop domain code and stop logging planning rows (#485) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0740830974a0)
