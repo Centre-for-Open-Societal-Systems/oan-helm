@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-a2c-ui 0.0.1-develop.64 (develop)
+
+- Merge pull request #193 from apoorvanengineer-cpu/fix/profile-modal-long-name-overflow (Centre-for-Open-Societal-Systems/oan_a2c_ui@741682ae1255)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.107 (develop)
 
 - Take the season window only from Planning of the same crop year and season (#493) (Centre-for-Open-Societal-Systems/cropsown-regsitry@8c79ab448577)

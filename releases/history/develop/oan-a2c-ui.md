@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.64
+
+<!-- source-commit: 741682ae1255e95a30ba941031903cb47205d0d7 version: 0.0.1-develop.64 -->
+Published 2026-12-22. Archive SHA-256 `60f7f3579cdb52218c95146f4a71ee6a0e4670dd3d4ed0ea81af89c517da3520`.
+
+- Change: Merge pull request #193 from apoorvanengineer-cpu/fix/profile-modal-long-name-overflow
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@741682ae1255](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/741682ae1255e95a30ba941031903cb47205d0d7)
+- Changes since 0.0.1-develop.63: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/965e728b79934b253b1d6386daf88a60ea2c9c4b...741682ae1255e95a30ba941031903cb47205d0d7
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.64@sha256:c33e841858f1dc5ae60d31f63478a455d5e68a2d9a4abc77d40eca1bff30ef09` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.64.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.63
 
 <!-- source-commit: 965e728b79934b253b1d6386daf88a60ea2c9c4b version: 0.0.1-develop.63 -->
