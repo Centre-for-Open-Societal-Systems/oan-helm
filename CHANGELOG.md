@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-commons-services 1.0.0-dev.73
+
+Previous version: 1.0.0-dev.72.
+
+- feat(commons-services): eSignet login UI languages (en, am) and OAN client logo on dev (2026faff)
+
+## 2026-12-22
+
 ### openg2p-livestock-registry 1.0.3-develop.58 (develop)
 
 - Fetch a Farmer in the ingestion enrichment step and remove farmer_reference (#353) (Centre-for-Open-Societal-Systems/livestock-registry@022fe6e9ea8a)
