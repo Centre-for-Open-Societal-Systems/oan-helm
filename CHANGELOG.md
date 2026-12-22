@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-dashboards 0.0.0-develop.78 (develop)
+
+- Check unauthenticated charts response (#28) (Centre-for-Open-Societal-Systems/oan_dashboards@d6583a91df08)
+- Images and rollback: [releases/history/develop/oan-dashboards.md](releases/history/develop/oan-dashboards.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-staging.33 (staging)
 
 - Stop the worker reusing database connections across its event loops (#489) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c1de09ae2f1e)
