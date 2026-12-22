@@ -193,6 +193,22 @@ openg2p-iam-service:
     istio:
       virtualservice:
         gateway: istio-system/development
+    # Partner login on New Dev was set up by hand, in the IAM (row 13) and in Keycloak (client partner-portal of realm
+    # partner). Both keep their secret: the chart's row and client are off here (keycloak-init below).
+    loginProviders:
+    - id: 1
+      userType: staff
+      providerName: Keycloak
+      description: Login with Keycloak
+      realm: staff
+      clientId: staff-portal
+      clientSecret: staff_portal_secret
+      tokenEndpointAuthMethod: client_secret_basic
+      scope: openid profile email
+      enablePkce: true
+      active: true
+    envVarsFrom:
+      IAM_STAFF_DATA_CLIENT_SECRETS__PARTNER_PORTAL_SECRET: null
   iamAgentPortalApi:
     istio:
       virtualservice:
@@ -570,3 +586,7 @@ openg2p-agri-composite:
         limits:
           rate_per_partner: 60/min
       loan-profile: null
+# Leaves New Dev's hand-made partner-portal alone (see iamStaffPortalApi above): keycloak-init would replace its secret.
+keycloak-init:
+  realms:
+    partner: null

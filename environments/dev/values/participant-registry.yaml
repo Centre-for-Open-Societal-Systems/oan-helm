@@ -47,7 +47,15 @@ global:
 # Adds to realm partner, when missing, the attributes and roles the accounts of bank staff need.
 partnerRealm:
   enabled: true
-  # The bank of a person who signs in, for A2C: partner_id in the token of the login client below.
+  # a2c-service of realm partner holds the A2C roles of bank staff (it is another client than the a2c-service of realm
+  # staff). New Dev's was made by hand, with some of them; it only gets those it lacks. Where it does not exist,
+  # declare it under keycloak-init.realms.partner below.
+  clientRoles:
+    a2c-service:
+    - A2C Bank Admin
+    - A2C Bank Agent
+    - A2C Bank Helpdesk
+  # The bank of a person who signs in, for A2C: partner_id in the token of the login client.
   tokenClaims:
     partner-portal:
     - partner_id
@@ -64,22 +72,6 @@ registry:
         - clientId: participant-registry-users
           name: Participant Registry bank staff accounts
           redirectUris: []
-        # What realm staff has for A2C's own users, for bank staff: a login client (staff-portal there), which
-        # returns to the IAM login service, and a2c-service, which only holds the A2C roles of people. Nobody signs
-        # in through a2c-service, and it is another client than the a2c-service of realm staff.
-        - clientId: partner-portal
-          name: Partner Portal
-          serviceAccountsEnabled: false
-          redirectUris:
-          - https://staff-iam.development.oanstaging.com/*
-        - clientId: a2c-service
-          name: A2C Service
-          serviceAccountsEnabled: false
-          redirectUris: []
-          clientRoles:
-          - A2C Bank Admin
-          - A2C Bank Agent
-          - A2C Bank Helpdesk
         users:
         - username: service-account-participant-registry-users
           clientRoleMappings:
