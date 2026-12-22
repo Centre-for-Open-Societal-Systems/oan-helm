@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-grievance-ui 0.0.1-staging.13 (staging)
+
+- Merge pull request #118 from apoorvanengineer-cpu/feature/grievance-ui-translations (Centre-for-Open-Societal-Systems/oan_grievance_ui@c3f69e7b1ee5)
+- Images and rollback: [releases/history/staging/oan-grievance-ui.md](releases/history/staging/oan-grievance-ui.md)
+
+## 2026-12-22
+
 ### oan-grievance-ui 0.0.1-develop.87 (develop)
 
 - Merge pull request #118 from apoorvanengineer-cpu/feature/grievance-ui-translations (Centre-for-Open-Societal-Systems/oan_grievance_ui@c3f69e7b1ee5)
