@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-grievance-ui 0.0.1-develop.88 (develop)
+
+- Merge pull request #118 from apoorvanengineer-cpu/feature/grievance-ui-translations (Centre-for-Open-Societal-Systems/oan_grievance_ui@c3f69e7b1ee5)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.101 (develop)
 
 - Log the error type, not its text, in two intake and ingestion warnings (#486) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6b3f7c77e85e)
