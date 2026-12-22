@@ -2,6 +2,63 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.17
+
+<!-- source-commit: c68bb92d9a718ef94851f88b6bfb4fccff252ba8 version: 0.0.0-develop.17 -->
+Published 2026-12-18. Archive SHA-256 `e3f362410c41be6415fb097ad1ec5471ca12df2d5a64a78759b1a621d3730f8e`.
+
+- Change: Merge pull request #20 from arnavam/fix/align-ui-develop
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@c68bb92d9a71](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/c68bb92d9a718ef94851f88b6bfb4fccff252ba8)
+- Changes since 0.0.0-develop.16: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/c68bb92d9a718ef94851f88b6bfb4fccff252ba8...c68bb92d9a718ef94851f88b6bfb4fccff252ba8
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.17@sha256:dfd7df4b60711631ab4b053063b053b24437d35fbb22e005f4d3381211de95bd` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.17.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.16
+
+<!-- source-commit: c68bb92d9a718ef94851f88b6bfb4fccff252ba8 version: 0.0.0-develop.16 -->
+Published 2026-12-17. Archive SHA-256 `c97fadaa82032f5ff409f28d5cba1bc8a35fc9b6f36ea7432da51838f2973e07`.
+
+- Change: Merge pull request #20 from arnavam/fix/align-ui-develop
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@c68bb92d9a71](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/c68bb92d9a718ef94851f88b6bfb4fccff252ba8)
+- Changes since 0.0.0-develop.15: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/6080fa7739bb65a65530818ce53346952200126a...c68bb92d9a718ef94851f88b6bfb4fccff252ba8
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.16@sha256:febeaddb8e3a52b2988056c70975069c09f045812b2c183a9cb6b7eea570b056` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.16.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.15
+
+<!-- source-commit: 6080fa7739bb65a65530818ce53346952200126a version: 0.0.0-develop.15 -->
+Published 2026-12-17. Archive SHA-256 `ecccb627f64848ce5145696925062e769bff7b0f7266b3aac268b3d807f3b1d6`.
+
+- Change: Merge pull request #16 from arnavam/feat/iam-permission-catalogue
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@6080fa7739bb](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/6080fa7739bb65a65530818ce53346952200126a)
+- Changes since 0.0.0-develop.14: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/d0599d30bf3f6ac620155a0adaf47ea6050a35d1...6080fa7739bb65a65530818ce53346952200126a
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.15@sha256:30c6a3654091827c0b40bb2fa58a65d6353f12b8e7fd4cd49dc9ce5b7b7846fe` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.15.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.14
 
 <!-- source-commit: d0599d30bf3f6ac620155a0adaf47ea6050a35d1 version: 0.0.0-develop.14 -->

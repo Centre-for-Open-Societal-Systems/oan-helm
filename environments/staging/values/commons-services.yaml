@@ -93,12 +93,13 @@ master-data:
       samples: true
   masterDataUi:
     # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides,
-    # built from mds develop at d1eb13ededad, the image New Dev runs (promoted to mds staging by mds #31).
+    # built from mds develop at 4c978426e8d1, the image New Dev runs (in mds staging). Since d1eb13ededad: the New entry
+    # dialog refuses a code another entry already has (G2R-814), and entry errors name the field (G2R-810, G2R-812).
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
-      tag: d1eb13ededad
-      digest: sha256:68231228b06ef45efb46b75962f2e403fb815e37a25762309b5dd4f4b7c0835d
+      tag: 4c978426e8d1
+      digest: sha256:c35b402600f5b96a020f75417e2b350fbc4c1e79e8b057a9ef89418e9fddc3b3
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
@@ -114,15 +115,17 @@ master-data:
       virtualservice:
         gateway: istio-system/staging
   masterDataAPI:
-    # OAN master-data-api from mds develop at d1eb13ededad, the image New Dev runs: upstream master-data-api
+    # OAN master-data-api from mds develop at 4c978426e8d1, the image New Dev runs: upstream master-data-api
     # 0.0.0-develop.130 plus the COSS API hook (sitecustomize.py at /opt/mds-hooks, PYTHONPATH set in the image;
     # mds docker/api.Dockerfile), which installs the mds_id and certification triggers during the API's migration.
+    # Since d1eb13ededad the hook refuses a new entry (create_only) whose code is already in the draft, with 409,
+    # instead of updating that entry (G2R-814); CSV import still updates by code.
     # No ConfigMap or PYTHONPATH override is needed here; one would hide the image's hook.
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-api
-      tag: d1eb13ededad
-      digest: sha256:6540c025be67ba37c43b1eae085bc36519856377de05ba68921dea7960d62af3
+      tag: 4c978426e8d1
+      digest: sha256:1d97bf0d39b7284427fd3264e3623d5da140e7b86e39297f6e9efafe3477fa5b
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
@@ -226,12 +229,12 @@ openg2p-staff-portal-ui:
       virtualservice:
         gateway: istio-system/staging
 openg2p-audit-manager:
-  global:
-    auditManagerHostname: auditmanager.qa.oanstaging.com
   auditManager:
     istio:
       virtualservice:
-        gateway: istio-system/staging
+        # No public route: Audit Manager has no authentication, and OpenG2P does not support exposing it. The
+        # registries post to http://commons-services-auditmanager.commons.svc.cluster.local.
+        enabled: false
 partner-management:
   # Pinned back to the 1.0.2 images: the chart is newer, the images are the old Partner Management (the database keeps
   # the migrated schema, which the old code reads, see scripts/migrate-partner-management-db.sql).
@@ -293,7 +296,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
+        tag: 0.0.0-develop.12@sha256:60addfa8444f171674c259119c7e18674b5c3df8770ff277ed64262fdc75aaf2
       istio:
         enabled: true
         virtualservice:
@@ -320,7 +323,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
+        tag: 0.0.0-develop.12@sha256:60addfa8444f171674c259119c7e18674b5c3df8770ff277ed64262fdc75aaf2
       istio:
         enabled: true
         virtualservice:
@@ -344,7 +347,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.10@sha256:11ecf1949833a569b53a8808774f40d69319d36e269ee8c091cfa263b8e1d83d
+      tag: 0.0.0-develop.12@sha256:60addfa8444f171674c259119c7e18674b5c3df8770ff277ed64262fdc75aaf2
     envVars:
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1), as on dev. An empty
       # endpoint URL means AWS. Keys: Secret consent-manager-otp-dev (minio-access-key and
@@ -406,7 +409,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-ui-1.0.2
-      tag: 0.0.0-develop.1@sha256:04976008185366d222b371a21c08a02f22b614f2ec9543d613a46dbd8f4612dd
+      tag: 0.0.0-develop.12@sha256:d504505207df43ffa1204b7f082a8bf3af8daebe7dbf5251bd8a12e602e9b9a5
     istio:
       virtualservice:
         gateway: istio-system/staging
@@ -414,7 +417,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-sanity-1.0.2
-      tag: 0.0.0-develop.1@sha256:15489d965bee588ec6da68bd4f8cad146f3f9b6f3a3be775464b8bfd37069ef5
+      tag: 0.0.0-develop.12@sha256:5e573212976ba1a6e3cd2a2a4783bc41ac6eb4e753073308f19025dc9eed4cbf
 keymanager:
   istio:
     virtualservice:
@@ -638,7 +641,7 @@ aggregationStaffGrant:
 consentPartnerPortal:
   enabled: true
   image:
-    digest: sha256:35a3a72e8616ad955d68c25ab4f4beee6eb41704787a348d18ef8998ff7f0420
+    digest: sha256:1213a41db920a5103e655a4e21eaf786d8573d2988ebb34658eb4ecd53e6482a
     repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-partner-portal-1.0.2
   virtualService:
     gateway: istio-system/staging

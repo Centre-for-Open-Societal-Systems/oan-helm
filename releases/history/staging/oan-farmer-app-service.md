@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.7
+
+<!-- source-commit: a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be version: 0.0.1-staging.7 -->
+Published 2026-12-16. Archive SHA-256 `511c4244adaee61b43ffd11f7d02b9ee207d68f31cc21aa75468f310aef865a8`.
+
+- Change: Merge pull request #20 from arnavam/feat/a2c-consent-request-routes
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@a0c9c5fd5b7b](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be)
+- Changes since 0.0.1-staging.6: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/e045ec047361826ce4c8d7f260f0921cabb3e27f...a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-farmer-app-service/farmer-app-service:0.0.1-staging.7@sha256:a55a59850f23e46cf861233ca5cf63f2d089ec4376dabca1268cd26a33ef55c6` |
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-farmer-app-service-0.0.1-staging.7.tgz -n farmer-app --reset-values -f helm/environments/staging/oan-farmer-app-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.6
 
 <!-- source-commit: e045ec047361826ce4c8d7f260f0921cabb3e27f version: 0.0.1-staging.6 -->

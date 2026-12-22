@@ -1,0 +1,28 @@
+apiVersion: v2
+name: oan-import-external-records
+description: OAN Import External Records for OpenAgriNet (OAN), developed in the OAN oan-import-external-records
+  repository; Odoo 17 with the Imported Records modules, which review imported farmer records (8028 and NMIS),
+  turn them into farmer drafts and send approved ones to the Gen 2 Farmer Registry, with its own PostgreSQL.
+  Sending to the registry is off until it is turned on in the application's Settings.
+type: application
+version: 0.1.0-dev.2
+appVersion: 17.0.1.1.0
+keywords:
+- oan
+- openagrinet
+- odoo
+- import
+- farmer-registry
+home: https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+sources:
+- https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+- https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+annotations:
+  catalog.cattle.io/display-name: OAN Import External Records
+  oan.org/owner: OpenAgriNet (OAN)
+  oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+  oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan-helm/tree/main/charts/oan-import-external-records
+  org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/oan-import-external-records
+maintainers:
+- name: OpenAgriNet (OAN)
+  url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm

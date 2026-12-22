@@ -175,6 +175,54 @@ class StagingVersionTests(unittest.TestCase):
             self.assertEqual(promote_chart.staging_version(folder), "1.0.0-rc.554")
         older.assert_called_once_with("staging")
 
+    def test_staging_version_from_develop_replaces_develop_tag_without_init_yaml(self):
+        with mock.patch.dict(os.environ, {"BUILD_NUMBER": "42"}):
+            self.assertEqual(
+                promote_chart._staging_version_from_develop("0.0.1-develop.106"),
+                "0.0.1-staging.42",
+            )
+
+
+class WaitForTreeTests(unittest.TestCase):
+    def _mock_index(self, bodies):
+        responses = [mock.MagicMock(read=mock.Mock(return_value=b.encode("utf-8"))) for b in bodies]
+        return mock.patch.object(promote_chart.urllib.request, "urlopen", side_effect=responses)
+
+    def test_returns_immediately_when_chart_is_already_published(self):
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
+                self._mock_index([INDEX]):
+            source, entry = promote_chart.wait_for_tree(
+                "openg2p-farmer", "tree-a", {"aaa": "tree-a", "bbb": "tree-b"}.get
+            )
+        self.assertEqual(source, "https://example.test/")
+        self.assertEqual(entry["version"], "0.0.0-develop.9")
+
+    def test_polls_until_develop_chart_is_published_when_tree_is_on_develop(self):
+        empty_index = "entries:\n  openg2p-farmer: []\n"
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
+                mock.patch.object(promote_chart, "_tree_on_develop", return_value=True), \
+                mock.patch.object(promote_chart.time, "sleep") as sleep, \
+                self._mock_index([empty_index, INDEX]):
+            _source, entry = promote_chart.wait_for_tree(
+                "openg2p-farmer", "tree-a", {"aaa": "tree-a", "bbb": "tree-b"}.get,
+                wait_seconds=60, poll_seconds=10,
+            )
+        self.assertEqual(entry["version"], "0.0.0-develop.9")
+        sleep.assert_called_once_with(10)
+
+    def test_fails_immediately_when_tree_is_not_on_develop(self):
+        empty_index = "entries:\n  openg2p-farmer: []\n"
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
+                mock.patch.object(promote_chart, "_tree_on_develop", return_value=False), \
+                mock.patch.object(promote_chart.time, "sleep") as sleep, \
+                self._mock_index([empty_index]):
+            with self.assertRaises(ValueError):
+                promote_chart.wait_for_tree(
+                    "openg2p-farmer", "tree-c", {"a": "tree-a"}.get,
+                    wait_seconds=60, poll_seconds=10,
+                )
+        sleep.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -63,3 +63,10 @@ garage:
     replicaCount: 1
 novu:
   enabled: false
+keycloak:
+  image:
+    registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
+    repository: eoan/keycloak-themes/keycloak-24.0.5
+    tag: 0.0.0-staging.3
+    pullSecrets:
+      - ecr-pull-secret

@@ -2,6 +2,291 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.154
+
+<!-- source-commit: 8c97905c7d6816864d30a92041530debb0a9cca8 version: 0.0.11-develop.154 -->
+Published 2026-12-21. Archive SHA-256 `589a3b23c75e1814b3f68441096acfd2316d5d9533be694980610d8403abb429`.
+
+- Change: Merge pull request #218 from VSV-Coders/refactor/farmer-count-woreda-jobs
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@8c97905c7d68](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/8c97905c7d6816864d30a92041530debb0a9cca8)
+- Changes since 0.0.11-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/211301e9dd0f6be3aa47de03d86e0852f55aaf51...8c97905c7d6816864d30a92041530debb0a9cca8
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.154` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.154.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.153
+
+<!-- source-commit: 211301e9dd0f6be3aa47de03d86e0852f55aaf51 version: 0.0.11-develop.153 -->
+Published 2026-12-21. Archive SHA-256 `e79438f1063682bebd3bc863a59f4cc39d3efc8be7f157af169a312b0b6894dd`.
+
+- Change: Merge pull request #213 from Nikky-05/feat/model-farmer-eligibility
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@211301e9dd0f](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/211301e9dd0f6be3aa47de03d86e0852f55aaf51)
+- Changes since 0.0.11-develop.152: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/8a21de1bb251bb8ab4bfb14302c46d457eac130d...211301e9dd0f6be3aa47de03d86e0852f55aaf51
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.153` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.153.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.152
+
+<!-- source-commit: 8a21de1bb251bb8ab4bfb14302c46d457eac130d version: 0.0.11-develop.152 -->
+Published 2026-12-21. Archive SHA-256 `fc59c9917f88784a729583264ba71774b30d2009a308dbaedd65245241e26621`.
+
+- Change: Merge pull request #216 from pushkar-srivastava-oan/gathering-sms-skip-unregistered-mobile
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@8a21de1bb251](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/8a21de1bb251bb8ab4bfb14302c46d457eac130d)
+- Changes since 0.0.11-develop.151: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/18d1aa89161d3944c0cbc1f9f2f228f9857f74b6...8a21de1bb251bb8ab4bfb14302c46d457eac130d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.152` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.152.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.151
+
+<!-- source-commit: 18d1aa89161d3944c0cbc1f9f2f228f9857f74b6 version: 0.0.11-develop.151 -->
+Published 2026-12-21. Archive SHA-256 `64eb3c74e9342ac37fda5af59be4662974afb77dc74ca8fb31ae25be274db0f5`.
+
+- Change: Merge pull request #215 from pushkar-srivastava-oan/feat/broadcast-approval-and-send-roles
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@18d1aa89161d](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/18d1aa89161d3944c0cbc1f9f2f228f9857f74b6)
+- Changes since 0.0.11-develop.150: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/bbf6fc303910108c80f8e0a7f8efe63b48046b1b...18d1aa89161d3944c0cbc1f9f2f228f9857f74b6
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.151` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.151.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.150
+
+<!-- source-commit: bbf6fc303910108c80f8e0a7f8efe63b48046b1b version: 0.0.11-develop.150 -->
+Published 2026-12-17. Archive SHA-256 `90358d99a14c80b9752dc26f06e328bad37c586a21dc1146b10a3b3dfa459b21`.
+
+- Change: Merge pull request #211 from VSV-Coders/chore/apisix-gateway-routes
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@bbf6fc303910](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/bbf6fc303910108c80f8e0a7f8efe63b48046b1b)
+- Changes since 0.0.11-develop.149: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6e78359b3d4c08ffeafb05dbbbb32502da3049eb...bbf6fc303910108c80f8e0a7f8efe63b48046b1b
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.150` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.150.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.149
+
+<!-- source-commit: 6e78359b3d4c08ffeafb05dbbbb32502da3049eb version: 0.0.11-develop.149 -->
+Published 2026-12-17. Archive SHA-256 `9cb2c2e9f605745afbc369e4355d4c5328779be4ef189d36caed3aa180934a43`.
+
+- Change: Merge pull request #209 from pushkar-srivastava-oan/feat/visit-gathering-inline-sms-queue
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6e78359b3d4c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6e78359b3d4c08ffeafb05dbbbb32502da3049eb)
+- Changes since 0.0.11-develop.148: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/940acd36ef534bf15034b03a38d9f2bfd3ac2799...6e78359b3d4c08ffeafb05dbbbb32502da3049eb
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.149` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.149.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.148
+
+<!-- source-commit: 940acd36ef534bf15034b03a38d9f2bfd3ac2799 version: 0.0.11-develop.148 -->
+Published 2026-12-17. Archive SHA-256 `f14e80f393d0a1a6ffa9b045a40301046aafc7851a9a3612a415602979e7733e`.
+
+- Change: Merge pull request #208 from VSV-Coders/DA-529
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@940acd36ef53](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/940acd36ef534bf15034b03a38d9f2bfd3ac2799)
+- Changes since 0.0.11-develop.147: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/a5b9500af41c3f04fb36e9d24a458fa251709abb...940acd36ef534bf15034b03a38d9f2bfd3ac2799
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.148` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.148.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.147
+
+<!-- source-commit: a5b9500af41c3f04fb36e9d24a458fa251709abb version: 0.0.11-develop.147 -->
+Published 2026-12-17. Archive SHA-256 `1fed0ac2156043057819dd67a4224151ed52e834093cf2670f1fc752b57c4b9b`.
+
+- Change: Merge pull request #204 from pushkar-srivastava-oan/feat/broadcast-garage-evidence
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@a5b9500af41c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/a5b9500af41c3f04fb36e9d24a458fa251709abb)
+- Changes since 0.0.11-develop.146: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/5790f9646dc4dd5e5c53f622787b2f080bb7c6a6...a5b9500af41c3f04fb36e9d24a458fa251709abb
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.147` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.147.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.146
+
+<!-- source-commit: 5790f9646dc4dd5e5c53f622787b2f080bb7c6a6 version: 0.0.11-develop.146 -->
+Published 2026-12-17. Archive SHA-256 `b8b5ae66c95cc7056fda810f20df77ea16e4a96b361e430e36ed3454f48b48c5`.
+
+- Change: Merge pull request #206 from VSV-Coders/DA-529
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@5790f9646dc4](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/5790f9646dc4dd5e5c53f622787b2f080bb7c6a6)
+- Changes since 0.0.11-develop.145: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/eca9c5d7e9e300517c2a345096869ba8b489809d...5790f9646dc4dd5e5c53f622787b2f080bb7c6a6
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.146` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.146.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.145
+
+<!-- source-commit: eca9c5d7e9e300517c2a345096869ba8b489809d version: 0.0.11-develop.145 -->
+Published 2026-12-17. Archive SHA-256 `4c0858ae4d1cafddd7a0928d695237f7a5a2b6fc4965bf152855493d35179e92`.
+
+- Change: Merge pull request #205 from VSV-Coders/feat/da-kebele-assignment
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@eca9c5d7e9e3](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/eca9c5d7e9e300517c2a345096869ba8b489809d)
+- Changes since 0.0.11-develop.144: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/45efc68b4495d70f3d25ab046f6ddbc80a62685d...eca9c5d7e9e300517c2a345096869ba8b489809d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.145` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.145.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.144
+
+<!-- source-commit: 45efc68b4495d70f3d25ab046f6ddbc80a62685d version: 0.0.11-develop.144 -->
+Published 2026-12-16. Archive SHA-256 `26b235b844186ffe2c48e5e1ea9815efcc4e213f1cc83640c732612fca2ee9e8`.
+
+- Change: Merge pull request #201 from Nikky-05/feat/broadcast-sent-list
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@45efc68b4495](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/45efc68b4495d70f3d25ab046f6ddbc80a62685d)
+- Changes since 0.0.11-develop.143: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/824b0ed4298070b27d82e0fb1fe73a58c9cc144d...45efc68b4495d70f3d25ab046f6ddbc80a62685d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.144` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.144.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.143
+
+<!-- source-commit: 824b0ed4298070b27d82e0fb1fe73a58c9cc144d version: 0.0.11-develop.143 -->
+Published 2026-12-16. Archive SHA-256 `12cd9c0e3cd29190ee5b76a4f8e2baeca4fe078a053ce6b5c7c7c51f1109bc6b`.
+
+- Change: Merge pull request #203 from VSV-Coders/DA-529
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@824b0ed42980](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/824b0ed4298070b27d82e0fb1fe73a58c9cc144d)
+- Changes since 0.0.11-develop.142: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/41d9e6e85926e6535ec40583894fae0440f62449...824b0ed4298070b27d82e0fb1fe73a58c9cc144d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.143` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.143.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.142
+
+<!-- source-commit: 41d9e6e85926e6535ec40583894fae0440f62449 version: 0.0.11-develop.142 -->
+Published 2026-12-16. Archive SHA-256 `f6228b457bf0689f0b679f80a3ef6b2fd1dcf1bf0d8cc42144557d2fde3e90ba`.
+
+- Change: Merge pull request #202 from pushkar-srivastava-oan/feat/grievance-contact-email
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@41d9e6e85926](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/41d9e6e85926e6535ec40583894fae0440f62449)
+- Changes since 0.0.11-develop.141: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/0aff7db91f57f41e0eed6b8e6a0cbb20535883fa...41d9e6e85926e6535ec40583894fae0440f62449
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.142` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.142.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.141
+
+<!-- source-commit: 0aff7db91f57f41e0eed6b8e6a0cbb20535883fa version: 0.0.11-develop.141 -->
+Published 2026-12-16. Archive SHA-256 `067cba2069916bf7e3a349a89fdf388492ef8d718968bd89d16532e571649638`.
+
+- Change: Merge pull request #193 from pushkar-srivastava-oan/DA-517-da-reg-ser-edit-profile-executive-upload-profile-photo-error-message-on-click-of-save-button
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@0aff7db91f57](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/0aff7db91f57f41e0eed6b8e6a0cbb20535883fa)
+- Changes since 0.0.11-develop.140: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/f7be561ad22aff313c4fdbdc6947c706f40971ee...0aff7db91f57f41e0eed6b8e6a0cbb20535883fa
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.141` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.141.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.140
+
+<!-- source-commit: f7be561ad22aff313c4fdbdc6947c706f40971ee version: 0.0.11-develop.140 -->
+Published 2026-12-16. Archive SHA-256 `e8e6aae62c095647911d1001713f1bc7dbbe94805fc676cc4f22f1da76350702`.
+
+- Change: Merge pull request #197 from pushkar-srivastava-oan/feat/dashboard-geography-breakdown
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@f7be561ad22a](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/f7be561ad22aff313c4fdbdc6947c706f40971ee)
+- Changes since 0.0.11-develop.139: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c6a3d11a73a430d0b154640876da7e38ad0f8d56...f7be561ad22aff313c4fdbdc6947c706f40971ee
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.140` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.140.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.139
 
 <!-- source-commit: c6a3d11a73a430d0b154640876da7e38ad0f8d56 version: 0.0.11-develop.139 -->

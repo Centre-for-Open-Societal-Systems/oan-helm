@@ -143,6 +143,20 @@ analytics:
     # Same as dev and staging.
     enabled: false
 
+# Farmer dashboard API (farmer-registry-dashboard-api, ClusterIP only): read by the farmer dashboard UI and
+# oan-dashboards inside the cluster (DASHBOARDS.md). The image staging runs (environments/staging/values/farmer.yaml):
+# the eoan/ build, which enforces charts:read. It reads the reporting views (analytics.reportingViews, on by default).
+dashboardApi:
+  enabled: true
+  image:
+    repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/dashboard-api
+    digest: sha256:ca6c1238b2291b983a5fa024b0e8b9136d7a00d412d5d81c1718c8a4d2d745ad
+  env:
+    AUTH_ENABLED: 'true'
+    AUTH_AUDIENCE: farmer-registry-dashboard-api
+    AUTH_IAM_URL: http://commons-services-iam-staff-portal-api.commons.svc.cluster.local
+    AUTH_ROLE: charts:read
+
 # Sets passwords for the sample approvers (alex.carter, nina.patel) in the staff realm: no sample data on ATI.
 sampleApproverPassword:
   enabled: false

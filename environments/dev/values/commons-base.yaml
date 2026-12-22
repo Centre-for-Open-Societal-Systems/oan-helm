@@ -6,6 +6,7 @@
 # openg2p-geo, odk-central and default. The public S3 host (minio-farmer.development.oanstaging.com) is routed to
 # Garage by the commons-services chart, because the base chart's own Garage route uses a gateway New Dev lacks.
 global:
+  baseDomain: development.oanstaging.com
   # Only used for the base chart's own Garage route (gateway "internal", which New Dev does not have), so it carries
   # no traffic. The real route is in commons-services.
   garageHostname: garage.development.oanstaging.com
@@ -34,3 +35,10 @@ novu:
   # Keep disabled for subsequent upgrades: the upstream job replaces workflows.
   workflowsJob:
     enabled: false
+keycloak:
+  image:
+    registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
+    repository: eoan/keycloak-themes/keycloak-24.0.5
+    tag: 0.0.0-develop.3
+    pullSecrets:
+      - ecr-pull-secret
