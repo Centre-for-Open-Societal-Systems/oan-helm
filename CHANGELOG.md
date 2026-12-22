@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.105 (develop)
+
+- Refuse ODK answers that do not fit and keep error text out of logs (#490) (Centre-for-Open-Societal-Systems/cropsown-regsitry@528ff1b1ce4c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### openg2p-da-registry 1.0.3-develop.37 (develop)
 
 - Test the ID generator database the chart renders (#118) (Centre-for-Open-Societal-Systems/da-registry@2d7c0f962ff7)
