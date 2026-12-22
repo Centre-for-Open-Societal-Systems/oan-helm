@@ -126,8 +126,8 @@ registry:
       DA_AWE_TOKEN_URL: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/token
       DA_AWE_CLIENT_ID: '{{ .Release.Name }}-staff-portal'
       # Admin apps: the clients that add and change staff for an organisation's admin, with no registry approval
-      # stage (participant-registry docs/a2c-staff-api.md). a2c-backend is created by commons-services keycloak-init.
-      STAFF_ADMIN_APP_CLIENT_IDS: a2c-backend
+      # stage (participant-registry docs/a2c-staff-api.md). a2c-service is A2C's client in realm staff, made by hand.
+      STAFF_ADMIN_APP_CLIENT_IDS: a2c-service
     istio:
       virtualservice:
         gateway: istio-system/development

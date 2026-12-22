@@ -99,9 +99,6 @@ keycloak-init:
       - clientId: da-services-backend
         name: DA Services backend
         redirectUris: []
-      - clientId: a2c-backend
-        name: A2C backend
-        redirectUris: []
       - clientId: aggregation-layer-staff
         name: Aggregation API staff reader
         redirectUris: []
