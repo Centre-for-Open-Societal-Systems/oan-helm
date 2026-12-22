@@ -1037,19 +1037,23 @@ keycloak-init:
           - Data Editor
           - Intake Officer
           - Integration Manager
-      # A2C calls the Participant Registry staff API server to server with its client
-      # a2c-service, when a Bank Admin adds or changes a person of their bank
-      # (participant-registry docs/a2c-staff-api.md): it adds bank staff (Intake
-      # Officer) and reads and changes them (Data Editor). It cannot approve.
-      # a2c-service was made by hand and is not under clients above on purpose:
-      # keycloak-init would replace its secret and settings. Where it does not exist,
-      # or the registry (release participant-reg) is installed after Commons, this is
-      # skipped with a message; rerun the keycloak-init job once both are there.
+      # A2C calls the registries' staff APIs server to server with its client a2c-service:
+      # - Participant Registry (release participant-reg): when a Bank Admin adds or changes a
+      #   person of their bank, it adds bank staff (Intake Officer) and reads and changes them
+      #   (Data Editor); participant-registry docs/a2c-staff-api.md.
+      # - DA registry: it reads DAs only (Data Supervisor, view only), to find those of a
+      #   farmer's kebele.
+      # It cannot approve in either. a2c-service was made by hand and is not under clients
+      # above on purpose: keycloak-init would replace its secret and settings. Where it does
+      # not exist, or a registry is installed after Commons, this is skipped with a message;
+      # rerun the keycloak-init job once both are there.
       - username: service-account-a2c-service
         clientRoleMappings:
           participant-reg-staff-portal:
           - Data Editor
           - Intake Officer
+          da-registry-staff-portal:
+          - Data Supervisor
       # The Participant Registry's own service account sets up an approved bank as a
       # partner (participant-registry docs/partner-setup.md): it files and approves it in
       # Partner Management and adds its binding and policy in the Consent Manager. Its own
