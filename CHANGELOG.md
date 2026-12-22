@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.108 (develop)
+
+- Let the Crop ODK forms upload again: require only the FAN when Farmer ID is empty (#494) (Centre-for-Open-Societal-Systems/cropsown-regsitry@40fae59dceb9)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### oan-a2c-ui 0.0.1-develop.64 (develop)
 
 - Merge pull request #193 from apoorvanengineer-cpu/fix/profile-modal-long-name-overflow (Centre-for-Open-Societal-Systems/oan_a2c_ui@741682ae1255)
