@@ -1002,6 +1002,13 @@ keycloak-init:
       - clientId: da-services-backend
         name: DA Services backend
         redirectUris: []
+      # A2C calls the Participant Registry staff API server to server with client
+      # credentials, when a Bank Admin adds or changes a person of their bank
+      # (participant-registry docs/a2c-staff-api.md). Confidential, like
+      # da-services-backend.
+      - clientId: a2c-backend
+        name: A2C backend
+        redirectUris: []
       # The Aggregation API reads each registry's staff API with client credentials
       # (aggregation-api.env AGGREGATION_LAYER_STAFF_API_CLIENT_ID). Confidential, with a
       # service account. Where the client already exists (New Dev, made by hand in
@@ -1037,6 +1044,16 @@ keycloak-init:
           - Data Editor
           - Intake Officer
           - Integration Manager
+      # The a2c-backend service account: adds bank staff (Intake Officer) and reads
+      # and changes them (Data Editor). It cannot approve. participant-reg is the
+      # Participant Registry's release name. The roles are skipped with a warning
+      # when that registry is installed after Commons; rerun the keycloak-init job
+      # once it is.
+      - username: service-account-a2c-backend
+        clientRoleMappings:
+          participant-reg-staff-portal:
+          - Data Editor
+          - Intake Officer
       # The aggregation-layer-staff service account reads each registry's records
       # through its staff API (view only). Added to what it holds; nothing is removed.
       - username: service-account-aggregation-layer-staff
