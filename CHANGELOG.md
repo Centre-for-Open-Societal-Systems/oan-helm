@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-farmer-registry 1.0.12-develop.171 (develop)
+
+- Remove the Fayda ID verification card from the record, move PSUT to the migration fields, always ask about other farmers (#541) (Centre-for-Open-Societal-Systems/farmer-registry@6c8d3d14474c)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-22
+
 ### oan-da-services 0.0.11-develop.156 (develop)
 
 - Merge pull request #219 from pushkar-srivastava-oan/feat/attendance-punch-once-per-day (Centre-for-Open-Societal-Systems/oan_da_app_services@b7dadac6e493)
