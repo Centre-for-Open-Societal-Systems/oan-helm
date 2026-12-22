@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.107 (develop)
+
+- Take the season window only from Planning of the same crop year and season (#493) (Centre-for-Open-Societal-Systems/cropsown-regsitry@8c79ab448577)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.106 (develop)
 
 - Use only the farmer's own records for the season window and land location (#491) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9304aad26244)
