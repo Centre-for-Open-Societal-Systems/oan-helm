@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.96 (develop)
+
+- Open submissions in List view; make Crop location read-only and fix negative coordinates in file import (#481) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1f559de8608c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.16-develop.95 (develop)
 
 - Ignore registration date when deciding a Farmer notice is status-only (#478) (Centre-for-Open-Societal-Systems/cropsown-regsitry@282bcf83e30d)
