@@ -7,10 +7,9 @@
 # (participant-registry, staff-participant-registry, partner-participant-registry,
 # idgenerator-participant-registry) and without DA's sample agents, DA Services' partner ingest link and DA's
 # DCI search fields. The DA_AWE_* names are the extension's own setting names (kept from the copy).
-# Partner setup and the bank staff accounts (PARTNER_SETUP_*, STAFF_KEYCLOAK_*) are on. They need, in Keycloak,
-# what participant-registry docs/partner-setup.md and docs/keycloak-users.md list and no chart creates: in realm
-# partner the attributes staff_id and partner_id, the realm roles PARTNER_ADMIN and PARTNER_OPERATOR, and the email
-# settings.
+# Partner setup and the bank staff accounts (PARTNER_SETUP_*, STAFF_KEYCLOAK_*) are on. The one thing no chart
+# creates is the email settings of realm partner, for the mail in which a person sets their password
+# (participant-registry docs/keycloak-users.md).
 global:
   baseDomain: development.oanstaging.com
   keycloakBaseUrl: https://keycloak.development.oanstaging.com
@@ -45,6 +44,9 @@ global:
   registryHostname: participant-registry.development.oanstaging.com
   idGeneratorHostname: idgenerator-participant-registry.development.oanstaging.com
   staffPortalBaseUrl: https://participant-registry.development.oanstaging.com
+# Adds to realm partner, when missing, the attributes and roles the accounts of bank staff need.
+partnerRealm:
+  enabled: true
 registry:
   keycloak-init:
     keycloak:
