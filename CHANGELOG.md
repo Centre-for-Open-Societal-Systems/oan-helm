@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-da-services 0.0.11-develop.156 (develop)
+
+- Merge pull request #219 from pushkar-srivastava-oan/feat/attendance-punch-once-per-day (Centre-for-Open-Societal-Systems/oan_da_app_services@b7dadac6e493)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.108 (develop)
 
 - Let the Crop ODK forms upload again: require only the FAN when Farmer ID is empty (#494) (Centre-for-Open-Societal-Systems/cropsown-regsitry@40fae59dceb9)
