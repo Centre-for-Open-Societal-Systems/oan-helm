@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.103 (develop)
+
+- Stop the worker reusing database connections across its event loops (#489) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c1de09ae2f1e)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.102 (develop)
 
 - Keep blank ODK answers blank and show refusal messages as written (#487) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f0da297c0b97)
