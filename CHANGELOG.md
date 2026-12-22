@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.102 (develop)
+
+- Keep blank ODK answers blank and show refusal messages as written (#487) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f0da297c0b97)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### oan-grievance-ui 0.0.1-develop.88 (develop)
 
 - Merge pull request #118 from apoorvanengineer-cpu/feature/grievance-ui-translations (Centre-for-Open-Societal-Systems/oan_grievance_ui@c3f69e7b1ee5)
