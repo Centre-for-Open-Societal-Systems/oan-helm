@@ -207,8 +207,13 @@ openg2p-iam-service:
       scope: openid profile email
       enablePkce: true
       active: true
+    # The Secret is not made here, so the pod starts without it.
     envVarsFrom:
-      IAM_STAFF_DATA_CLIENT_SECRETS__PARTNER_PORTAL_SECRET: null
+      IAM_STAFF_DATA_CLIENT_SECRETS__PARTNER_PORTAL_SECRET:
+        secretKeyRef:
+          name: partner-portal
+          key: client_secret
+          optional: true
   iamAgentPortalApi:
     istio:
       virtualservice:
@@ -589,4 +594,5 @@ openg2p-agri-composite:
 # Leaves New Dev's hand-made partner-portal alone (see iamStaffPortalApi above): keycloak-init would replace its secret.
 keycloak-init:
   realms:
-    partner: null
+    partner:
+      clients: []
