@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.35
+
+<!-- source-commit: 6657f1db6e2a657bfba023d30e05bd7d7eab263c version: 0.0.0-develop.35 -->
+Published 2026-12-22. Archive SHA-256 `f3ea5790d855efaf5918f960f5a9f20df1a8ad438fe3fad09bea6eae22ad324a`.
+
+- Change: Merge pull request #40 from arnavam/feat/bot-single-link-record
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@6657f1db6e2a](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/6657f1db6e2a657bfba023d30e05bd7d7eab263c)
+- Changes since 0.0.0-develop.34: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/43bb2f02f340546ab13000381c770e599e9465d0...6657f1db6e2a657bfba023d30e05bd7d7eab263c
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.35.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.34
 
 <!-- source-commit: 43bb2f02f340546ab13000381c770e599e9465d0 version: 0.0.0-develop.34 -->

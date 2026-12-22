@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-campaigns-gateway 0.0.0-develop.35 (develop)
+
+- Merge pull request #40 from arnavam/feat/bot-single-link-record (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@6657f1db6e2a)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.35 (develop)
+
+- Merge pull request #40 from arnavam/feat/bot-single-link-record (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@6657f1db6e2a)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-22
+
 ### openg2p-farmer-registry 1.0.12-develop.171 (develop)
 
 - Remove the Fayda ID verification card from the record, move PSUT to the migration fields, always ask about other farmers (#541) (Centre-for-Open-Societal-Systems/farmer-registry@6c8d3d14474c)
