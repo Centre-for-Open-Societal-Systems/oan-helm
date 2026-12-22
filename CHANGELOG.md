@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-staging.33 (staging)
+
+- Stop the worker reusing database connections across its event loops (#489) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c1de09ae2f1e)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.103 (develop)
 
 - Stop the worker reusing database connections across its event loops (#489) (Centre-for-Open-Societal-Systems/cropsown-regsitry@c1de09ae2f1e)
