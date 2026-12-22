@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.26
+
+<!-- source-commit: 24a15e89932bb393243765ca44f0f1aa01133d3d version: 0.0.0-develop.26 -->
+Published 2026-12-22. Archive SHA-256 `32982d116d819f1a5ed090cd8743504f69a22b87962a9158e02f1f03165aad3d`.
+
+- Change: Merge pull request #16 from asmitonweb/fix/staff-search-display-fields
+- Source: [Centre-for-Open-Societal-Systems/oan-aggregation-api@24a15e89932b](https://github.com/Centre-for-Open-Societal-Systems/oan-aggregation-api/commit/24a15e89932bb393243765ca44f0f1aa01133d3d)
+- Changes since 0.0.0-develop.22: https://github.com/Centre-for-Open-Societal-Systems/oan-aggregation-api/compare/8779f12b64a314c2b0fc28ff2acf6957112a6914...24a15e89932bb393243765ca44f0f1aa01133d3d
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-aggregation-api/aggregation-api:0.0.0-develop.4@sha256:c31dadf23d9ffa2c58561ec7361b05c24d5c82cf258288e73da6c6d73dcbc847` |
+
+Return to this version:
+
+```sh
+helm upgrade commons-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-aggregation-api-0.0.0-develop.26.tgz -n commons --reset-values -f helm/oan-aggregation-api/values-dev.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.22
 
 <!-- source-commit: 8779f12b64a314c2b0fc28ff2acf6957112a6914 version: 0.0.0-develop.22 -->

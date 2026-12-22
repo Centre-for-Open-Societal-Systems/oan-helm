@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-aggregation-api 0.0.0-develop.26 (develop)
+
+- Merge pull request #16 from asmitonweb/fix/staff-search-display-fields (Centre-for-Open-Societal-Systems/oan-aggregation-api@24a15e89932b)
+- Images and rollback: [releases/history/develop/oan-aggregation-api.md](releases/history/develop/oan-aggregation-api.md)
+
+## 2026-12-22
+
 ### openg2p-commons-services 1.0.0-dev.73
 
 Previous version: 1.0.0-dev.72.
