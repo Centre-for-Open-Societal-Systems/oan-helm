@@ -1,0 +1,23 @@
+{{- /*
+  eSignet login UI branding: the language dropdown (default.json lists only the languages offered; an
+  <lang>.json holds each translation, keys it lacks fall back to English) and the logo shown for the
+  relying party (served at /images/oan-logo.png on the eSignet host, same origin, so it needs no CORS).
+  The ConfigMap is mounted by esignet.oidcUi.extraVolumes/extraVolumeMounts in the environment values.
+*/ -}}
+{{- if .Values.esignetUiBranding.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-esignet-ui-branding
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: esignet-ui-branding
+data:
+  default.json: |-
+    {{- .Files.Get "files/esignet-ui/default.json" | nindent 4 }}
+  am.json: |-
+    {{- .Files.Get "files/esignet-ui/am.json" | nindent 4 }}
+binaryData:
+  oan-logo.png: {{ .Files.Get "files/esignet-ui/oan-logo.png" | b64enc }}
+{{- end }}

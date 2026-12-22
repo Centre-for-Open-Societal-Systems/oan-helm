@@ -1583,3 +1583,8 @@ objectStore:
     serviceAccount: commons-garage-init
     # Buckets the base chart's init Job does not create.
     buckets: a2c-webhook
+
+# ConfigMap with the eSignet login UI's language list, translations and logo (templates/esignet-ui-branding.yaml).
+# Off by default: an environment turns it on and mounts it through esignet.oidcUi.extraVolumes/extraVolumeMounts.
+esignetUiBranding:
+  enabled: false

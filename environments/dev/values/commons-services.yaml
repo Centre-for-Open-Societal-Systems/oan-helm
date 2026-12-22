@@ -164,6 +164,15 @@ esignet:
     istio:
       virtualservice:
         gateway: istio-system/development
+    # Login page: English and Amharic only, and the OAN logo for relying parties (see esignetUiBranding).
+    extraVolumes:
+      - name: ui-branding
+        configMap:
+          name: '{{ .Release.Name }}-esignet-ui-branding'
+    extraVolumeMounts:
+      - { name: ui-branding, mountPath: /usr/share/nginx/html/locales/default.json, subPath: default.json }
+      - { name: ui-branding, mountPath: /usr/share/nginx/html/locales/am.json, subPath: am.json }
+      - { name: ui-branding, mountPath: /usr/share/nginx/html/images/oan-logo.png, subPath: oan-logo.png }
 mock-identity-system:
   hostname: esignet.development.oanstaging.com
   istio:
@@ -398,8 +407,12 @@ openg2p-awe:
 # applied on its own from this chart's template; enabling it here lets the next
 # commons-services upgrade adopt the running resources instead of dropping them.
 # Login provider seeding stays off until a Fayda/eSignet client and signing key exist.
+esignetUiBranding:
+  enabled: true
 iamBenePortalApi:
   enabled: true
+  esignetClient:
+    logoUri: https://esignet.development.oanstaging.com/images/oan-logo.png
   virtualService:
     enabled: true
     host: bene-iam.development.oanstaging.com
