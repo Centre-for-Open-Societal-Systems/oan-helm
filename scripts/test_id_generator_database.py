@@ -26,6 +26,11 @@ class IdGeneratorDatabaseTests(unittest.TestCase):
                 with self.subTest(env=env, registry=registry):
                     self.assertEqual(id_generator_global(env, registry), PINNED.get((env, registry), {}))
 
+    def test_dev_farmer_uses_the_chart_default_image(self):
+        path = ROOT / 'environments/dev/values/farmer.yaml'
+        values = yaml.safe_load(path.read_text(encoding='utf-8'))
+        self.assertNotIn('image', values['registry']['idgenerator']['idGenerator'])
+
 
 if __name__ == '__main__':
     unittest.main()
