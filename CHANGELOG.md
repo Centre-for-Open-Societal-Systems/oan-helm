@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-livestock-registry 1.0.3-develop.58 (develop)
+
+- Fetch a Farmer in the ingestion enrichment step and remove farmer_reference (#353) (Centre-for-Open-Societal-Systems/livestock-registry@022fe6e9ea8a)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-22
+
 ### oan-da-services 0.0.11-develop.155 (develop)
 
 - Merge pull request #217 from pushkar-srivastava-oan/feat/visit-plot-conflict-split-schedule-geo (Centre-for-Open-Societal-Systems/oan_da_app_services@152ff74fd4ed)
