@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-22
+
+### oan-grievance-ui 0.0.1-develop.87 (develop)
+
+- Merge pull request #118 from apoorvanengineer-cpu/feature/grievance-ui-translations (Centre-for-Open-Societal-Systems/oan_grievance_ui@c3f69e7b1ee5)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
 ## 2026-12-21
 
 ### oan-da-services 0.0.11-develop.154 (develop)
