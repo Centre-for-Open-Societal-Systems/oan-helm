@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.97 (develop)
+
+- Ask the crop category before the crop; Cultivation copies the crop location from the plan (#479) (Centre-for-Open-Societal-Systems/cropsown-regsitry@acdddf3d2f77)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.96 (develop)
 
 - Open submissions in List view; make Crop location read-only and fix negative coordinates in file import (#481) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1f559de8608c)
