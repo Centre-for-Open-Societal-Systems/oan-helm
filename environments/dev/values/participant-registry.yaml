@@ -7,8 +7,10 @@
 # (participant-registry, staff-participant-registry, partner-participant-registry,
 # idgenerator-participant-registry) and without DA's sample agents, DA Services' partner ingest link and DA's
 # DCI search fields. The DA_AWE_* names are the extension's own setting names (kept from the copy).
-# Partner setup and the bank staff accounts (PARTNER_SETUP_*, STAFF_KEYCLOAK_*) stay off, as in the chart,
-# until their service accounts and the partner realm client exist.
+# Partner setup and the bank staff accounts (PARTNER_SETUP_*, STAFF_KEYCLOAK_*) are on. They need, in Keycloak,
+# what participant-registry docs/partner-setup.md and docs/keycloak-users.md list and no chart creates: in realm
+# partner the attributes staff_id and partner_id, the realm roles PARTNER_ADMIN and PARTNER_OPERATOR, and the email
+# settings.
 global:
   baseDomain: development.oanstaging.com
   keycloakBaseUrl: https://keycloak.development.oanstaging.com
@@ -48,6 +50,23 @@ registry:
     keycloak:
       url: http://commons-keycloak.commons.svc.cluster.local:80
     enabled: true
+    # Added to the chart's own realm staff. The registry's worker makes each approved bank staff member's account in
+    # realm partner with this client; its Secret participant-registry-users is created in this namespace.
+    realms:
+      partner:
+        clients:
+        - clientId: participant-registry-users
+          name: Participant Registry bank staff accounts
+          redirectUris: []
+        users:
+        - username: service-account-participant-registry-users
+          clientRoleMappings:
+            realm-management:
+            - manage-users
+            - view-users
+            - query-users
+            - view-realm
+            - view-clients
   postgres-init:
     postgresql:
       host: commons-postgresql.commons.svc.cluster.local
@@ -180,10 +199,27 @@ registry:
       REGISTRY_CORE_AWE_BASE_URL: http://commons-services-awe.commons.svc.cluster.local
       REGISTRY_CORE_AWE_DEFAULT_CALLBACK_URL: http://{{ .Release.Name }}-staff-portal-api.{{ .Release.Namespace }}.svc.cluster.local/awe/webhooks/decision
       REGISTRY_CORE_AWE_CALLBACK_SECRET_ID: '{{ tpl .Values.global.aweCallbackSecretId $ }}'
+      # An approved bank is set up in Partner Management and the Consent Manager with the registry's own service
+      # account, whose roles commons-services keycloak-init gives. Addresses and policy are the chart's.
+      PARTNER_SETUP_ENABLED: 'true'
+      PARTNER_SETUP_TOKEN_URL: https://keycloak.development.oanstaging.com/realms/staff/protocol/openid-connect/token
+      PARTNER_SETUP_CLIENT_ID: '{{ .Release.Name }}-staff-portal'
+      # Then each of its approved staff gets an account in realm partner, with the client above.
+      STAFF_KEYCLOAK_USERS_ENABLED: 'true'
+      STAFF_KEYCLOAK_TOKEN_URL: https://keycloak.development.oanstaging.com/realms/partner/protocol/openid-connect/token
+      STAFF_KEYCLOAK_CLIENT_ID: participant-registry-users
     envVarsFrom:
       DA_AWE_CLIENT_SECRET:
         secretKeyRef:
           name: '{{ .Release.Name }}-staff-portal'
+          key: client_secret
+      PARTNER_SETUP_CLIENT_SECRET:
+        secretKeyRef:
+          name: '{{ .Release.Name }}-staff-portal'
+          key: client_secret
+      STAFF_KEYCLOAK_CLIENT_SECRET:
+        secretKeyRef:
+          name: participant-registry-users
           key: client_secret
       REGISTRY_CORE_AWE_CALLBACK_HMAC_SECRET:
         secretKeyRef:

@@ -1054,6 +1054,17 @@ keycloak-init:
           participant-reg-staff-portal:
           - Data Editor
           - Intake Officer
+      # The Participant Registry's own service account sets up an approved bank as a
+      # partner (participant-registry docs/partner-setup.md): it files and approves it in
+      # Partner Management and adds its binding and policy in the Consent Manager. Its own
+      # account, not the shared commons-services-staff-portal, which every registry uses.
+      # Exists once that registry is installed; skipped until then, as above.
+      - username: service-account-participant-reg-staff-portal
+        clientRoleMappings:
+          commons-services-staff-portal:
+          - partner_manager
+          consent-manager:
+          - CONSENT_MANAGER_ADMIN
       # The aggregation-layer-staff service account reads each registry's records
       # through its staff API (view only). Added to what it holds; nothing is removed.
       - username: service-account-aggregation-layer-staff
