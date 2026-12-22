@@ -1115,8 +1115,10 @@ keycloak-init:
       - clientId: partner-portal
         name: Partner Portal
         serviceAccountsEnabled: false
+        # The second is where the IAM's logout returns to; Keycloak refuses the logout without it.
         redirectUris:
         - https://{{ tpl .Values.global.staffPortalApiHostname $ }}/auth/callback
+        - https://{{ tpl .Values.global.staffPortalHostname $ }}
 # OAN Aggregation API: the oan-aggregation-api subchart (charts/oan-aggregation-api-<version>.tgz), bundled by
 # the oan-aggregation-api Jenkins pipeline through a pull request. Its image (tag@digest) is the one in that
 # archive, so no image is set here; set aggregation-api.image only to pin another. Names, selector and
