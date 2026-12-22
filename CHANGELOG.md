@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### oan-da-services 0.0.11-develop.155 (develop)
+
+- Merge pull request #217 from pushkar-srivastava-oan/feat/visit-plot-conflict-split-schedule-geo (Centre-for-Open-Societal-Systems/oan_da_app_services@152ff74fd4ed)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.155 (develop)
+
+- Merge pull request #217 from pushkar-srivastava-oan/feat/visit-plot-conflict-split-schedule-geo (Centre-for-Open-Societal-Systems/oan_da_app_services@152ff74fd4ed)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-22
+
 ### openg2p-cropsown-registry 1.0.17-develop.105 (develop)
 
 - Refuse ODK answers that do not fit and keep error text out of logs (#490) (Centre-for-Open-Societal-Systems/cropsown-regsitry@528ff1b1ce4c)

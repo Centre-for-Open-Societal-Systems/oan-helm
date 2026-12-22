@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.155
+
+<!-- source-commit: 152ff74fd4ed6044a7fb60a7b0dc665965b49e12 version: 0.0.11-develop.155 -->
+Published 2026-12-22. Archive SHA-256 `369eff19e393dcca117af4f7cbd8fffcbe8f354c2cbc1c6202ee76942e3f3139`.
+
+- Change: Merge pull request #217 from pushkar-srivastava-oan/feat/visit-plot-conflict-split-schedule-geo
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@152ff74fd4ed](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/152ff74fd4ed6044a7fb60a7b0dc665965b49e12)
+- Changes since 0.0.11-develop.154: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/8c97905c7d6816864d30a92041530debb0a9cca8...152ff74fd4ed6044a7fb60a7b0dc665965b49e12
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.155` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.155.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.154
 
 <!-- source-commit: 8c97905c7d6816864d30a92041530debb0a9cca8 version: 0.0.11-develop.154 -->
