@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-livestock-registry 1.0.3-develop.57 (develop)
+
+- Drop the saved approver resolver literal when the dev deploy reuses live values (#344) (Centre-for-Open-Societal-Systems/livestock-registry@7537ccd1dde8)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-22
+
 ### openg2p-da-registry 1.0.3-develop.36 (develop)
 
 - Make a failed startup migration stop the DA pods (#116) (Centre-for-Open-Societal-Systems/da-registry@8f4f8db7f0bf)
