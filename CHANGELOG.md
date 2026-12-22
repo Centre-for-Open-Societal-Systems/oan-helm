@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.16-develop.95 (develop)
+
+- Ignore registration date when deciding a Farmer notice is status-only (#478) (Centre-for-Open-Societal-Systems/cropsown-regsitry@282bcf83e30d)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### oan-grievance-ui 0.0.1-staging.13 (staging)
 
 - Merge pull request #118 from apoorvanengineer-cpu/feature/grievance-ui-translations (Centre-for-Open-Societal-Systems/oan_grievance_ui@c3f69e7b1ee5)
