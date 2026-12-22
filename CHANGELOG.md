@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-22
 
+### openg2p-cropsown-registry 1.0.17-develop.106 (develop)
+
+- Use only the farmer's own records for the season window and land location (#491) (Centre-for-Open-Societal-Systems/cropsown-regsitry@9304aad26244)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-22
+
 ### oan-a2c-ui 0.0.1-develop.63 (develop)
 
 - Merge pull request #192 from arnavam/develop (Centre-for-Open-Societal-Systems/oan_a2c_ui@965e728b7993)
