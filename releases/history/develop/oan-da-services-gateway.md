@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.159
+
+<!-- source-commit: 6bebb0a7fec2aab8e8b991b667d6cacf75450439 version: 0.0.11-develop.159 -->
+Published 2026-12-23. Archive SHA-256 `de798d36a0607b89a8cc6d43e22d6da7e78f426841cd49af5e31216ee5de40fd`.
+
+- Change: Merge pull request #221 from pushkar-srivastava-oan/grievance-list-sorting
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6bebb0a7fec2](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6bebb0a7fec2aab8e8b991b667d6cacf75450439)
+- Changes since 0.0.11-develop.158: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6886afc3f8d50d3412d46114a8b99c24f3480633...6bebb0a7fec2aab8e8b991b667d6cacf75450439
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.159.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.158
 
 <!-- source-commit: 6886afc3f8d50d3412d46114a8b99c24f3480633 version: 0.0.11-develop.158 -->

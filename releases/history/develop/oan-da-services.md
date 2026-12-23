@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.159
+
+<!-- source-commit: 6bebb0a7fec2aab8e8b991b667d6cacf75450439 version: 0.0.11-develop.159 -->
+Published 2026-12-23. Archive SHA-256 `e8a05aeb0cd41bdc02510c6ceba6c97b5ec515a9ff27f7b672614fa85060cd76`.
+
+- Change: Merge pull request #221 from pushkar-srivastava-oan/grievance-list-sorting
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6bebb0a7fec2](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6bebb0a7fec2aab8e8b991b667d6cacf75450439)
+- Changes since 0.0.11-develop.158: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6886afc3f8d50d3412d46114a8b99c24f3480633...6bebb0a7fec2aab8e8b991b667d6cacf75450439
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.159` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.159.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.158
 
 <!-- source-commit: 6886afc3f8d50d3412d46114a8b99c24f3480633 version: 0.0.11-develop.158 -->

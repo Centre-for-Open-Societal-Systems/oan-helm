@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-services 0.0.11-develop.159 (develop)
+
+- Merge pull request #221 from pushkar-srivastava-oan/grievance-list-sorting (Centre-for-Open-Societal-Systems/oan_da_app_services@6bebb0a7fec2)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.159 (develop)
+
+- Merge pull request #221 from pushkar-srivastava-oan/grievance-list-sorting (Centre-for-Open-Societal-Systems/oan_da_app_services@6bebb0a7fec2)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-23
+
 ### openg2p-cropsown-registry 1.0.17-develop.110 (develop)
 
 - Remove the farmer_reference package; fetch an unknown farmer through OpenG2P's enrichment step (#488) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b403ea14c4e0)
