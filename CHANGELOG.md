@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-farmer-registry 1.0.12-develop.177 (develop)
+
+- Correct the registry developer guide and skill against the code (#547) (Centre-for-Open-Societal-Systems/farmer-registry@3cf7e7ff8ec9)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-23
+
 ### oan-da-app-ui 0.0.1-staging.26 (staging)
 
 - Merge pull request #182 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@a522d6293578)
