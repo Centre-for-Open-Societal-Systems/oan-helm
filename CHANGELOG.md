@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-livestock-registry 1.0.3-develop.59 (develop)
+
+- List a farmer's livestock records on the farmer's page (#357) (Centre-for-Open-Societal-Systems/livestock-registry@3ef70d16b323)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-23
+
 ### oan-campaigns-gateway 0.0.0-develop.36 (develop)
 
 - Merge pull request #41 from arnavam/feat/bot-chat-link-export (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@87e6d6418915)
