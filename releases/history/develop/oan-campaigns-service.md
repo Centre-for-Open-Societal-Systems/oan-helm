@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.36
+
+<!-- source-commit: 87e6d6418915c82ce3ac92a7c8a458248d7dc15d version: 0.0.0-develop.36 -->
+Published 2026-12-23. Archive SHA-256 `ad90bd1ad8ab6e44d1764bfa3dd9201387176f38fd8b54840faccdd2d36cdca7`.
+
+- Change: Merge pull request #41 from arnavam/feat/bot-chat-link-export
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@87e6d6418915](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/87e6d6418915c82ce3ac92a7c8a458248d7dc15d)
+- Changes since 0.0.0-develop.35: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/6657f1db6e2a657bfba023d30e05bd7d7eab263c...87e6d6418915c82ce3ac92a7c8a458248d7dc15d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.36@sha256:094ca1ff3d234881b8c0d7df638cf985ae7c729fca6349683ceb261885d8b860` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.36.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.35
 
 <!-- source-commit: 6657f1db6e2a657bfba023d30e05bd7d7eab263c version: 0.0.0-develop.35 -->
