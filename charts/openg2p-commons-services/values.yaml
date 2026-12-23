@@ -547,6 +547,38 @@ openg2p-iam-service:
     envVars:
       COMMON_AUTH_PROVIDER_API_URL: http://commons-services-iam-staff-portal-api
       IAM_STAFF_AUTH_PROVIDER_API_URL: http://commons-services-iam-staff-portal-api
+    # The login options of this API: staff (the subchart's own row, restated because Helm replaces a list whole) and
+    # partners, for the staff of a bank, through client partner-portal of keycloak-init.realms.partner below. The IAM
+    # inserts a row whose issuer it does not have yet and never changes one it has. clientSecret is a name: the IAM
+    # takes the value from the variable of that name (envVarsFrom), out of the Secret keycloak-init makes.
+    loginProviders:
+    - id: 1
+      userType: staff
+      providerName: Keycloak
+      description: Login with Keycloak
+      realm: staff
+      clientId: staff-portal
+      clientSecret: staff_portal_secret
+      tokenEndpointAuthMethod: client_secret_basic
+      scope: openid profile email
+      enablePkce: true
+      active: true
+    - id: 13
+      userType: staff
+      providerName: Keycloak (Partner)
+      description: Login with Keycloak (Partner)
+      realm: partner
+      clientId: partner-portal
+      clientSecret: partner_portal_secret
+      tokenEndpointAuthMethod: client_secret_basic
+      scope: openid profile email
+      enablePkce: true
+      active: true
+    envVarsFrom:
+      IAM_STAFF_DATA_CLIENT_SECRETS__PARTNER_PORTAL_SECRET:
+        secretKeyRef:
+          name: partner-portal
+          key: client_secret
   iamAgentPortalApi:
     hostname: '{{ tpl .Values.global.agentPortalApiHostname $ }}'
     resources:
@@ -1037,6 +1069,34 @@ keycloak-init:
           - Data Editor
           - Intake Officer
           - Integration Manager
+      # A2C calls the registries' staff APIs server to server with its client a2c-service:
+      # - Participant Registry (release participant-reg): when a Bank Admin adds or changes a
+      #   person of their bank, it adds bank staff (Intake Officer) and reads and changes them
+      #   (Data Editor); participant-registry docs/a2c-staff-api.md.
+      # - DA registry: it reads DAs only (Data Supervisor, view only), to find those of a
+      #   farmer's kebele.
+      # It cannot approve in either. a2c-service was made by hand and is not under clients
+      # above on purpose: keycloak-init would replace its secret and settings. Where it does
+      # not exist, or a registry is installed after Commons, this is skipped with a message;
+      # rerun the keycloak-init job once both are there.
+      - username: service-account-a2c-service
+        clientRoleMappings:
+          participant-reg-staff-portal:
+          - Data Editor
+          - Intake Officer
+          da-registry-staff-portal:
+          - Data Supervisor
+      # The Participant Registry's own service account sets up an approved bank as a
+      # partner (participant-registry docs/partner-setup.md): it files and approves it in
+      # Partner Management and adds its binding and policy in the Consent Manager. Its own
+      # account, not the shared commons-services-staff-portal, which every registry uses.
+      # Exists once that registry is installed; skipped until then, as above.
+      - username: service-account-participant-reg-staff-portal
+        clientRoleMappings:
+          commons-services-staff-portal:
+          - partner_manager
+          consent-manager:
+          - CONSENT_MANAGER_ADMIN
       # The aggregation-layer-staff service account reads each registry's records
       # through its staff API (view only). Added to what it holds; nothing is removed.
       - username: service-account-aggregation-layer-staff
@@ -1047,6 +1107,18 @@ keycloak-init:
           - Data Supervisor
           livestock-registry-staff-portal:
           - Data Supervisor
+    # Partners, first the staff of a bank, whose accounts the Participant Registry makes. partner-portal is what
+    # staff-portal is in realm staff: the client the IAM signs people in with. The Participant Registry's partnerRealm
+    # job puts partner_id in its token. New Dev has a hand-made one and turns this off.
+    partner:
+      clients:
+      - clientId: partner-portal
+        name: Partner Portal
+        serviceAccountsEnabled: false
+        # The second is where the IAM's logout returns to; Keycloak refuses the logout without it.
+        redirectUris:
+        - https://{{ tpl .Values.global.staffPortalApiHostname $ }}/auth/callback
+        - https://{{ tpl .Values.global.staffPortalHostname $ }}
 # OAN Aggregation API: the oan-aggregation-api subchart (charts/oan-aggregation-api-<version>.tgz), bundled by
 # the oan-aggregation-api Jenkins pipeline through a pull request. Its image (tag@digest) is the one in that
 # archive, so no image is set here; set aggregation-api.image only to pin another. Names, selector and

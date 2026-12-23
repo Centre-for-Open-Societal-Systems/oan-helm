@@ -85,6 +85,10 @@ def previous_table(rows, old="https://keycloak.oanstaging.com"):
     return table
 
 
+# Staff, agent and partner. New Dev's partner row (13) was made by hand and is not the chart's.
+IDS = {"dev": [1, 10], "staging": [1, 10, 13]}
+
+
 @unittest.skipUnless(HELM, "helm required")
 class IssuerSyncRenderTests(unittest.TestCase):
     def test_job_rows_carry_the_seeded_issuer_and_endpoints_for_every_id(self):
@@ -93,7 +97,7 @@ class IssuerSyncRenderTests(unittest.TestCase):
                 _, rows = job_rows(environment)
                 seeded = {row["id"]: row for row in seeded_rows(environment)}
                 self.assertEqual(sorted(seeded), sorted(row["id"] for row in rows))
-                self.assertEqual(sorted(seeded), [1, 10])
+                self.assertEqual(sorted(seeded), IDS[environment])
                 for row in rows:
                     for field in UPDATED:
                         self.assertEqual(row[field], seeded[row["id"]][field], (row["id"], field))
@@ -105,7 +109,7 @@ class IssuerSyncRenderTests(unittest.TestCase):
                 seeded = seeded_rows(environment)
                 table = previous_table(seeded)
                 # Without the Job the move is exactly the failure: ids 1 and 10 would be inserted again.
-                self.assertEqual(sorted(r["id"] for r in seed_selection(table, seeded)), [1, 10])
+                self.assertEqual(sorted(r["id"] for r in seed_selection(table, seeded)), IDS[environment])
                 after = apply_job(table, rows)
                 self.assertEqual(seed_selection(after, seeded), [])
                 self.assertEqual(sorted(r["id"] for r in after), sorted(r["id"] for r in table))
@@ -116,7 +120,8 @@ class IssuerSyncRenderTests(unittest.TestCase):
         _, rows = job_rows("staging")
         self.assertEqual({r["id"]: r["issuer"] for r in rows},
                          {1: "https://keycloak.qa.oanstaging.com/realms/staff",
-                          10: "https://keycloak.qa.oanstaging.com/realms/agent"})
+                          10: "https://keycloak.qa.oanstaging.com/realms/agent",
+                          13: "https://keycloak.qa.oanstaging.com/realms/partner"})
         self.assertEqual(next(r for r in rows if r["id"] == 1)["oauth_callback_url"],
                          "https://staff-iam.qa.oanstaging.com/auth/callback")
 
