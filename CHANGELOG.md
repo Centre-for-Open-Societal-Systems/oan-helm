@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-grievance-ui 0.0.1-staging.14 (staging)
+
+- Merge pull request #120 from apoorvanengineer-cpu/fix/admin-keys-outside-administration (Centre-for-Open-Societal-Systems/oan_grievance_ui@5b7fa466f811)
+- Images and rollback: [releases/history/staging/oan-grievance-ui.md](releases/history/staging/oan-grievance-ui.md)
+
+## 2026-12-23
+
 ### openg2p-commons-services 1.0.0-dev.75
 
 Previous version: 1.0.0-dev.74.
