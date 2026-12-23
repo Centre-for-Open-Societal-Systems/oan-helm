@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-farmer-registry 1.0.12-develop.172 (develop)
+
+- Show the OAN logo and tab icon in the staff portal (#542) (Centre-for-Open-Societal-Systems/farmer-registry@c3d46ea30731)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-23
+
 ### oan-da-app-ui 0.0.1-develop.128 (develop)
 
 - Merge pull request #180 from Nikky-05/feat/advisors-button-all-roles (Centre-for-Open-Societal-Systems/oan_da_app_ui@39c2ea9227f5)
