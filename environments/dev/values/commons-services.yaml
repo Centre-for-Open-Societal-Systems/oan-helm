@@ -157,6 +157,10 @@ done
       gateway: istio-system/development
 esignet:
   hostname: esignet.development.oanstaging.com
+  envVars:
+    # Hides "Don't have an account? Sign Up with Unified Login" on the login page. The service's default
+    # (mosip-config, mosip.esignet.ui.signup.config) turns the banner on; an env var outranks that file.
+    mosip_esignet_ui_signup_config: "{'signup.banner': false, 'signup.url': ''}"
   istio:
     virtualservice:
       gateway: istio-system/development
