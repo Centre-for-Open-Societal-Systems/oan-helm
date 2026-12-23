@@ -8,6 +8,19 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-23
+
+### openg2p-commons-services 1.0.0-dev.74
+
+Previous version: 1.0.0-dev.73.
+
+- Let the partner login log out (5b967f70)
+- Make the partner login part of commons-services, and leave New Dev's alone (47c03ff1)
+- Let A2C read the DA registry with its own login (8688b16d)
+- Use A2C's existing Keycloak client a2c-service for the Participant Registry (4f682222)
+- Turn on partner setup and bank staff accounts for the Participant Registry on New Dev (87d78a63)
+- Create A2C's Keycloak client for the Participant Registry (578e88be)
+
 ## 2026-12-22
 
 ### oan-campaigns-gateway 0.0.0-develop.35 (develop)
