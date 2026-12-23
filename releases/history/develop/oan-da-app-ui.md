@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.130
+
+<!-- source-commit: 3ca200d44ccfc54d7436c16a29a7f838c522173b version: 0.0.1-develop.130 -->
+Published 2026-12-23. Archive SHA-256 `d7b0c8e131cfa3912103ebc943f427b1f362d786018780f649153e63081a80d8`.
+
+- Change: Merge pull request #184 from Nikky-05/fix/attendance-kebele-name
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@3ca200d44ccf](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/3ca200d44ccfc54d7436c16a29a7f838c522173b)
+- Changes since 0.0.1-develop.129: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/c0f9073f0b28da734774080da2f31fdc0f5b6ec3...3ca200d44ccfc54d7436c16a29a7f838c522173b
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.130` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.130.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.129
 
 <!-- source-commit: c0f9073f0b28da734774080da2f31fdc0f5b6ec3 version: 0.0.1-develop.129 -->

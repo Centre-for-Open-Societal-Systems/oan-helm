@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-app-ui 0.0.1-develop.130 (develop)
+
+- Merge pull request #184 from Nikky-05/fix/attendance-kebele-name (Centre-for-Open-Societal-Systems/oan_da_app_ui@3ca200d44ccf)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-23
+
 ### oan-campaigns-ui 0.0.0-develop.13 (develop)
 
 - fix(forbidden): show the language switch on the no-access page (#14) (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@1163665c546e)
