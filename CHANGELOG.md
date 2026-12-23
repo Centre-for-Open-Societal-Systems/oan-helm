@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-commons-services 1.0.0-dev.76
+
+Previous version: 1.0.0-dev.75.
+
+- Add fayda_fan_id to Livestock and Crop staff search match_fields (#440) (40b9ba50)
+
+## 2026-12-23
+
 ### openg2p-participant-registry 0.1.0-develop.7 (develop)
 
 - Merge pull request #4 from nirmalnr/first-admin-org-id (Centre-for-Open-Societal-Systems/participant-registry@28aec16728a7)
