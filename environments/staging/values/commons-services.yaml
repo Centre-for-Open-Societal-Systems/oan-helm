@@ -247,6 +247,10 @@ openg2p-iam-service:
         gateway: istio-system/staging
 openg2p-staff-portal-ui:
   staffPortalUi:
+    image:
+      registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
+      repository: eoan/staff-portal/staff-portal-ui
+      tag: 0.0.0-develop.1
     envVars:
       COOKIE_DOMAIN: .qa.oanstaging.com
       IAM_URL: https://staff-iam.qa.oanstaging.com
