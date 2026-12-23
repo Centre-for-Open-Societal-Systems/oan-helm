@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.122
+
+<!-- source-commit: 80cf2e2d0aaa68910a9bad54d056d06ac3254ac9 version: 0.0.1-develop.122 -->
+Published 2026-12-23. Archive SHA-256 `4808ced87439eb591c242fa8a36771259a992161b0b391d7ce473174dd422f58`.
+
+- Change: Merge pull request #257 from arnavam/feat/lead-freeze-and-app-mismatch
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@80cf2e2d0aaa](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/80cf2e2d0aaa68910a9bad54d056d06ac3254ac9)
+- Changes since 0.0.1-develop.121: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/705b96e365adc54e203f84e24091fb0d7faae6c7...80cf2e2d0aaa68910a9bad54d056d06ac3254ac9
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.122` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.122.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.121
 
 <!-- source-commit: 705b96e365adc54e203f84e24091fb0d7faae6c7 version: 0.0.1-develop.121 -->

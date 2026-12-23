@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.122
+
+<!-- source-commit: 80cf2e2d0aaa68910a9bad54d056d06ac3254ac9 version: 0.0.1-develop.122 -->
+Published 2026-12-23. Archive SHA-256 `3469762d5daa2badfe6d226a5e3a9d1b3decbab5c70605211a3074c73135791b`.
+
+- Change: Merge pull request #257 from arnavam/feat/lead-freeze-and-app-mismatch
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@80cf2e2d0aaa](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/80cf2e2d0aaa68910a9bad54d056d06ac3254ac9)
+- Changes since 0.0.1-develop.108: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/bdb40066e6bec783dcdba1014b2d27cd43bea744...80cf2e2d0aaa68910a9bad54d056d06ac3254ac9
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.122.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.108
 
 <!-- source-commit: bdb40066e6bec783dcdba1014b2d27cd43bea744 version: 0.0.1-develop.108 -->

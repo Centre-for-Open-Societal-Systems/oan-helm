@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-a2c-gateway 0.0.1-develop.122 (develop)
+
+- Merge pull request #257 from arnavam/feat/lead-freeze-and-app-mismatch (Centre-for-Open-Societal-Systems/oan_a2c_service@80cf2e2d0aaa)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.122 (develop)
+
+- Merge pull request #257 from arnavam/feat/lead-freeze-and-app-mismatch (Centre-for-Open-Societal-Systems/oan_a2c_service@80cf2e2d0aaa)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-23
+
 ### oan-campaigns-gateway 0.0.0-develop.37 (develop)
 
 - Merge pull request #41 from arnavam/feat/bot-chat-link-export (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@87e6d6418915)
