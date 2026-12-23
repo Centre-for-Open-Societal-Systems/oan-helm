@@ -62,14 +62,14 @@ master-data:
       codelists: false
       samples: false
   masterDataUi:
-    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at 4c978426e8d1.
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at 95b9236c6268.
     # Since d1eb13ededad: the New entry dialog refuses a code another entry already has (G2R-814), and entry
-    # errors name the field (G2R-810, G2R-812).
+    # errors name the field (G2R-810, G2R-812). Since 4c978426e8d1: OAN logo, tab icon and footer.
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
-      tag: 4c978426e8d1
-      digest: sha256:c35b402600f5b96a020f75417e2b350fbc4c1e79e8b057a9ef89418e9fddc3b3
+      tag: 95b9236c6268
+      digest: sha256:ac3a9ba0b8b75ab2241ab89c79ea692e0df198bc83902cdb783e04f3aba9b343
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
