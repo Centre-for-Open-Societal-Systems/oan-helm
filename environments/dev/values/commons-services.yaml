@@ -169,10 +169,20 @@ esignet:
       - name: ui-branding
         configMap:
           name: '{{ .Release.Name }}-esignet-ui-branding'
+    # configure_start.sh chmods and unzips over locales/ and images/ on every start, which fails on a
+    # read-only ConfigMap mount there. So the ConfigMap is mounted at /branding and copied in once nginx is up.
     extraVolumeMounts:
-      - { name: ui-branding, mountPath: /usr/share/nginx/html/locales/default.json, subPath: default.json }
-      - { name: ui-branding, mountPath: /usr/share/nginx/html/locales/am.json, subPath: am.json }
-      - { name: ui-branding, mountPath: /usr/share/nginx/html/images/oan-logo.png, subPath: oan-logo.png }
+      - { name: ui-branding, mountPath: /branding }
+    lifecycleHooks:
+      postStart:
+        exec:
+          command:
+            - bash
+            - -c
+            - >-
+              until curl -sf -o /dev/null http://localhost:3000/; do sleep 1; done;
+              cp /branding/default.json /branding/am.json /usr/share/nginx/html/locales/ &&
+              cp /branding/oan-logo.png /usr/share/nginx/html/images/
 mock-identity-system:
   hostname: esignet.development.oanstaging.com
   istio:
