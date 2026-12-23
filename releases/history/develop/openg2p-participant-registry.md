@@ -2,6 +2,31 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.1.0-develop.7
+
+<!-- source-commit: 28aec16728a7d586668b562244d8b11719e5cb20 version: 0.1.0-develop.7 -->
+Published 2026-12-23. Archive SHA-256 `2f322328a94c050fc30b07dd0307070a981a539cfde51ff060420f6f438d7584`.
+
+- Change: Merge pull request #4 from nirmalnr/first-admin-org-id
+- Source: [Centre-for-Open-Societal-Systems/participant-registry@28aec16728a7](https://github.com/Centre-for-Open-Societal-Systems/participant-registry/commit/28aec16728a7d586668b562244d8b11719e5cb20)
+- Changes since 0.1.0-develop.6: https://github.com/Centre-for-Open-Societal-Systems/participant-registry/compare/30dce2864acd25f8b9bb07c352a1b12ce6d19d7a...28aec16728a7d586668b562244d8b11719e5cb20
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/participant-registry/staff-api-1.2.2-rc.614:0.1.0-develop.7@sha256:dae4f1713e5a21bf19e7205219ee6e0c9b0e8a75869176675160c06985cad7d1` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/participant-registry/partner-api-1.2.2-rc.614:0.1.0-develop.7@sha256:4224f8dc38ce424ff4465d91cb0e62cc258eec28437a2ce9b1d15b30103346c1` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/participant-registry/celery-1.2.2-rc.614:0.1.0-develop.7@sha256:0fe1bb3db9d8debc00633926967db838e320de3226299c55347caedcfb92006b` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/participant-registry/celery-1.2.2-rc.614:0.1.0-develop.7@sha256:0fe1bb3db9d8debc00633926967db838e320de3226299c55347caedcfb92006b` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/participant-registry/db-seed-1.2.2-rc.614:0.1.0-develop.7@sha256:2877d14c17cabac8a10ed28c91c365af8ffcd74375ce9b9b9600fc8175a784a8` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/participant-registry/sanity-tests-1.2.2-rc.614:0.1.0-develop.7@sha256:8148c3d3fb9a9c4cbd362e9a478431066c524a4a7b4e322605db33d825423c61` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/participant-registry/staff-ui-1.2.2-rc.614:0.1.0-develop.7@sha256:441488d6cdbbae173e1d20f5a3e89408c6199ee18af15fa0ff65239c487e6007` |
+
+Return to this version:
+
+```sh
+helm upgrade participant-reg https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-participant-registry-0.1.0-develop.7.tgz -n participant-registry --reset-values -f environments/dev/values/participant-registry.yaml --wait --timeout 15m
+```
+
 ## 0.1.0-develop.6
 
 <!-- source-commit: 30dce2864acd25f8b9bb07c352a1b12ce6d19d7a version: 0.1.0-develop.6 -->

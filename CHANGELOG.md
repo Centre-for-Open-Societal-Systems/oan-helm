@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-participant-registry 0.1.0-develop.7 (develop)
+
+- Merge pull request #4 from nirmalnr/first-admin-org-id (Centre-for-Open-Societal-Systems/participant-registry@28aec16728a7)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-23
+
 ### oan-grievance-ui 0.0.1-staging.14 (staging)
 
 - Merge pull request #120 from apoorvanengineer-cpu/fix/admin-keys-outside-administration (Centre-for-Open-Societal-Systems/oan_grievance_ui@5b7fa466f811)
