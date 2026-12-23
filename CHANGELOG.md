@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-a2c-service 0.0.1-develop.123 (develop)
+
+- Merge pull request #258 from arnavam/feat/registry-team-invite-api (Centre-for-Open-Societal-Systems/oan_a2c_service@b54aa7cb6e4c)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-23
+
 ### oan-a2c-gateway 0.0.1-develop.122 (develop)
 
 - Merge pull request #257 from arnavam/feat/lead-freeze-and-app-mismatch (Centre-for-Open-Societal-Systems/oan_a2c_service@80cf2e2d0aaa)
