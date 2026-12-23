@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.124
+
+<!-- source-commit: 0efb82da19385b32f22f90cee8233b094b0e9d16 version: 0.0.1-develop.124 -->
+Published 2026-12-23. Archive SHA-256 `566a6df8f90d8504f5e01aa7379a2afaa88bf055dae84a3abcd10bc53b633abe`.
+
+- Change: Merge pull request #260 from arnavam/refactor/remove-local-bank-staff
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0efb82da1938](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0efb82da19385b32f22f90cee8233b094b0e9d16)
+- Changes since 0.0.1-develop.123: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/b54aa7cb6e4c1372ecaec1d8cd61e7139fc1e071...0efb82da19385b32f22f90cee8233b094b0e9d16
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.124` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.124.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.123
 
 <!-- source-commit: b54aa7cb6e4c1372ecaec1d8cd61e7139fc1e071 version: 0.0.1-develop.123 -->

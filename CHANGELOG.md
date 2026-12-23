@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-a2c-gateway 0.0.1-develop.124 (develop)
+
+- Merge pull request #260 from arnavam/refactor/remove-local-bank-staff (Centre-for-Open-Societal-Systems/oan_a2c_service@0efb82da1938)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.124 (develop)
+
+- Merge pull request #260 from arnavam/refactor/remove-local-bank-staff (Centre-for-Open-Societal-Systems/oan_a2c_service@0efb82da1938)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-23
+
 ### oan-dashboards 0.0.0-develop.80 (develop)
 
 - Let every dashboard share one service account (#30) (Centre-for-Open-Societal-Systems/oan_dashboards@292fcab164bb)
