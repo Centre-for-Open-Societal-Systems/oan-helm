@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-da-registry 1.0.3-develop.39 (develop)
+
+- Add the registry developer guide and shared team skills (#133) (Centre-for-Open-Societal-Systems/da-registry@70a5b56b9e6e)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-23
+
 ### oan-da-services 0.0.11-develop.160 (develop)
 
 - Merge pull request #223 from VSV-Coders/feat/da-hierarchy-status-reports-to (Centre-for-Open-Societal-Systems/oan_da_app_services@e622eb75389a)
