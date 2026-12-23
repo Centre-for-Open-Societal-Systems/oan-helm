@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-farmer-registry 1.0.12-develop.175 (develop)
+
+- docs: link the register development guide from the root README (Centre-for-Open-Societal-Systems/farmer-registry@fc35c5a16e5b)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-23
+
 ### openg2p-farmer-registry 1.0.12-develop.174 (develop)
 
 - docs: add a developer guide for building a register in this extension (Centre-for-Open-Societal-Systems/farmer-registry@6a934a13e1e1)
