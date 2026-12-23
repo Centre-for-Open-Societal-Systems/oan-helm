@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-a2c-service 0.0.1-develop.121 (develop)
+
+- Merge pull request #256 from arnavam/fix/hold-leads-missing-doctype (Centre-for-Open-Societal-Systems/oan_a2c_service@705b96e365ad)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-23
+
 ### openg2p-cropsown-registry 1.0.17-develop.112 (develop)
 
 - Turn a completed iFarm activity sent to the Partner API into a crop intake (IFARM_TO_CROP_INTAKE) (#496) (Centre-for-Open-Societal-Systems/cropsown-regsitry@cfeb5b6cbbce)

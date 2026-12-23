@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.121
+
+<!-- source-commit: 705b96e365adc54e203f84e24091fb0d7faae6c7 version: 0.0.1-develop.121 -->
+Published 2026-12-23. Archive SHA-256 `643b0614b2e8e8fbf8ebfdbcc939de1f2e3497f0f96609eeb4e9ad7970de08c9`.
+
+- Change: Merge pull request #256 from arnavam/fix/hold-leads-missing-doctype
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@705b96e365ad](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/705b96e365adc54e203f84e24091fb0d7faae6c7)
+- Changes since 0.0.1-develop.108: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/bdb40066e6bec783dcdba1014b2d27cd43bea744...705b96e365adc54e203f84e24091fb0d7faae6c7
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.121` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.121.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.108
 
 <!-- source-commit: bdb40066e6bec783dcdba1014b2d27cd43bea744 version: 0.0.1-develop.108 -->
