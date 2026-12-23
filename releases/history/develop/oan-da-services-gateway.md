@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.163
+
+<!-- source-commit: 4d3a01844a5b0f36b0428544b33866ef24091748 version: 0.0.11-develop.163 -->
+Published 2026-12-23. Archive SHA-256 `fc22c40e1be7d2cc577da8e123cd50c876d27389a69d0686c9a1da495a6f2f4a`.
+
+- Change: Merge pull request #227 from VSV-Coders/feat/telegram-delivery
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@4d3a01844a5b](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/4d3a01844a5b0f36b0428544b33866ef24091748)
+- Changes since 0.0.11-develop.160: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/e622eb75389a7f692fa5e3568c64a5b3a7f5e406...4d3a01844a5b0f36b0428544b33866ef24091748
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.163.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.160
 
 <!-- source-commit: e622eb75389a7f692fa5e3568c64a5b3a7f5e406 version: 0.0.11-develop.160 -->
