@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-cropsown-registry 1.0.17-develop.112 (develop)
+
+- Turn a completed iFarm activity sent to the Partner API into a crop intake (IFARM_TO_CROP_INTAKE) (#496) (Centre-for-Open-Societal-Systems/cropsown-regsitry@cfeb5b6cbbce)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-23
+
 ### openg2p-farmer-registry 1.0.12-develop.179 (develop)
 
 - Read the Gen1 ODK form on staging (#548) (Centre-for-Open-Societal-Systems/farmer-registry@a08fab453152)
