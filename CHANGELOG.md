@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-app-ui 0.0.1-staging.26 (staging)
+
+- Merge pull request #182 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@a522d6293578)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-23
+
 ### openg2p-cropsown-registry 1.0.17-develop.111 (develop)
 
 - Show the Farmer ID, or the FAN when there is none, as the Submissions ID (#499) (Centre-for-Open-Societal-Systems/cropsown-regsitry@7a602a88df22)
