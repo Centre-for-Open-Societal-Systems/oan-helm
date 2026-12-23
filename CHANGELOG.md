@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-da-registry 1.0.3-develop.38 (develop)
+
+- Show the OAN tab icon in the DA staff portal (#132) (Centre-for-Open-Societal-Systems/da-registry@3210241ee4fb)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-23
+
 ### openg2p-participant-registry 0.1.0-develop.6 (develop)
 
 - Merge pull request #3 from nirmalnr/a2c-staff-api (Centre-for-Open-Societal-Systems/participant-registry@30dce2864acd)
