@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.129
+
+<!-- source-commit: c0f9073f0b28da734774080da2f31fdc0f5b6ec3 version: 0.0.1-develop.129 -->
+Published 2026-12-23. Archive SHA-256 `1df46ec174826cd13ace5b15edce62b1391dbb238ceb7e2f4cc4c3d0463a3b83`.
+
+- Change: Merge pull request #178 from meghamishra0708/fix/farmers-visit-plan-review
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@c0f9073f0b28](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/c0f9073f0b28da734774080da2f31fdc0f5b6ec3)
+- Changes since 0.0.1-develop.128: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/39c2ea9227f58414e6eb42a374d2a9c1131449be...c0f9073f0b28da734774080da2f31fdc0f5b6ec3
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.129` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.129.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.128
 
 <!-- source-commit: 39c2ea9227f58414e6eb42a374d2a9c1131449be version: 0.0.1-develop.128 -->

@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-app-ui 0.0.1-develop.129 (develop)
+
+- Merge pull request #178 from meghamishra0708/fix/farmers-visit-plan-review (Centre-for-Open-Societal-Systems/oan_da_app_ui@c0f9073f0b28)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-23
+
 ### oan-a2c-ui 0.0.1-develop.66 (develop)
 
 - Merge pull request #198 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_a2c_ui@aa34543b01e9)
