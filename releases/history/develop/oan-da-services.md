@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.157
+
+<!-- source-commit: b7dadac6e493f8a1ffc3c0819fa8ad25f223d0b5 version: 0.0.11-develop.157 -->
+Published 2026-12-23. Archive SHA-256 `79299de9cbc8bb7c5d3bf21742e6e1ae2d8b4036a1fe9495bbd4e42cab1cd5e8`.
+
+- Change: Merge pull request #219 from pushkar-srivastava-oan/feat/attendance-punch-once-per-day
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@b7dadac6e493](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/b7dadac6e493f8a1ffc3c0819fa8ad25f223d0b5)
+- Changes since 0.0.11-develop.156: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/b7dadac6e493f8a1ffc3c0819fa8ad25f223d0b5...b7dadac6e493f8a1ffc3c0819fa8ad25f223d0b5
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.157` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.157.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.156
 
 <!-- source-commit: b7dadac6e493f8a1ffc3c0819fa8ad25f223d0b5 version: 0.0.11-develop.156 -->

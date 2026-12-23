@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-services 0.0.11-develop.157 (develop)
+
+- Merge pull request #219 from pushkar-srivastava-oan/feat/attendance-punch-once-per-day (Centre-for-Open-Societal-Systems/oan_da_app_services@b7dadac6e493)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-23
+
 ### openg2p-commons-services 1.0.0-dev.74
 
 Previous version: 1.0.0-dev.73.
