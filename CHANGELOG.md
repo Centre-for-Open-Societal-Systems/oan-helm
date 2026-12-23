@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-services 0.0.11-develop.162 (develop)
+
+- Merge pull request #225 from VSV-Coders/feat/da-hierarchy-status-reports-to (Centre-for-Open-Societal-Systems/oan_da_app_services@c6d86c789f46)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-23
+
 ### oan-a2c-service 0.0.1-develop.123 (develop)
 
 - Merge pull request #258 from arnavam/feat/registry-team-invite-api (Centre-for-Open-Societal-Systems/oan_a2c_service@b54aa7cb6e4c)
