@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.79
+
+<!-- source-commit: a1782e0f19fe23109cca6e5559b2a1e0aec8ace1 version: 0.0.0-develop.79 -->
+Published 2026-12-23. Archive SHA-256 `13db9b28f2ec49402cb6de208e80eb88677c4411b26bc1decb29379262564730`.
+
+- Change: Let one DASHBOARD_VIEWER_ROLES value open every service read with a service account (#29)
+- Source: [Centre-for-Open-Societal-Systems/oan_dashboards@a1782e0f19fe](https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/commit/a1782e0f19fe23109cca6e5559b2a1e0aec8ace1)
+- Changes since 0.0.0-develop.78: https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/compare/d6583a91df081df2473ee05b6ad0e16ff8c6f4da...a1782e0f19fe23109cca6e5559b2a1e0aec8ace1
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan_dashboards/oan-dashboards:0.0.0-develop.16@sha256:a1060baa0be3fff193bef743d9bffefd598a236d0753000d071f71b9eacb7051` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-dashboards https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-dashboards-0.0.0-develop.79.tgz -n commons --reset-values -f helm/oan-dashboards/values-dev.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.78
 
 <!-- source-commit: d6583a91df081df2473ee05b6ad0e16ff8c6f4da version: 0.0.0-develop.78 -->

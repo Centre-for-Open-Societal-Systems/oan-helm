@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-dashboards 0.0.0-develop.79 (develop)
+
+- Let one DASHBOARD_VIEWER_ROLES value open every service read with a service account (#29) (Centre-for-Open-Societal-Systems/oan_dashboards@a1782e0f19fe)
+- Images and rollback: [releases/history/develop/oan-dashboards.md](releases/history/develop/oan-dashboards.md)
+
+## 2026-12-23
+
 ### openg2p-livestock-registry 1.0.3-develop.59 (develop)
 
 - List a farmer's livestock records on the farmer's page (#357) (Centre-for-Open-Societal-Systems/livestock-registry@3ef70d16b323)
