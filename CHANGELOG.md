@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-livestock-registry 1.0.4-develop.61 (develop)
+
+- Follow the Farmer Registry's Active and Inactive status, and refuse new records for inactive farmers (#356) (Centre-for-Open-Societal-Systems/livestock-registry@bdb4481e2e4a)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-23
+
 ### openg2p-farmer-registry 1.0.12-develop.173 (develop)
 
 - docs(skill): add building-a-registry/extension workflow to openg2p-development skill (Centre-for-Open-Societal-Systems/farmer-registry@9c7b3e2b3a38)
