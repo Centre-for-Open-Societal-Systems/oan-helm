@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.65
+
+<!-- source-commit: f1098492fc8b078ca813829fa151897d22a8c387 version: 0.0.1-develop.65 -->
+Published 2026-12-23. Archive SHA-256 `e516b8f6d017e9d06faf0eeea809630b5709fad4e295dc7da9a8ec8743fbaf07`.
+
+- Change: Merge pull request #195 from arnavam/feat/bank-registry-readonly
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@f1098492fc8b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/f1098492fc8b078ca813829fa151897d22a8c387)
+- Changes since 0.0.1-develop.64: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/741682ae1255e95a30ba941031903cb47205d0d7...f1098492fc8b078ca813829fa151897d22a8c387
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.65@sha256:f41f48eaf73d1734be89120835b191c4694cca3cfa030071cfe1c4bbafd297aa` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.65.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.64
 
 <!-- source-commit: 741682ae1255e95a30ba941031903cb47205d0d7 version: 0.0.1-develop.64 -->

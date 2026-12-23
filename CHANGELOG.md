@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-a2c-ui 0.0.1-develop.65 (develop)
+
+- Merge pull request #195 from arnavam/feat/bank-registry-readonly (Centre-for-Open-Societal-Systems/oan_a2c_ui@f1098492fc8b)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+### oan-grievance-ui 0.0.1-develop.89 (develop)
+
+- Merge pull request #120 from apoorvanengineer-cpu/fix/admin-keys-outside-administration (Centre-for-Open-Societal-Systems/oan_grievance_ui@5b7fa466f811)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-23
+
 ### openg2p-livestock-registry 1.0.4-develop.61 (develop)
 
 - Follow the Farmer Registry's Active and Inactive status, and refuse new records for inactive farmers (#356) (Centre-for-Open-Societal-Systems/livestock-registry@bdb4481e2e4a)
