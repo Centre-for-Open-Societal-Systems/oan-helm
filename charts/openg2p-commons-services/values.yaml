@@ -137,6 +137,8 @@ master-data:
   # hook elsewhere cannot leave Master Data unregistered in IAM. It is idempotent.
   iamRegister:
     runAsHook: false
+    # Staff portal tile label (the chart defaults to "OpenG2P Master Data").
+    applicationDescription: "Master Data"
   masterDataUi:
     iamPublicUrl: 'https://staff-iam.{{ .Values.global.baseDomain }}'
     envVars:
