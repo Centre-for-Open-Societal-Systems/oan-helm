@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-participant-registry 0.1.0-develop.6 (develop)
+
+- Merge pull request #3 from nirmalnr/a2c-staff-api (Centre-for-Open-Societal-Systems/participant-registry@30dce2864acd)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-23
+
 ### oan-dashboards 0.0.0-develop.79 (develop)
 
 - Let one DASHBOARD_VIEWER_ROLES value open every service read with a service account (#29) (Centre-for-Open-Societal-Systems/oan_dashboards@a1782e0f19fe)
