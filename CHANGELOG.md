@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-cropsown-registry 1.0.17-develop.113 (develop)
+
+- Add the registry developer guide and shared team skills (#503) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f0759ca7cba4)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-23
+
 ### oan-a2c-service 0.0.1-develop.121 (develop)
 
 - Merge pull request #256 from arnavam/fix/hold-leads-missing-doctype (Centre-for-Open-Societal-Systems/oan_a2c_service@705b96e365ad)
