@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-a2c-ui 0.0.1-develop.66 (develop)
+
+- Merge pull request #198 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_a2c_ui@aa34543b01e9)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-23
+
 ### oan-da-services 0.0.11-staging.30 (staging)
 
 - Merge pull request #222 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@409a235bd29a)
