@@ -185,10 +185,34 @@ esignet:
   istio:
     virtualservice:
       gateway: istio-system/staging
+  envVars:
+    # Hides "Don't have an account? Sign Up with Unified Login" on the login page. The service's default
+    # (mosip-config, mosip.esignet.ui.signup.config) turns the banner on; an env var outranks that file.
+    # Double quotes inside: the chart wraps env values in single quotes, and SpEL accepts either.
+    mosip_esignet_ui_signup_config: '{"signup.banner": false, "signup.url": ""}'
   oidcUi:
     istio:
       virtualservice:
         gateway: istio-system/staging
+    # Login page: English and Amharic only, and the OAN logo for relying parties (see esignetUiBranding).
+    extraVolumes:
+      - name: ui-branding
+        configMap:
+          name: '{{ .Release.Name }}-esignet-ui-branding'
+    # configure_start.sh chmods and unzips over locales/ and images/ on every start, which fails on a
+    # read-only ConfigMap mount there. So the ConfigMap is mounted at /branding and copied in once nginx is up.
+    extraVolumeMounts:
+      - { name: ui-branding, mountPath: /branding }
+    lifecycleHooks:
+      postStart:
+        exec:
+          command:
+            - bash
+            - -c
+            - >-
+              until curl -sf -o /dev/null http://localhost:3000/; do sleep 1; done;
+              cp /branding/default.json /branding/am.json /usr/share/nginx/html/locales/ &&
+              cp /branding/oan-logo.png /usr/share/nginx/html/images/
 mock-identity-system:
   hostname: esignet.qa.oanstaging.com
   istio:
@@ -765,8 +789,12 @@ openg2p-agri-composite:
 # private_key, PEM) and registers the client in this eSignet (redirect
 # https://bene-iam.qa.oanstaging.com/auth/callback, the key's public JWK, private_key_jwt) on every
 # install and upgrade, ahead of the seed Job, which writes the login row (seed on since the client was registered).
+esignetUiBranding:
+  enabled: true
 iamBenePortalApi:
   enabled: true
+  esignetClient:
+    logoUri: https://esignet.qa.oanstaging.com/images/oan-logo.png
   virtualService:
     enabled: true
     host: bene-iam.qa.oanstaging.com
