@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-farmer-registry 1.0.13-develop.180 (develop)
+
+- chore: bump release version to 1.0.13 (Centre-for-Open-Societal-Systems/farmer-registry@37d0b7498e4d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-23
+
 ### openg2p-cropsown-registry 1.0.17-develop.113 (develop)
 
 - Add the registry developer guide and shared team skills (#503) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f0759ca7cba4)
