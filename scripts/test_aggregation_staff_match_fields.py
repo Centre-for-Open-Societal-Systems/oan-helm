@@ -17,19 +17,17 @@ def _load(rel_path: str) -> dict:
 
 
 class AggregationStaffMatchFieldsTests(unittest.TestCase):
-    def test_chart_default_and_staging_configure_fan_only_match_fields(self):
-        for rel_path in (
-            "charts/openg2p-commons-services/values.yaml",
-            "environments/staging/values/commons-services.yaml",
-        ):
-            registries = _load(rel_path)["aggregation-api"]["catalog"]["registries"]
-            for code in ("LIVESTOCK_REGISTRY", "CROPSOWN_REGISTRY"):
-                with self.subTest(file=rel_path, registry=code):
-                    match_fields = registries[code]["staff_api"]["match_fields"]
-                    self.assertEqual(match_fields, EXPECTED_MATCH_FIELDS)
-                    self.assertNotIn("fayda_fin", match_fields)
+    def test_chart_default_configures_fan_only_match_fields(self):
+        registries = _load("charts/openg2p-commons-services/values.yaml")[
+            "aggregation-api"
+        ]["catalog"]["registries"]
+        for code in ("LIVESTOCK_REGISTRY", "CROPSOWN_REGISTRY"):
+            with self.subTest(registry=code):
+                match_fields = registries[code]["staff_api"]["match_fields"]
+                self.assertEqual(match_fields, EXPECTED_MATCH_FIELDS)
+                self.assertNotIn("fayda_fin", match_fields)
 
-    def test_dev_overlay_inherits_chart_default_staff_api_match_fields(self):
+    def test_new_dev_does_not_override_chart_default_match_fields(self):
         registries = _load("environments/dev/values/commons-services.yaml")[
             "aggregation-api"
         ]["catalog"]["registries"]

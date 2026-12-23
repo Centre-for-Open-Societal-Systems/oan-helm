@@ -516,10 +516,6 @@ aggregation-api:
           registers:
           - Farmer
           - Livestock
-          match_fields:
-          - foundational_id
-          - link_foundational_id
-          - fayda_fan_id
         binding:
           audience: agg-layer-livestock
           controller_id: livestock-registry
@@ -592,10 +588,6 @@ aggregation-api:
           base_url: http://cropsown-registry-staff-portal-api.crop.svc.cluster.local
           registers:
           - CropSown
-          match_fields:
-          - foundational_id
-          - link_foundational_id
-          - fayda_fan_id
         binding:
           audience: agg-layer-cropsown
           controller_id: cropsown-registry
