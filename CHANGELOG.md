@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-dashboards 0.0.0-develop.80 (develop)
+
+- Let every dashboard share one service account (#30) (Centre-for-Open-Societal-Systems/oan_dashboards@292fcab164bb)
+- Images and rollback: [releases/history/develop/oan-dashboards.md](releases/history/develop/oan-dashboards.md)
+
+## 2026-12-23
+
 ### oan-da-services 0.0.11-develop.162 (develop)
 
 - Merge pull request #225 from VSV-Coders/feat/da-hierarchy-status-reports-to (Centre-for-Open-Societal-Systems/oan_da_app_services@c6d86c789f46)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.80
+
+<!-- source-commit: 292fcab164bb83359fdbee63d133de9b55f1e5a3 version: 0.0.0-develop.80 -->
+Published 2026-12-23. Archive SHA-256 `2aafcfb94cb586c5e864d2205e5335520820646cd94c731da5e9f7db332a3a05`.
+
+- Change: Let every dashboard share one service account (#30)
+- Source: [Centre-for-Open-Societal-Systems/oan_dashboards@292fcab164bb](https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/commit/292fcab164bb83359fdbee63d133de9b55f1e5a3)
+- Changes since 0.0.0-develop.79: https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/compare/a1782e0f19fe23109cca6e5559b2a1e0aec8ace1...292fcab164bb83359fdbee63d133de9b55f1e5a3
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan_dashboards/oan-dashboards:0.0.0-develop.17@sha256:ff69c6f4b227644432fd360cd8f3ea37728ea224639d5a6614bf5f04c5a1f335` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-dashboards https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-dashboards-0.0.0-develop.80.tgz -n commons --reset-values -f helm/oan-dashboards/values-dev.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.79
 
 <!-- source-commit: a1782e0f19fe23109cca6e5559b2a1e0aec8ace1 version: 0.0.0-develop.79 -->
