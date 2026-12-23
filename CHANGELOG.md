@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-campaigns-gateway 0.0.0-develop.37 (develop)
+
+- Merge pull request #41 from arnavam/feat/bot-chat-link-export (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@87e6d6418915)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.37 (develop)
+
+- Merge pull request #41 from arnavam/feat/bot-chat-link-export (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@87e6d6418915)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-23
+
 ### oan-da-app-ui 0.0.1-staging.27 (staging)
 
 - Merge pull request #185 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@99ceba7b3c9c)
