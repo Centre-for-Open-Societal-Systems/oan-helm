@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-farmer-registry 1.0.12-develop.173 (develop)
+
+- docs(skill): add building-a-registry/extension workflow to openg2p-development skill (Centre-for-Open-Societal-Systems/farmer-registry@9c7b3e2b3a38)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-23
+
 ### openg2p-farmer-registry 1.0.12-develop.172 (develop)
 
 - Show the OAN logo and tab icon in the staff portal (#542) (Centre-for-Open-Societal-Systems/farmer-registry@c3d46ea30731)
