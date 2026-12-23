@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-farmer-registry 1.0.12-develop.174 (develop)
+
+- docs: add a developer guide for building a register in this extension (Centre-for-Open-Societal-Systems/farmer-registry@6a934a13e1e1)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-23
+
 ### openg2p-cropsown-registry 1.0.17-develop.109 (develop)
 
 - Refuse file import rows with missing values or location names (#498) (Centre-for-Open-Societal-Systems/cropsown-regsitry@199dda6b4c85)
