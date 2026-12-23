@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-campaigns-ui 0.0.0-develop.13 (develop)
+
+- fix(forbidden): show the language switch on the no-access page (#14) (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@1163665c546e)
+- Images and rollback: [releases/history/develop/oan-campaigns-ui.md](releases/history/develop/oan-campaigns-ui.md)
+
+## 2026-12-23
+
 ### openg2p-farmer-registry 1.0.13-staging.31 (staging)
 
 - chore: bump release version to 1.0.13 (Centre-for-Open-Societal-Systems/farmer-registry@37d0b7498e4d)
