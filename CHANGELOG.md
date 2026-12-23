@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-services 0.0.11-develop.160 (develop)
+
+- Merge pull request #223 from VSV-Coders/feat/da-hierarchy-status-reports-to (Centre-for-Open-Societal-Systems/oan_da_app_services@e622eb75389a)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.160 (develop)
+
+- Merge pull request #223 from VSV-Coders/feat/da-hierarchy-status-reports-to (Centre-for-Open-Societal-Systems/oan_da_app_services@e622eb75389a)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-23
+
 ### openg2p-farmer-registry 1.0.12-develop.177 (develop)
 
 - Correct the registry developer guide and skill against the code (#547) (Centre-for-Open-Societal-Systems/farmer-registry@3cf7e7ff8ec9)
