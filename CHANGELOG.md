@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-cropsown-registry 1.0.17-develop.110 (develop)
+
+- Remove the farmer_reference package; fetch an unknown farmer through OpenG2P's enrichment step (#488) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b403ea14c4e0)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-23
+
 ### openg2p-farmer-registry 1.0.12-develop.175 (develop)
 
 - docs: link the register development guide from the root README (Centre-for-Open-Societal-Systems/farmer-registry@fc35c5a16e5b)
