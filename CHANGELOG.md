@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-commons-services 1.0.0-dev.77
+
+Previous version: 1.0.0-dev.76.
+
+- feat(commons): show the Master Data staff portal tile as "Master Data" (2c4e5140)
+
+## 2026-12-23
+
 ### oan-da-services 0.0.11-develop.159 (develop)
 
 - Merge pull request #221 from pushkar-srivastava-oan/grievance-list-sorting (Centre-for-Open-Societal-Systems/oan_da_app_services@6bebb0a7fec2)
