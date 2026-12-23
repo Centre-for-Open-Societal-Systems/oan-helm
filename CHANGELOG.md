@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-cropsown-registry 1.0.17-develop.109 (develop)
+
+- Refuse file import rows with missing values or location names (#498) (Centre-for-Open-Societal-Systems/cropsown-regsitry@199dda6b4c85)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-23
+
 ### openg2p-commons-services 1.0.0-dev.76
 
 Previous version: 1.0.0-dev.75.
