@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-farmer-registry 1.0.12-develop.178 (develop)
+
+- Add "Other" answers to both Farmer intake forms (#543) (Centre-for-Open-Societal-Systems/farmer-registry@8eba1b4a29d8)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+### oan-da-services 0.0.11-staging.31 (staging)
+
+- Merge pull request #224 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@1b6dd45a60bd)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.31 (staging)
+
+- Merge pull request #224 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@1b6dd45a60bd)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-23
+
 ### openg2p-da-registry 1.0.3-develop.39 (develop)
 
 - Add the registry developer guide and shared team skills (#133) (Centre-for-Open-Societal-Systems/da-registry@70a5b56b9e6e)
