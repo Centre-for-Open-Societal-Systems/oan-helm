@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.128
+
+<!-- source-commit: 39c2ea9227f58414e6eb42a374d2a9c1131449be version: 0.0.1-develop.128 -->
+Published 2026-12-23. Archive SHA-256 `b990d0af5fb2b0615651c970d3d58cc88b8b201cad62afab8c318250ad917738`.
+
+- Change: Merge pull request #180 from Nikky-05/feat/advisors-button-all-roles
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@39c2ea9227f5](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/39c2ea9227f58414e6eb42a374d2a9c1131449be)
+- Changes since 0.0.1-develop.127: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/6fbc08ee4448764437e3ea3f3dcbb057b4cb0b9e...39c2ea9227f58414e6eb42a374d2a9c1131449be
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.128` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.128.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.127
 
 <!-- source-commit: 6fbc08ee4448764437e3ea3f3dcbb057b4cb0b9e version: 0.0.1-develop.127 -->

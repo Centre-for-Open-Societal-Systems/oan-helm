@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-app-ui 0.0.1-develop.128 (develop)
+
+- Merge pull request #180 from Nikky-05/feat/advisors-button-all-roles (Centre-for-Open-Societal-Systems/oan_da_app_ui@39c2ea9227f5)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-23
+
 ### openg2p-da-registry 1.0.3-develop.38 (develop)
 
 - Show the OAN tab icon in the DA staff portal (#132) (Centre-for-Open-Societal-Systems/da-registry@3210241ee4fb)
