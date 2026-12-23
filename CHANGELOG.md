@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-farmer-registry 1.0.12-develop.179 (develop)
+
+- Read the Gen1 ODK form on staging (#548) (Centre-for-Open-Societal-Systems/farmer-registry@a08fab453152)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-23
+
 ### openg2p-farmer-registry 1.0.12-develop.178 (develop)
 
 - Add "Other" answers to both Farmer intake forms (#543) (Centre-for-Open-Societal-Systems/farmer-registry@8eba1b4a29d8)
