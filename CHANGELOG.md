@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### oan-da-services 0.0.11-develop.158 (develop)
+
+- Merge pull request #220 from Nikky-05/chore/remove-unused-apis (Centre-for-Open-Societal-Systems/oan_da_app_services@6886afc3f8d5)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.158 (develop)
+
+- Merge pull request #220 from Nikky-05/chore/remove-unused-apis (Centre-for-Open-Societal-Systems/oan_da_app_services@6886afc3f8d5)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-23
+
 ### oan-da-app-ui 0.0.1-develop.127 (develop)
 
 - Merge pull request #179 from Nikky-05/chore/remove-unused-apis (Centre-for-Open-Societal-Systems/oan_da_app_ui@6fbc08ee4448)
