@@ -211,3 +211,7 @@ ecrPullSecret:
   registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
   serviceAccounts:
     - default
+
+# Publish approved Farmer changes with the farmer details to Crop and Livestock (farmer-registry.farmer-profile.v1).
+farmerProfileNotice:
+  enabled: true
