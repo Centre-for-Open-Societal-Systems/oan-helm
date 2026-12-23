@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-23
 
+### openg2p-commons-services 1.0.0-dev.75
+
+Previous version: 1.0.0-dev.74.
+
+- chore(openg2p-commons-services): bundle oan-aggregation-api 0.0.0-develop.26 (#444) (61c49096)
+
+## 2026-12-23
+
 ### oan-a2c-ui 0.0.1-develop.65 (develop)
 
 - Merge pull request #195 from arnavam/feat/bank-registry-readonly (Centre-for-Open-Societal-Systems/oan_a2c_ui@f1098492fc8b)
