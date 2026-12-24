@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-cropsown-registry 1.0.17-develop.119 (develop)
+
+- Open a crop record from its number on the farmer's page (#515) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5b391a446f9a)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-24
+
 ### oan-a2c-gateway 0.0.1-develop.136 (develop)
 
 - Merge pull request #271 from arnavam/feat/lead-voice-note-download (Centre-for-Open-Societal-Systems/oan_a2c_service@9636ed4e6b6b)
