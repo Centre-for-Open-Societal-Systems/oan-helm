@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.74 (develop)
+
+- Merge pull request #207 from arnavam/fix/lead-status-after-assign (Centre-for-Open-Societal-Systems/oan_a2c_ui@1077b4c1b75b)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### openg2p-cropsown-registry 1.0.17-develop.119 (develop)
 
 - Open a crop record from its number on the farmer's page (#515) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5b391a446f9a)
