@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-da-app-ui 0.0.1-staging.28 (staging)
+
+- Merge pull request #186 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@5b35338a486f)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-24
+
 ### oan-grievance-ui 0.0.1-develop.90 (develop)
 
 - Merge pull request #122 from apoorvanengineer-cpu/fix/STG-550-error-overflow (Centre-for-Open-Societal-Systems/oan_grievance_ui@7f88a310391a)
