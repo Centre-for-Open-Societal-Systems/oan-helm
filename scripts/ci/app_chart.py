@@ -28,7 +28,7 @@ config, a dict:
     version             {"file": path in the repository, "pattern": regex with one group "N.N.N"}
                         or {"fixed": "N.N.N"}
     promote (optional)  {"release_name", "release_namespace", "values_overlay"} of the staging release; adds the promote
-                        action, and version then prints the staging version on the staging branch
+                        action
     gateway (optional)  {"chart", "source" (directory of the routes chart), "release_name", "values_overlay"}
 
 version needs BRANCH_NAME (develop) and BUILD_NUMBER. package needs IMAGE_REPOSITORY (registry/repository, no tag),
@@ -123,10 +123,7 @@ def package_directory(root, work, name, source, version, notes, output, image=No
 
 
 def version_build(config, root, env, work):
-    if "promote" in config and env["BRANCH_NAME"] == "staging":
-        print(load_promote().staging_version(root))
-    else:
-        print(chart_version(config, root, env))
+    print(chart_version(config, root, env))
     return 0
 
 
