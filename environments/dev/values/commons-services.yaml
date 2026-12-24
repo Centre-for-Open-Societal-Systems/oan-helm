@@ -624,3 +624,6 @@ keycloak-init:
   realms:
     partner:
       clients: []
+# OAN icon on the staff portal tiles that still carry the default one (templates/staff-portal-tile-icons.yaml).
+staffPortalTileIcons:
+  enabled: true

@@ -1503,6 +1503,38 @@ iamLoginProviderIssuerSync:
       name: iam
       key: iam-db-user
 
+# Put the OAN icon on the staff portal tiles that carry the default one: a post-install/upgrade Job updates the
+# icon column of the listed rows in the IAM database and nothing else (templates/staff-portal-tile-icons.yaml).
+# The icon is files/oan-tile-icon.png unless iconBase64 is set. Tiles are named by application mnemonic (the
+# Keycloak client ID); one that is not registered yet is waited for up to waitSeconds, then skipped.
+staffPortalTileIcons:
+  enabled: false
+  image: postgres:16-alpine
+  imagePullSecrets: []
+  waitSeconds: 180
+  iconBase64: ''
+  # Same IAM database as iamLoginProviderIssuerSync.
+  db:
+    hostname: '{{ tpl .Values.global.postgresqlHost $ }}'
+    port: 5432
+    name: iam
+    username: iam_user
+    passwordSecret:
+      name: iam
+      key: iam-db-user
+  tiles:
+  - iam-staff-ui
+  - master-data
+  - farmer-registry-staff-portal
+  - livestock-registry-staff-portal
+  - cropsown-registry-staff-portal
+  - da-registry-staff-portal
+  - agri-composite
+  - participant-reg-staff-portal
+  - awe-admin-portal
+  - commons-services-staff-portal
+  - consent-manager
+
 # Deployments whose subchart templates take no pod annotations, so rollPodsOnValuesChange cannot reach them:
 # a post-upgrade Job rolls each one when a ConfigMap it reads has changed
 # (templates/configmap-change-pod-rollout.yaml).

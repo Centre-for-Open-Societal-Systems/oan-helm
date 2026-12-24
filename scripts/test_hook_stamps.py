@@ -26,7 +26,7 @@ RELEASE = "commons-services"
 WRITER = f"{RELEASE}-hook-stamps"
 ROLLOUT = f"{RELEASE}-configmap-change-pod-rollout"
 STAMPED = ("aggregation-staff-client-secret", "aggregation-staff-grant", "consent-staff-portal-tile", "iam-bene-portal-api",
-           "iam-login-provider-issuer-sync", "keycloak-public-client-urls", "mock-identities")
+           "iam-login-provider-issuer-sync", "keycloak-public-client-urls", "mock-identities", "staff-portal-tile-icons")
 
 
 def render(values=None):
