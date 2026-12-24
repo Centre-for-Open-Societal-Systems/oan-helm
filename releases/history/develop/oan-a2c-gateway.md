@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.128
+
+<!-- source-commit: 1ed9f5c0b0633f93b8d740f6649beab4b5a0469c version: 0.0.1-develop.128 -->
+Published 2026-12-24. Archive SHA-256 `8aa6265b411f489b5bef487a1a0789bd07e73149ae3ad11f1434706706609aa7`.
+
+- Change: Merge pull request #259 from arnavam/feat/da-services-visits
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@1ed9f5c0b063](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/1ed9f5c0b0633f93b8d740f6649beab4b5a0469c)
+- Changes since 0.0.1-develop.127: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/4a16d21978c059c771314b01485ddab6e173592f...1ed9f5c0b0633f93b8d740f6649beab4b5a0469c
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.128.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.127
 
 <!-- source-commit: 4a16d21978c059c771314b01485ddab6e173592f version: 0.0.1-develop.127 -->
