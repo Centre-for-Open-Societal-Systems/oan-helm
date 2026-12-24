@@ -29,10 +29,13 @@ STAMPED = ("aggregation-staff-client-secret", "aggregation-staff-grant", "consen
            "iam-login-provider-issuer-sync", "keycloak-public-client-urls", "mock-identities", "staff-portal-tile-icons")
 
 
-def render(values=None):
+def render(values=None, dev_forces=False):
     command = [HELM, "template", RELEASE, str(CHART), "-n", "commons", "-f", str(VALUES)]
     # The aggregation hooks are under test whether or not the dev overlay runs the Aggregation API.
     values = {"aggregation-api": {"enabled": True}, **(values or {})}
+    # Hooks the dev overlay forces would hide what the stamps skip; dev_forces=True keeps them.
+    if not dev_forces:
+        values["hookStamps"] = {"force": [], **values.get("hookStamps", {})}
     with tempfile.TemporaryDirectory() as tmp:
         extra = Path(tmp) / "values.yaml"
         extra.write_text(yaml.safe_dump(values), encoding="utf-8")
@@ -102,6 +105,11 @@ class HookStampRenders(unittest.TestCase):
         self.assertEqual(set(stamps(forced)), {"aggregation-staff-grant"})
         everything = render({"hookStamps": {"renderTestStamps": self.recorded, "forceAll": True}})
         self.assertEqual(ours(hooks(everything)), ours(hooks(self.first)))
+
+    def test_new_dev_sets_the_tile_icons_on_every_upgrade(self):
+        # Master Data and AWE register their tiles again on every upgrade, with their own icon.
+        again = render({"hookStamps": {"renderTestStamps": self.recorded}}, dev_forces=True)
+        self.assertEqual(ours(hooks(again)), {("Job", f"{RELEASE}-staff-portal-tile-icons")})
 
     def test_disabled_stamps_render_every_hook_and_no_stamp_resources(self):
         off = render({"hookStamps": {"enabled": False, "renderTestStamps": self.recorded}})
