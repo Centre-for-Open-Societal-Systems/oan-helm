@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.136
+
+<!-- source-commit: 9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b version: 0.0.1-develop.136 -->
+Published 2026-12-24. Archive SHA-256 `93d7854209a28ef7513b2020dca3664db70a569558a18d9c4ab271b771c0f5a2`.
+
+- Change: Merge pull request #271 from arnavam/feat/lead-voice-note-download
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@9636ed4e6b6b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b)
+- Changes since 0.0.1-develop.135: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0443e2ce9f09207bd2f03e34a90cea907dec1687...9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.136` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.136.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.135
 
 <!-- source-commit: 0443e2ce9f09207bd2f03e34a90cea907dec1687 version: 0.0.1-develop.135 -->

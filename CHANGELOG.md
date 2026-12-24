@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-gateway 0.0.1-develop.136 (develop)
+
+- Merge pull request #271 from arnavam/feat/lead-voice-note-download (Centre-for-Open-Societal-Systems/oan_a2c_service@9636ed4e6b6b)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.136 (develop)
+
+- Merge pull request #271 from arnavam/feat/lead-voice-note-download (Centre-for-Open-Societal-Systems/oan_a2c_service@9636ed4e6b6b)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.135 (develop)
 
 - Merge pull request #272 from arnavam/fix/geo-sync-queued-twice (Centre-for-Open-Societal-Systems/oan_a2c_service@0443e2ce9f09)
