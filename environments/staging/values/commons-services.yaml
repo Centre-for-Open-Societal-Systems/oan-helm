@@ -856,7 +856,7 @@ keycloakPublicClientUrls:
 # rollback, so the compatibility Service (commons-minio:9000 -> Garage) is NOT enabled: that name is MinIO's own
 # Service on staging. Likewise the restore Job is off: the data was restored by a one-off Job already.
 #
-# route: the public S3 host for Garage, the registries' minioHost and CSP image source (staging values of the four
+# route: the public S3 host for Garage, the registries' minioHost and CSP image source (staging values of the five
 #   registries). It is a new host, so MinIO's host minio-farmer.qa.oanstaging.com keeps pointing at MinIO.
 # credentialsSync: after every install and upgrade, copies the four keys of Secret commons-minio (now Garage's) into
 #   the Secret of the same name in each registry namespace, where the registries read them. Needs the Roles in
@@ -870,4 +870,4 @@ objectStore:
     gateway: istio-system/staging
   credentialsSync:
     enabled: true
-    namespaces: [farmer, crop, live, da-registry]
+    namespaces: [farmer, crop, live, da-registry, participant-registry]
