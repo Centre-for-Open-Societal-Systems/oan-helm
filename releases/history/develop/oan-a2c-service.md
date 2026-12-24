@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.134
+
+<!-- source-commit: 70886edde01c6720c35b5a1581878d404b0ad00a version: 0.0.1-develop.134 -->
+Published 2026-12-24. Archive SHA-256 `187c96e9aed7dfe733e71be707730745e108ed494f14ea8cbd55642b4651fccc`.
+
+- Change: Merge pull request #270 from arnavam/feat/bank-enablement-readonly-admin
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@70886edde01c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/70886edde01c6720c35b5a1581878d404b0ad00a)
+- Changes since 0.0.1-develop.133: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869...70886edde01c6720c35b5a1581878d404b0ad00a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.134` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.134.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.133
 
 <!-- source-commit: 618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869 version: 0.0.1-develop.133 -->
