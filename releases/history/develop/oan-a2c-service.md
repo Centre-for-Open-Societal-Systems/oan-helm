@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.132
+
+<!-- source-commit: 0c26f1245fe6d2988fb72511b141bebe2290d00a version: 0.0.1-develop.132 -->
+Published 2026-12-24. Archive SHA-256 `e73711fc31c5b45080207105bb38b97c224f615b313b3b4790b853d7689df1b8`.
+
+- Change: Merge pull request #268 from arnavam/refactor/openapi-from-routes
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0c26f1245fe6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0c26f1245fe6d2988fb72511b141bebe2290d00a)
+- Changes since 0.0.1-develop.131: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/e0ee2faaf2531b013928a4ec8534302cbf5107bc...0c26f1245fe6d2988fb72511b141bebe2290d00a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.132` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.132.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.131
 
 <!-- source-commit: e0ee2faaf2531b013928a4ec8534302cbf5107bc version: 0.0.1-develop.131 -->

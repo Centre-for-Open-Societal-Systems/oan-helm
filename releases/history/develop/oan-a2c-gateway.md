@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.132
+
+<!-- source-commit: 0c26f1245fe6d2988fb72511b141bebe2290d00a version: 0.0.1-develop.132 -->
+Published 2026-12-24. Archive SHA-256 `0891a8e95c7163e98c78eb787daac6bbad0e0fa0d50dedeecf6f3f30decf578f`.
+
+- Change: Merge pull request #268 from arnavam/refactor/openapi-from-routes
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0c26f1245fe6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0c26f1245fe6d2988fb72511b141bebe2290d00a)
+- Changes since 0.0.1-develop.130: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/c408259904e1778224b5d0a6be9b23aead84f73b...0c26f1245fe6d2988fb72511b141bebe2290d00a
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.132.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.130
 
 <!-- source-commit: c408259904e1778224b5d0a6be9b23aead84f73b version: 0.0.1-develop.130 -->
