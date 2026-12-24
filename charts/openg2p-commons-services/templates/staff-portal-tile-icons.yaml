@@ -1,0 +1,93 @@
+{{- define "oan.hookFile.staff-portal-tile-icons" -}}
+{{- /*
+  Put the OAN icon on the staff portal tiles that still carry the default one.
+
+  The tiles are rows of the IAM "applications" table, and each is registered by the chart that owns the
+  application, with that chart's own icon. A register call overwrites the whole row (URL, order, API addresses),
+  so it is not used here: this Job (files/staff-portal-tile-icons.sh) updates only the icon column of the listed
+  tiles, the way templates/iam-login-provider-issuer-sync.yaml updates its rows. Rows whose icon already matches
+  are not written, so a rerun changes nothing.
+
+  Runs after install and upgrade. A tile registered by another release (a registry) later re-registers with its
+  own icon on that release's next upgrade; rerun this hook then (hookStamps.force: [staff-portal-tile-icons]).
+*/ -}}
+{{- $c := .Values.staffPortalTileIcons -}}
+{{- $iam := index .Values "openg2p-iam-service" | default dict -}}
+{{- if and $c.enabled $iam.enabled }}
+{{- $icon := $c.iconBase64 | default (.Files.Get "files/oan-tile-icon.png" | b64enc) -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-staff-portal-tile-icons
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: staff-portal-tile-icons
+data:
+  icon.b64: {{ $icon | quote }}
+  mnemonics.txt: |
+    {{- range $c.tiles }}
+    {{ . }}
+    {{- end }}
+  run.sh: |
+    {{- .Files.Get "files/staff-portal-tile-icons.sh" | nindent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-staff-portal-tile-icons
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: staff-portal-tile-icons
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "30"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: {{ add (int $c.waitSeconds) 300 }}
+  template:
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+      {{- with $c.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: icons
+          image: {{ $c.image | quote }}
+          command: ["sh", "/tiles/run.sh"]
+          env:
+            - { name: DB_HOST, value: {{ tpl $c.db.hostname $ | quote }} }
+            - { name: DB_PORT, value: {{ $c.db.port | quote }} }
+            - { name: DB_NAME, value: {{ $c.db.name | quote }} }
+            - { name: DB_USER, value: {{ $c.db.username | quote }} }
+            - { name: WAIT_SECONDS, value: {{ $c.waitSeconds | quote }} }
+            - name: PGPASSWORD
+              valueFrom: { secretKeyRef: { name: {{ $c.db.passwordSecret.name | quote }}, key: {{ $c.db.passwordSecret.key | quote }} } }
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - { name: tiles, mountPath: /tiles, readOnly: true }
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 128Mi}
+      volumes:
+        - name: tiles
+          configMap:
+            name: {{ .Release.Name }}-staff-portal-tile-icons
+{{- end }}
+{{- end -}}
+{{- /* Hook documents render only when their inputs changed (templates/_hook_stamps.tpl). */ -}}
+{{ include "oan.hook.file" (list . "staff-portal-tile-icons") }}

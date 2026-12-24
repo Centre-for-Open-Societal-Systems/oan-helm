@@ -50,6 +50,20 @@ IAM cookie domain `.development.oanstaging.com`; the registry overlays own
 these addresses. Dashboard routes use the existing `istio-system/development`
 Gateway without taking ownership of it.
 
+## Tile icons
+
+Each tile's icon is stored in IAM (the `applications` table) and is whatever the registering chart sent, so
+most tiles carry the OpenG2P default. `staffPortalTileIcons` runs a post-install/upgrade Job that sets the OAN
+icon (`files/oan-tile-icon.png`, or `iconBase64`) on the tiles listed under `staffPortalTileIcons.tiles`, by
+mnemonic. It updates only the icon column, in the IAM database the issuer-sync Job already uses. It does not
+call the register API, because registering overwrites the whole row (URL, order, API addresses). Only rows whose
+icon differs are written, so a rerun changes nothing; a listed tile that is not registered is waited for
+(`waitSeconds`) and then skipped. Default off; the dev overlay enables it.
+
+A tile registered by another release (a registry) sends its own icon again on that release's next upgrade, which
+replaces this one. Rerun the hook afterwards with `hookStamps.force: [staff-portal-tile-icons]`, or give that
+chart the icon. The tile name is separate: Master Data's comes from `master-data.iamRegister.applicationDescription`.
+
 ## Verification
 
 After rollout, sign in to the central staff portal with an approved account.
