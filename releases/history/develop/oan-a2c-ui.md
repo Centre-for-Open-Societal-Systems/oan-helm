@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.68
+
+<!-- source-commit: f600639b7e86d60bc99e627cbef0fc6710d3a362 version: 0.0.1-develop.68 -->
+Published 2026-12-24. Archive SHA-256 `dc5a3d1ef6aa0a3cefbdea293072f4b7afa77b62da8441390146723445858b26`.
+
+- Change: Merge pull request #203 from arnavam/feat/consent-evidence-on-otp-request
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@f600639b7e86](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/f600639b7e86d60bc99e627cbef0fc6710d3a362)
+- Changes since 0.0.1-develop.67: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/d37917ac05e3bfd45bf52e5a677dd9d538888453...f600639b7e86d60bc99e627cbef0fc6710d3a362
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.68@sha256:7dc4e99808d463e58e84a35a2b08cb7ff40a0b93ad64b3c07fdeb1aea9d4510c` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.68.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.67
 
 <!-- source-commit: d37917ac05e3bfd45bf52e5a677dd9d538888453 version: 0.0.1-develop.67 -->
