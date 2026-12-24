@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-cropsown-registry 1.0.17-develop.116 (develop)
+
+- Fill the season's Start and End date on the screen when the Season is picked (#504) (Centre-for-Open-Societal-Systems/cropsown-regsitry@3cddcd6b9136)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-24
+
 ### openg2p-cropsown-registry 1.0.17-develop.115 (develop)
 
 - List the intake forms in crop stage order (#505) (Centre-for-Open-Societal-Systems/cropsown-regsitry@cc61ba4edc3e)
