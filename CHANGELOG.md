@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-participant-registry 0.1.0-develop.8 (develop)
+
+- Merge pull request #6 from nirmalnr/general-organisation-types (Centre-for-Open-Societal-Systems/participant-registry@7720de6d169f)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.131 (develop)
 
 - Merge pull request #266 from arnavam/fix/hide-internal-user-ids (Centre-for-Open-Societal-Systems/oan_a2c_service@e0ee2faaf253)
