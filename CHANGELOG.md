@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-grievance-ui 0.0.1-develop.91 (develop)
+
+- Merge pull request #124 from apoorvanengineer-cpu/fix/language-switch (Centre-for-Open-Societal-Systems/oan_grievance_ui@87f250ce29d6)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.78 (develop)
 
 - Merge pull request #210 from apoorvanengineer-cpu/feat/i18n-setup-signin (Centre-for-Open-Societal-Systems/oan_a2c_ui@355a846ecf24)
