@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.76
+
+<!-- source-commit: 86d3119ca44995cbdc45e82d50e0e1185b0e4ac6 version: 0.0.1-develop.76 -->
+Published 2026-12-24. Archive SHA-256 `8f6b36acced420ec489ef588c7a8c1dd9f095350b51367d52a4e0bc8a73cefea`.
+
+- Change: Merge pull request #208 from arnavam/fix/bank-admin-readonly-leads
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@86d3119ca449](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/86d3119ca44995cbdc45e82d50e0e1185b0e4ac6)
+- Changes since 0.0.1-develop.75: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/b96a1b1ebdbc5bae7c8050ee6ee7ffb74753ed02...86d3119ca44995cbdc45e82d50e0e1185b0e4ac6
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.76@sha256:f0fb0465ece710b28021a73d75398a29f2b287de2aeb7f04c8734cb82c8e832d` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.76.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.75
 
 <!-- source-commit: b96a1b1ebdbc5bae7c8050ee6ee7ffb74753ed02 version: 0.0.1-develop.75 -->

@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.76 (develop)
+
+- Merge pull request #208 from arnavam/fix/bank-admin-readonly-leads (Centre-for-Open-Societal-Systems/oan_a2c_ui@86d3119ca449)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.75 (develop)
 
 - Merge pull request #205 from arnavam/feat/hide-bank-catalog-runtime (Centre-for-Open-Societal-Systems/oan_a2c_ui@b96a1b1ebdbc)
