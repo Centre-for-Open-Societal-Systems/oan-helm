@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-service 0.0.1-develop.131 (develop)
+
+- Merge pull request #266 from arnavam/fix/hide-internal-user-ids (Centre-for-Open-Societal-Systems/oan_a2c_service@e0ee2faaf253)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.71 (develop)
 
 - Merge pull request #199 from arnavam/feat/lead-freeze-and-app-mismatch (Centre-for-Open-Societal-Systems/oan_a2c_ui@0769c5e0caae)
