@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-livestock-registry 1.0.4-develop.64 (develop)
+
+- Take over a farmer's new name and pass partner values on as sent (#364) (Centre-for-Open-Societal-Systems/livestock-registry@2a4b4c3f5355)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-24
+
 ### oan-da-services 0.0.11-develop.164 (develop)
 
 - Merge pull request #230 from VSV-Coders/feat/kebele-assignment-system-generated (Centre-for-Open-Societal-Systems/oan_da_app_services@e3303b5043ab)
