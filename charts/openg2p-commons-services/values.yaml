@@ -1547,6 +1547,9 @@ staffPortalTileIcons:
   imagePullSecrets: []
   waitSeconds: 180
   iconBase64: ''
+  # md5 of the icon_base64 the OpenG2P charts register their tiles with. A trigger stores the icon above in its place
+  # whenever an application registers again. Empty: no trigger (an existing one is removed on the next run).
+  defaultIconMd5: a5192b9ebca46599422e719457741fdf
   # Same IAM database as iamLoginProviderIssuerSync.
   db:
     hostname: '{{ tpl .Values.global.postgresqlHost $ }}'

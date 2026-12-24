@@ -8,6 +8,11 @@
 #
 # A listed tile that is not registered yet (its application is installed later, or not at all) is waited
 # for up to WAIT_SECONDS, then skipped; the tiles that exist are updated on the first pass.
+#
+# Every application sends its own icon again when its chart is deployed, after this Job as well. So the Job also
+# leaves a trigger on the table: a row written with the default OpenG2P icon (its md5 is DEFAULT_ICON_MD5) is stored
+# with the configured icon instead. Any other icon is stored as sent. Empty DEFAULT_ICON_MD5: the trigger is removed.
+# A trigger that cannot be set is reported and does not fail the Job, which would roll back the whole upgrade.
 set -eu
 
 PSQL="psql -X -q -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME -v ON_ERROR_STOP=1"
@@ -19,10 +24,41 @@ if [ -z "$ICON" ] || [ -z "$MNEMONICS" ]; then
   exit 0
 fi
 
+case "$DEFAULT_ICON_MD5" in
+  *[!0-9a-f]*) echo "DEFAULT_ICON_MD5 is not a lowercase md5" >&2; exit 1 ;;
+esac
+
+set_trigger() {
+  $PSQL -tA -v icon="$ICON" -v old="$DEFAULT_ICON_MD5" <<'SQL'
+SET client_min_messages = warning;
+SET lock_timeout = '30s';
+BEGIN;
+DROP TRIGGER IF EXISTS oan_tile_icon ON applications;
+DROP FUNCTION IF EXISTS oan_tile_icon();
+SELECT format('CREATE FUNCTION oan_tile_icon() RETURNS trigger LANGUAGE plpgsql AS %L',
+              format('BEGIN NEW.icon_base64 := %L; RETURN NEW; END', :'icon'))
+WHERE :'old' <> '' \gexec
+SELECT format('CREATE TRIGGER oan_tile_icon BEFORE INSERT OR UPDATE ON applications FOR EACH ROW '
+              'WHEN (md5(NEW.icon_base64) = %L) EXECUTE FUNCTION oan_tile_icon()', :'old')
+WHERE :'old' <> '' \gexec
+COMMIT;
+SQL
+}
+
+trigger_done=""
 deadline=$(( $(date +%s) + WAIT_SECONDS ))
 while :; do
   missing=""
   if [ "$($PSQL -tAc "SELECT to_regclass('public.applications') IS NOT NULL")" = "t" ]; then
+    # Before the update, so an application registering at the same moment is covered too.
+    if [ -z "$trigger_done" ]; then
+      if set_trigger; then
+        [ -z "$DEFAULT_ICON_MD5" ] || echo "The default icon is now replaced whenever an application sends it."
+      else
+        echo "WARNING: could not set the trigger; an application's next deployment can bring its own icon back." >&2
+      fi
+      trigger_done=1
+    fi
     $PSQL -tA -v icon="$ICON" -v tiles="$MNEMONICS" <<'SQL'
 UPDATE applications SET icon_base64 = :'icon', updated_at = now()
 WHERE application_mnemonic = ANY (string_to_array(:'tiles', ','))
