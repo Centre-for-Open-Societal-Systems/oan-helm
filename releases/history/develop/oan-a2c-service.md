@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.135
+
+<!-- source-commit: 0443e2ce9f09207bd2f03e34a90cea907dec1687 version: 0.0.1-develop.135 -->
+Published 2026-12-24. Archive SHA-256 `6c666089fba134cc0fd346a923f79b26e227960f16658aa0d338b7ff59ce3e19`.
+
+- Change: Merge pull request #272 from arnavam/fix/geo-sync-queued-twice
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0443e2ce9f09](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0443e2ce9f09207bd2f03e34a90cea907dec1687)
+- Changes since 0.0.1-develop.134: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/70886edde01c6720c35b5a1581878d404b0ad00a...0443e2ce9f09207bd2f03e34a90cea907dec1687
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.135` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.135.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.134
 
 <!-- source-commit: 70886edde01c6720c35b5a1581878d404b0ad00a version: 0.0.1-develop.134 -->
