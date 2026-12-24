@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-commons-services 1.0.0-dev.80
+
+Previous version: 1.0.0-dev.79.
+
+- fix(commons): keep the OAN tile icons when an application registers again (ae31ebf6)
+
+## 2026-12-24
+
 ### openg2p-livestock-registry 1.0.4-develop.65 (develop)
 
 - Open a livestock record from its number on the farmer's page (#366) (Centre-for-Open-Societal-Systems/livestock-registry@f2472c807a5a)
