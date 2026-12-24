@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-grievance-ui 0.0.1-develop.93 (develop)
+
+- Merge pull request #125 from apoorvanengineer-cpu/fix/STG-551-officer-designation (Centre-for-Open-Societal-Systems/oan_grievance_ui@9b5194a55959)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.79 (develop)
 
 - Merge pull request #213 from apoorvanengineer-cpu/feat/i18n-farmer (Centre-for-Open-Societal-Systems/oan_a2c_ui@56bf5dbdcaa1)
