@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-commons-services 1.0.0-dev.79
+
+Previous version: 1.0.0-dev.78.
+
+- feat(commons): service account for the OAN dashboards (e25ec52d)
+
+## 2026-12-24
+
 ### openg2p-livestock-registry 1.0.4-develop.64 (develop)
 
 - Take over a farmer's new name and pass partner values on as sent (#364) (Centre-for-Open-Societal-Systems/livestock-registry@2a4b4c3f5355)
