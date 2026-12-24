@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.67
+
+<!-- source-commit: d37917ac05e3bfd45bf52e5a677dd9d538888453 version: 0.0.1-develop.67 -->
+Published 2026-12-24. Archive SHA-256 `16999b906c03abb94510af712e9862f3410ba80ff9977d39a85bf16a8c7d75da`.
+
+- Change: Merge pull request #196 from arnavam/fix/leads-dashboard-layout
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@d37917ac05e3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/d37917ac05e3bfd45bf52e5a677dd9d538888453)
+- Changes since 0.0.1-develop.66: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/aa34543b01e9e51b8849312422c95abce9751937...d37917ac05e3bfd45bf52e5a677dd9d538888453
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.67@sha256:f77dba11a17ff0fc4ccd64aa9d1f5a3237d8b71fc5e43562b2c250c49a9b3047` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.67.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.66
 
 <!-- source-commit: aa34543b01e9e51b8849312422c95abce9751937 version: 0.0.1-develop.66 -->

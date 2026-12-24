@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.67 (develop)
+
+- Merge pull request #196 from arnavam/fix/leads-dashboard-layout (Centre-for-Open-Societal-Systems/oan_a2c_ui@d37917ac05e3)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### openg2p-cropsown-registry 1.0.17-develop.116 (develop)
 
 - Fill the season's Start and End date on the screen when the Season is picked (#504) (Centre-for-Open-Societal-Systems/cropsown-regsitry@3cddcd6b9136)
