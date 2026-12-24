@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-da-registry 1.0.3-develop.40 (develop)
+
+- Merge pull request #134 from yash7473/feat/staff-keycloak-accounts (Centre-for-Open-Societal-Systems/da-registry@79f2c3bca974)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+### openg2p-cropsown-registry 1.0.17-develop.121 (develop)
+
+- Leave out the empty cluster row iFarm sends for a farmer in no cluster (#518) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a40088483709)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+### openg2p-participant-registry 0.1.0-staging.1 (staging)
+
+- Merge pull request #7 from nirmalnr/staging-deploy-account (Centre-for-Open-Societal-Systems/participant-registry@4fa91af57c81)
+- Images and rollback: [releases/history/staging/openg2p-participant-registry.md](releases/history/staging/openg2p-participant-registry.md)
+
+## 2026-12-24
+
 ### openg2p-participant-registry 0.1.0-develop.9 (develop)
 
 - Merge pull request #7 from nirmalnr/staging-deploy-account (Centre-for-Open-Societal-Systems/participant-registry@4fa91af57c81)
