@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.127
+
+<!-- source-commit: 4a16d21978c059c771314b01485ddab6e173592f version: 0.0.1-develop.127 -->
+Published 2026-12-24. Archive SHA-256 `7f567f1ae9030ec80c455417b36078af8450dea231b25085bc43921a70eadbef`.
+
+- Change: Merge pull request #264 from arnavam/fix/da-held-leads-username
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@4a16d21978c0](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/4a16d21978c059c771314b01485ddab6e173592f)
+- Changes since 0.0.1-develop.124: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0efb82da19385b32f22f90cee8233b094b0e9d16...4a16d21978c059c771314b01485ddab6e173592f
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.127.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.124
 
 <!-- source-commit: 0efb82da19385b32f22f90cee8233b094b0e9d16 version: 0.0.1-develop.124 -->
