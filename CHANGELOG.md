@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-cropsown-registry 1.0.17-develop.120 (develop)
+
+- Look up the farmer and pick one of the farmer's plans on screen (#511) (Centre-for-Open-Societal-Systems/cropsown-regsitry@298dd060393f)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-24
+
 ### openg2p-cropsown-registry 1.0.17-staging.34 (staging)
 
 - List the crops of the chosen category and fill the crop's details (#509) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1ee3d5eced03)
