@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-service 0.0.1-develop.139 (develop)
+
+- Merge pull request #277 from arnavam/fix/loan-webhook-farmer-id (Centre-for-Open-Societal-Systems/oan_a2c_service@44eff4692df9)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### openg2p-cropsown-registry 1.0.17-develop.120 (develop)
 
 - Look up the farmer and pick one of the farmer's plans on screen (#511) (Centre-for-Open-Societal-Systems/cropsown-regsitry@298dd060393f)
