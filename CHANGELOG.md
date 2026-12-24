@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-participant-registry 0.1.0-develop.9 (develop)
+
+- Merge pull request #7 from nirmalnr/staging-deploy-account (Centre-for-Open-Societal-Systems/participant-registry@4fa91af57c81)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.141 (develop)
 
 - Merge pull request #278 from arnavam/fix/agent-lead-summary (Centre-for-Open-Societal-Systems/oan_a2c_service@5539ee9f446c)
