@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-commons-services 1.0.0-dev.78
+
+Previous version: 1.0.0-dev.77.
+
+- feat(commons): set the OAN icon on the staff portal tiles after deploy (#458) (788050d2)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.69 (develop)
 
 - Merge pull request #202 from arnavam/feat/registry-team-invite (Centre-for-Open-Societal-Systems/oan_a2c_ui@3244a1ff689c)
