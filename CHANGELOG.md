@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-cropsown-registry 1.0.17-develop.115 (develop)
+
+- List the intake forms in crop stage order (#505) (Centre-for-Open-Societal-Systems/cropsown-regsitry@cc61ba4edc3e)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-24
+
 ### oan-a2c-gateway 0.0.1-develop.128 (develop)
 
 - Merge pull request #259 from arnavam/feat/da-services-visits (Centre-for-Open-Societal-Systems/oan_a2c_service@1ed9f5c0b063)
