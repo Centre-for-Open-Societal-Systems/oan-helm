@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.69 (develop)
+
+- Merge pull request #202 from arnavam/feat/registry-team-invite (Centre-for-Open-Societal-Systems/oan_a2c_ui@3244a1ff689c)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.68 (develop)
 
 - Merge pull request #203 from arnavam/feat/consent-evidence-on-otp-request (Centre-for-Open-Societal-Systems/oan_a2c_ui@f600639b7e86)
