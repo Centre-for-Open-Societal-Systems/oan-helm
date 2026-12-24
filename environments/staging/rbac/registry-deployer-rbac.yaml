@@ -1,7 +1,8 @@
 # Staging: let the registry deployer manage the RBAC objects of its own release.
 #
-# Crop, Livestock and DA staging deploy as ServiceAccount live/livestock-ci, bound in crop, live and
-# da-registry to the Role livestock-ci (core, apps, batch, Istio, networking and policy objects only).
+# Crop, Livestock, DA and Participant Registry staging deploy as ServiceAccount live/livestock-ci, bound in crop,
+# live, da-registry and participant-registry to the Role livestock-ci (core, apps, batch, Istio, networking and
+# policy objects only).
 # Since the registry charts refresh their own ECR pull secret (ecrPullSecret in
 # environments/staging/values/*.yaml), each release also owns a ServiceAccount, a Role and a
 # RoleBinding named <release>-ecr-refresh[-init]. Without rights on rbac.authorization.k8s.io the
@@ -80,6 +81,30 @@ kind: RoleBinding
 metadata:
   name: registry-deployer-release-rbac
   namespace: live
+subjects:
+  - kind: ServiceAccount
+    name: livestock-ci
+    namespace: live
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: registry-deployer-release-rbac
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: registry-deployer-release-rbac
+  namespace: participant-registry
+rules:
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["roles", "rolebindings"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: registry-deployer-release-rbac
+  namespace: participant-registry
 subjects:
   - kind: ServiceAccount
     name: livestock-ci

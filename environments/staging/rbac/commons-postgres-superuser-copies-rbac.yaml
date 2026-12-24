@@ -81,3 +81,23 @@ metadata:
 subjects:
   - {kind: ServiceAccount, name: commons-postgres-superuser-rotation, namespace: commons}
 roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: commons-postgres-superuser-copy}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: commons-postgres-superuser-copy
+  namespace: participant-registry
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["commons-postgresql"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: commons-postgres-superuser-copy
+  namespace: participant-registry
+subjects:
+  - {kind: ServiceAccount, name: commons-postgres-superuser-rotation, namespace: commons}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: commons-postgres-superuser-copy}
