@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.79 (develop)
+
+- Merge pull request #213 from apoorvanengineer-cpu/feat/i18n-farmer (Centre-for-Open-Societal-Systems/oan_a2c_ui@56bf5dbdcaa1)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### oan-grievance-ui 0.0.1-develop.92 (develop)
 
 - Merge pull request #123 from arnavam/fix/stg-547-548-549-grievance-bugs (Centre-for-Open-Societal-Systems/oan_grievance_ui@8bdf4d805e9f)
