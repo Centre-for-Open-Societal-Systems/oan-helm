@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.133
+
+<!-- source-commit: 618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869 version: 0.0.1-develop.133 -->
+Published 2026-12-24. Archive SHA-256 `6c236b463f456f04f80fbe3164b3f7560c8c7ee37c9651d3e8db8f0570bbdeb6`.
+
+- Change: Merge pull request #269 from arnavam/fix/farmer-data-exposure
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@618a8345be8a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869)
+- Changes since 0.0.1-develop.132: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0c26f1245fe6d2988fb72511b141bebe2290d00a...618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.133.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.132
 
 <!-- source-commit: 0c26f1245fe6d2988fb72511b141bebe2290d00a version: 0.0.1-develop.132 -->

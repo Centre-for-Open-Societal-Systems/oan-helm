@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-gateway 0.0.1-develop.133 (develop)
+
+- Merge pull request #269 from arnavam/fix/farmer-data-exposure (Centre-for-Open-Societal-Systems/oan_a2c_service@618a8345be8a)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.133 (develop)
+
+- Merge pull request #269 from arnavam/fix/farmer-data-exposure (Centre-for-Open-Societal-Systems/oan_a2c_service@618a8345be8a)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### openg2p-commons-services 1.0.0-dev.79
 
 Previous version: 1.0.0-dev.78.
