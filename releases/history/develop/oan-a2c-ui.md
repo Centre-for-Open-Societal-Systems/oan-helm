@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.70
+
+<!-- source-commit: 0769c5e0caaeb496e72e6b3929dc1d956d8d4280 version: 0.0.1-develop.70 -->
+Published 2026-12-24. Archive SHA-256 `40f6868615818def087f47b684ad8b2fd1e497b20251ae959c163213811e41bd`.
+
+- Change: Merge pull request #199 from arnavam/feat/lead-freeze-and-app-mismatch
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@0769c5e0caae](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/0769c5e0caaeb496e72e6b3929dc1d956d8d4280)
+- Changes since 0.0.1-develop.69: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/3244a1ff689cf8e2d8240dc3427a6cc46d6a4767...0769c5e0caaeb496e72e6b3929dc1d956d8d4280
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.70@sha256:1d8c83536a0982737cbbe2ac899e1118c49f2f9eb5bebc5f0c406b411497c3d7` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.70.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.69
 
 <!-- source-commit: 3244a1ff689cf8e2d8240dc3427a6cc46d6a4767 version: 0.0.1-develop.69 -->

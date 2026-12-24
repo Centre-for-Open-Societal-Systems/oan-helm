@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.70 (develop)
+
+- Merge pull request #199 from arnavam/feat/lead-freeze-and-app-mismatch (Centre-for-Open-Societal-Systems/oan_a2c_ui@0769c5e0caae)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### openg2p-commons-services 1.0.0-dev.78
 
 Previous version: 1.0.0-dev.77.
