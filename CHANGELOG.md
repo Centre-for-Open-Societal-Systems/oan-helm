@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-cropsown-registry 1.0.17-staging.34 (staging)
+
+- List the crops of the chosen category and fill the crop's details (#509) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1ee3d5eced03)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.138 (develop)
 
 - Merge pull request #275 from arnavam/fix/dev-sms-fake-gateway (Centre-for-Open-Societal-Systems/oan_a2c_service@d995f36d3b80)
