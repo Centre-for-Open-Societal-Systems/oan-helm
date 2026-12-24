@@ -60,9 +60,13 @@ call the register API, because registering overwrites the whole row (URL, order,
 icon differs are written, so a rerun changes nothing; a listed tile that is not registered is waited for
 (`waitSeconds`) and then skipped. Default off; the dev overlay enables it.
 
-A tile registered by another release (a registry) sends its own icon again on that release's next upgrade, which
-replaces this one. Rerun the hook afterwards with `hookStamps.force: [staff-portal-tile-icons]`, or give that
-chart the icon. The tile name is separate: Master Data's comes from `master-data.iamRegister.applicationDescription`.
+An application sends its own icon again whenever its chart is deployed. The Job therefore leaves a trigger,
+`oan_tile_icon`, on the `applications` table: a row written with the default OpenG2P icon (`defaultIconMd5`) is stored
+with the OAN icon instead; any other icon is stored as sent. It covers every tile, listed or not. To remove it, set
+`defaultIconMd5` to an empty string for one upgrade; disabling `staffPortalTileIcons` alone leaves it in place. If the
+trigger cannot be set, the Job logs a warning and the upgrade continues.
+
+The tile name is separate: Master Data's comes from `master-data.iamRegister.applicationDescription`.
 
 ## Verification
 

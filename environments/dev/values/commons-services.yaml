@@ -634,7 +634,6 @@ keycloak-init:
 # OAN icon on the staff portal tiles that still carry the default one (templates/staff-portal-tile-icons.yaml).
 staffPortalTileIcons:
   enabled: true
-# Run the tile icon Job on every upgrade: Master Data and AWE register their tiles again on each one, with the OpenG2P
-# icon, and an unchanged hook is otherwise skipped (templates/_hook_stamps.tpl).
+# Run the tile icon Job on every upgrade, so listed tiles are corrected even if its trigger could not be set.
 hookStamps:
   force: [staff-portal-tile-icons]
