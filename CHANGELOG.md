@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-24
+
+### openg2p-cropsown-registry 1.0.17-develop.114 (develop)
+
+- Pick dates in the Gregorian calendar (#510) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d7edd730ee4d)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
 ## 2026-12-23
 
 ### oan-da-services 0.0.11-develop.163 (develop)
