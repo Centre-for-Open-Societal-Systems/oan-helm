@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.125
+
+<!-- source-commit: 398b0d0cea8881f73ab8e00d7390ba2be62c50ab version: 0.0.1-develop.125 -->
+Published 2026-12-24. Archive SHA-256 `624d03926c89c5bb0d2c83c399d17dfa5f5757df04e70d0a1e30170ff1a28775`.
+
+- Change: Merge pull request #261 from arnavam/fix/dashboard-charts-auth
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@398b0d0cea88](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/398b0d0cea8881f73ab8e00d7390ba2be62c50ab)
+- Changes since 0.0.1-develop.124: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0efb82da19385b32f22f90cee8233b094b0e9d16...398b0d0cea8881f73ab8e00d7390ba2be62c50ab
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.125` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.125.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.124
 
 <!-- source-commit: 0efb82da19385b32f22f90cee8233b094b0e9d16 version: 0.0.1-develop.124 -->
