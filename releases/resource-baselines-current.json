@@ -1422,6 +1422,12 @@
         "batch/v1",
         "Job",
         "verify-a",
+        "verify-a2c-staff-client-secret"
+      ],
+      [
+        "batch/v1",
+        "Job",
+        "verify-a",
         "verify-aggregation-staff-client-secret"
       ],
       [
@@ -1708,6 +1714,18 @@
       ],
       [
         "rbac.authorization.k8s.io/v1",
+        "ClusterRole",
+        "verify-a",
+        "verify-a2c-staff-client-secret-verify-a"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
+        "ClusterRoleBinding",
+        "verify-a",
+        "verify-a2c-staff-client-secret-verify-a"
+      ],
+      [
+        "rbac.authorization.k8s.io/v1",
         "Role",
         "verify-a",
         "verify-aggregation-staff-client-secret"
@@ -1741,6 +1759,12 @@
         "RoleBinding",
         "verify-a",
         "verify-configmap-change-pod-rollout"
+      ],
+      [
+        "v1",
+        "ConfigMap",
+        "verify-a",
+        "verify-a2c-staff-client-secret"
       ],
       [
         "v1",
@@ -2281,6 +2305,12 @@
         "ServiceAccount",
         "verify-a",
         "master-data-postgres-init"
+      ],
+      [
+        "v1",
+        "ServiceAccount",
+        "verify-a",
+        "verify-a2c-staff-client-secret"
       ],
       [
         "v1",
