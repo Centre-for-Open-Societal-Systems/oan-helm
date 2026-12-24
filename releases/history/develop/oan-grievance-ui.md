@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.90
+
+<!-- source-commit: 7f88a310391a5a32cd652689849128fc29e9a757 version: 0.0.1-develop.90 -->
+Published 2026-12-24. Archive SHA-256 `257c46ee63e001103f3cd05cf975ed03a42df883317c5afc7970fad64ff50384`.
+
+- Change: Merge pull request #122 from apoorvanengineer-cpu/fix/STG-550-error-overflow
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@7f88a310391a](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/7f88a310391a5a32cd652689849128fc29e9a757)
+- Changes since 0.0.1-develop.89: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/5b7fa466f8117403e18a9c7bdeb8fc8b4cc1a18a...7f88a310391a5a32cd652689849128fc29e9a757
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.90@sha256:87e318ca0197de09873a7d01295635006ec38c125034568d8d147b1981702e42` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.90.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.89
 
 <!-- source-commit: 5b7fa466f8117403e18a9c7bdeb8fc8b4cc1a18a version: 0.0.1-develop.89 -->
