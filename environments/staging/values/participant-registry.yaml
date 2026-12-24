@@ -8,11 +8,12 @@
 # - client a2c-service of realm partner is declared here, because staging has none.
 #
 # Needed once in the cluster before the first install:
-# - namespace participant-registry, with the Role livestock-ci and its binding, as in da-registry;
-# - the Roles for this namespace in environments/staging/rbac/ (registry-deployer, object-store-credentials,
+# - namespace participant-registry, with its own deploy account participant-registry-ci (participant-registry
+#   docs/staging-cluster-setup.md);
+# - the Roles for this namespace in environments/staging/rbac/ (object-store-credentials,
 #   commons-postgres-superuser-copies);
-# - copies of the shared Secrets commons-postgresql, commons-keycloak, commons-minio, commons-novu, master-data,
-#   commons-services-staff-portal and awe-db-user;
+# - copies of the shared Secrets commons-postgresql, commons-keycloak, commons-minio, master-data,
+#   commons-services-staff-portal and awe-db-user (not commons-novu: staging runs no Novu, and it is optional);
 # - the email settings of realm partner, for the mail in which a person sets their password (participant-registry
 #   docs/keycloak-users.md).
 global:

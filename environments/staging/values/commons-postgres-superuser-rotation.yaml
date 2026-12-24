@@ -6,8 +6,9 @@ rotation:
   id: "2026-11-13-1"
 
 # Hand-made copies (kubectl apply, 2026-09-04 to 2026-11-05) read by farmer-registry-registrant-auth and the
-# registry-connector postgres-init jobs. Rights: environments/staging/rbac/commons-postgres-superuser-copies-rbac.yaml.
-copyTo: [crop, live, farmer, da-registry]
+# registry-connector postgres-init jobs, and the one participant-registry got at its setup. Rights:
+# environments/staging/rbac/commons-postgres-superuser-copies-rbac.yaml.
+copyTo: [crop, live, farmer, da-registry, participant-registry]
 
 restart:
   deployments: [commons-services-keymanager]
