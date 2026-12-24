@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-da-app-ui 0.0.1-develop.131 (develop)
+
+- Merge pull request #183 from meghamishra0708/feature/grievances-api-filters (Centre-for-Open-Societal-Systems/oan_da_app_ui@be6dde8312f6)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-24
+
 ### openg2p-farmer-registry 1.0.13-develop.183 (develop)
 
 - Send the farmer's Amharic names to the other registries (#553) (Centre-for-Open-Societal-Systems/farmer-registry@f1b90b2dba57)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.131
+
+<!-- source-commit: be6dde8312f67af4f660dedc8b5cee5d659d445a version: 0.0.1-develop.131 -->
+Published 2026-12-24. Archive SHA-256 `db6c35815aa56b7f1951244b86719210103531a4e064600beecc7882b0c7e141`.
+
+- Change: Merge pull request #183 from meghamishra0708/feature/grievances-api-filters
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@be6dde8312f6](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/be6dde8312f67af4f660dedc8b5cee5d659d445a)
+- Changes since 0.0.1-develop.130: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/3ca200d44ccfc54d7436c16a29a7f838c522173b...be6dde8312f67af4f660dedc8b5cee5d659d445a
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.131` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.131.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.130
 
 <!-- source-commit: 3ca200d44ccfc54d7436c16a29a7f838c522173b version: 0.0.1-develop.130 -->
