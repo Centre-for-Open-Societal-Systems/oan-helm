@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.164
+
+<!-- source-commit: e3303b5043ab9e348d23d994646b17a3adaec5a8 version: 0.0.11-develop.164 -->
+Published 2026-12-24. Archive SHA-256 `a7a5981316ef827ba2920a1c00ccca793998052b04c3860416a9a8d5f298d85a`.
+
+- Change: Merge pull request #230 from VSV-Coders/feat/kebele-assignment-system-generated
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@e3303b5043ab](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/e3303b5043ab9e348d23d994646b17a3adaec5a8)
+- Changes since 0.0.11-develop.163: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/4d3a01844a5b0f36b0428544b33866ef24091748...e3303b5043ab9e348d23d994646b17a3adaec5a8
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.164` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.164.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.163
 
 <!-- source-commit: 4d3a01844a5b0f36b0428544b33866ef24091748 version: 0.0.11-develop.163 -->

@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-da-services 0.0.11-develop.164 (develop)
+
+- Merge pull request #230 from VSV-Coders/feat/kebele-assignment-system-generated (Centre-for-Open-Societal-Systems/oan_da_app_services@e3303b5043ab)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-24
+
 ### oan-a2c-gateway 0.0.1-develop.132 (develop)
 
 - Merge pull request #268 from arnavam/refactor/openapi-from-routes (Centre-for-Open-Societal-Systems/oan_a2c_service@0c26f1245fe6)
