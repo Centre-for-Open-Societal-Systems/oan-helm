@@ -670,7 +670,7 @@ aggregationStaffGrant:
 consentPartnerPortal:
   enabled: true
   image:
-    digest: sha256:1213a41db920a5103e655a4e21eaf786d8573d2988ebb34658eb4ecd53e6482a
+    digest: sha256:a5ed7f76cdc76edca71ae68764a7651040e26b5baa42dd358fa07c3ee68af2f1
     repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-partner-portal-1.0.2
   virtualService:
     gateway: istio-system/staging
