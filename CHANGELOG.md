@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-livestock-registry 1.0.4-develop.63 (develop)
+
+- Merge pull request #363 from asmitonweb/sync-staging (Centre-for-Open-Societal-Systems/livestock-registry@42e0516c5811)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.72 (develop)
 
 - Merge pull request #200 from arnavam/feat/hide-bank-catalog-global (Centre-for-Open-Societal-Systems/oan_a2c_ui@de9aae9cb837)
