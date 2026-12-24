@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-service 0.0.1-develop.129 (develop)
+
+- Merge pull request #265 from arnavam/fix/da-held-leads-username (Centre-for-Open-Societal-Systems/oan_a2c_service@e870e9532487)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### openg2p-farmer-registry 1.0.13-develop.182 (develop)
 
 - Pin prod to 1.0.13-staging.31 (#527) (Centre-for-Open-Societal-Systems/farmer-registry@29132af627ba)
