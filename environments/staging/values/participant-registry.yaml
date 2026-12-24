@@ -1,0 +1,291 @@
+# Participant Registry on staging: the register of the organisations that work with OAN (banks first) and of the
+# people who act for them. Source: Centre-for-Open-Societal-Systems/participant-registry. A merge into its staging
+# branch promotes the chart New Dev ran and installs it with this file (scripts/ci/deliver_staging.sh): release
+# participant-reg, namespace participant-registry.
+#
+# Made from environments/dev/values/participant-registry.yaml, with the staging hosts and Gateway. Two things differ:
+# - the components are switched on here (New Dev's deploy script does it there), as in da.yaml;
+# - client a2c-service of realm partner is declared here, because staging has none.
+#
+# Needed once in the cluster before the first install:
+# - namespace participant-registry, with the Role livestock-ci and its binding, as in da-registry;
+# - the Roles for this namespace in environments/staging/rbac/ (registry-deployer, object-store-credentials,
+#   commons-postgres-superuser-copies);
+# - copies of the shared Secrets commons-postgresql, commons-keycloak, commons-minio, commons-novu, master-data,
+#   commons-services-staff-portal and awe-db-user;
+# - the email settings of realm partner, for the mail in which a person sets their password (participant-registry
+#   docs/keycloak-users.md).
+global:
+  baseDomain: qa.oanstaging.com
+  keycloakBaseUrl: https://keycloak.qa.oanstaging.com
+  keycloakRealm: staff
+  keycloakIssuerUrl: https://keycloak.qa.oanstaging.com/realms/staff
+  keycloakInternalUrl: http://commons-keycloak.commons.svc.cluster.local:80
+  keycloakExternalIssuerUrl: https://keycloak.qa.oanstaging.com/realms/staff
+  masterDataTokenUrl: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+  postgresqlHost: commons-postgresql.commons.svc.cluster.local
+  # Garage's public S3 host (objectStore.route of commons-services.yaml).
+  minioHost: garage.qa.oanstaging.com
+  minioSecure: true
+  iamServiceUrl: http://commons-services-iam-staff-portal-api.commons.svc.cluster.local
+  masterDataApiUrl: http://commons-services-master-data-api.commons.svc.cluster.local
+  partnerManagementApiUrl: http://commons-services-pm-partner-api.commons.svc.cluster.local
+  partnerManagementAdminApiUrl: http://commons-services-pm-staff-portal-api.commons.svc.cluster.local
+  consentManagerUrl: http://commons-services-cm-partner-api.commons.svc.cluster.local
+  consentManagerStaffUrl: http://commons-services-cm-api.commons.svc.cluster.local
+  auditManagerUrl: http://commons-services-auditmanager.commons.svc.cluster.local:80
+  aweHostname: awe.qa.oanstaging.com
+  aweBaseUrl: http://commons-services-awe.commons.svc.cluster.local
+  aweDefaultCallbackUrl: http://{{ .Release.Name }}-staff-portal-api.{{ .Release.Namespace }}.svc.cluster.local/awe/webhooks/decision
+  idGeneratorInternalUrl: http://{{ .Release.Name }}-id-generator.{{ .Release.Namespace }}.svc.cluster.local/v1
+  idGeneratorApiUrl: http://{{ .Release.Name }}-id-generator.{{ .Release.Namespace }}.svc.cluster.local/v1
+  notificationEnabled: false
+  notificationApiHostname: ''
+  notificationWsHostname: ''
+  notificationBackendUrl: ''
+  notificationWebsocketUrl: ''
+  notificationProviderUrl: ''
+  registryHostname: participant-registry.qa.oanstaging.com
+  idGeneratorHostname: idgenerator-participant-registry.qa.oanstaging.com
+  staffPortalBaseUrl: https://participant-registry.qa.oanstaging.com
+# Adds to realm partner, when missing, the attributes and roles the accounts of bank staff need.
+partnerRealm:
+  enabled: true
+  # a2c-service of realm partner holds the A2C roles of bank staff (it is another client than the a2c-service of realm
+  # staff). It is declared under keycloak-init.realms.partner below.
+  clientRoles:
+    a2c-service:
+    - A2C Bank Admin
+    - A2C Bank Agent
+    - A2C Bank Helpdesk
+  # The bank of a person who signs in, for A2C: partner_id in the token of the login client.
+  tokenClaims:
+    partner-portal:
+    - partner_id
+registry:
+  keycloak-init:
+    keycloak:
+      url: http://commons-keycloak.commons.svc.cluster.local:80
+    enabled: true
+    # Added to the chart's own realm staff. The registry's worker makes each approved bank staff member's account in
+    # realm partner with this client; its Secret participant-registry-users is created in this namespace.
+    realms:
+      partner:
+        clients:
+        - clientId: participant-registry-users
+          name: Participant Registry bank staff accounts
+          redirectUris: []
+        # Only holds the A2C roles of bank staff (partnerRealm above); nobody signs in with it.
+        - clientId: a2c-service
+          name: A2C roles of bank staff
+          redirectUris: []
+        users:
+        - username: service-account-participant-registry-users
+          clientRoleMappings:
+            realm-management:
+            - manage-users
+            - view-users
+            - query-users
+            - view-realm
+            - view-clients
+  postgres-init:
+    postgresql:
+      host: commons-postgresql.commons.svc.cluster.local
+    enabled: true
+  idgenerator:
+    postgres-init:
+      postgresql:
+        host: commons-postgresql.commons.svc.cluster.local
+    idGenerator:
+      hostname: '{{ tpl .Values.global.idGeneratorHostname $ }}'
+      istio:
+        virtualservice:
+          host: '{{ tpl .Values.global.idGeneratorHostname $ }}'
+          gateway: istio-system/staging
+        gateway:
+          host: '{{ tpl .Values.global.idGeneratorHostname $ }}'
+    enabled: true
+  staffUi:
+    enabled: true
+    iamPublicUrl: https://staff-iam.qa.oanstaging.com
+    envVars:
+      COOKIE_DOMAIN: .qa.oanstaging.com
+      CSP_SRC_IMG: 'self blob: data: https://garage.qa.oanstaging.com'
+      IAM_URL: https://staff-iam.qa.oanstaging.com
+      KEYCLOAK_LOGOUT_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/logout
+      NOTIFICATION_BACKEND_URL: ''
+      NOTIFICATION_WEBSOCKET_URL: ''
+      APP_URL: https://participant-registry.qa.oanstaging.com
+      REDIRECT_URL: https://participant-registry.qa.oanstaging.com
+    istio:
+      virtualservice:
+        gateway: istio-system/staging
+        host: participant-registry.qa.oanstaging.com
+      gateway:
+        host: participant-registry.qa.oanstaging.com
+    hostname: participant-registry.qa.oanstaging.com
+  staffApi:
+    enabled: true
+    envVars:
+      REGISTRY_STAFF_PORTAL_API_AUTH_REDIS_URL: redis://commons-redis-master.commons.svc.cluster.local:6379/0
+      REGISTRY_CORE_REGISTRANT_AUTH_REDIS_URL: redis://commons-redis-master.commons.svc.cluster.local:6379/0
+      REGISTRY_STAFF_PORTAL_API_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      REGISTRY_STAFF_PORTAL_API_MASTER_DATA_API_URL: http://commons-services-master-data-api.commons.svc.cluster.local
+      REGISTRY_STAFF_PORTAL_API_MASTER_DATA_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      REGISTRY_STAFF_PORTAL_API_PARTNER_MGMT_API_URL: http://commons-services-pm-partner-api.commons.svc.cluster.local
+      REGISTRY_STAFF_PORTAL_API_PARTNER_MGMT_ADMIN_API_URL: http://commons-services-pm-staff-portal-api.commons.svc.cluster.local
+      REGISTRY_STAFF_PORTAL_API_PARTNER_MGMT_ADMIN_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      REGISTRY_STAFF_PORTAL_API_AWE_BASE_URL: http://commons-services-awe.commons.svc.cluster.local
+      REGISTRY_STAFF_PORTAL_API_AWE_DEFAULT_CALLBACK_URL: http://{{ .Release.Name }}-staff-portal-api.{{ .Release.Namespace }}.svc.cluster.local/awe/webhooks/decision
+      REGISTRY_STAFF_PORTAL_API_AUDIT_MANAGER_URL: http://commons-services-auditmanager.commons.svc.cluster.local:80
+      COMMON_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      NOTIFICATION_ENABLED: 'false'
+      NOTIFICATION_PROVIDER_URL: ''
+      KEYCLOAK_BASE_URL: https://keycloak.qa.oanstaging.com
+      REGISTRY_STAFF_PORTAL_API_MASTER_DATA_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      REGISTRY_CORE_MASTER_DATA_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      DA_AWE_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      DA_AWE_CLIENT_ID: '{{ .Release.Name }}-staff-portal'
+      # Admin apps: the clients that add and change staff for an organisation's admin, with no registry approval
+      # stage (participant-registry docs/a2c-staff-api.md). a2c-service is A2C's client in realm staff, made by hand.
+      STAFF_ADMIN_APP_CLIENT_IDS: a2c-service
+    istio:
+      virtualservice:
+        gateway: istio-system/staging
+        host: staff-participant-registry.qa.oanstaging.com
+      gateway:
+        host: staff-participant-registry.qa.oanstaging.com
+    hostname: staff-participant-registry.qa.oanstaging.com
+    envVarsFrom:
+      DA_AWE_CLIENT_SECRET:
+        secretKeyRef:
+          name: '{{ .Release.Name }}-staff-portal'
+          key: client_secret
+  partnerApi:
+    enabled: true
+    envVars:
+      REGISTRY_PARTNER_API_KEYMANAGER_API_BASE_URL: http://commons-services-keymanager.commons.svc.cluster.local/v1/keymanager
+      REGISTRY_PARTNER_API_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      REGISTRY_PARTNER_API_MASTER_DATA_API_URL: http://commons-services-master-data-api.commons.svc.cluster.local
+      REGISTRY_PARTNER_API_MASTER_DATA_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      REGISTRY_PARTNER_API_PARTNER_MGMT_API_URL: http://commons-services-pm-partner-api.commons.svc.cluster.local
+      REGISTRY_PARTNER_API_PARTNER_MGMT_ADMIN_API_URL: http://commons-services-pm-staff-portal-api.commons.svc.cluster.local
+      REGISTRY_PARTNER_API_PARTNER_MGMT_ADMIN_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      REGISTRY_PARTNER_API_AUDIT_MANAGER_URL: http://commons-services-auditmanager.commons.svc.cluster.local:80
+      COMMON_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      NOTIFICATION_ENABLED: 'false'
+      NOTIFICATION_PROVIDER_URL: ''
+      KEYCLOAK_BASE_URL: https://keycloak.qa.oanstaging.com
+      REGISTRY_PARTNER_API_MASTER_DATA_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      DA_AWE_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      DA_AWE_CLIENT_ID: '{{ .Release.Name }}-staff-portal'
+      REGISTRY_PARTNER_API_WEBSUB_BASE_URL: http://commons-services-websub.commons.svc.cluster.local
+    istio:
+      virtualservice:
+        gateway: istio-system/staging
+        host: partner-participant-registry.qa.oanstaging.com
+      gateway:
+        host: partner-participant-registry.qa.oanstaging.com
+    hostname: partner-participant-registry.qa.oanstaging.com
+    envVarsFrom:
+      DA_AWE_CLIENT_SECRET:
+        secretKeyRef:
+          name: '{{ .Release.Name }}-staff-portal'
+          key: client_secret
+  celeryWorker:
+    enabled: true
+    envVars:
+      REGISTRY_CELERY_WORKERS_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      REGISTRY_CELERY_WORKERS_MASTER_DATA_API_URL: http://commons-services-master-data-api.commons.svc.cluster.local
+      REGISTRY_CELERY_WORKERS_MASTER_DATA_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      REGISTRY_CELERY_WORKERS_PARTNER_MGMT_API_URL: http://commons-services-pm-partner-api.commons.svc.cluster.local
+      REGISTRY_CELERY_WORKERS_PARTNER_MGMT_ADMIN_API_URL: http://commons-services-pm-staff-portal-api.commons.svc.cluster.local
+      REGISTRY_CELERY_WORKERS_PARTNER_MGMT_ADMIN_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      REGISTRY_CELERY_WORKERS_AWE_BASE_URL: http://commons-services-awe.commons.svc.cluster.local
+      REGISTRY_CELERY_WORKERS_AWE_DEFAULT_CALLBACK_URL: http://{{ .Release.Name }}-staff-portal-api.{{ .Release.Namespace }}.svc.cluster.local/awe/webhooks/decision
+      REGISTRY_CELERY_WORKERS_AWE_TOKEN_ISSUER_BASE_URL: https://keycloak.qa.oanstaging.com
+      REGISTRY_CELERY_WORKERS_AWE_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      COMMON_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      NOTIFICATION_ENABLED: 'false'
+      NOTIFICATION_PROVIDER_URL: ''
+      REGISTRY_CELERY_WORKERS_MASTER_DATA_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      DA_AWE_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      DA_AWE_CLIENT_ID: '{{ .Release.Name }}-staff-portal'
+      REGISTRY_CELERY_WORKERS_WEBSUB_BASE_URL: http://commons-services-websub.commons.svc.cluster.local
+      # The upstream worker has no staff API settings, so AWE is read from the
+      # core Settings.get_config(). In the worker process that returns the
+      # worker's own Settings (prefix REGISTRY_CELERY_WORKERS_), so the switch
+      # and callback settings must be set with that prefix; without them no
+      # approval request is ever created for an import. The REGISTRY_CORE_AWE_*
+      # copies cover a process where the core settings load first.
+      REGISTRY_CELERY_WORKERS_AWE_ENABLED: 'true'
+      REGISTRY_CELERY_WORKERS_AWE_CALLBACK_SECRET_ID: '{{ tpl .Values.global.aweCallbackSecretId $ }}'
+      REGISTRY_CORE_AWE_ENABLED: 'true'
+      REGISTRY_CORE_AWE_BASE_URL: http://commons-services-awe.commons.svc.cluster.local
+      REGISTRY_CORE_AWE_DEFAULT_CALLBACK_URL: http://{{ .Release.Name }}-staff-portal-api.{{ .Release.Namespace }}.svc.cluster.local/awe/webhooks/decision
+      REGISTRY_CORE_AWE_CALLBACK_SECRET_ID: '{{ tpl .Values.global.aweCallbackSecretId $ }}'
+      # An approved bank is set up in Partner Management and the Consent Manager with the registry's own service
+      # account, whose roles commons-services keycloak-init gives. Addresses and policy are the chart's.
+      PARTNER_SETUP_ENABLED: 'true'
+      PARTNER_SETUP_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+      PARTNER_SETUP_CLIENT_ID: '{{ .Release.Name }}-staff-portal'
+      # Then each of its approved staff gets an account in realm partner, with the client above.
+      STAFF_KEYCLOAK_USERS_ENABLED: 'true'
+      STAFF_KEYCLOAK_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/partner/protocol/openid-connect/token
+      STAFF_KEYCLOAK_CLIENT_ID: participant-registry-users
+      # By the role of the staff record: the partner role (Consent Manager) and the A2C role, of client a2c-service.
+      STAFF_KEYCLOAK_ROLES: '{"BANK_ADMIN": ["PARTNER_ADMIN", "a2c-service:A2C Bank Admin"], "BANK_AGENT": ["PARTNER_OPERATOR", "a2c-service:A2C Bank Agent"], "BANK_HELPDESK": ["PARTNER_OPERATOR", "a2c-service:A2C Bank Helpdesk"]}'
+    envVarsFrom:
+      DA_AWE_CLIENT_SECRET:
+        secretKeyRef:
+          name: '{{ .Release.Name }}-staff-portal'
+          key: client_secret
+      PARTNER_SETUP_CLIENT_SECRET:
+        secretKeyRef:
+          name: '{{ .Release.Name }}-staff-portal'
+          key: client_secret
+      STAFF_KEYCLOAK_CLIENT_SECRET:
+        secretKeyRef:
+          name: participant-registry-users
+          key: client_secret
+      REGISTRY_CORE_AWE_CALLBACK_HMAC_SECRET:
+        secretKeyRef:
+          name: '{{ tpl .Values.global.aweCallbackHmacSecretName $ }}'
+          key: '{{ .Values.global.aweCallbackHmacSecretKey }}'
+      REGISTRY_CELERY_WORKERS_AWE_CALLBACK_HMAC_SECRET:
+        secretKeyRef:
+          name: '{{ tpl .Values.global.aweCallbackHmacSecretName $ }}'
+          key: '{{ .Values.global.aweCallbackHmacSecretKey }}'
+  celeryBeat:
+    enabled: true
+    envVars:
+      COMMON_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      NOTIFICATION_ENABLED: 'false'
+      NOTIFICATION_PROVIDER_URL: ''
+      REGISTRY_CELERY_BEAT_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+      REGISTRY_CELERY_BEAT_MASTER_DATA_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
+  beneApi:
+    istio:
+      virtualservice:
+        gateway: istio-system/staging
+  iamRegister:
+    enabled: true
+  dbSeed:
+    enabled: true
+  redis:
+    enabled: true
+
+# ECR pull secret created and refreshed by this release. The pods run as the
+# namespace default ServiceAccount, which the release patches to use the secret
+# (global.imagePullSecrets renders invalid YAML in the pinned registry subchart).
+ecrPullSecret:
+  enabled: true
+  registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
+  serviceAccounts:
+    - default
+
+# The db-seed hook waits for http://commons-services-awe:80, a name that exists in this
+# namespace only through this alias. Every other Commons call uses the full cluster name.
+commonsServiceAliases:
+  - name: commons-services-awe
+    namespace: commons
