@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.73
+
+<!-- source-commit: 9aa4f3714f3cd7d5c7109f578f488762d23bebd7 version: 0.0.1-develop.73 -->
+Published 2026-12-24. Archive SHA-256 `8ec4535ee1e31d652e4a46a969cf98b4651af0c903c438fbbd215d6625785611`.
+
+- Change: Merge pull request #206 from arnavam/fix/assigned-lead-application-button
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@9aa4f3714f3c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/9aa4f3714f3cd7d5c7109f578f488762d23bebd7)
+- Changes since 0.0.1-develop.72: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/de9aae9cb83726325e3b441d0fbf2d53cdfe68a6...9aa4f3714f3cd7d5c7109f578f488762d23bebd7
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.73@sha256:efba49f3a73b913da9bd92813be67adc95f8f254b9f8f73c7facab1137b1e948` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.73.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.72
 
 <!-- source-commit: de9aae9cb83726325e3b441d0fbf2d53cdfe68a6 version: 0.0.1-develop.72 -->

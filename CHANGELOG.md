@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.73 (develop)
+
+- Merge pull request #206 from arnavam/fix/assigned-lead-application-button (Centre-for-Open-Societal-Systems/oan_a2c_ui@9aa4f3714f3c)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### openg2p-farmer-registry 1.0.13-develop.184 (develop)
 
 - Show "Other" as "Other", not "Other relative" (#552) (Centre-for-Open-Societal-Systems/farmer-registry@aabe9facbf31)
