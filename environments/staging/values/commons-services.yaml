@@ -347,6 +347,9 @@ openg2p-consent-manager:
       envVars:
         CONSENT_MANAGER_AUTH_ISSUER: https://esignet.qa.oanstaging.com
         CONSENT_MANAGER_AUTH_JWKS_URL: https://esignet.qa.oanstaging.com/.well-known/jwks.json
+        # /my/*: eSignet access tokens carry no national ID, so it is read from userinfo.
+        CONSENT_MANAGER_AUTH_USERINFO_URL: https://esignet.qa.oanstaging.com/v1/esignet/oidc/userinfo
+        CONSENT_MANAGER_SUBJECT_DEFAULT_ID_TYPE: FAYDA_FAN
       hostname: '{{ tpl .Values.global.consentManagerBeneHostname $ }}'
       image:
         pullPolicy: Always
