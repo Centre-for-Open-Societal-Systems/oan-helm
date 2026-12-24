@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-farmer-registry 1.0.13-develop.183 (develop)
+
+- Send the farmer's Amharic names to the other registries (#553) (Centre-for-Open-Societal-Systems/farmer-registry@f1b90b2dba57)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.134 (develop)
 
 - Merge pull request #270 from arnavam/feat/bank-enablement-readonly-admin (Centre-for-Open-Societal-Systems/oan_a2c_service@70886edde01c)
