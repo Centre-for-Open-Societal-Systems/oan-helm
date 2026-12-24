@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.137
+
+<!-- source-commit: 3e1788c6cab257ea7f4ec282371ce48f9a64718d version: 0.0.1-develop.137 -->
+Published 2026-12-24. Archive SHA-256 `70b71857f0d23c63980e7e3bccaee1ccc9894a6f188af9218ad554d6f51c5432`.
+
+- Change: Merge pull request #274 from arnavam/fix/seed-genders
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@3e1788c6cab2](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/3e1788c6cab257ea7f4ec282371ce48f9a64718d)
+- Changes since 0.0.1-develop.136: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b...3e1788c6cab257ea7f4ec282371ce48f9a64718d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.137` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.137.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.136
 
 <!-- source-commit: 9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b version: 0.0.1-develop.136 -->

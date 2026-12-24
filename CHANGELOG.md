@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.75 (develop)
+
+- Merge pull request #205 from arnavam/feat/hide-bank-catalog-runtime (Centre-for-Open-Societal-Systems/oan_a2c_ui@b96a1b1ebdbc)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+### oan-a2c-service 0.0.1-develop.137 (develop)
+
+- Merge pull request #274 from arnavam/fix/seed-genders (Centre-for-Open-Societal-Systems/oan_a2c_service@3e1788c6cab2)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### oan-da-services 0.0.11-staging.34 (staging)
 
 - Merge pull request #232 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@9fb1f6d77504)
