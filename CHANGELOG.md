@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-service 0.0.1-develop.141 (develop)
+
+- Merge pull request #278 from arnavam/fix/agent-lead-summary (Centre-for-Open-Societal-Systems/oan_a2c_service@5539ee9f446c)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.140 (develop)
 
 - Merge pull request #277 from arnavam/fix/loan-webhook-farmer-id (Centre-for-Open-Societal-Systems/oan_a2c_service@44eff4692df9)
