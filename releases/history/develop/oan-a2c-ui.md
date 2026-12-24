@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.77
+
+<!-- source-commit: 467dd1f88b14f0d32ee851fd0a4b41b3177c6d64 version: 0.0.1-develop.77 -->
+Published 2026-12-24. Archive SHA-256 `674c643f46baddf277eb27afd73ec7c7f0d76caece3f5ca83bbc6d493281de54`.
+
+- Change: Merge pull request #211 from arnavam/fix/agent-lead-tabs
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@467dd1f88b14](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/467dd1f88b14f0d32ee851fd0a4b41b3177c6d64)
+- Changes since 0.0.1-develop.76: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/86d3119ca44995cbdc45e82d50e0e1185b0e4ac6...467dd1f88b14f0d32ee851fd0a4b41b3177c6d64
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.77@sha256:81a2fe6cb812e3b266463489d94bd4ca232ef2e4ba88f03d52b1d70d9a94d285` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.77.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.76
 
 <!-- source-commit: 86d3119ca44995cbdc45e82d50e0e1185b0e4ac6 version: 0.0.1-develop.76 -->

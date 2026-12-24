@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.77 (develop)
+
+- Merge pull request #211 from arnavam/fix/agent-lead-tabs (Centre-for-Open-Societal-Systems/oan_a2c_ui@467dd1f88b14)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.142 (develop)
 
 - Merge pull request #280 from arnavam/fix/pin-image-digest (Centre-for-Open-Societal-Systems/oan_a2c_service@4af2ec2c1388)
