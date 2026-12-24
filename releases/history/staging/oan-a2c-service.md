@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.27
+
+<!-- source-commit: 4af2ec2c1388bb318f5b669279b6604fcb0ddaf2 version: 0.0.1-staging.27 -->
+Published 2026-12-24. Archive SHA-256 `850fd6e6ebbf9695de235249d09508df44e2389e4c035c011739bb108ddd9a5f`.
+
+- Change: Merge pull request #280 from arnavam/fix/pin-image-digest
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@4af2ec2c1388](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/4af2ec2c1388bb318f5b669279b6604fcb0ddaf2)
+- Changes since 0.0.1-staging.24: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/832350f90b3ecac29ac81089c6d4cc0d701109f9...4af2ec2c1388bb318f5b669279b6604fcb0ddaf2
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.27@sha256:9acbee563b0205b1511e6f4a2ce5cf4badcb065e922207c839ecce7dee894c97` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.27.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.24
 
 <!-- source-commit: 832350f90b3ecac29ac81089c6d4cc0d701109f9 version: 0.0.1-staging.24 -->

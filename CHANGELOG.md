@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.78 (develop)
+
+- Merge pull request #210 from apoorvanengineer-cpu/feat/i18n-setup-signin (Centre-for-Open-Societal-Systems/oan_a2c_ui@355a846ecf24)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+### oan-a2c-gateway 0.0.1-staging.27 (staging)
+
+- Merge pull request #281 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@df276056624e)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.27 (staging)
+
+- Merge pull request #280 from arnavam/fix/pin-image-digest (Centre-for-Open-Societal-Systems/oan_a2c_service@4af2ec2c1388)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.77 (develop)
 
 - Merge pull request #211 from arnavam/fix/agent-lead-tabs (Centre-for-Open-Societal-Systems/oan_a2c_ui@467dd1f88b14)
