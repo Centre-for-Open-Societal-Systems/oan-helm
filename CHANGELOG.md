@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-cropsown-registry 1.0.17-develop.118 (develop)
+
+- Keep a farmer's name and status right when the Farmer Registry sends an update (#514) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0c4b408ac5df)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-24
+
 ### oan-a2c-ui 0.0.1-develop.73 (develop)
 
 - Merge pull request #206 from arnavam/fix/assigned-lead-application-button (Centre-for-Open-Societal-Systems/oan_a2c_ui@9aa4f3714f3c)
