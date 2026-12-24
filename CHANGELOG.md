@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-farmer-registry 1.0.13-develop.184 (develop)
+
+- Show "Other" as "Other", not "Other relative" (#552) (Centre-for-Open-Societal-Systems/farmer-registry@aabe9facbf31)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-24
+
 ### openg2p-commons-services 1.0.0-dev.80
 
 Previous version: 1.0.0-dev.79.
