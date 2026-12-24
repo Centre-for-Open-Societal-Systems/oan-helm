@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.138
+
+<!-- source-commit: d995f36d3b80dcd40d8aec5dadbc35bd10d60dc9 version: 0.0.1-develop.138 -->
+Published 2026-12-24. Archive SHA-256 `5887c61858f141c3805484dc187577e0cc112ef828490e3b0a30b6972a204f10`.
+
+- Change: Merge pull request #275 from arnavam/fix/dev-sms-fake-gateway
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@d995f36d3b80](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/d995f36d3b80dcd40d8aec5dadbc35bd10d60dc9)
+- Changes since 0.0.1-develop.137: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/3e1788c6cab257ea7f4ec282371ce48f9a64718d...d995f36d3b80dcd40d8aec5dadbc35bd10d60dc9
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.138` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.138.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.137
 
 <!-- source-commit: 3e1788c6cab257ea7f4ec282371ce48f9a64718d version: 0.0.1-develop.137 -->
