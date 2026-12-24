@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-da-services 0.0.11-staging.33 (staging)
+
+- Merge pull request #228 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@ba6e182b36d5)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.33 (staging)
+
+- Merge pull request #228 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@ba6e182b36d5)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-24
+
 ### oan-a2c-gateway 0.0.1-develop.130 (develop)
 
 - Merge pull request #267 from arnavam/feat/bank-admin-loan-webhook (Centre-for-Open-Societal-Systems/oan_a2c_service@c408259904e1)
