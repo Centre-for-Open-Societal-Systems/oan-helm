@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### openg2p-farmer-registry 1.0.13-develop.182 (develop)
+
+- Pin prod to 1.0.13-staging.31 (#527) (Centre-for-Open-Societal-Systems/farmer-registry@29132af627ba)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-24
+
 ### openg2p-cropsown-registry 1.0.17-develop.117 (develop)
 
 - List the crops of the chosen category and fill the crop's details (#509) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1ee3d5eced03)
