@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-service 0.0.1-develop.126 (develop)
+
+- Merge pull request #262 from arnavam/feat/bank-admin-manage-leads (Centre-for-Open-Societal-Systems/oan_a2c_service@4b66d53570c0)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.125 (develop)
 
 - Merge pull request #261 from arnavam/fix/dashboard-charts-auth (Centre-for-Open-Societal-Systems/oan_a2c_service@398b0d0cea88)
