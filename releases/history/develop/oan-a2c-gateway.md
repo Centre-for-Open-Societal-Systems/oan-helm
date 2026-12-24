@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.130
+
+<!-- source-commit: c408259904e1778224b5d0a6be9b23aead84f73b version: 0.0.1-develop.130 -->
+Published 2026-12-24. Archive SHA-256 `b84e6ec606093307829177316cd7af37c8a3223768310b472de24aff93e21c28`.
+
+- Change: Merge pull request #267 from arnavam/feat/bank-admin-loan-webhook
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@c408259904e1](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/c408259904e1778224b5d0a6be9b23aead84f73b)
+- Changes since 0.0.1-develop.128: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/1ed9f5c0b0633f93b8d740f6649beab4b5a0469c...c408259904e1778224b5d0a6be9b23aead84f73b
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.130.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.128
 
 <!-- source-commit: 1ed9f5c0b0633f93b8d740f6649beab4b5a0469c version: 0.0.1-develop.128 -->

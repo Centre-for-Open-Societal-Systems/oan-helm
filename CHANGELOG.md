@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-gateway 0.0.1-develop.130 (develop)
+
+- Merge pull request #267 from arnavam/feat/bank-admin-loan-webhook (Centre-for-Open-Societal-Systems/oan_a2c_service@c408259904e1)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.130 (develop)
+
+- Merge pull request #267 from arnavam/feat/bank-admin-loan-webhook (Centre-for-Open-Societal-Systems/oan_a2c_service@c408259904e1)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### oan-a2c-service 0.0.1-develop.129 (develop)
 
 - Merge pull request #265 from arnavam/fix/da-held-leads-username (Centre-for-Open-Societal-Systems/oan_a2c_service@e870e9532487)
