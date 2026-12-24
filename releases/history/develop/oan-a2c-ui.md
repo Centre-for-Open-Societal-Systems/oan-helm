@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.72
+
+<!-- source-commit: de9aae9cb83726325e3b441d0fbf2d53cdfe68a6 version: 0.0.1-develop.72 -->
+Published 2026-12-24. Archive SHA-256 `b15d6fe5ecec4668f7bdbc7688e90a6229a27e5bdc0af8bdac3c2e5bfbdc8249`.
+
+- Change: Merge pull request #200 from arnavam/feat/hide-bank-catalog-global
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@de9aae9cb837](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/de9aae9cb83726325e3b441d0fbf2d53cdfe68a6)
+- Changes since 0.0.1-develop.71: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/0769c5e0caaeb496e72e6b3929dc1d956d8d4280...de9aae9cb83726325e3b441d0fbf2d53cdfe68a6
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.72@sha256:ea2079e2bd0da790f09cfb770ca5a7ff504c86830f3ab01ba5f2d1cdecabf1ad` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.72.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.71
 
 <!-- source-commit: 0769c5e0caaeb496e72e6b3929dc1d956d8d4280 version: 0.0.1-develop.71 -->

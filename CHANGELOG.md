@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-ui 0.0.1-develop.72 (develop)
+
+- Merge pull request #200 from arnavam/feat/hide-bank-catalog-global (Centre-for-Open-Societal-Systems/oan_a2c_ui@de9aae9cb837)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-24
+
 ### openg2p-participant-registry 0.1.0-develop.8 (develop)
 
 - Merge pull request #6 from nirmalnr/general-organisation-types (Centre-for-Open-Societal-Systems/participant-registry@7720de6d169f)
