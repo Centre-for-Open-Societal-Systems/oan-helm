@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.142
+
+<!-- source-commit: 4af2ec2c1388bb318f5b669279b6604fcb0ddaf2 version: 0.0.1-develop.142 -->
+Published 2026-12-24. Archive SHA-256 `f5919c766c51f00a26e25155307e106b629c44fe373819523362645c60482439`.
+
+- Change: Merge pull request #280 from arnavam/fix/pin-image-digest
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@4af2ec2c1388](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/4af2ec2c1388bb318f5b669279b6604fcb0ddaf2)
+- Changes since 0.0.1-develop.141: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/5539ee9f446c85f5a7de70e232099c83dba0d0bc...4af2ec2c1388bb318f5b669279b6604fcb0ddaf2
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.142@sha256:9acbee563b0205b1511e6f4a2ce5cf4badcb065e922207c839ecce7dee894c97` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.142.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.141
 
 <!-- source-commit: 5539ee9f446c85f5a7de70e232099c83dba0d0bc version: 0.0.1-develop.141 -->

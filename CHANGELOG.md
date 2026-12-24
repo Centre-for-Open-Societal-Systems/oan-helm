@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-24
 
+### oan-a2c-service 0.0.1-develop.142 (develop)
+
+- Merge pull request #280 from arnavam/fix/pin-image-digest (Centre-for-Open-Societal-Systems/oan_a2c_service@4af2ec2c1388)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-24
+
 ### openg2p-da-registry 1.0.3-develop.40 (develop)
 
 - Merge pull request #134 from yash7473/feat/staff-keycloak-accounts (Centre-for-Open-Societal-Systems/da-registry@79f2c3bca974)
