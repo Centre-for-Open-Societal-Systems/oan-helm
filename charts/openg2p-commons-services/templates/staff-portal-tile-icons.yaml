@@ -2,8 +2,8 @@
 {{- /*
   Put the OAN icon on the staff portal tiles that still carry the default one.
 
-  The tiles are rows of the IAM "applications" table, and each is registered by the chart that owns the
-  application, with that chart's own icon. A register call overwrites the whole row (URL, order, API addresses),
+  The tiles are rows of an IAM table (its name depends on the IAM version, see the script), and each is registered
+  by the chart that owns the application, with that chart's own icon. A register call overwrites the whole row (URL, order, API addresses),
   so it is not used here: this Job (files/staff-portal-tile-icons.sh) updates only the icon column of the listed
   tiles, the way templates/iam-login-provider-issuer-sync.yaml updates its rows. Rows whose icon already matches
   are not written, so a rerun changes nothing.
