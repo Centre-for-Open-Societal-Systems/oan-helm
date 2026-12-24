@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.140
+
+<!-- source-commit: 44eff4692df9ca93edd75e0c8425247c11922fad version: 0.0.1-develop.140 -->
+Published 2026-12-24. Archive SHA-256 `d92e22ccbcc040596d425b8ad7dc7e93db22e32303bb609d8745d631a0f35e38`.
+
+- Change: Merge pull request #277 from arnavam/fix/loan-webhook-farmer-id
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@44eff4692df9](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/44eff4692df9ca93edd75e0c8425247c11922fad)
+- Changes since 0.0.1-develop.139: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/44eff4692df9ca93edd75e0c8425247c11922fad...44eff4692df9ca93edd75e0c8425247c11922fad
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.140` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.140.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.139
 
 <!-- source-commit: 44eff4692df9ca93edd75e0c8425247c11922fad version: 0.0.1-develop.139 -->
