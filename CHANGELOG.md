@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-commons-services 1.0.0-dev.82
+
+Previous version: 1.0.0-dev.81.
+
+- fix(commons): set tile icons in both IAM tables and warn instead of failing (b4e8577c)
+
+## 2026-12-25
+
 ### oan-a2c-gateway 0.0.1-develop.143 (develop)
 
 - Merge pull request #273 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_a2c_service@fcb86131848b)
