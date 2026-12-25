@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-campaigns-gateway 0.0.0-develop.41 (develop)
+
+- chore(apisix): regenerate gateway config for the delegated-users route (#45) (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b952856b19ec)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.41 (develop)
+
+- chore(apisix): regenerate gateway config for the delegated-users route (#45) (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b952856b19ec)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-25
+
 ### oan-campaigns-gateway 0.0.0-staging.17 (staging)
 
 - Merge pull request #42 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1e1988749c34)

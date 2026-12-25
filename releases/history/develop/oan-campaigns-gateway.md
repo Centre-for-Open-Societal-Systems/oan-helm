@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.41
+
+<!-- source-commit: b952856b19ec671ddfba63336bd065323bac46ec version: 0.0.0-develop.41 -->
+Published 2026-12-25. Archive SHA-256 `df240ea6fde307b6b06db40a59e341a014c44499150bb82755fd3ee0497cbede`.
+
+- Change: chore(apisix): regenerate gateway config for the delegated-users route (#45)
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b952856b19ec](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/b952856b19ec671ddfba63336bd065323bac46ec)
+- Changes since 0.0.0-develop.40: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/a068ce5ce31423c219c157a657c064189fa85ecd...b952856b19ec671ddfba63336bd065323bac46ec
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.41.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.40
 
 <!-- source-commit: a068ce5ce31423c219c157a657c064189fa85ecd version: 0.0.0-develop.40 -->
