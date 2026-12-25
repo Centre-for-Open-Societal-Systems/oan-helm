@@ -1,10 +1,12 @@
 #!/bin/sh
 # Set the icon of the listed staff portal tiles in the IAM database.
 #
-# The tiles are rows of the IAM "applications" table. Most are registered by the chart that owns the
-# application, which sends its own icon, so the icon cannot be changed from here by registering again
-# (that would also overwrite the tile's URL, order and API addresses). This changes the icon column of the
-# listed rows and nothing else. It only writes rows whose icon differs, so a rerun changes nothing.
+# The tiles are rows of an IAM table: "staff_portal_applications" up to IAM 1.4, "applications" from 1.5 (renamed). The
+# Job works on whichever exists, on both when an upgrade left the old one behind. Most tiles are registered by the
+# chart that owns the application, which sends its own icon, so the icon cannot be changed from here by registering
+# again (that would also overwrite the tile's URL, order and API addresses). This changes the icon column of the
+# listed rows, and of any other row with the default OpenG2P icon, and nothing else. It only writes rows whose icon
+# differs, so a rerun changes nothing.
 #
 # A listed tile that is not registered yet (its application is installed later, or not at all) is waited
 # for up to WAIT_SECONDS, then skipped; the tiles that exist are updated on the first pass.
@@ -28,20 +30,37 @@ case "$DEFAULT_ICON_MD5" in
   *[!0-9a-f]*) echo "DEFAULT_ICON_MD5 is not a lowercase md5" >&2; exit 1 ;;
 esac
 
+# The tile tables that exist, comma separated.
+tile_tables() {
+  $PSQL -tAc "SELECT coalesce(string_agg(t, ','), '') FROM unnest(ARRAY['applications', 'staff_portal_applications']) t WHERE to_regclass('public.' || t) IS NOT NULL"
+}
+
 set_trigger() {
-  $PSQL -tA -v icon="$ICON" -v old="$DEFAULT_ICON_MD5" <<'SQL'
+  $PSQL -tA -v icon="$ICON" -v old="$DEFAULT_ICON_MD5" -v tables="$tables" <<'SQL'
 SET client_min_messages = warning;
 SET lock_timeout = '30s';
 BEGIN;
-DROP TRIGGER IF EXISTS oan_tile_icon ON applications;
-DROP FUNCTION IF EXISTS oan_tile_icon();
-SELECT format('CREATE FUNCTION oan_tile_icon() RETURNS trigger LANGUAGE plpgsql AS %L',
+SELECT format('DROP TRIGGER IF EXISTS oan_tile_icon ON public.%I', t) FROM unnest(string_to_array(:'tables', ',')) t \gexec
+DROP FUNCTION IF EXISTS public.oan_tile_icon();
+SELECT format('CREATE FUNCTION public.oan_tile_icon() RETURNS trigger LANGUAGE plpgsql AS %L',
               format('BEGIN NEW.icon_base64 := %L; RETURN NEW; END', :'icon'))
 WHERE :'old' <> '' \gexec
-SELECT format('CREATE TRIGGER oan_tile_icon BEFORE INSERT OR UPDATE ON applications FOR EACH ROW '
-              'WHEN (md5(NEW.icon_base64) = %L) EXECUTE FUNCTION oan_tile_icon()', :'old')
-WHERE :'old' <> '' \gexec
+SELECT format('CREATE TRIGGER oan_tile_icon BEFORE INSERT OR UPDATE ON public.%I FOR EACH ROW '
+              'WHEN (md5(NEW.icon_base64) = %L) EXECUTE FUNCTION public.oan_tile_icon()', t, :'old')
+FROM unnest(string_to_array(:'tables', ',')) t WHERE :'old' <> '' \gexec
 COMMIT;
+SQL
+}
+
+# The listed tiles that no given table has, comma separated.
+missing_tiles() {
+  registered=""
+  for table in $(echo "$tables" | tr ',' ' '); do
+    registered="$registered,$($PSQL -tAc "SELECT coalesce(string_agg(application_mnemonic, ','), '') FROM public.$table")"
+  done
+  $PSQL -tA -v tiles="$MNEMONICS" -v registered="$registered" <<'SQL'
+SELECT coalesce(string_agg(t, ','), '') FROM unnest(string_to_array(:'tiles', ',')) t
+WHERE t <> ALL (string_to_array(:'registered', ','));
 SQL
 }
 
@@ -49,7 +68,8 @@ trigger_done=""
 deadline=$(( $(date +%s) + WAIT_SECONDS ))
 while :; do
   missing=""
-  if [ "$($PSQL -tAc "SELECT to_regclass('public.applications') IS NOT NULL")" = "t" ]; then
+  tables="$(tile_tables)"
+  if [ -n "$tables" ]; then
     # Before the update, so an application registering at the same moment is covered too.
     if [ -z "$trigger_done" ]; then
       if set_trigger; then
@@ -59,21 +79,18 @@ while :; do
       fi
       trigger_done=1
     fi
-    $PSQL -tA -v icon="$ICON" -v tiles="$MNEMONICS" <<'SQL'
-UPDATE applications SET icon_base64 = :'icon', updated_at = now()
-WHERE application_mnemonic = ANY (string_to_array(:'tiles', ','))
+    for table in $(echo "$tables" | tr ',' ' '); do
+      $PSQL -tA -v icon="$ICON" -v old="$DEFAULT_ICON_MD5" -v tiles="$MNEMONICS" -v table="$table" <<'SQL'
+UPDATE public.:"table" SET icon_base64 = :'icon', updated_at = now()
+WHERE (application_mnemonic = ANY (string_to_array(:'tiles', ',')) OR md5(icon_base64) = :'old')
   AND icon_base64 IS DISTINCT FROM :'icon'
 RETURNING 'icon set: ' || application_mnemonic;
 SQL
-    missing="$($PSQL -tA -v tiles="$MNEMONICS" <<'SQL'
-SELECT coalesce(string_agg(t, ','), '')
-FROM unnest(string_to_array(:'tiles', ',')) AS t
-WHERE NOT EXISTS (SELECT 1 FROM applications a WHERE a.application_mnemonic = t);
-SQL
-)"
+    done
+    missing="$(missing_tiles)"
     [ -z "$missing" ] && break
   else
-    missing="(applications table does not exist yet)"
+    missing="(no tile table in the IAM database)"
   fi
   if [ "$(date +%s)" -ge "$deadline" ]; then
     echo "Not registered, left unchanged: $missing"
