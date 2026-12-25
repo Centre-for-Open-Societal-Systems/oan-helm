@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-service 0.0.1-develop.149 (develop)
+
+- Merge pull request #290 from arnavam/fix/bank-helpdesk-loan-terms (Centre-for-Open-Societal-Systems/oan_a2c_service@af169241964c)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-25
+
 ### oan-grievance-gateway 0.0.1-develop.158 (develop)
 
 - Merge pull request #211 from arnavam/fix/evidence-upload-limits (Centre-for-Open-Societal-Systems/oan_grievance_service@8dea5f8b55d4)
