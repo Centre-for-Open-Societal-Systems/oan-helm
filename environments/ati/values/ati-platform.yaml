@@ -151,6 +151,18 @@ ingress:
     service: farmer-app-frappe
     port: 8080
     why: "farmer app's Frappe desk (admin); nginx sends the site name farmer-app-service as Host."
+  # Identity governance (central RBAC): the UI and service names go to APISIX. The values of its releases are in the app
+  # repositories (helm/environments/uat).
+  - host: identitygovernance-oan
+    namespace: api6-gateway
+    service: apisix-gateway
+    port: 80
+    why: "Identity governance UI: Ingress class apisix of release identitygovernance-ui."
+  - host: identitygovernance-service-oan
+    namespace: api6-gateway
+    service: apisix-gateway
+    port: 80
+    why: "Identity governance API and its browser login: APISIX route of release identitygovernance-gateway."
   # The DA services and DA app UI (DA-APP.md), as grievance: the API and UI names go to APISIX (releases
   # da-services-gateway and da-app-ui), the Frappe desk straight to Frappe's nginx.
   - host: da-services-oan
