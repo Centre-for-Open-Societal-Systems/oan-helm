@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.94
+
+<!-- source-commit: fb07f63348cc317e8cd0b9977ae3c0be2800397f version: 0.0.1-develop.94 -->
+Published 2026-12-25. Archive SHA-256 `18b03f754c298ef44758c4260ac8136b57b25fd90523ad488a7f4eeca6d484a2`.
+
+- Change: Merge pull request #128 from arnavam/fix/evidence-upload-limits
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@fb07f63348cc](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/fb07f63348cc317e8cd0b9977ae3c0be2800397f)
+- Changes since 0.0.1-develop.93: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/9b5194a55959251aad14b043fbddc4a3a93ef777...fb07f63348cc317e8cd0b9977ae3c0be2800397f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.94@sha256:b30afd111285ce99ada4b5d2b21ac5767574815b66ca3f96dbb1b9a74b93425c` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.94.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.93
 
 <!-- source-commit: 9b5194a55959251aad14b043fbddc4a3a93ef777 version: 0.0.1-develop.93 -->

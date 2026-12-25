@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-grievance-ui 0.0.1-develop.94 (develop)
+
+- Merge pull request #128 from arnavam/fix/evidence-upload-limits (Centre-for-Open-Societal-Systems/oan_grievance_ui@fb07f63348cc)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+### oan-a2c-service 0.0.1-develop.151 (develop)
+
+- Merge pull request #292 from arnavam/fix/bank-staff-sms-registry-phone (Centre-for-Open-Societal-Systems/oan_a2c_service@9441bf3de50e)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-25
+
 ### oan-a2c-service 0.0.1-develop.150 (develop)
 
 - Merge pull request #291 from arnavam/fix/bank-agent-woreda-code (Centre-for-Open-Societal-Systems/oan_a2c_service@78ef5cd8a74f)

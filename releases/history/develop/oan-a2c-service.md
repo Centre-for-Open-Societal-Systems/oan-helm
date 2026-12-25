@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.151
+
+<!-- source-commit: 9441bf3de50efa3995b027fc3375c2a91b9e9fa0 version: 0.0.1-develop.151 -->
+Published 2026-12-25. Archive SHA-256 `201188c0f3ba69561431ed6b02034a82335fa8ab98dfeb4d196e1ced1283bc27`.
+
+- Change: Merge pull request #292 from arnavam/fix/bank-staff-sms-registry-phone
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@9441bf3de50e](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/9441bf3de50efa3995b027fc3375c2a91b9e9fa0)
+- Changes since 0.0.1-develop.150: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/78ef5cd8a74f745b86815c5bf58ecefb3d0107b6...9441bf3de50efa3995b027fc3375c2a91b9e9fa0
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.151` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.151.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.150
 
 <!-- source-commit: 78ef5cd8a74f745b86815c5bf58ecefb3d0107b6 version: 0.0.1-develop.150 -->
