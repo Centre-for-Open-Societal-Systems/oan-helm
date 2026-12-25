@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.96
+
+<!-- source-commit: 4f394db2f409b531803531ecb6049e0db17a5319 version: 0.0.1-develop.96 -->
+Published 2026-12-25. Archive SHA-256 `73eab365efed81f08cca170d9e309aa7fbf1a17bca65fac5e9219257f3f9468e`.
+
+- Change: Merge pull request #127 from arnavam/feat/officer-keycloak-prefill
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@4f394db2f409](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/4f394db2f409b531803531ecb6049e0db17a5319)
+- Changes since 0.0.1-develop.95: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/941c901a20f0b9db23f41b51de367ce76ec4a7e7...4f394db2f409b531803531ecb6049e0db17a5319
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.96@sha256:bf6716f1806ab69333cf50713f7bbf96832e86c0e9939be146e61bb4b893dc25` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.96.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.95
 
 <!-- source-commit: 941c901a20f0b9db23f41b51de367ce76ec4a7e7 version: 0.0.1-develop.95 -->

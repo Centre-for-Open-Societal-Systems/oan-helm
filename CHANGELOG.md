@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-grievance-ui 0.0.1-develop.96 (develop)
+
+- Merge pull request #127 from arnavam/feat/officer-keycloak-prefill (Centre-for-Open-Societal-Systems/oan_grievance_ui@4f394db2f409)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-25
+
 ### oan-grievance-gateway 0.0.1-develop.160 (develop)
 
 - Merge pull request #212 from arnavam/fix/stg-549-officer-list (Centre-for-Open-Societal-Systems/oan_grievance_service@e495a7296ba6)
