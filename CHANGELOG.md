@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-grievance-gateway 0.0.1-develop.155 (develop)
+
+- Merge pull request #204 from arnavam/fix/reassign-one-level-up (Centre-for-Open-Societal-Systems/oan_grievance_service@4986a02e6fcf)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.155 (develop)
+
+- Merge pull request #204 from arnavam/fix/reassign-one-level-up (Centre-for-Open-Societal-Systems/oan_grievance_service@4986a02e6fcf)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-25
+
 ### openg2p-cropsown-registry 1.0.17-develop.122 (develop)
 
 - Add a staff portal route for a farmer's lands (#522) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5cbaf28283d3)
