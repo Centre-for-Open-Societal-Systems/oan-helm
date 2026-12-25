@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-farmer-registry 1.0.13-develop.185 (develop)
+
+- Keep the location required while Woreda (Other) is empty, as on develop (Centre-for-Open-Societal-Systems/farmer-registry@4075835d3c6c)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-25
+
 ### oan-campaigns-gateway 0.0.0-staging.16 (staging)
 
 - Merge pull request #42 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1e1988749c34)
