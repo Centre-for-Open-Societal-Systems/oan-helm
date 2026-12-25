@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-grievance-gateway 0.0.1-develop.162 (develop)
+
+- Merge pull request #215 from arnavam/feat/skip-duplicate-check-voice (Centre-for-Open-Societal-Systems/oan_grievance_service@e65917a78c6e)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.162 (develop)
+
+- Merge pull request #215 from arnavam/feat/skip-duplicate-check-voice (Centre-for-Open-Societal-Systems/oan_grievance_service@e65917a78c6e)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-25
+
 ### oan-grievance-gateway 0.0.1-develop.161 (develop)
 
 - Merge pull request #210 from arnavam/feat/officer-keycloak-prefill (Centre-for-Open-Societal-Systems/oan_grievance_service@c8f58ea7c5e5)
