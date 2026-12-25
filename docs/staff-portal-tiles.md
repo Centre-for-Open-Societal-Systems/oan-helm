@@ -52,16 +52,17 @@ Gateway without taking ownership of it.
 
 ## Tile icons
 
-Each tile's icon is stored in IAM (the `applications` table) and is whatever the registering chart sent, so
+Each tile's icon is stored in IAM (the `staff_portal_applications` table, `applications` from IAM 1.5) and is whatever the registering chart sent, so
 most tiles carry the OpenG2P default. `staffPortalTileIcons` runs a post-install/upgrade Job that sets the OAN
 icon (`files/oan-tile-icon.png`, or `iconBase64`) on the tiles listed under `staffPortalTileIcons.tiles`, by
 mnemonic. It updates only the icon column, in the IAM database the issuer-sync Job already uses. It does not
 call the register API, because registering overwrites the whole row (URL, order, API addresses). Only rows whose
 icon differs are written, so a rerun changes nothing; a listed tile that is not registered is waited for
-(`waitSeconds`) and then skipped. Default off; the dev overlay enables it.
+(`waitSeconds`) and then skipped. The Job fails, and the upgrade with it, if neither table
+exists or none of the listed tiles is registered. Default off; the dev overlay enables it.
 
 An application sends its own icon again whenever its chart is deployed. The Job therefore leaves a trigger,
-`oan_tile_icon`, on the `applications` table: a row written with the default OpenG2P icon (`defaultIconMd5`) is stored
+`oan_tile_icon`, on that table: a row written with the default OpenG2P icon (`defaultIconMd5`) is stored
 with the OAN icon instead; any other icon is stored as sent. It covers every tile, listed or not. To remove it, set
 `defaultIconMd5` to an empty string for one upgrade; disabling `staffPortalTileIcons` alone leaves it in place. If the
 trigger cannot be set, the Job logs a warning and the upgrade continues.
