@@ -55,6 +55,7 @@ script, as in `install/farmer.sh`). If it is forgotten, the install script stops
 | `cropsown-registry` | `crop-registry`, `staff-crop`, `partner-crop`, `idgenerator-crop` |
 | `livestock-registry` | `livestock-registry`, `staff-livestock`, `partner-livestock`, `idgenerator-livestock` |
 | `da-registry` | `da-registry`, `staff-da`, `partner-da`, `idgenerator-da` |
+| `identitygovernance`, `identitygovernance-gateway`, `identitygovernance-ui` | `identitygovernance-service`, `identitygovernance` (routes in `values/ati-platform.yaml`; not in the 32 below; on 2026-12-25 only `identitygovernance-oan` was in DNS, `identitygovernance-service-oan` needs an A record) |
 | `grievance`, `grievance-gateway`, `grievance-ui` | `grievance-service`, `grievance-service-desk`, `grievance` (through APISIX, [GRIEVANCE.md](GRIEVANCE.md); not in the 32 below, requested separately) |
 | `da-services`, `da-services-gateway`, `da-app-ui` | `da-services`, `da-services-desk`, `da-app` (DA services and UI, not the DA registry; through APISIX, [DA-APP.md](DA-APP.md); not in the 32 below, requested separately) |
 
