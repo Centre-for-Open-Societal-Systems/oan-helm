@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.30
+
+<!-- source-commit: d70734dbe203367dcd73a6ea86a8bd23669d28cd version: 0.0.1-staging.30 -->
+Published 2026-12-25. Archive SHA-256 `86d781010d25c0ae8e2c6241d1ba4c6b196fceaee2dba6b1c838e2e83e3690b4`.
+
+- Change: Merge pull request #288 from arnavam/fix/bank-status-product-terms-only
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@d70734dbe203](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/d70734dbe203367dcd73a6ea86a8bd23669d28cd)
+- Changes since 0.0.1-staging.29: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/90b7a79a1802285c05d168e69185e2109eb4f5e7...d70734dbe203367dcd73a6ea86a8bd23669d28cd
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.30` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.30.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.29
 
 <!-- source-commit: 90b7a79a1802285c05d168e69185e2109eb4f5e7 version: 0.0.1-staging.29 -->
