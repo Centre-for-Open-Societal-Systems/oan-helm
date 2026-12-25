@@ -1559,6 +1559,8 @@ staffPortalTileIcons:
     passwordSecret:
       name: iam
       key: iam-db-user
+  # Tiles the portal does not show (active = false), by application mnemonic.
+  hiddenTiles: []
   tiles:
   - iam-staff-ui
   - master-data

@@ -15,13 +15,16 @@
 # leaves a trigger on each table: a row written with the default OpenG2P icon (its md5 is DEFAULT_ICON_MD5) is stored
 # with the configured icon instead. Any other icon is stored as sent. Empty DEFAULT_ICON_MD5: the trigger is removed.
 # A trigger that cannot be set is reported and does not fail the Job, which would roll back the whole upgrade.
+#
+# The tiles in HIDDEN_TILES are stored with active = false. A trigger keeps them so when IAM seeds them again.
 set -eu
 
 PSQL="psql -X -q -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME -v ON_ERROR_STOP=1"
 ICON="$(tr -d '\n\r ' < /tiles/icon.b64)"
 MNEMONICS="$(grep -v '^[[:space:]]*$' /tiles/mnemonics.txt | tr -d ' \r' | tr '\n' ',' | sed 's/,$//')"
 
-if [ -z "$ICON" ] || [ -z "$MNEMONICS" ]; then
+[ -n "$ICON" ] || MNEMONICS=""
+if [ -z "$MNEMONICS" ] && [ -z "$HIDDEN_TILES" ]; then
   echo "No icon or no tiles configured; nothing to do."
   exit 0
 fi
@@ -53,6 +56,23 @@ COMMIT;
 SQL
 }
 
+set_hidden() {
+  $PSQL -tA -v tables="$TABLES" -v hidden="$HIDDEN_TILES" <<'SQL'
+SET client_min_messages = warning;
+SET lock_timeout = '30s';
+BEGIN;
+SELECT format('DROP TRIGGER IF EXISTS oan_tile_hidden ON %I', t) FROM unnest(string_to_array(:'tables', ' ')) t \gexec
+CREATE OR REPLACE FUNCTION oan_tile_hidden() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN NEW.active := false; RETURN NEW; END';
+SELECT format('CREATE TRIGGER oan_tile_hidden BEFORE INSERT OR UPDATE ON %I FOR EACH ROW '
+              'WHEN (NEW.application_mnemonic = ANY (string_to_array(%L, '',''))) EXECUTE FUNCTION oan_tile_hidden()', t, :'hidden')
+FROM unnest(string_to_array(:'tables', ' ')) t WHERE :'hidden' <> '' \gexec
+SELECT format('UPDATE %I SET active = false, updated_at = now() WHERE application_mnemonic = ANY (string_to_array(%L, '','')) '
+              'AND active IS DISTINCT FROM false RETURNING ''tile hidden: '' || application_mnemonic', t, :'hidden')
+FROM unnest(string_to_array(:'tables', ' ')) t WHERE :'hidden' <> '' \gexec
+COMMIT;
+SQL
+}
+
 # The listed tiles that none of the tables has, separated by commas.
 missing_tiles() {
   registered=""
@@ -79,6 +99,7 @@ while :; do
       else
         echo "WARNING: could not set the trigger; an application's next deployment can bring its own icon back." >&2
       fi
+      set_hidden || echo "WARNING: could not hide tiles: $HIDDEN_TILES" >&2
       trigger_done=1
     fi
     for table in $TABLES; do

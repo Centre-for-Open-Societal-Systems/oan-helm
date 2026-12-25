@@ -73,6 +73,16 @@ trigger cannot be set, the Job logs a warning and the upgrade continues.
 
 The tile name is separate: Master Data's comes from `master-data.iamRegister.applicationDescription`.
 
+## Hidden tiles
+
+`staffPortalTileIcons.hiddenTiles` lists application mnemonics that the portal must not show. The list is empty in the
+chart. New Dev lists `openg2p-minio` and `openg2p-superset`. The tile icon Job sets `active = false` on those rows in
+whichever IAM tile table exists. It also leaves the `oan_tile_hidden` trigger, so IAM seeding cannot switch them on
+again. It needs `staffPortalTileIcons.enabled`. A failure is a warning and does not fail the upgrade.
+
+Removing a mnemonic drops its protection at the next run of the Job. The row stays inactive until IAM seeds it again.
+After an IAM upgrade that creates a new tile table, run the Job again with `hookStamps.force`.
+
 ## Verification
 
 After rollout, sign in to the central staff portal with an approved account.
