@@ -57,6 +57,7 @@ script, as in `install/farmer.sh`). If it is forgotten, the install script stops
 | `da-registry` | `da-registry`, `staff-da`, `partner-da`, `idgenerator-da` |
 | `grievance`, `grievance-gateway`, `grievance-ui` | `grievance-service`, `grievance-service-desk`, `grievance` (through APISIX, [GRIEVANCE.md](GRIEVANCE.md); not in the 32 below, requested separately) |
 | `da-services`, `da-services-gateway`, `da-app-ui` | `da-services`, `da-services-desk`, `da-app` (DA services and UI, not the DA registry; through APISIX, [DA-APP.md](DA-APP.md); not in the 32 below, requested separately) |
+| `a2c`, `a2c-gateway`, `a2c-ui` | `a2c-service`, `a2c-service-desk`, `a2c` (routes in `values/ati-platform.yaml`; not in the 32 below, requested separately) |
 
 32 names. The DNS request for ATI is these, as A records → 10.1.165.53 (all in ATI's DNS since 2026-12-05).
 
@@ -67,9 +68,10 @@ The farmer app backend (FARMER-APP.md, installed 2026-12-08) adds `farmer-app-se
 to APISIX) and `farmer-app-service-desk` (its Frappe desk), each `-oan.ati.gov.et`: two more A records, not in ATI's DNS
 yet. Grievance's and DA's names were not in ATI's DNS either on 2026-12-08.
 
-A2C (`install/a2c.sh`) does not use `global.baseDomain` and has no public route: `a2c-service.oan.ati.gov.et` in
-`values/oan-a2c-service.yaml` is the Frappe site's name (the site created in its database; nginx picks the site by
-it), left as it is. Renaming it means renaming the Frappe site, so decide it with A2C's owners.
+A2C's public names are `a2c-service` (API), `a2c-service-desk` (Frappe desk) and `a2c` (UI), each `-oan.ati.gov.et`. On
+2026-12-25 only `a2c-service-oan` was in ATI's DNS: two more A records. `a2c-service.oan.ati.gov.et` is not a web address
+but the Frappe site's name (the site created in its database; nginx and the gateway send it to Frappe), left as it is.
+Renaming it means renaming the Frappe site, so decide it with A2C's owners.
 
 ## Switching the cluster (done 2026-12-04/05; kept for reference and for step 5)
 
