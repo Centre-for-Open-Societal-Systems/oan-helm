@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.143
+
+<!-- source-commit: fcb86131848bc7942993406c118e9251e96cad62 version: 0.0.1-develop.143 -->
+Published 2026-12-25. Archive SHA-256 `68ee06d421b2e232d78a36ed33dc57b0b9606bd39ac0ce9f336473d33b99986a`.
+
+- Change: Merge pull request #273 from pavanns/feat/uat-release-from-main
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@fcb86131848b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/fcb86131848bc7942993406c118e9251e96cad62)
+- Changes since 0.0.1-develop.136: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b...fcb86131848bc7942993406c118e9251e96cad62
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.143.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.136
 
 <!-- source-commit: 9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b version: 0.0.1-develop.136 -->
