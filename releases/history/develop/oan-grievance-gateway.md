@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.157
+
+<!-- source-commit: d8a7d2dcb83a7cdec99955a29b220143df61f90a version: 0.0.1-develop.157 -->
+Published 2026-12-25. Archive SHA-256 `b4019562ab61bf7b7288d290b2bedc5ba6ff16e6678a87ac2c8269be83b3d098`.
+
+- Change: Merge pull request #207 from arnavam/feat/integration-admin
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@d8a7d2dcb83a](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/d8a7d2dcb83a7cdec99955a29b220143df61f90a)
+- Changes since 0.0.1-develop.156: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/e060aff547c4c1260ecd8f4105a9b386a738c897...d8a7d2dcb83a7cdec99955a29b220143df61f90a
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.157.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.156
 
 <!-- source-commit: e060aff547c4c1260ecd8f4105a9b386a738c897 version: 0.0.1-develop.156 -->
