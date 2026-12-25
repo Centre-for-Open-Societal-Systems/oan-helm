@@ -10,6 +10,15 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-commons-services 1.0.0-dev.83
+
+Previous version: 1.0.0-dev.82.
+
+- fix(dev): keep the ARTI files in the dev values to stay under the chart size limit (c8a995e8)
+- feat(dev): ARTI branding for the Staff Portal header, tab icons and tiles (a1ba8d91)
+
+## 2026-12-25
+
 ### oan-identitygovernance-gateway 0.0.0-develop.32 (develop)
 
 - Merge pull request #63 from arnavam/ci/add-checks (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@808bba5969b3)
