@@ -102,16 +102,16 @@ MAX_ARCHIVE_BYTES = 960 * 1024
 
 
 def is_subchart_doc(member):
-    """Documentation inside a bundled dependency: never rendered, only package weight."""
+    """Documentation and its images inside a bundled dependency: never rendered, only package weight."""
     parts = member.split("/")
     if "charts" not in parts[1:-1]:
         return False
     inner = parts[parts.index("charts", 1) + 1:]
-    return parts[-1].lower().endswith(".md") or "ci" in inner[1:-1]
+    return parts[-1].lower().endswith(".md") or "ci" in inner[1:-1] or "img" in inner[1:-1]
 
 
 def package_chart(chart, destination):
-    """helm package, minus bundled dependencies' docs; returns the archive path."""
+    """helm package, minus bundled dependencies' docs and images; returns the archive path."""
     run("package", chart, "--destination", destination)
     info = read(chart / "Chart.yaml")
     archive = Path(destination) / f'{info["name"]}-{info["version"]}.tgz'
