@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.40
+
+<!-- source-commit: a068ce5ce31423c219c157a657c064189fa85ecd version: 0.0.0-develop.40 -->
+Published 2026-12-25. Archive SHA-256 `8d048df55392e3c66ed49ad5cee38aac205eb4fcb9a7f2fb27cfaed9cda94d1a`.
+
+- Change: Merge pull request #44 from arnavam/feat/integration-admin-user
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@a068ce5ce314](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/a068ce5ce31423c219c157a657c064189fa85ecd)
+- Changes since 0.0.0-develop.39: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/1362f967e129db5be6c8cb904cd80b810dfa6df4...a068ce5ce31423c219c157a657c064189fa85ecd
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.40` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.40.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.39
 
 <!-- source-commit: 1362f967e129db5be6c8cb904cd80b810dfa6df4 version: 0.0.0-develop.39 -->

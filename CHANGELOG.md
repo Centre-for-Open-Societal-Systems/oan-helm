@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-campaigns-gateway 0.0.0-develop.40 (develop)
+
+- Merge pull request #44 from arnavam/feat/integration-admin-user (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@a068ce5ce314)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.40 (develop)
+
+- Merge pull request #44 from arnavam/feat/integration-admin-user (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@a068ce5ce314)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-25
+
 ### oan-a2c-service 0.0.1-develop.146 (develop)
 
 - Merge pull request #286 from arnavam/feat/bank-status-loan-details (Centre-for-Open-Societal-Systems/oan_a2c_service@bb6ebd9bdb7a)
