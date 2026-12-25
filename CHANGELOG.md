@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-service 0.0.1-develop.145 (develop)
+
+- Merge pull request #284 from arnavam/fix/consent-scoped-basic-profile (Centre-for-Open-Societal-Systems/oan_a2c_service@3833746ca08e)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-25
+
 ### oan-a2c-service 0.0.1-develop.144 (develop)
 
 - Merge pull request #283 from arnavam/fix/qa-partner-iam-service (Centre-for-Open-Societal-Systems/oan_a2c_service@2e99052d1fbf)
