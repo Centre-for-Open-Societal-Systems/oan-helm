@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.39
+
+<!-- source-commit: 1362f967e129db5be6c8cb904cd80b810dfa6df4 version: 0.0.0-develop.39 -->
+Published 2026-12-25. Archive SHA-256 `206676536200f871b87354e62bac5c0d99ef989aac549000deec3a0f9c406dd5`.
+
+- Change: Merge pull request #43 from arnavam/chore/regenerate-openapi-permissions
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1362f967e129](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/1362f967e129db5be6c8cb904cd80b810dfa6df4)
+- Changes since 0.0.0-develop.38: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/1362f967e129db5be6c8cb904cd80b810dfa6df4...1362f967e129db5be6c8cb904cd80b810dfa6df4
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.39.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.38
 
 <!-- source-commit: 1362f967e129db5be6c8cb904cd80b810dfa6df4 version: 0.0.0-develop.38 -->

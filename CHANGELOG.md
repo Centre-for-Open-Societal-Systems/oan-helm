@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-campaigns-gateway 0.0.0-develop.39 (develop)
+
+- Merge pull request #43 from arnavam/chore/regenerate-openapi-permissions (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1362f967e129)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.39 (develop)
+
+- Merge pull request #43 from arnavam/chore/regenerate-openapi-permissions (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1362f967e129)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-25
+
 ### oan-identitygovernance-gateway 0.0.0-develop.31 (develop)
 
 - Merge pull request #63 from arnavam/ci/add-checks (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@808bba5969b3)
