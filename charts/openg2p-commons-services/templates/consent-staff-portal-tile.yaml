@@ -8,6 +8,7 @@
 {{- $mnemonic := required "consentStaffPortalTile.clientId is required" $tile.clientId }}
 {{- $iamUrl := required "consentStaffPortalTile.iamUrl is required" (tpl $tile.iamUrl .) }}
 {{- $tokenUrl := required "consentStaffPortalTile.tokenUrl is required" (tpl $tile.tokenUrl .) }}
+{{- $icon := $tile.iconBase64 | default (.Files.Get "files/oan-tile-icon.png" | b64enc) }}
 {{- $url := printf "https://%s" (required "Consent staff console hostname is required" (tpl $cm.global.consentManagerHostname .)) }}
 {{- $permissions := list (dict "permission_mnemonic" "consent:admin" "active" true) (dict "permission_mnemonic" "consent:approve" "active" true) }}
 {{- $roles := list (dict "role_mnemonic" $cm.global.consentManagerAdminRole "active" true "permissions" (list "consent:admin")) (dict "role_mnemonic" $cm.global.consentManagerApproverRole "active" true "permissions" (list "consent:approve")) }}
@@ -17,7 +18,7 @@ metadata:
   name: {{ .Release.Name }}-consent-staff-tile
 data:
   application.json: |
-    {{- dict "iamUrl" $iamUrl "tokenUrl" $tokenUrl "clientId" $mnemonic "application" (dict "application_mnemonic" $mnemonic "application_description" "Consent Manager" "application_url" $url "icon_base64" $tile.iconBase64 "width" 80 "order" $tile.order "active" true "permissions" $permissions "roles" $roles) | toPrettyJson | nindent 4 }}
+    {{- dict "iamUrl" $iamUrl "tokenUrl" $tokenUrl "clientId" $mnemonic "application" (dict "application_mnemonic" $mnemonic "application_description" "Consent Manager" "application_url" $url "icon_base64" $icon "width" 80 "order" $tile.order "active" true "permissions" $permissions "roles" $roles) | toPrettyJson | nindent 4 }}
   register.py: |
     {{- .Files.Get "files/register-consent-tile.py" | nindent 4 }}
 ---

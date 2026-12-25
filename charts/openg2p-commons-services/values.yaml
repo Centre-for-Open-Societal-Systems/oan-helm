@@ -1570,6 +1570,7 @@ staffPortalTileIcons:
   - participant-reg-staff-portal
   - awe-admin-portal
   - commons-services-staff-portal
+  # Left out of the Job while consentStaffPortalTile is enabled: that hook registers the tile with the OAN icon.
   - consent-manager
 
 # Deployments whose subchart templates take no pod annotations, so rollPodsOnValuesChange cannot reach them:
@@ -1666,7 +1667,8 @@ consentStaffPortalTile:
   image: python:3.11.14-slim
   imagePullSecrets: []
   order: 40
-  iconBase64: PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjRTdGM0VFIi8+CiAgPHJlY3QgeD0iOSIgeT0iMjEiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiByeD0iMS41IiBmaWxsPSIjMEU3QTVBIi8+CiAgPHJlY3QgeD0iMTcuNSIgeT0iMTQiIHdpZHRoPSI1IiBoZWlnaHQ9IjE3IiByeD0iMS41IiBmaWxsPSIjMTI5MzZEIi8+CiAgPHJlY3QgeD0iMjYiIHk9IjkiIHdpZHRoPSI1IiBoZWlnaHQ9IjIyIiByeD0iMS41IiBmaWxsPSIjMUZCMzg2Ii8+CiAgPHBhdGggZD0iTTggMzNoMjQiIHN0cm9rZT0iIzBFN0E1QSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K
+  # Tile icon the Job registers with. Empty: files/oan-tile-icon.png.
+  iconBase64: ''
 
 # Known test people for the mock identity system (templates/mock-identities.yaml),
 # in addition to whatever identitySeed loads from Master Data. Development data

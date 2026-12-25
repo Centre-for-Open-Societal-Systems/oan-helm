@@ -29,7 +29,9 @@ data:
   icon.b64: {{ $icon | quote }}
   mnemonics.txt: |
     {{- range $c.tiles }}
+    {{- if not (and $.Values.consentStaffPortalTile.enabled (eq . $.Values.consentStaffPortalTile.clientId)) }}
     {{ . }}
+    {{- end }}
     {{- end }}
   run.sh: |
     {{- .Files.Get "files/staff-portal-tile-icons.sh" | nindent 4 }}

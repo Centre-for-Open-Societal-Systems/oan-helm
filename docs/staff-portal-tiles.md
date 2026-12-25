@@ -22,6 +22,9 @@ IAM URL, token endpoint, client ID, Secret reference, image and tile order are
 Helm values under `consentStaffPortalTile`. Keep the mnemonic/client ID aligned
 with the existing Consent authorization configuration. Never commit tokens or
 client secret values. The selected IAM must trust the token's issuer.
+The tile registers with the OAN icon (`files/oan-tile-icon.png`); set `consentStaffPortalTile.iconBase64` to
+send another. While it is enabled,
+the tile icon Job leaves this tile alone.
 
 The registration is an idempotent upsert. Failures stop the Helm hook rather
 than reporting an installed-but-unregistered tile. Rehearse install, rerun and
@@ -53,7 +56,8 @@ Gateway without taking ownership of it.
 ## Tile icons
 
 Each tile's icon is stored in IAM (the `staff_portal_applications` table, `applications` from IAM 1.5) and is whatever the registering chart sent, so
-most tiles carry the OpenG2P default. `staffPortalTileIcons` runs a post-install/upgrade Job that sets the OAN
+most tiles carry the OpenG2P default. The charts that register them read it from a file
+bundled in the chart and have no value to override it. `staffPortalTileIcons` runs a post-install/upgrade Job that sets the OAN
 icon (`files/oan-tile-icon.png`, or `iconBase64`) on the tiles listed under `staffPortalTileIcons.tiles`, by
 mnemonic. It updates only the icon column, in the IAM database the issuer-sync Job already uses. It does not
 call the register API, because registering overwrites the whole row (URL, order, API addresses). Only rows whose
