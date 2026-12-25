@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-grievance-gateway 0.0.1-develop.160 (develop)
+
+- Merge pull request #212 from arnavam/fix/stg-549-officer-list (Centre-for-Open-Societal-Systems/oan_grievance_service@e495a7296ba6)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.160 (develop)
+
+- Merge pull request #212 from arnavam/fix/stg-549-officer-list (Centre-for-Open-Societal-Systems/oan_grievance_service@e495a7296ba6)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-25
+
 ### oan-grievance-ui 0.0.1-develop.95 (develop)
 
 - Merge pull request #129 from arnavam/fix/stg-549-officer-list (Centre-for-Open-Societal-Systems/oan_grievance_ui@941c901a20f0)

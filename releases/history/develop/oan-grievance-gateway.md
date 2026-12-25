@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.160
+
+<!-- source-commit: e495a7296ba66236039532ef2b1ecb2098532a55 version: 0.0.1-develop.160 -->
+Published 2026-12-25. Archive SHA-256 `9199e9d2f57bda7c384c276ee2f10c31bb672f1283e1083687d969b7bc92b2ca`.
+
+- Change: Merge pull request #212 from arnavam/fix/stg-549-officer-list
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@e495a7296ba6](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/e495a7296ba66236039532ef2b1ecb2098532a55)
+- Changes since 0.0.1-develop.159: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/3280f586c8f52082621a838b58657eea8476e845...e495a7296ba66236039532ef2b1ecb2098532a55
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.160.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.159
 
 <!-- source-commit: 3280f586c8f52082621a838b58657eea8476e845 version: 0.0.1-develop.159 -->
