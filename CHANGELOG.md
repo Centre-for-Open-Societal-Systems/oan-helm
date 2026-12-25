@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-campaigns-gateway 0.0.0-develop.38 (develop)
+
+- Merge pull request #43 from arnavam/chore/regenerate-openapi-permissions (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1362f967e129)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.38 (develop)
+
+- Merge pull request #43 from arnavam/chore/regenerate-openapi-permissions (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1362f967e129)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-25
+
 ### oan-a2c-ui 0.0.1-staging.19 (staging)
 
 - Merge pull request #213 from apoorvanengineer-cpu/feat/i18n-farmer (Centre-for-Open-Societal-Systems/oan_a2c_ui@56bf5dbdcaa1)

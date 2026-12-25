@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.38
+
+<!-- source-commit: 1362f967e129db5be6c8cb904cd80b810dfa6df4 version: 0.0.0-develop.38 -->
+Published 2026-12-25. Archive SHA-256 `9ceb4a74305fcf8e5284bd587f5f6a244e0bb6ddf4af0d986df7aecfc98b6581`.
+
+- Change: Merge pull request #43 from arnavam/chore/regenerate-openapi-permissions
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1362f967e129](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/1362f967e129db5be6c8cb904cd80b810dfa6df4)
+- Changes since 0.0.0-develop.37: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/87e6d6418915c82ce3ac92a7c8a458248d7dc15d...1362f967e129db5be6c8cb904cd80b810dfa6df4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.38` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.38.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.37
 
 <!-- source-commit: 87e6d6418915c82ce3ac92a7c8a458248d7dc15d version: 0.0.0-develop.37 -->
