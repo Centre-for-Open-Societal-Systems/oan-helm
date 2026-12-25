@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.32
+
+<!-- source-commit: 808bba5969b30ee7974cb8b3614841f10a0acdd3 version: 0.0.0-develop.32 -->
+Published 2026-12-25. Archive SHA-256 `2e1802827ff0dbda8e6f672a2d706e8eb4477cee70690342438f3b362b1647c2`.
+
+- Change: Merge pull request #63 from arnavam/ci/add-checks
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@808bba5969b3](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/808bba5969b30ee7974cb8b3614841f10a0acdd3)
+- Changes since 0.0.0-develop.31: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/808bba5969b30ee7974cb8b3614841f10a0acdd3...808bba5969b30ee7974cb8b3614841f10a0acdd3
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-gateway-0.0.0-develop.32.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.31
 
 <!-- source-commit: 808bba5969b30ee7974cb8b3614841f10a0acdd3 version: 0.0.0-develop.31 -->
