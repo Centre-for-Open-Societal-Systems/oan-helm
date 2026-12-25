@@ -88,6 +88,6 @@ another Python version or checkout. Earlier archives remain unchanged.
 ## ARTI branding (New Dev)
 
 New Dev sets `staffPortalTileIcons.iconBase64` to the ARTI sunrise symbol. `staffPortalBranding` creates a ConfigMap
-from `files/arti/` with the header logo and tab icons. The dev values mount it into the Staff Portal's `/app/public`
+from `staffPortalBranding.files` with the header logo and tab icons. The dev values mount it into the Staff Portal's `/app/public`
 and set `BRAND_NAME`, `BRAND_LOGO_URL` and `BRAND_FAVICON_URL`. The ConfigMap needs a Commons chart version that
 has `templates/staff-portal-branding.yaml`; the portal still starts with an older one, without the images.

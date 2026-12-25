@@ -1731,6 +1731,8 @@ objectStore:
 # Off by default: an environment turns it on and mounts it through openg2p-staff-portal-ui.staffPortalUi.
 staffPortalBranding:
   enabled: false
+  # File name: base64 content.
+  files: {}
 
 # ConfigMap with the eSignet login UI's language list, translations and logo (templates/esignet-ui-branding.yaml).
 # Off by default: an environment turns it on and mounts it through esignet.oidcUi.extraVolumes/extraVolumeMounts.
