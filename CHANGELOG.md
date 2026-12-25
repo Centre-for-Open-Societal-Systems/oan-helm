@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-campaigns-gateway 0.0.0-staging.17 (staging)
+
+- Merge pull request #42 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1e1988749c34)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.17 (staging)
+
+- Merge pull request #43 from arnavam/chore/regenerate-openapi-permissions (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1362f967e129)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-25
+
 ### openg2p-cropsown-registry 1.0.17-develop.126 (develop)
 
 - Close the multi-select list after a tick and keep it under its field (#529) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0f5e2045a776)
