@@ -56,7 +56,17 @@ class FarmerDevSettingsTests(unittest.TestCase):
             "sha256:fee4d5bfefd6cb16b1be0f4558b5170b21f0fdd3ac37c2789b4450d0a1385a97",
         )
 
-    def test_staging_farmer_does_not_use_new_dev_worker_settings(self):
+    def test_staging_keeps_approvals_in_the_worker(self):
+        # Without these the product leaves AWE off and ODK records get no approval.
+        worker = farmer_values("staging")["registry"]["celeryWorker"]
+        for name, value in WORKER_AWE.items():
+            with self.subTest(name=name):
+                self.assertEqual(worker["envVars"].get(name), value)
+        self.assertEqual(
+            worker.get("envVarsFrom", {}).get(AWE_PREFIX + "CLIENT_SECRET"),
+            {"secretKeyRef": {"name": "{{ .Release.Name }}-staff-portal", "key": "client_secret"}},
+        )
+
+    def test_staging_farmer_does_not_use_new_dev_worker_concurrency(self):
         worker = farmer_values("staging")["registry"]["celeryWorker"]["envVars"]
-        self.assertNotEqual({name: worker.get(name) for name in WORKER_AWE}, WORKER_AWE)
         self.assertNotIn("--concurrency=4", worker.get("CELERY_OPTS", "").split())
