@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-service 0.0.1-develop.148 (develop)
+
+- Merge pull request #288 from arnavam/fix/bank-status-product-terms-only (Centre-for-Open-Societal-Systems/oan_a2c_service@d70734dbe203)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-25
+
 ### oan-a2c-ui 0.0.1-develop.81 (develop)
 
 - Merge pull request #217 from arnavam/feat/bank-status-loan-details (Centre-for-Open-Societal-Systems/oan_a2c_ui@b6d1264811d1)
