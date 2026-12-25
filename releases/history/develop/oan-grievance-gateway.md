@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.161
+
+<!-- source-commit: c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a version: 0.0.1-develop.161 -->
+Published 2026-12-25. Archive SHA-256 `6519a353dbe06e1c42330dcfc151d6861cfe400942ff191a80727321175b6120`.
+
+- Change: Merge pull request #210 from arnavam/feat/officer-keycloak-prefill
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@c8f58ea7c5e5](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a)
+- Changes since 0.0.1-develop.160: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/e495a7296ba66236039532ef2b1ecb2098532a55...c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.161.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.160
 
 <!-- source-commit: e495a7296ba66236039532ef2b1ecb2098532a55 version: 0.0.1-develop.160 -->

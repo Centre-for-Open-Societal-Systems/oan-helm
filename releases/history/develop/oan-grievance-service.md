@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.161
+
+<!-- source-commit: c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a version: 0.0.1-develop.161 -->
+Published 2026-12-25. Archive SHA-256 `1498c50512f514f90af5991078509c164f840bbc41b5339f50f3835d6252bf8c`.
+
+- Change: Merge pull request #210 from arnavam/feat/officer-keycloak-prefill
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@c8f58ea7c5e5](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a)
+- Changes since 0.0.1-develop.160: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/e495a7296ba66236039532ef2b1ecb2098532a55...c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-develop.161` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-service-0.0.1-develop.161.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.160
 
 <!-- source-commit: e495a7296ba66236039532ef2b1ecb2098532a55 version: 0.0.1-develop.160 -->
