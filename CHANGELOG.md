@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-service 0.0.1-develop.150 (develop)
+
+- Merge pull request #291 from arnavam/fix/bank-agent-woreda-code (Centre-for-Open-Societal-Systems/oan_a2c_service@78ef5cd8a74f)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### oan-grievance-gateway 0.0.1-develop.159 (develop)
+
+- Merge pull request #213 from arnavam/fix/seed-area-match-by-code (Centre-for-Open-Societal-Systems/oan_grievance_service@3280f586c8f5)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.159 (develop)
+
+- Merge pull request #213 from arnavam/fix/seed-area-match-by-code (Centre-for-Open-Societal-Systems/oan_grievance_service@3280f586c8f5)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-25
+
 ### oan-reports-central 0.0.0-develop.15 (develop)
 
 - Merge pull request #8 from arnavam/feat/staff-iam-sign-in (Centre-for-Open-Societal-Systems/OAN_Reports_Central@9ca464f6ea86)

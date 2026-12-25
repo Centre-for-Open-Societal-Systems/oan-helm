@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.159
+
+<!-- source-commit: 3280f586c8f52082621a838b58657eea8476e845 version: 0.0.1-develop.159 -->
+Published 2026-12-25. Archive SHA-256 `8324292aa9709122f56e9266909582f6a76b2d59ecad70c0a5619e92c2a28567`.
+
+- Change: Merge pull request #213 from arnavam/fix/seed-area-match-by-code
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@3280f586c8f5](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/3280f586c8f52082621a838b58657eea8476e845)
+- Changes since 0.0.1-develop.158: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5...3280f586c8f52082621a838b58657eea8476e845
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.159.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.158
 
 <!-- source-commit: 8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5 version: 0.0.1-develop.158 -->

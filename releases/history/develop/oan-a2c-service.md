@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.150
+
+<!-- source-commit: 78ef5cd8a74f745b86815c5bf58ecefb3d0107b6 version: 0.0.1-develop.150 -->
+Published 2026-12-25. Archive SHA-256 `985afea70e411ecb75d7fe24849118864277ac41268184b3d228595a85d2780f`.
+
+- Change: Merge pull request #291 from arnavam/fix/bank-agent-woreda-code
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@78ef5cd8a74f](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/78ef5cd8a74f745b86815c5bf58ecefb3d0107b6)
+- Changes since 0.0.1-develop.149: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/af169241964c92f5696612cae72586b6890bae12...78ef5cd8a74f745b86815c5bf58ecefb3d0107b6
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.150` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.150.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.149
 
 <!-- source-commit: af169241964c92f5696612cae72586b6890bae12 version: 0.0.1-develop.149 -->
