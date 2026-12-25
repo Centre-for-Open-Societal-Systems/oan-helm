@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-ui 0.0.1-staging.19 (staging)
+
+- Merge pull request #213 from apoorvanengineer-cpu/feat/i18n-farmer (Centre-for-Open-Societal-Systems/oan_a2c_ui@56bf5dbdcaa1)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-25
+
 ### oan-grievance-ui 0.0.1-staging.15 (staging)
 
 - Merge pull request #125 from apoorvanengineer-cpu/fix/STG-551-officer-designation (Centre-for-Open-Societal-Systems/oan_grievance_ui@9b5194a55959)
