@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-cropsown-registry 1.0.17-develop.122 (develop)
+
+- Add a staff portal route for a farmer's lands (#522) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5cbaf28283d3)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-25
+
 ### openg2p-farmer-registry 1.0.13-develop.185 (develop)
 
 - Keep the location required while Woreda (Other) is empty, as on develop (Centre-for-Open-Societal-Systems/farmer-registry@4075835d3c6c)
