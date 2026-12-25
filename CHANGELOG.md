@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-da-services 0.0.11-develop.167 (develop)
+
+- Merge pull request #231 from VSV-Coders/feat/visit-plot-ref-optional (Centre-for-Open-Societal-Systems/oan_da_app_services@460fca1c986d)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-25
+
 ### oan-grievance-gateway 0.0.1-develop.156 (develop)
 
 - Merge pull request #206 from arnavam/fix/apisix-delegated-users (Centre-for-Open-Societal-Systems/oan_grievance_service@e060aff547c4)
