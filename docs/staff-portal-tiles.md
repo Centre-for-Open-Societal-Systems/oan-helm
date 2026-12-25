@@ -62,8 +62,8 @@ icon (`files/oan-tile-icon.png`, or `iconBase64`) on the tiles listed under `sta
 mnemonic. It updates only the icon column, in the IAM database the issuer-sync Job already uses. It does not
 call the register API, because registering overwrites the whole row (URL, order, API addresses). Only rows whose
 icon differs are written, so a rerun changes nothing; a listed tile that is not registered is waited for
-(`waitSeconds`) and then skipped. The Job fails, and the upgrade with it, if neither table
-exists or none of the listed tiles is registered. Default off; the dev overlay enables it.
+(`waitSeconds`) and then skipped. A tile still missing, or no table at all, is logged as a warning and the upgrade
+continues. Where both tables exist, both are updated. Default off; the dev overlay enables it.
 
 An application sends its own icon again whenever its chart is deployed. The Job therefore leaves a trigger,
 `oan_tile_icon`, on that table: a row written with the default OpenG2P icon (`defaultIconMd5`) is stored
