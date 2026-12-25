@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.158
+
+<!-- source-commit: 8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5 version: 0.0.1-develop.158 -->
+Published 2026-12-25. Archive SHA-256 `aab79b72e3da4b2299e66f8b52a48f3270492257eaa2cd6a15cdcf169c2fda50`.
+
+- Change: Merge pull request #211 from arnavam/fix/evidence-upload-limits
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@8dea5f8b55d4](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5)
+- Changes since 0.0.1-develop.157: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/d8a7d2dcb83a7cdec99955a29b220143df61f90a...8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.158.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.157
 
 <!-- source-commit: d8a7d2dcb83a7cdec99955a29b220143df61f90a version: 0.0.1-develop.157 -->

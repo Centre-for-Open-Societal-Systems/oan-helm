@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-grievance-gateway 0.0.1-develop.158 (develop)
+
+- Merge pull request #211 from arnavam/fix/evidence-upload-limits (Centre-for-Open-Societal-Systems/oan_grievance_service@8dea5f8b55d4)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.158 (develop)
+
+- Merge pull request #211 from arnavam/fix/evidence-upload-limits (Centre-for-Open-Societal-Systems/oan_grievance_service@8dea5f8b55d4)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-25
+
 ### oan-farmer-app-service 0.0.1-develop.18 (develop)
 
 - chore(apisix): regenerate gateway config for the delegated-users route (#23) (Centre-for-Open-Societal-Systems/oan_farmer_app_service@bee7c1e93cda)
