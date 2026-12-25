@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-commons-services 1.0.0-dev.84
+
+Previous version: 1.0.0-dev.83.
+
+- feat(commons-services): hide listed staff portal tiles (8b5ad972)
+
+## 2026-12-25
+
 ### oan-a2c-gateway 0.0.1-staging.29 (staging)
 
 - Merge pull request #287 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@05079d0a7a83)
