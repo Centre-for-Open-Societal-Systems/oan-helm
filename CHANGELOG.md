@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-gateway 0.0.1-staging.29 (staging)
+
+- Merge pull request #287 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@05079d0a7a83)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.29 (staging)
+
+- Merge pull request #282 from arnavam/feat/desk-admin-access (Centre-for-Open-Societal-Systems/oan_a2c_service@90b7a79a1802)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-25
+
 ### oan-farmer-app-gateway 0.0.1-develop.17 (develop)
 
 - Merge pull request #22 from arnavam/feat/integration-admin (Centre-for-Open-Societal-Systems/oan_farmer_app_service@ef23914b4163)
