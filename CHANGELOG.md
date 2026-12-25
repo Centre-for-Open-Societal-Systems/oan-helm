@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-cropsown-registry 1.0.17-develop.123 (develop)
+
+- Fix the farmer look-up and plan pick on screen (#520) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ff2ce23aca15)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-25
+
 ### oan-farmer-app-service 0.0.1-develop.16 (develop)
 
 - Merge pull request #20 from arnavam/feat/a2c-consent-request-routes (Centre-for-Open-Societal-Systems/oan_farmer_app_service@a0c9c5fd5b7b)
