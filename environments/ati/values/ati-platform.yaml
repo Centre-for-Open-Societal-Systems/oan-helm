@@ -168,18 +168,13 @@ ingress:
     service: apisix-gateway
     port: 80
     why: "DA app UI: Ingress class apisix of release da-app-ui (values/da-app-ui.yaml)."
-  # A2C, as grievance: the API and UI names go to APISIX (releases a2c-gateway and a2c-ui), the Frappe desk straight to
-  # Frappe's nginx. The values of its releases are in the app repositories (helm/environments/uat).
+  # A2C: the API and UI names go to APISIX (releases a2c-gateway and a2c-ui), as grievance. No route for the Frappe desk
+  # until desk access can be restricted. The values of its releases are in the app repositories (helm/environments/uat).
   - host: a2c-service-oan
     namespace: api6-gateway
     service: apisix-gateway
     port: 80
     why: "A2C API: APISIX routes of release a2c-gateway."
-  - host: a2c-service-desk-oan
-    namespace: a2c
-    service: a2c-frappe
-    port: 8080
-    why: "A2C Frappe desk, straight to Frappe's nginx: the gateway chart's desk route only answers HTTPS at APISIX, and HTTPS ends at Traefik here."
   - host: a2c-oan
     namespace: api6-gateway
     service: apisix-gateway
