@@ -645,6 +645,13 @@ keycloak-init:
   realms:
     partner:
       clients: []
+# Roll the Staff Portal when its branding ConfigMap changes: files mounted by subPath are read only at pod start.
+# The first two restate the chart default, because Helm replaces a list whole.
+configMapChangePodRollout:
+  deployments:
+    - '{{ .Release.Name }}-awe-ui'
+    - '{{ .Release.Name }}-cm-ui'
+    - '{{ .Release.Name }}-staff-portal-ui'
 staffPortalBranding:
   enabled: true
   # Derived from the ARTI vector artwork: alternate logo, sunrise symbol, tab and touch icons.
