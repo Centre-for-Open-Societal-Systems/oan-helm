@@ -2,7 +2,7 @@
 {{- /*
   Put the OAN icon on the staff portal tiles that still carry the default one.
 
-  The tiles are rows of the IAM "applications" table, and each is registered by the chart that owns the
+  The tiles are rows of the IAM applications table (staff_portal_applications before IAM 1.5), and each is registered by the chart that owns the
   application, with that chart's own icon. A register call overwrites the whole row (URL, order, API addresses),
   so it is not used here: this Job (files/staff-portal-tile-icons.sh) updates only the icon column of the listed
   tiles, the way templates/iam-login-provider-issuer-sync.yaml updates its rows. Rows whose icon already matches
@@ -29,7 +29,9 @@ data:
   icon.b64: {{ $icon | quote }}
   mnemonics.txt: |
     {{- range $c.tiles }}
+    {{- if not (and $.Values.consentStaffPortalTile.enabled (eq . $.Values.consentStaffPortalTile.clientId)) }}
     {{ . }}
+    {{- end }}
     {{- end }}
   run.sh: |
     {{- .Files.Get "files/staff-portal-tile-icons.sh" | nindent 4 }}
