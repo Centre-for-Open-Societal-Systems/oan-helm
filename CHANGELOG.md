@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-cropsown-registry 1.0.17-develop.126 (develop)
+
+- Close the multi-select list after a tick and keep it under its field (#529) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0f5e2045a776)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-25
+
 ### oan-grievance-gateway 0.0.1-develop.162 (develop)
 
 - Merge pull request #215 from arnavam/feat/skip-duplicate-check-voice (Centre-for-Open-Societal-Systems/oan_grievance_service@e65917a78c6e)
