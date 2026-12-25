@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-ui 0.0.1-develop.81 (develop)
+
+- Merge pull request #217 from arnavam/feat/bank-status-loan-details (Centre-for-Open-Societal-Systems/oan_a2c_ui@b6d1264811d1)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-25
+
 ### oan-a2c-ui 0.0.1-develop.80 (develop)
 
 - Merge pull request #216 from arnavam/fix/lead-consent-farmer-details (Centre-for-Open-Societal-Systems/oan_a2c_ui@e20ed2cbf97a)

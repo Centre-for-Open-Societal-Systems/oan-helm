@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.81
+
+<!-- source-commit: b6d1264811d12943294f6d24e195eca400e1ac31 version: 0.0.1-develop.81 -->
+Published 2026-12-25. Archive SHA-256 `5d49ad33cf06f3c25987a779552a7b4a9104ba32076d1eafa0569096bd456893`.
+
+- Change: Merge pull request #217 from arnavam/feat/bank-status-loan-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@b6d1264811d1](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/b6d1264811d12943294f6d24e195eca400e1ac31)
+- Changes since 0.0.1-develop.80: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/e20ed2cbf97af3e385b2d910bc35261ad0729ee2...b6d1264811d12943294f6d24e195eca400e1ac31
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.81@sha256:0861b92546a834f38d9a9ec68032c89356989a8d993de9d68ca5e9e7d0f6c5bc` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.81.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.80
 
 <!-- source-commit: e20ed2cbf97af3e385b2d910bc35261ad0729ee2 version: 0.0.1-develop.80 -->
