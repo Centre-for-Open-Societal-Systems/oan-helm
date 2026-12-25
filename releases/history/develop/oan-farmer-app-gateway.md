@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.17
+
+<!-- source-commit: ef23914b416355b6dae3d9ec453caec786f90651 version: 0.0.1-develop.17 -->
+Published 2026-12-25. Archive SHA-256 `b8ca9d104f8a0dd5a253a1b5c027e4f0bad665d1cd05778a47b55dc3a5e42491`.
+
+- Change: Merge pull request #22 from arnavam/feat/integration-admin
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@ef23914b4163](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/ef23914b416355b6dae3d9ec453caec786f90651)
+- Changes since 0.0.1-develop.15: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be...ef23914b416355b6dae3d9ec453caec786f90651
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-gateway-0.0.1-develop.17.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.15
 
 <!-- source-commit: a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be version: 0.0.1-develop.15 -->
