@@ -68,3 +68,8 @@ The Garage UI is a separate release, **`garage-ui`** (`install/garage-ui.sh`, af
 | Ingress | Front door: RKE2's **Traefik** (IngressClass `traefik`, LoadBalancer 10.1.165.53), which ends HTTPS and forwards to the Istio gateway (ClusterIP), which routes by the charts' VirtualServices. Traefik's CRDs include the Kubernetes Gateway API, so use `gateways.networking.istio.io` with kubectl |
 | Not installed | cert-manager, Prometheus operator |
 | App namespaces | commons, farmer, crop, live, da-registry, a2c, grievance, farmer-app, da-app (created by ATI in Rancher, each in its own Rancher project); infra, db-proxy, istio-system (this environment) |
+
+## Delivery through Jenkins
+
+Once installed, ati-platform and Commons are delivered from `main` by the gated job `oan-helm-ati`: plan, deploy with
+smoke check and automatic rollback, rollback. See [docs/ati-delivery.md](../../docs/ati-delivery.md).
