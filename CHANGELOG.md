@@ -10,6 +10,15 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-commons-services 1.0.0-dev.81
+
+Previous version: 1.0.0-dev.80.
+
+- fix(commons): register the Consent Manager tile with the OAN icon (569abe97)
+- fix(commons): set tile icons on either IAM table name, fail when nothing matches (138a8dc5)
+
+## 2026-12-25
+
 ### oan-da-services 0.0.11-staging.35 (staging)
 
 - Merge pull request #232 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@9fb1f6d77504)
