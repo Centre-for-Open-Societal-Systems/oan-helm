@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-grievance-gateway 0.0.1-develop.156 (develop)
+
+- Merge pull request #206 from arnavam/fix/apisix-delegated-users (Centre-for-Open-Societal-Systems/oan_grievance_service@e060aff547c4)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.156 (develop)
+
+- Merge pull request #206 from arnavam/fix/apisix-delegated-users (Centre-for-Open-Societal-Systems/oan_grievance_service@e060aff547c4)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-25
+
 ### oan-grievance-gateway 0.0.1-develop.155 (develop)
 
 - Merge pull request #204 from arnavam/fix/reassign-one-level-up (Centre-for-Open-Societal-Systems/oan_grievance_service@4986a02e6fcf)

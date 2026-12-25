@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.156
+
+<!-- source-commit: e060aff547c4c1260ecd8f4105a9b386a738c897 version: 0.0.1-develop.156 -->
+Published 2026-12-25. Archive SHA-256 `5795cc634132e7dc244073063b1a0782a810a9ef92d7ef4590585d4ea083d157`.
+
+- Change: Merge pull request #206 from arnavam/fix/apisix-delegated-users
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@e060aff547c4](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/e060aff547c4c1260ecd8f4105a9b386a738c897)
+- Changes since 0.0.1-develop.155: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/4986a02e6fcfb7b03bcaaee01afe8db19b372721...e060aff547c4c1260ecd8f4105a9b386a738c897
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.156.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.155
 
 <!-- source-commit: 4986a02e6fcfb7b03bcaaee01afe8db19b372721 version: 0.0.1-develop.155 -->
