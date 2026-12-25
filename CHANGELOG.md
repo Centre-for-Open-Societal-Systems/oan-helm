@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-cropsown-registry 1.0.17-develop.125 (develop)
+
+- Show who entered and approved each crop stage (#523) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a095c99cad42)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-25
+
 ### oan-identitygovernance-ui 0.0.0-develop.18 (develop)
 
 - Merge pull request #22 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@44bdfecd1b34)
