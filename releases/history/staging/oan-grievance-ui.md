@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.15
+
+<!-- source-commit: 9b5194a55959251aad14b043fbddc4a3a93ef777 version: 0.0.1-staging.15 -->
+Published 2026-12-25. Archive SHA-256 `7007232f1e769e31735c6584b0167e5cb6fe138f18ddc9fe00615546ba108122`.
+
+- Change: Merge pull request #125 from apoorvanengineer-cpu/fix/STG-551-officer-designation
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@9b5194a55959](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/9b5194a55959251aad14b043fbddc4a3a93ef777)
+- Changes since 0.0.1-staging.14: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/5b7fa466f8117403e18a9c7bdeb8fc8b4cc1a18a...9b5194a55959251aad14b043fbddc4a3a93ef777
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-staging.15@sha256:28a954ea65527cd771daa50671346e7cea11c5b8e5b06e01e7e292b7867fecff` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-ui-0.0.1-staging.15.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.14
 
 <!-- source-commit: 5b7fa466f8117403e18a9c7bdeb8fc8b4cc1a18a version: 0.0.1-staging.14 -->
