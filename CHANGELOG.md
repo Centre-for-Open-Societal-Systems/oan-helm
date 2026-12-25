@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### openg2p-farmer-registry 1.0.13-develop.186 (develop)
+
+- Fail the seed checks when a record page copy differs from its form section (Centre-for-Open-Societal-Systems/farmer-registry@97e2bb718657)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-25
+
 ### oan-a2c-service 0.0.1-develop.145 (develop)
 
 - Merge pull request #284 from arnavam/fix/consent-scoped-basic-profile (Centre-for-Open-Societal-Systems/oan_a2c_service@3833746ca08e)
