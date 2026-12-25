@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-service 0.0.1-develop.144 (develop)
+
+- Merge pull request #283 from arnavam/fix/qa-partner-iam-service (Centre-for-Open-Societal-Systems/oan_a2c_service@2e99052d1fbf)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-25
+
 ### oan-campaigns-gateway 0.0.0-develop.39 (develop)
 
 - Merge pull request #43 from arnavam/chore/regenerate-openapi-permissions (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@1362f967e129)
