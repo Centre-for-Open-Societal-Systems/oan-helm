@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-reports-central 0.0.0-develop.15 (develop)
+
+- Merge pull request #8 from arnavam/feat/staff-iam-sign-in (Centre-for-Open-Societal-Systems/OAN_Reports_Central@9ca464f6ea86)
+- Images and rollback: [releases/history/develop/oan-reports-central.md](releases/history/develop/oan-reports-central.md)
+
+## 2026-12-25
+
 ### oan-a2c-service 0.0.1-develop.149 (develop)
 
 - Merge pull request #290 from arnavam/fix/bank-helpdesk-loan-terms (Centre-for-Open-Societal-Systems/oan_a2c_service@af169241964c)
