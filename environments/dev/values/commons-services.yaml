@@ -251,6 +251,20 @@ openg2p-staff-portal-ui:
     envVars:
       COOKIE_DOMAIN: .development.oanstaging.com
       IAM_URL: https://staff-iam.development.oanstaging.com
+      BRAND_NAME: OpenAgriNet Ethiopia
+      BRAND_LOGO_URL: /arti-header-logo.png
+      BRAND_FAVICON_URL: /arti-favicon.png
+    # ARTI logo and tab icons (see staffPortalBranding). Optional: a chart without the ConfigMap still starts.
+    extraVolumes:
+      - name: arti-branding
+        configMap:
+          name: '{{ .Release.Name }}-staff-portal-branding'
+          optional: true
+    extraVolumeMounts:
+      - { name: arti-branding, mountPath: /app/public/arti-header-logo.png, subPath: arti-header-logo.png, readOnly: true }
+      - { name: arti-branding, mountPath: /app/public/arti-favicon.png, subPath: arti-favicon.png, readOnly: true }
+      - { name: arti-branding, mountPath: /app/public/favicon.ico, subPath: favicon.ico, readOnly: true }
+      - { name: arti-branding, mountPath: /app/public/apple-touch-icon.png, subPath: apple-touch-icon.png, readOnly: true }
     istio:
       virtualservice:
         gateway: istio-system/development
@@ -631,9 +645,15 @@ keycloak-init:
   realms:
     partner:
       clients: []
-# OAN icon on the staff portal tiles that still carry the default one (templates/staff-portal-tile-icons.yaml).
+staffPortalBranding:
+  enabled: true
+# ARTI sunrise symbol (80x80 PNG) on the listed staff portal tiles (templates/staff-portal-tile-icons.yaml).
+# MinIO, Keycloak and Superset are not listed and keep their own logos.
 staffPortalTileIcons:
   enabled: true
+  iconBase64: &artiTileIcon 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
+consentStaffPortalTile:
+  iconBase64: *artiTileIcon
 # Run the tile icon Job on every upgrade, so listed tiles are corrected even if its trigger could not be set.
 hookStamps:
   force: [staff-portal-tile-icons]

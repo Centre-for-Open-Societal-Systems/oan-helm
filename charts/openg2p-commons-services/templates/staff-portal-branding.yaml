@@ -1,0 +1,19 @@
+{{- /*
+  Staff Portal header logo and tab icons. The image serves /app/public, so the environment values mount
+  these files there (openg2p-staff-portal-ui.staffPortalUi.extraVolumes/extraVolumeMounts) and point
+  BRAND_LOGO_URL and BRAND_FAVICON_URL at them.
+*/ -}}
+{{- if .Values.staffPortalBranding.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-staff-portal-branding
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: staff-portal-branding
+binaryData:
+{{- range $path, $_ := .Files.Glob "files/arti/*" }}
+  {{ base $path }}: {{ $.Files.Get $path | b64enc }}
+{{- end }}
+{{- end }}

@@ -1727,6 +1727,11 @@ objectStore:
     # Buckets the base chart's init Job does not create.
     buckets: a2c-webhook
 
+# ConfigMap with the Staff Portal header logo and tab icons (templates/staff-portal-branding.yaml).
+# Off by default: an environment turns it on and mounts it through openg2p-staff-portal-ui.staffPortalUi.
+staffPortalBranding:
+  enabled: false
+
 # ConfigMap with the eSignet login UI's language list, translations and logo (templates/esignet-ui-branding.yaml).
 # Off by default: an environment turns it on and mounts it through esignet.oidcUi.extraVolumes/extraVolumeMounts.
 esignetUiBranding:
