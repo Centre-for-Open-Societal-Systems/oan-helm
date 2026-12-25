@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-farmer-app-service 0.0.1-develop.18 (develop)
+
+- chore(apisix): regenerate gateway config for the delegated-users route (#23) (Centre-for-Open-Societal-Systems/oan_farmer_app_service@bee7c1e93cda)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-25
+
 ### openg2p-cropsown-registry 1.0.17-develop.125 (develop)
 
 - Show who entered and approved each crop stage (#523) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a095c99cad42)

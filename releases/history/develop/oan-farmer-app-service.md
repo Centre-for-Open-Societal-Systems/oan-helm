@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.18
+
+<!-- source-commit: bee7c1e93cda38ed054d4603c0e2392ff208f176 version: 0.0.1-develop.18 -->
+Published 2026-12-25. Archive SHA-256 `23bb8cb3223432f52dfd29053c11417a894a7c60ffadb7f377bd448fd93a7668`.
+
+- Change: chore(apisix): regenerate gateway config for the delegated-users route (#23)
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@bee7c1e93cda](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/bee7c1e93cda38ed054d4603c0e2392ff208f176)
+- Changes since 0.0.1-develop.17: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/ef23914b416355b6dae3d9ec453caec786f90651...bee7c1e93cda38ed054d4603c0e2392ff208f176
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-farmer-app-service/farmer-app-service:0.0.1-develop.18@sha256:11626427ca1b206b067c8b473705ea8b6910e77599d5cb8e47efac7a07f546b8` |
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-service-0.0.1-develop.18.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.17
 
 <!-- source-commit: ef23914b416355b6dae3d9ec453caec786f90651 version: 0.0.1-develop.17 -->
