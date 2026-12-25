@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-25
 
+### oan-a2c-ui 0.0.1-develop.80 (develop)
+
+- Merge pull request #216 from arnavam/fix/lead-consent-farmer-details (Centre-for-Open-Societal-Systems/oan_a2c_ui@e20ed2cbf97a)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-25
+
 ### openg2p-commons-services 1.0.0-dev.84
 
 Previous version: 1.0.0-dev.83.
