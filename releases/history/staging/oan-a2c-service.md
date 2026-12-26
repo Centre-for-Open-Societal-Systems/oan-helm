@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.33
+
+<!-- source-commit: 1fb0328228326897704bc441f074327946df7fc7 version: 0.0.1-staging.33 -->
+Published 2026-12-26. Archive SHA-256 `2f5ad9d465d49b8826d38d77830ddf3fe8b714e98b9379c13a2eb8dd0863604f`.
+
+- Change: Merge pull request #311 from arnavam/fix/da-services-gateway
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@1fb032822832](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/1fb0328228326897704bc441f074327946df7fc7)
+- Changes since 0.0.1-staging.32: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/8d3e2f5b0220eb0b752da46e1af6e05340606205...1fb0328228326897704bc441f074327946df7fc7
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.33` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.33.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.32
 
 <!-- source-commit: 8d3e2f5b0220eb0b752da46e1af6e05340606205 version: 0.0.1-staging.32 -->

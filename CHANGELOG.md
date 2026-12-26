@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-gateway 0.0.1-staging.33 (staging)
+
+- Merge pull request #312 from arnavam/promote/develop-to-staging-20261226-3 (Centre-for-Open-Societal-Systems/oan_a2c_service@935c5521c597)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.33 (staging)
+
+- Merge pull request #311 from arnavam/fix/da-services-gateway (Centre-for-Open-Societal-Systems/oan_a2c_service@1fb032822832)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-service 0.0.1-develop.164 (develop)
 
 - Merge pull request #311 from arnavam/fix/da-services-gateway (Centre-for-Open-Societal-Systems/oan_a2c_service@1fb032822832)
