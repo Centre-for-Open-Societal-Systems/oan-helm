@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.165
+
+<!-- source-commit: 4ce71f172cc817add8f3e846fc493a6f834da90e version: 0.0.1-develop.165 -->
+Published 2026-12-26. Archive SHA-256 `ce0edf564c10476b6af1f188e4c550a900966db952089a8aa06739cf85458f55`.
+
+- Change: Merge pull request #313 from arnavam/feat/lead-current-loan-amount
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@4ce71f172cc8](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/4ce71f172cc817add8f3e846fc493a6f834da90e)
+- Changes since 0.0.1-develop.164: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/1fb0328228326897704bc441f074327946df7fc7...4ce71f172cc817add8f3e846fc493a6f834da90e
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.165` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.165.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.164
 
 <!-- source-commit: 1fb0328228326897704bc441f074327946df7fc7 version: 0.0.1-develop.164 -->

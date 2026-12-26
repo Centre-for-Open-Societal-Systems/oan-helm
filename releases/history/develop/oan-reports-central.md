@@ -2,6 +2,28 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.24
+
+<!-- source-commit: 347806fd37816855a626471aeb1fe7f85eccbc75 version: 0.0.0-develop.24 -->
+Published 2026-12-26. Archive SHA-256 `bb2d1fc4ed93ef35f837487531d20c8aa87ca57076f563c7bbf7da93196b489d`.
+
+- Change: Merge pull request #12 from arnavam/feat/staging-qa-delivery
+- Source: [Centre-for-Open-Societal-Systems/OAN_Reports_Central@347806fd3781](https://github.com/Centre-for-Open-Societal-Systems/OAN_Reports_Central/commit/347806fd37816855a626471aeb1fe7f85eccbc75)
+- Changes since 0.0.0-develop.21: https://github.com/Centre-for-Open-Societal-Systems/OAN_Reports_Central/compare/ffb42bab5f35e4cded0c8720d0fb2dad8d4c589c...347806fd37816855a626471aeb1fe7f85eccbc75
+
+| Values path | Image |
+| --- | --- |
+| `ecr.image` | `alpine/k8s:1.31.4` |
+| `api.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/oan/oan_reports_central/oan-report-central-api:0.0.0.develop.1@sha256:0ec4d0e26dddac07218324bf7ce73dea46410d2ac651c70a5760f7c3ba9b3a55` |
+| `web.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/oan/oan_reports_central/oan-report-central-ui:0.0.0.develop.1@sha256:fd44b4161e1e60cc004e767181724c84b00730fc0ff7213183bf327092580264` |
+| `postgresql.image` | `postgres:16-alpine` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-reports-central https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-reports-central-0.0.0-develop.24.tgz -n reports --reset-values -f helm/oan-reports-central/values-dev-registries.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.21
 
 <!-- source-commit: ffb42bab5f35e4cded0c8720d0fb2dad8d4c589c version: 0.0.0-develop.21 -->

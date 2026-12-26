@@ -10,6 +10,28 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-reports-central 0.0.0-develop.24 (develop)
+
+- Merge pull request #12 from arnavam/feat/staging-qa-delivery (Centre-for-Open-Societal-Systems/OAN_Reports_Central@347806fd3781)
+- Images and rollback: [releases/history/develop/oan-reports-central.md](releases/history/develop/oan-reports-central.md)
+
+### oan-a2c-service 0.0.1-develop.165 (develop)
+
+- Merge pull request #313 from arnavam/feat/lead-current-loan-amount (Centre-for-Open-Societal-Systems/oan_a2c_service@4ce71f172cc8)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### oan-grievance-gateway 0.0.1-develop.169 (develop)
+
+- Merge pull request #226 from arnavam/fix/integration-admin-perm-race (Centre-for-Open-Societal-Systems/oan_grievance_service@3826a87d6365)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.169 (develop)
+
+- Merge pull request #226 from arnavam/fix/integration-admin-perm-race (Centre-for-Open-Societal-Systems/oan_grievance_service@3826a87d6365)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-ui 0.0.1-develop.85 (develop)
 
 - Merge pull request #226 from arnavam/fix/agent-picker-paging (Centre-for-Open-Societal-Systems/oan_a2c_ui@ab0595b7ad22)
