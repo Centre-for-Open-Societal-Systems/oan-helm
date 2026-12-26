@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-service 0.0.1-develop.158 (develop)
+
+- Merge pull request #302 from arnavam/fix/lead-assignee-work-perm (Centre-for-Open-Societal-Systems/oan_a2c_service@03231fe0ad16)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-dashboards 0.0.0-develop.88 (develop)
 
 - Merge pull request #34 from arnavam/feat/a2c-location-codes (Centre-for-Open-Societal-Systems/oan_dashboards@cc3966028855)
