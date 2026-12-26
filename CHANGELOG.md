@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### openg2p-farmer-registry 1.0.14-develop.189 (develop)
+
+- chore: bump release version to 1.0.14 (Centre-for-Open-Societal-Systems/farmer-registry@090ea56ee0fa)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-26
+
 ### openg2p-cropsown-registry 1.0.18-develop.130 (develop)
 
 - Remove the read-only land map from the crop intake forms (#533) (Centre-for-Open-Societal-Systems/cropsown-regsitry@975a6e5bd396)
