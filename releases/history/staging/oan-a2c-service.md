@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.31
+
+<!-- source-commit: baeb8c1b6a58fd1a3169460e4d769e9ed14910c1 version: 0.0.1-staging.31 -->
+Published 2026-12-26. Archive SHA-256 `1645446427c90c7da5a3be973d4c8d574a7e7c0b90f88e320178079e5d615a5c`.
+
+- Change: Merge pull request #299 from arnavam/feat/dashboard-location-codes
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@baeb8c1b6a58](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/baeb8c1b6a58fd1a3169460e4d769e9ed14910c1)
+- Changes since 0.0.1-staging.30: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/d70734dbe203367dcd73a6ea86a8bd23669d28cd...baeb8c1b6a58fd1a3169460e4d769e9ed14910c1
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.31` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.31.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.30
 
 <!-- source-commit: d70734dbe203367dcd73a6ea86a8bd23669d28cd version: 0.0.1-staging.30 -->

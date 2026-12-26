@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-gateway 0.0.1-staging.31 (staging)
+
+- Merge pull request #303 from arnavam/promote/develop-to-staging-20261226 (Centre-for-Open-Societal-Systems/oan_a2c_service@6eae260bf207)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.31 (staging)
+
+- Merge pull request #299 from arnavam/feat/dashboard-location-codes (Centre-for-Open-Societal-Systems/oan_a2c_service@baeb8c1b6a58)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-grievance-gateway 0.0.1-staging.34 (staging)
 
 - Merge pull request #221 from arnavam/promote/develop-to-staging-20261226-2 (Centre-for-Open-Societal-Systems/oan_grievance_service@a4d99eea9003)
