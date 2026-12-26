@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-farmer-app-service 0.0.1-develop.19 (develop)
+
+- Merge pull request #24 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_farmer_app_service@9f0933ef0d88)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-26
+
 ### oan-grievance-gateway 0.0.1-develop.167 (develop)
 
 - Merge pull request #223 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_grievance_service@0e54ee28ea92)

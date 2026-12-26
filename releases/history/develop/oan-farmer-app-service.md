@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.19
+
+<!-- source-commit: 9f0933ef0d883308d9ed4a606215111dbd1743cd version: 0.0.1-develop.19 -->
+Published 2026-12-26. Archive SHA-256 `a4ec2e981fca2cb61a9a23f04b4948f2843f9e28deaf73596382e10017d4bbfc`.
+
+- Change: Merge pull request #24 from arnavam/fix/frappe-service-no-xtrace
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@9f0933ef0d88](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/9f0933ef0d883308d9ed4a606215111dbd1743cd)
+- Changes since 0.0.1-develop.18: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/bee7c1e93cda38ed054d4603c0e2392ff208f176...9f0933ef0d883308d9ed4a606215111dbd1743cd
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-farmer-app-service/farmer-app-service:0.0.1-develop.19@sha256:79104f56b84ba277ae4b93a000978e34c1d5fcfc34c21c301d8899ee336a83dd` |
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-service-0.0.1-develop.19.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.18
 
 <!-- source-commit: bee7c1e93cda38ed054d4603c0e2392ff208f176 version: 0.0.1-develop.18 -->
