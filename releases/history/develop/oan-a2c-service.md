@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.159
+
+<!-- source-commit: baeb8c1b6a58fd1a3169460e4d769e9ed14910c1 version: 0.0.1-develop.159 -->
+Published 2026-12-26. Archive SHA-256 `d8e7b27dac443b4a51d417765dabde5d69a1e03eac0a88dc1c2722d640a8dd8f`.
+
+- Change: Merge pull request #299 from arnavam/feat/dashboard-location-codes
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@baeb8c1b6a58](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/baeb8c1b6a58fd1a3169460e4d769e9ed14910c1)
+- Changes since 0.0.1-develop.158: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/03231fe0ad16d6ed41186844be5003b943d54ab1...baeb8c1b6a58fd1a3169460e4d769e9ed14910c1
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.159` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.159.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.158
 
 <!-- source-commit: 03231fe0ad16d6ed41186844be5003b943d54ab1 version: 0.0.1-develop.158 -->
