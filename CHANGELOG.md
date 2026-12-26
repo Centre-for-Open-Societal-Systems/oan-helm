@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-service 0.0.1-develop.157 (develop)
+
+- Merge pull request #301 from arnavam/feat/openg2p-farmer-id-subject (Centre-for-Open-Societal-Systems/oan_a2c_service@e6b7bcbf0854)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### openg2p-commons-services 1.0.0-dev.86
 
 Previous version: 1.0.0-dev.85.
