@@ -1,5 +1,5 @@
 # Staging shared dashboard: the staging image of oan_dashboards, with staff sign-in, reading each registry's dashboard API.
-# A2C and Grievance are off here. dashboardApiAuth stays off until QA has the oan-dashboards client and its Secret:
+# Grievance is off here, and A2C has no qa gateway. dashboardApiAuth stays off until QA has the oan-dashboards client and its Secret:
 # without the Secret the pod does not start.
 image:
   repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan_dashboards/oan-dashboards
@@ -8,6 +8,8 @@ dashboardServices:
   FARMER_REGISTRY_DASHBOARD_API_URL: http://farmer-registry-dashboard-api.farmer
   CROPSOWN_REGISTRY_DASHBOARD_API_URL: http://cropsown-registry-dashboard-api.crop
   LIVESTOCK_REGISTRY_DASHBOARD_API_URL: http://livestock-registry-dashboard-api.live
+  A2C_DASHBOARD_API_URL: https://a2c-develop-gateway.oanstaging.com
+  A2C_DASHBOARD_API_CHARTS_PATH: /v1/charts
 # Staff IAM sign-in. Without it the dashboards let nobody in.
 env:
   IAM_URL: https://staff-iam.qa.oanstaging.com
