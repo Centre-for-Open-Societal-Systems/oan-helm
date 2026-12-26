@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-reports-central 0.0.0-develop.19 (develop)
+
+- Merge pull request #10 from arnavam/fix/a2c-provider-bank-name (Centre-for-Open-Societal-Systems/OAN_Reports_Central@402a009620be)
+- Images and rollback: [releases/history/develop/oan-reports-central.md](releases/history/develop/oan-reports-central.md)
+
+## 2026-12-26
+
 ### oan-dashboards 0.0.0-develop.86 (develop)
 
 - Merge pull request #33 from arnavam/fix/a2c-provider-names-source-line (Centre-for-Open-Societal-Systems/oan_dashboards@44470778d30c)
