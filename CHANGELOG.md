@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### openg2p-farmer-registry 1.0.13-develop.187 (develop)
+
+- Return Farmer status in list results (#558) (Centre-for-Open-Societal-Systems/farmer-registry@049b81c0d7d4)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-26
+
 ### oan-a2c-gateway 0.0.1-develop.160 (develop)
 
 - Merge pull request #306 from arnavam/fix/profile-registry-phone (Centre-for-Open-Societal-Systems/oan_a2c_service@c6e8801db660)
