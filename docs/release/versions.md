@@ -219,5 +219,6 @@ release `da-registry` in the namespace `da-registry` on both clusters.
 | 7 | Rancher and Kubernetes versions differ | Staging rehearsals do not prove New Dev behavior for platform changes |
 | 8 | Staging has no Crop sown dashboard, yet `oan-dashboards` on staging is configured to read the Crop sown dashboard API | The Crop sown tile on the staging shared dashboard has no source |
 
-Item 8 source: `environments/staging/values/oan-dashboards.yaml` (key `CROPSOWN_REGISTRY_DASHBOARD_API_URL`)
+Item 8 source: the staging shared dashboard values (key `CROPSOWN_REGISTRY_DASHBOARD_API_URL`; now
+`helm/oan-dashboards/values-staging.yaml` in `oan_dashboards`, branch `staging`)
 and the Deployment list of the namespace `crop` on staging, which has no dashboard API.
