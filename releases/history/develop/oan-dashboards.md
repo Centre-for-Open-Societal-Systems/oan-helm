@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.90
+
+<!-- source-commit: 3ffafaac6084db609c0d42c52818082bbdb5fa1e version: 0.0.0-develop.90 -->
+Published 2026-12-26. Archive SHA-256 `27afa4a2b338cbb51c35f9cdbe15b8ed87ed1df2bbf299889b676bad51e23a76`.
+
+- Change: Merge pull request #35 from arnavam/feat/a2c-disbursed-label
+- Source: [Centre-for-Open-Societal-Systems/oan_dashboards@3ffafaac6084](https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/commit/3ffafaac6084db609c0d42c52818082bbdb5fa1e)
+- Changes since 0.0.0-develop.88: https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/compare/cc396602885584b445b6fa96b751a829bf608d82...3ffafaac6084db609c0d42c52818082bbdb5fa1e
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan_dashboards/oan-dashboards:0.0.0-develop.21@sha256:cfaf8578f50d5e1e40c3a57a0b2eac25b8c917a9f3d72838011503dbc976495f` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-dashboards https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-dashboards-0.0.0-develop.90.tgz -n commons --reset-values -f helm/oan-dashboards/values-dev.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.88
 
 <!-- source-commit: cc396602885584b445b6fa96b751a829bf608d82 version: 0.0.0-develop.88 -->
