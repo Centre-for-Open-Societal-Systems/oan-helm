@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-gateway 0.0.1-develop.165 (develop)
+
+- Merge pull request #220 from arnavam/feat/user-type-view (Centre-for-Open-Societal-Systems/oan_grievance_service@65b82fd8112b)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.165 (develop)
+
+- Merge pull request #220 from arnavam/feat/user-type-view (Centre-for-Open-Societal-Systems/oan_grievance_service@65b82fd8112b)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-grievance-ui 0.0.1-develop.99 (develop)
 
 - Merge pull request #133 from arnavam/feat/user-type-view (Centre-for-Open-Societal-Systems/oan_grievance_ui@81578392a336)
