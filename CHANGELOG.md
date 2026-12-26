@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-identitygovernance-ui 0.0.0-develop.19 (develop)
+
+- Merge pull request #22 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@44bdfecd1b34)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+## 2026-12-26
+
 ### openg2p-cropsown-registry 1.0.17-develop.128 (develop)
 
 - Merge pull request #530 from Centre-for-Open-Societal-Systems/fix/add-missing-columns-on-upgrade (Centre-for-Open-Societal-Systems/cropsown-regsitry@9647ed291a66)
