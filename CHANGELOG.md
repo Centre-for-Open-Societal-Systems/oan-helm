@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-service 0.0.1-develop.163 (develop)
+
+- Merge pull request #310 from arnavam/feat/consent-both-subject-id-types (Centre-for-Open-Societal-Systems/oan_a2c_service@90920858708b)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-farmer-app-service 0.0.1-develop.19 (develop)
 
 - Merge pull request #24 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_farmer_app_service@9f0933ef0d88)
