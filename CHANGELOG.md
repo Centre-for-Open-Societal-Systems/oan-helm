@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### openg2p-commons-services 1.0.0-dev.85
+
+Previous version: 1.0.0-dev.84.
+
+- chore(openg2p-commons-services): bundle oan-aggregation-api 0.0.0-develop.28 (8a9c8534)
+
+## 2026-12-26
+
 ### oan-a2c-service 0.0.1-develop.156 (develop)
 
 - Merge pull request #297 from arnavam/feat/lead-work-permission-type (Centre-for-Open-Societal-Systems/oan_a2c_service@3a7d9c39bad4)
