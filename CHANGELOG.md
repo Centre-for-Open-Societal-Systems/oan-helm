@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-aggregation-api 0.0.0-develop.28 (develop)
+
+- Merge pull request #17 from arnavam/feat/farmer-id-subject (Centre-for-Open-Societal-Systems/oan-aggregation-api@eda9895739d1)
+- Images and rollback: [releases/history/develop/oan-aggregation-api.md](releases/history/develop/oan-aggregation-api.md)
+
+## 2026-12-26
+
 ### oan-grievance-ui 0.0.1-staging.16 (staging)
 
 - Merge pull request #131 from arnavam/fix/attachment-allowance-per-status (Centre-for-Open-Societal-Systems/oan_grievance_ui@44b8b59cb7fa)
