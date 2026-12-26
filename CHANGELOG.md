@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### openg2p-commons-services 1.0.0-dev.87
+
+Previous version: 1.0.0-dev.86.
+
+- feat(commons-services): grant the Reports Central service account its read roles (258d250d)
+
+## 2026-12-26
+
 ### oan-grievance-gateway 0.0.1-staging.35 (staging)
 
 - Merge pull request #224 from arnavam/promote/develop-to-staging-20261226-3 (Centre-for-Open-Societal-Systems/oan_grievance_service@31cc61a974a6)
