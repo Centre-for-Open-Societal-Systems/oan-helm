@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-service 0.0.1-develop.154 (develop)
+
+- Merge pull request #294 from arnavam/fix/default-system-country (Centre-for-Open-Societal-Systems/oan_a2c_service@5aaca69f8257)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-gateway 0.0.1-develop.153 (develop)
 
 - Merge pull request #293 from arnavam/fix/da-visit-payload (Centre-for-Open-Societal-Systems/oan_a2c_service@b95004c8cbed)

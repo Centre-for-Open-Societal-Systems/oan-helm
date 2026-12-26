@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.154
+
+<!-- source-commit: 5aaca69f8257480f848bcf8532cb7f35e3995a2f version: 0.0.1-develop.154 -->
+Published 2026-12-26. Archive SHA-256 `e9358759b631cc50520235b14555cb207468371eb9507569fb747827b8bc0e29`.
+
+- Change: Merge pull request #294 from arnavam/fix/default-system-country
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@5aaca69f8257](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/5aaca69f8257480f848bcf8532cb7f35e3995a2f)
+- Changes since 0.0.1-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/b95004c8cbedbf0bff029609c5fe19384625b66c...5aaca69f8257480f848bcf8532cb7f35e3995a2f
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.154` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.154.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.153
 
 <!-- source-commit: b95004c8cbedbf0bff029609c5fe19384625b66c version: 0.0.1-develop.153 -->
