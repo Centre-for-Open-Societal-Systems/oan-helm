@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.87
+
+<!-- source-commit: bf0726c4b4e361108ebf464a5df61eee2dedf67c version: 0.0.1-develop.87 -->
+Published 2026-12-26. Archive SHA-256 `82f0cfc84942cf587b65f18ee6783c62b9fc5abeae7c3a75de437abc49b1280a`.
+
+- Change: Merge pull request #235 from arnavam/fix/a2c-649-dashboard-assign-cards
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@bf0726c4b4e3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/bf0726c4b4e361108ebf464a5df61eee2dedf67c)
+- Changes since 0.0.1-develop.86: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f...bf0726c4b4e361108ebf464a5df61eee2dedf67c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.87@sha256:f96e681da8986f7ab2fb5a7643272ae4ac1af31b2e204a77ca6e2d4841df84c1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.87.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.86
 
 <!-- source-commit: 40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f version: 0.0.1-develop.86 -->
