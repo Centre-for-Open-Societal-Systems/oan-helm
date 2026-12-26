@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-ui 0.0.1-staging.16 (staging)
+
+- Merge pull request #131 from arnavam/fix/attachment-allowance-per-status (Centre-for-Open-Societal-Systems/oan_grievance_ui@44b8b59cb7fa)
+- Images and rollback: [releases/history/staging/oan-grievance-ui.md](releases/history/staging/oan-grievance-ui.md)
+
+## 2026-12-26
+
 ### oan-grievance-gateway 0.0.1-staging.33 (staging)
 
 - Merge pull request #219 from arnavam/promote/develop-to-staging-20261226 (Centre-for-Open-Societal-Systems/oan_grievance_service@3bd68e6c5fc8)
