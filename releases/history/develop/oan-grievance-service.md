@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.171
+
+<!-- source-commit: c01ac1a6ce7fee09033beb65c6996d82cead0f27 version: 0.0.1-develop.171 -->
+Published 2026-12-26. Archive SHA-256 `ae19890db28471814b16265a38d2204908d81f887bfc52e95b7bd445159f5c81`.
+
+- Change: Merge pull request #229 from arnavam/fix/same-file-twice-message
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@c01ac1a6ce7f](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/c01ac1a6ce7fee09033beb65c6996d82cead0f27)
+- Changes since 0.0.1-develop.170: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/53323246e27a3c046adef63dcf815c501edc72c4...c01ac1a6ce7fee09033beb65c6996d82cead0f27
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-develop.171` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-service-0.0.1-develop.171.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.170
 
 <!-- source-commit: 53323246e27a3c046adef63dcf815c501edc72c4 version: 0.0.1-develop.170 -->

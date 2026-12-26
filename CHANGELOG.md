@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-gateway 0.0.1-develop.171 (develop)
+
+- Merge pull request #229 from arnavam/fix/same-file-twice-message (Centre-for-Open-Societal-Systems/oan_grievance_service@c01ac1a6ce7f)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.171 (develop)
+
+- Merge pull request #229 from arnavam/fix/same-file-twice-message (Centre-for-Open-Societal-Systems/oan_grievance_service@c01ac1a6ce7f)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-ui 0.0.1-staging.22 (staging)
 
 - Merge pull request #225 from arnavam/fix/a2c-profile-password-leads-status (Centre-for-Open-Societal-Systems/oan_a2c_ui@40ebd9dd78a8)
