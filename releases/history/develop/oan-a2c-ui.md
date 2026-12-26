@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.86
+
+<!-- source-commit: 40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f version: 0.0.1-develop.86 -->
+Published 2026-12-26. Archive SHA-256 `0b3ac20222f4f0f2ebed4a171e5fa7f32d8589fc93576998190bfffd6c771392`.
+
+- Change: Merge pull request #225 from arnavam/fix/a2c-profile-password-leads-status
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@40ebd9dd78a8](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f)
+- Changes since 0.0.1-develop.85: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ab0595b7ad2232896bff92c454b32d0e26e2f3ab...40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.86@sha256:a36599ee5526a1450cea4df466883a0c9196a78aa2b8f7878b7e053b93344e62` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.86.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.85
 
 <!-- source-commit: ab0595b7ad2232896bff92c454b32d0e26e2f3ab version: 0.0.1-develop.85 -->
