@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### openg2p-cropsown-registry 1.0.18-develop.130 (develop)
+
+- Remove the read-only land map from the crop intake forms (#533) (Centre-for-Open-Societal-Systems/cropsown-regsitry@975a6e5bd396)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-26
+
 ### oan-a2c-ui 0.0.1-develop.87 (develop)
 
 - Merge pull request #235 from arnavam/fix/a2c-649-dashboard-assign-cards (Centre-for-Open-Societal-Systems/oan_a2c_ui@bf0726c4b4e3)
