@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-dashboards 0.0.0-develop.88 (develop)
+
+- Merge pull request #34 from arnavam/feat/a2c-location-codes (Centre-for-Open-Societal-Systems/oan_dashboards@cc3966028855)
+- Images and rollback: [releases/history/develop/oan-dashboards.md](releases/history/develop/oan-dashboards.md)
+
+## 2026-12-26
+
 ### oan-identitygovernance-ui 0.0.0-develop.19 (develop)
 
 - Merge pull request #22 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@44bdfecd1b34)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.88
+
+<!-- source-commit: cc396602885584b445b6fa96b751a829bf608d82 version: 0.0.0-develop.88 -->
+Published 2026-12-26. Archive SHA-256 `2e1a0be1149caefd2af5a788f3a56708f6845a52cbb0421e6a51833490eec136`.
+
+- Change: Merge pull request #34 from arnavam/feat/a2c-location-codes
+- Source: [Centre-for-Open-Societal-Systems/oan_dashboards@cc3966028855](https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/commit/cc396602885584b445b6fa96b751a829bf608d82)
+- Changes since 0.0.0-develop.86: https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/compare/44470778d30cc9c7641ffa22aacd77e726ecd62d...cc396602885584b445b6fa96b751a829bf608d82
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan_dashboards/oan-dashboards:0.0.0-develop.20@sha256:19d75288b5c15c12c96a423c0e573130310ff32e15470783d4099afa754d71a4` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-dashboards https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-dashboards-0.0.0-develop.88.tgz -n commons --reset-values -f helm/oan-dashboards/values-dev.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.86
 
 <!-- source-commit: 44470778d30cc9c7641ffa22aacd77e726ecd62d version: 0.0.0-develop.86 -->
