@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-service 0.0.1-develop.164 (develop)
+
+- Merge pull request #311 from arnavam/fix/da-services-gateway (Centre-for-Open-Societal-Systems/oan_a2c_service@1fb032822832)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### oan-grievance-gateway 0.0.1-develop.168 (develop)
+
+- Merge pull request #225 from arnavam/fix/officer-candidates-rate-limit (Centre-for-Open-Societal-Systems/oan_grievance_service@2a991faf9a66)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.168 (develop)
+
+- Merge pull request #225 from arnavam/fix/officer-candidates-rate-limit (Centre-for-Open-Societal-Systems/oan_grievance_service@2a991faf9a66)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-service 0.0.1-develop.163 (develop)
 
 - Merge pull request #310 from arnavam/feat/consent-both-subject-id-types (Centre-for-Open-Societal-Systems/oan_a2c_service@90920858708b)

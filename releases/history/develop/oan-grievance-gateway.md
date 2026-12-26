@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.168
+
+<!-- source-commit: 2a991faf9a66c86999ca073f48e8746ea8d93ba8 version: 0.0.1-develop.168 -->
+Published 2026-12-26. Archive SHA-256 `737182e1a1d0db56bc4e1a732a8e17c5b32174a88fca2fba85958fbc63a6498c`.
+
+- Change: Merge pull request #225 from arnavam/fix/officer-candidates-rate-limit
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@2a991faf9a66](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/2a991faf9a66c86999ca073f48e8746ea8d93ba8)
+- Changes since 0.0.1-develop.167: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/0e54ee28ea924619b64b5a9668816d606bc4a337...2a991faf9a66c86999ca073f48e8746ea8d93ba8
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.168.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.167
 
 <!-- source-commit: 0e54ee28ea924619b64b5a9668816d606bc4a337 version: 0.0.1-develop.167 -->

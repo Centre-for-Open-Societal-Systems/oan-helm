@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.168
+
+<!-- source-commit: 2a991faf9a66c86999ca073f48e8746ea8d93ba8 version: 0.0.1-develop.168 -->
+Published 2026-12-26. Archive SHA-256 `d417d0aa333c38323802e3bebb0f5d03dc1c76c51021d54c76a6b57abdac4ccf`.
+
+- Change: Merge pull request #225 from arnavam/fix/officer-candidates-rate-limit
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@2a991faf9a66](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/2a991faf9a66c86999ca073f48e8746ea8d93ba8)
+- Changes since 0.0.1-develop.167: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/0e54ee28ea924619b64b5a9668816d606bc4a337...2a991faf9a66c86999ca073f48e8746ea8d93ba8
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-develop.168` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-service-0.0.1-develop.168.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.167
 
 <!-- source-commit: 0e54ee28ea924619b64b5a9668816d606bc4a337 version: 0.0.1-develop.167 -->
