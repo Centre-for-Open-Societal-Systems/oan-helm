@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.85
+
+<!-- source-commit: ab0595b7ad2232896bff92c454b32d0e26e2f3ab version: 0.0.1-develop.85 -->
+Published 2026-12-26. Archive SHA-256 `8e813b75c244681ecc4101619c55e0bc7d59b0aa65fb6e3cfc4e73e31cbea480`.
+
+- Change: Merge pull request #226 from arnavam/fix/agent-picker-paging
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ab0595b7ad22](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ab0595b7ad2232896bff92c454b32d0e26e2f3ab)
+- Changes since 0.0.1-develop.84: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/fadfc537b8de0cfb1851fb6ed4405ac70dea6e0c...ab0595b7ad2232896bff92c454b32d0e26e2f3ab
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.85@sha256:186e88e9ce8f114ec11f89aad965debe68c6564c792b6a373aefcdafc80c93f1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.85.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.84
 
 <!-- source-commit: fadfc537b8de0cfb1851fb6ed4405ac70dea6e0c version: 0.0.1-develop.84 -->

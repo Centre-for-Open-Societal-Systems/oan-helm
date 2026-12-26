@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-ui 0.0.1-develop.85 (develop)
+
+- Merge pull request #226 from arnavam/fix/agent-picker-paging (Centre-for-Open-Societal-Systems/oan_a2c_ui@ab0595b7ad22)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-26
+
 ### oan-a2c-ui 0.0.1-develop.84 (develop)
 
 - Merge pull request #231 from arnavam/feat/lead-reject-permission (Centre-for-Open-Societal-Systems/oan_a2c_ui@fadfc537b8de)
