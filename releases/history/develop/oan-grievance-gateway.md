@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.167
+
+<!-- source-commit: 0e54ee28ea924619b64b5a9668816d606bc4a337 version: 0.0.1-develop.167 -->
+Published 2026-12-26. Archive SHA-256 `19dc84a70c9cafd884edf6509ffe41289c52a64b427e1bd5ab3ed15cf0fbaa15`.
+
+- Change: Merge pull request #223 from arnavam/fix/frappe-service-no-xtrace
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@0e54ee28ea92](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/0e54ee28ea924619b64b5a9668816d606bc4a337)
+- Changes since 0.0.1-develop.166: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/4d38efe0a29779a5842c2de0d52705040d59c2e5...0e54ee28ea924619b64b5a9668816d606bc4a337
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.167.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.166
 
 <!-- source-commit: 4d38efe0a29779a5842c2de0d52705040d59c2e5 version: 0.0.1-develop.166 -->

@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-gateway 0.0.1-develop.167 (develop)
+
+- Merge pull request #223 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_grievance_service@0e54ee28ea92)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.167 (develop)
+
+- Merge pull request #223 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_grievance_service@0e54ee28ea92)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-service 0.0.1-develop.162 (develop)
 
 - Merge pull request #309 from arnavam/feat/lead-reject-permission (Centre-for-Open-Societal-Systems/oan_a2c_service@853f3feeae2f)

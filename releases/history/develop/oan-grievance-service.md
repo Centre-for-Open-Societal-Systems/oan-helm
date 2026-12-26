@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.167
+
+<!-- source-commit: 0e54ee28ea924619b64b5a9668816d606bc4a337 version: 0.0.1-develop.167 -->
+Published 2026-12-26. Archive SHA-256 `1ac767a3557b4ef3b8503b4fd29c2911aeabd33243913c490f5f450cd8809c0b`.
+
+- Change: Merge pull request #223 from arnavam/fix/frappe-service-no-xtrace
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@0e54ee28ea92](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/0e54ee28ea924619b64b5a9668816d606bc4a337)
+- Changes since 0.0.1-develop.166: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/4d38efe0a29779a5842c2de0d52705040d59c2e5...0e54ee28ea924619b64b5a9668816d606bc4a337
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-develop.167` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-service-0.0.1-develop.167.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.166
 
 <!-- source-commit: 4d38efe0a29779a5842c2de0d52705040d59c2e5 version: 0.0.1-develop.166 -->
