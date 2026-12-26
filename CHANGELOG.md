@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-ui 0.0.1-develop.83 (develop)
+
+- Merge pull request #222 from arnavam/feat/rename-registration-number-to-tin (Centre-for-Open-Societal-Systems/oan_a2c_ui@4fe6f1e1bc03)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-26
+
 ### oan-a2c-ui 0.0.1-develop.82 (develop)
 
 - Merge pull request #219 from arnavam/fix/reschedule-visit (Centre-for-Open-Societal-Systems/oan_a2c_ui@1ff431d7d3fe)

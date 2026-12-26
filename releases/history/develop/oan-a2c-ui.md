@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.83
+
+<!-- source-commit: 4fe6f1e1bc03047b7c71e75c22bae1aff476775b version: 0.0.1-develop.83 -->
+Published 2026-12-26. Archive SHA-256 `2288bf80e9e8712b642b54bda34f79fd5286108a81b4caee44850cba98e3b846`.
+
+- Change: Merge pull request #222 from arnavam/feat/rename-registration-number-to-tin
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@4fe6f1e1bc03](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/4fe6f1e1bc03047b7c71e75c22bae1aff476775b)
+- Changes since 0.0.1-develop.82: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1ff431d7d3fe6c08c79a8bd33112129155828c73...4fe6f1e1bc03047b7c71e75c22bae1aff476775b
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.83@sha256:ed77ebd4ac150452174c8367f770e0e6287a2762557dad1bcde062087d82a95d` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.83.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.82
 
 <!-- source-commit: 1ff431d7d3fe6c08c79a8bd33112129155828c73 version: 0.0.1-develop.82 -->
