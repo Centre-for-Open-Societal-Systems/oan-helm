@@ -1,14 +1,37 @@
-# Staging shared dashboard: the develop image of oan_dashboards, reading each registry's dashboard API in the cluster.
-# A2C has no staging or qa gateway, so it reads the develop one (a2c-develop-gateway.oanstaging.com; no qa name).
+# Staging shared dashboard: the staging image of oan_dashboards, with staff sign-in, reading each registry's dashboard API.
+# A2C and Grievance are off here. dashboardApiAuth stays off until QA has the oan-dashboards client and its Secret:
+# without the Secret the pod does not start.
 image:
-  repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/oan-dashboards
-  tag: 3aecc3171303@sha256:a90465b3226732e780b64f9f7438addaca528c32086f61a6128eed2fd9de05e9
+  repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan_dashboards/oan-dashboards
+  tag: 0.0.0-staging.1@sha256:aa45e54d9964bf999d47401d1ea7d454dc4f6e1fc3fb6fb69144d2228388c9ae
 dashboardServices:
   FARMER_REGISTRY_DASHBOARD_API_URL: http://farmer-registry-dashboard-api.farmer
   CROPSOWN_REGISTRY_DASHBOARD_API_URL: http://cropsown-registry-dashboard-api.crop
   LIVESTOCK_REGISTRY_DASHBOARD_API_URL: http://livestock-registry-dashboard-api.live
-  A2C_DASHBOARD_API_URL: https://a2c-develop-gateway.oanstaging.com
-  A2C_DASHBOARD_API_CHARTS_PATH: /v1/charts
+# Staff IAM sign-in. Without it the dashboards let nobody in.
+env:
+  IAM_URL: https://staff-iam.qa.oanstaging.com
+  IAM_PROVIDER_ID: "1"
+  DASHBOARD_PUBLIC_URL: https://oan-dashboard.qa.oanstaging.com
+  IAM_COOKIE_DOMAIN: .qa.oanstaging.com
+  IAM_KEYCLOAK_ORIGIN: https://keycloak.qa.oanstaging.com
+  # The one role a person needs; a holder sees every dashboard.
+  DASHBOARD_VIEWER_ROLES: "oan-dashboards:Dashboard Viewer"
+  # The one service account (client oan-dashboards) that reads every service.
+  DASHBOARD_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+  # Per-registry accounts, still read by the pinned image. Remove with the image
+  # that reads every service with the account above (oan_dashboards #32).
+  FARMER_REGISTRY_DASHBOARD_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+  FARMER_REGISTRY_DASHBOARD_CLIENT_ID: farmer-registry-dashboard
+  CROPSOWN_REGISTRY_DASHBOARD_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+  CROPSOWN_REGISTRY_DASHBOARD_CLIENT_ID: cropsown-registry-dashboard
+  LIVESTOCK_REGISTRY_DASHBOARD_TOKEN_URL: https://keycloak.qa.oanstaging.com/realms/staff/protocol/openid-connect/token
+  LIVESTOCK_REGISTRY_DASHBOARD_CLIENT_ID: livestock-registry-dashboard
+# The per-registry client secrets (made once by hand, never in git).
+envFrom:
+  - secretRef:
+      name: oan-dashboards-service-keys
+      optional: true
 masterData:
   url: http://commons-services-master-data-api.commons
 dashboardApiAuth:
