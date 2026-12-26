@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.86
+
+<!-- source-commit: 44470778d30cc9c7641ffa22aacd77e726ecd62d version: 0.0.0-develop.86 -->
+Published 2026-12-26. Archive SHA-256 `ad878e91918f5d12b9e6ba453cc87b4ba638de44b9f714a058090af5ce267b6d`.
+
+- Change: Merge pull request #33 from arnavam/fix/a2c-provider-names-source-line
+- Source: [Centre-for-Open-Societal-Systems/oan_dashboards@44470778d30c](https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/commit/44470778d30cc9c7641ffa22aacd77e726ecd62d)
+- Changes since 0.0.0-develop.84: https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/compare/fd2bbaf0ccd5751aefec40b88d33b1a2b3a49654...44470778d30cc9c7641ffa22aacd77e726ecd62d
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan_dashboards/oan-dashboards:0.0.0-develop.19@sha256:4c3131ffdb95fdd9c4dc01006d7592c080518f6ff8a6f1b6cf9c770045ab3227` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-dashboards https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-dashboards-0.0.0-develop.86.tgz -n commons --reset-values -f helm/oan-dashboards/values-dev.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.84
 
 <!-- source-commit: fd2bbaf0ccd5751aefec40b88d33b1a2b3a49654 version: 0.0.0-develop.84 -->

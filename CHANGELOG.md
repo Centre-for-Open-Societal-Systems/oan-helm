@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-dashboards 0.0.0-develop.86 (develop)
+
+- Merge pull request #33 from arnavam/fix/a2c-provider-names-source-line (Centre-for-Open-Societal-Systems/oan_dashboards@44470778d30c)
+- Images and rollback: [releases/history/develop/oan-dashboards.md](releases/history/develop/oan-dashboards.md)
+
+## 2026-12-26
+
 ### oan-aggregation-api 0.0.0-develop.28 (develop)
 
 - Merge pull request #17 from arnavam/feat/farmer-id-subject (Centre-for-Open-Societal-Systems/oan-aggregation-api@eda9895739d1)
