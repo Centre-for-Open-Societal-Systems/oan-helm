@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-service 0.0.1-develop.162 (develop)
+
+- Merge pull request #309 from arnavam/feat/lead-reject-permission (Centre-for-Open-Societal-Systems/oan_a2c_service@853f3feeae2f)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-grievance-gateway 0.0.1-develop.166 (develop)
 
 - Merge pull request #222 from arnavam/fix/stg-549-reassign-officer-list (Centre-for-Open-Societal-Systems/oan_grievance_service@4d38efe0a297)
