@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-gateway 0.0.1-develop.161 (develop)
+
+- Merge pull request #298 from arnavam/feat/rename-registration-number-to-tin (Centre-for-Open-Societal-Systems/oan_a2c_service@8d3e2f5b0220)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.161 (develop)
+
+- Merge pull request #298 from arnavam/feat/rename-registration-number-to-tin (Centre-for-Open-Societal-Systems/oan_a2c_service@8d3e2f5b0220)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-reports-central 0.0.0-develop.21 (develop)
 
 - Merge pull request #11 from arnavam/feat/a2c-disbursed-label (Centre-for-Open-Societal-Systems/OAN_Reports_Central@ffb42bab5f35)
