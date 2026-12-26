@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.42
+
+<!-- source-commit: eaf33386765497d1d78ceddfeb9e34a717881f1a version: 0.0.0-develop.42 -->
+Published 2026-12-26. Archive SHA-256 `64ec8470dad574da51f6b874cb44f027cfed70e7dcc6388918418fc02f83430b`.
+
+- Change: Merge pull request #46 from arnavam/fix/frappe-service-no-xtrace
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@eaf333867654](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/eaf33386765497d1d78ceddfeb9e34a717881f1a)
+- Changes since 0.0.0-develop.41: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/b952856b19ec671ddfba63336bd065323bac46ec...eaf33386765497d1d78ceddfeb9e34a717881f1a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.42` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.42.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.41
 
 <!-- source-commit: b952856b19ec671ddfba63336bd065323bac46ec version: 0.0.0-develop.41 -->

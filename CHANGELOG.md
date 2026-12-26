@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-campaigns-gateway 0.0.0-develop.42 (develop)
+
+- Merge pull request #46 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@eaf333867654)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.42 (develop)
+
+- Merge pull request #46 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@eaf333867654)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-26
+
 ### openg2p-cropsown-registry 1.0.19-develop.133 (develop)
 
 - chore: bump release version to 1.0.19 (Centre-for-Open-Societal-Systems/cropsown-regsitry@3be3669a7d4d)
