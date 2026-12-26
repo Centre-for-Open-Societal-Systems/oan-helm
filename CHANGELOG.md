@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-gateway 0.0.1-staging.32 (staging)
+
+- Merge pull request #307 from arnavam/promote/develop-to-staging-20261226-2 (Centre-for-Open-Societal-Systems/oan_a2c_service@150a072e32fb)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.32 (staging)
+
+- Merge pull request #298 from arnavam/feat/rename-registration-number-to-tin (Centre-for-Open-Societal-Systems/oan_a2c_service@8d3e2f5b0220)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-gateway 0.0.1-develop.161 (develop)
 
 - Merge pull request #298 from arnavam/feat/rename-registration-number-to-tin (Centre-for-Open-Societal-Systems/oan_a2c_service@8d3e2f5b0220)

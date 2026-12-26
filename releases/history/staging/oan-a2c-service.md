@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.32
+
+<!-- source-commit: 8d3e2f5b0220eb0b752da46e1af6e05340606205 version: 0.0.1-staging.32 -->
+Published 2026-12-26. Archive SHA-256 `8dd8de3fb50b1c1f92977c0bd1b93ecbe1ae38eae19afc6f2a323e274f581568`.
+
+- Change: Merge pull request #298 from arnavam/feat/rename-registration-number-to-tin
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@8d3e2f5b0220](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/8d3e2f5b0220eb0b752da46e1af6e05340606205)
+- Changes since 0.0.1-staging.31: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/baeb8c1b6a58fd1a3169460e4d769e9ed14910c1...8d3e2f5b0220eb0b752da46e1af6e05340606205
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.32` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.32.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.31
 
 <!-- source-commit: baeb8c1b6a58fd1a3169460e4d769e9ed14910c1 version: 0.0.1-staging.31 -->
