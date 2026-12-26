@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.160
+
+<!-- source-commit: c6e8801db660ea99c1378e06d1631abd451f5471 version: 0.0.1-develop.160 -->
+Published 2026-12-26. Archive SHA-256 `93727349f55a8dd847876cec326af43b2e47df4fca87f9453103130a097ed455`.
+
+- Change: Merge pull request #306 from arnavam/fix/profile-registry-phone
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@c6e8801db660](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/c6e8801db660ea99c1378e06d1631abd451f5471)
+- Changes since 0.0.1-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/b95004c8cbedbf0bff029609c5fe19384625b66c...c6e8801db660ea99c1378e06d1631abd451f5471
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.160.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.153
 
 <!-- source-commit: b95004c8cbedbf0bff029609c5fe19384625b66c version: 0.0.1-develop.153 -->

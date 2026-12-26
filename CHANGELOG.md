@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-a2c-gateway 0.0.1-develop.160 (develop)
+
+- Merge pull request #306 from arnavam/fix/profile-registry-phone (Centre-for-Open-Societal-Systems/oan_a2c_service@c6e8801db660)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.160 (develop)
+
+- Merge pull request #306 from arnavam/fix/profile-registry-phone (Centre-for-Open-Societal-Systems/oan_a2c_service@c6e8801db660)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-26
+
 ### oan-dashboards 0.0.0-develop.90 (develop)
 
 - Merge pull request #35 from arnavam/feat/a2c-disbursed-label (Centre-for-Open-Societal-Systems/oan_dashboards@3ffafaac6084)
