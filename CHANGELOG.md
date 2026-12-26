@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-ui 0.0.1-develop.99 (develop)
+
+- Merge pull request #133 from arnavam/feat/user-type-view (Centre-for-Open-Societal-Systems/oan_grievance_ui@81578392a336)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-26
+
 ### openg2p-commons-services 1.0.0-dev.85
 
 Previous version: 1.0.0-dev.84.
