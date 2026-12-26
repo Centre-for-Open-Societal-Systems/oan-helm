@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### openg2p-commons-services 1.0.0-dev.86
+
+Previous version: 1.0.0-dev.85.
+
+- feat: search the registries by Farmer ID when the consent subject is a Farmer ID (53910fcd)
+
+## 2026-12-26
+
 ### oan-grievance-gateway 0.0.1-develop.165 (develop)
 
 - Merge pull request #220 from arnavam/feat/user-type-view (Centre-for-Open-Societal-Systems/oan_grievance_service@65b82fd8112b)
