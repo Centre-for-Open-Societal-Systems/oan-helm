@@ -2,6 +2,33 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.18-develop.131
+
+<!-- source-commit: ca1076e4d49c438d1986b0b8c43d37297290f2c8 version: 1.0.18-develop.131 -->
+Published 2026-12-26. Archive SHA-256 `464b15514b7e83103fd88860807568286bc65c97245e63fc4a393576c4d707fd`.
+
+- Change: Let clustered-only rows of Sowing and Harvest be submitted and corrected (#535)
+- Source: [Centre-for-Open-Societal-Systems/cropsown-regsitry@ca1076e4d49c](https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/commit/ca1076e4d49c438d1986b0b8c43d37297290f2c8)
+- Changes since 1.0.18-develop.130: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/compare/975a6e5bd3960b165339a63e21b9a72e587fe8f5...ca1076e4d49c438d1986b0b8c43d37297290f2c8
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/staff-api-1.2.2-rc.625:1.0.18-develop.131@sha256:3ff7d51d6f10e726c957553d72a78f4ba073fdad9297f13ed5d25c1210d64902` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/partner-api-1.2.2-rc.625:1.0.18-develop.131@sha256:49ea5da8b2e32f5d9d40a5aabead9ecaf1d24fcee668647169d09d289bc3a8c4` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/celery-1.2.2-rc.625:1.0.18-develop.131@sha256:90e79d0e0f96055ed30619b207cd34fc40832b874968bbb52dbcbf04a379c493` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/celery-1.2.2-rc.625:1.0.18-develop.131@sha256:90e79d0e0f96055ed30619b207cd34fc40832b874968bbb52dbcbf04a379c493` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/db-seed-1.2.2-rc.625:1.0.18-develop.131@sha256:f7797eeda433dd7a04a9da178c9b5c77ef824e63cc5c3017dfc646e9c872c9c0` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/staff-ui-1.2.2-rc.625:1.0.18-develop.131@sha256:6191548e23dcb2558fe997b47e52c0517b9e306822f5b03ef6231b10c65d47cd` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/sanity-tests-1.2.2-rc.625:1.0.18-develop.131@sha256:aa154d7eeaca11699c873e15f3d748984c8377453d6135d566c0ed1c553b191e` |
+| `dashboardApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/dashboard-api:1.0.18-develop.131@sha256:b2f7833e1307a2413760a1e5f63655822dcb7d2673af560b73be10acd83a67f3` |
+| `dashboardUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/dashboard-ui:1.0.18-develop.131@sha256:44e6e98ece7313b80fdc37034e8e073721af9cee1176280f3217fbfcef0ebdf8` |
+
+Return to this version:
+
+```sh
+helm upgrade cropsown-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-cropsown-registry-1.0.18-develop.131.tgz -n crop --reset-values -f environments/dev/values/cropsown.yaml --wait --timeout 15m
+```
+
 ## 1.0.18-develop.130
 
 <!-- source-commit: 975a6e5bd3960b165339a63e21b9a72e587fe8f5 version: 1.0.18-develop.130 -->

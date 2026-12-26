@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### openg2p-cropsown-registry 1.0.18-develop.131 (develop)
+
+- Let clustered-only rows of Sowing and Harvest be submitted and corrected (#535) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ca1076e4d49c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-26
+
 ### openg2p-farmer-registry 1.0.14-develop.189 (develop)
 
 - chore: bump release version to 1.0.14 (Centre-for-Open-Societal-Systems/farmer-registry@090ea56ee0fa)
