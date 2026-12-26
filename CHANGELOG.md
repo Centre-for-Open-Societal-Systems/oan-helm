@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-gateway 0.0.1-develop.170 (develop)
+
+- Merge pull request #228 from arnavam/fix/submitter-move-own-case (Centre-for-Open-Societal-Systems/oan_grievance_service@53323246e27a)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.170 (develop)
+
+- Merge pull request #228 from arnavam/fix/submitter-move-own-case (Centre-for-Open-Societal-Systems/oan_grievance_service@53323246e27a)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-reports-central 0.0.0-develop.24 (develop)
 
 - Merge pull request #12 from arnavam/feat/staging-qa-delivery (Centre-for-Open-Societal-Systems/OAN_Reports_Central@347806fd3781)
