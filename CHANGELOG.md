@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-reports-central 0.0.0-develop.21 (develop)
+
+- Merge pull request #11 from arnavam/feat/a2c-disbursed-label (Centre-for-Open-Societal-Systems/OAN_Reports_Central@ffb42bab5f35)
+- Images and rollback: [releases/history/develop/oan-reports-central.md](releases/history/develop/oan-reports-central.md)
+
+## 2026-12-26
+
 ### openg2p-farmer-registry 1.0.13-develop.187 (develop)
 
 - Return Farmer status in list results (#558) (Centre-for-Open-Societal-Systems/farmer-registry@049b81c0d7d4)
