@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-reports-central 0.0.0-develop.17 (develop)
+
+- Merge pull request #9 from arnavam/feat/single-viewer-role (Centre-for-Open-Societal-Systems/OAN_Reports_Central@6d42b5d9b7b8)
+- Images and rollback: [releases/history/develop/oan-reports-central.md](releases/history/develop/oan-reports-central.md)
+
+### oan-dashboards 0.0.0-develop.84 (develop)
+
+- Merge pull request #32 from arnavam/feat/single-viewer-role (Centre-for-Open-Societal-Systems/oan_dashboards@fd2bbaf0ccd5)
+- Images and rollback: [releases/history/develop/oan-dashboards.md](releases/history/develop/oan-dashboards.md)
+
+## 2026-12-26
+
 ### oan-grievance-ui 0.0.1-develop.97 (develop)
 
 - Merge pull request #130 from arnavam/fix/case-management-dropdown-clip (Centre-for-Open-Societal-Systems/oan_grievance_ui@2c0abd53040c)
