@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-gateway 0.0.1-staging.35 (staging)
+
+- Merge pull request #224 from arnavam/promote/develop-to-staging-20261226-3 (Centre-for-Open-Societal-Systems/oan_grievance_service@31cc61a974a6)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.35 (staging)
+
+- Merge pull request #225 from arnavam/fix/officer-candidates-rate-limit (Centre-for-Open-Societal-Systems/oan_grievance_service@2a991faf9a66)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-gateway 0.0.1-staging.33 (staging)
 
 - Merge pull request #312 from arnavam/promote/develop-to-staging-20261226-3 (Centre-for-Open-Societal-Systems/oan_a2c_service@935c5521c597)
