@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.97
+
+<!-- source-commit: 2c0abd53040ccdfe91d10c0df4f7ffd852ff5b09 version: 0.0.1-develop.97 -->
+Published 2026-12-26. Archive SHA-256 `eafb8ac0204105937d3bd14ece8f3e87b1589b02b1b55274cf9c6f25cb2f1cc2`.
+
+- Change: Merge pull request #130 from arnavam/fix/case-management-dropdown-clip
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@2c0abd53040c](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/2c0abd53040ccdfe91d10c0df4f7ffd852ff5b09)
+- Changes since 0.0.1-develop.96: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/4f394db2f409b531803531ecb6049e0db17a5319...2c0abd53040ccdfe91d10c0df4f7ffd852ff5b09
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.97@sha256:883d5cdab61df024e3a223a94aa8e30222ba505908243bbd985a82de1c98fa11` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.97.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.96
 
 <!-- source-commit: 4f394db2f409b531803531ecb6049e0db17a5319 version: 0.0.1-develop.96 -->

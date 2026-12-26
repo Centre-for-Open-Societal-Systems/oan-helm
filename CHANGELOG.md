@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-ui 0.0.1-develop.97 (develop)
+
+- Merge pull request #130 from arnavam/fix/case-management-dropdown-clip (Centre-for-Open-Societal-Systems/oan_grievance_ui@2c0abd53040c)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-26
+
 ### oan-a2c-service 0.0.1-develop.154 (develop)
 
 - Merge pull request #294 from arnavam/fix/default-system-country (Centre-for-Open-Societal-Systems/oan_a2c_service@5aaca69f8257)
