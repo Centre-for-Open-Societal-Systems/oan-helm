@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-identitygovernance-gateway 0.0.0-develop.34 (develop)
+
+- Merge pull request #65 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@f5f1be79e1f6)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.34 (develop)
+
+- Merge pull request #65 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@f5f1be79e1f6)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-service 0.0.1-develop.157 (develop)
 
 - Merge pull request #301 from arnavam/feat/openg2p-farmer-id-subject (Centre-for-Open-Societal-Systems/oan_a2c_service@e6b7bcbf0854)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.34
+
+<!-- source-commit: f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d version: 0.0.0-develop.34 -->
+Published 2026-12-26. Archive SHA-256 `75f1121d1907edc1bf8906c34f848080d199ce08ae3f219fffecfa2e1746597d`.
+
+- Change: Merge pull request #65 from pavanns/feat/uat-release-from-main
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@f5f1be79e1f6](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d)
+- Changes since 0.0.0-develop.33: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d...f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.34` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.34.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.33
 
 <!-- source-commit: f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d version: 0.0.0-develop.33 -->
