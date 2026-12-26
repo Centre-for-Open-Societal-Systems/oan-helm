@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-gateway 0.0.1-develop.166 (develop)
+
+- Merge pull request #222 from arnavam/fix/stg-549-reassign-officer-list (Centre-for-Open-Societal-Systems/oan_grievance_service@4d38efe0a297)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.166 (develop)
+
+- Merge pull request #222 from arnavam/fix/stg-549-reassign-officer-list (Centre-for-Open-Societal-Systems/oan_grievance_service@4d38efe0a297)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-a2c-gateway 0.0.1-staging.32 (staging)
 
 - Merge pull request #307 from arnavam/promote/develop-to-staging-20261226-2 (Centre-for-Open-Societal-Systems/oan_a2c_service@150a072e32fb)
