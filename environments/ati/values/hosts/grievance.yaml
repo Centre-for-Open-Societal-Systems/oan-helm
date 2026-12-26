@@ -9,6 +9,7 @@ iamServices:
   label: Agent
   enabled: 1
   sort_order: 20
+  user_type: submitter
   base_url: "https://staff-iam-oan.{{ .Values.global.baseDomain }}"
   provider_id: 1
   issuer: "https://keycloak-oan.{{ .Values.global.baseDomain }}/realms/staff"
@@ -18,6 +19,7 @@ iamServices:
   label: Staff
   enabled: 1
   sort_order: 25
+  user_type: staff
   base_url: "https://staff-iam-oan.{{ .Values.global.baseDomain }}"
   provider_id: 1
   issuer: "https://keycloak-oan.{{ .Values.global.baseDomain }}/realms/staff"
@@ -36,6 +38,7 @@ iamServices:
   label: National ID (eSignet)
   enabled: 0
   sort_order: 30
+  user_type: submitter
   base_url: "https://bene-iam-oan.{{ .Values.global.baseDomain }}"
   provider_id: 11
   issuer: "https://esignet-oan.{{ .Values.global.baseDomain }}"
