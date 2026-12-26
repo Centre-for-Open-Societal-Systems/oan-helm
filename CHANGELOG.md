@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-gateway 0.0.1-develop.163 (develop)
+
+- Merge pull request #218 from arnavam/chore/qa-seed-off (Centre-for-Open-Societal-Systems/oan_grievance_service@1eae9f1c2819)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.163 (develop)
+
+- Merge pull request #218 from arnavam/chore/qa-seed-off (Centre-for-Open-Societal-Systems/oan_grievance_service@1eae9f1c2819)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-26
+
 ### oan-grievance-ui 0.0.1-develop.98 (develop)
 
 - Merge pull request #131 from arnavam/fix/attachment-allowance-per-status (Centre-for-Open-Societal-Systems/oan_grievance_ui@44b8b59cb7fa)
