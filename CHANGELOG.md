@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-26
 
+### oan-grievance-ui 0.0.1-develop.98 (develop)
+
+- Merge pull request #131 from arnavam/fix/attachment-allowance-per-status (Centre-for-Open-Societal-Systems/oan_grievance_ui@44b8b59cb7fa)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-26
+
 ### oan-reports-central 0.0.0-develop.17 (develop)
 
 - Merge pull request #9 from arnavam/feat/single-viewer-role (Centre-for-Open-Societal-Systems/OAN_Reports_Central@6d42b5d9b7b8)
