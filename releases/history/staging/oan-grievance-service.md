@@ -2,6 +2,26 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.36
+
+<!-- source-commit: 9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471 version: 0.0.1-staging.36 -->
+Published 2026-12-27. Archive SHA-256 `74c172ddbf16c4b2d42b3c779928bbda5e5dfd70f603e958069c6a739ad9541f`.
+
+- Change: Merge pull request #231 from arnavam/feat/officer-desk-capability
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@9bb1dfb7b4bb](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471)
+- Changes since 0.0.1-staging.35: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/2a991faf9a66c86999ca073f48e8746ea8d93ba8...9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-staging.36` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-service-0.0.1-staging.36.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.35
 
 <!-- source-commit: 2a991faf9a66c86999ca073f48e8746ea8d93ba8 version: 0.0.1-staging.35 -->

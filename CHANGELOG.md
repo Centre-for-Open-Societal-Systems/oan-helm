@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-staging.36 (staging)
+
+- Merge pull request #232 from arnavam/promote/develop-to-staging-20261227 (Centre-for-Open-Societal-Systems/oan_grievance_service@416adf493ad0)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.36 (staging)
+
+- Merge pull request #231 from arnavam/feat/officer-desk-capability (Centre-for-Open-Societal-Systems/oan_grievance_service@9bb1dfb7b4bb)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### openg2p-farmer-registry 1.0.14-develop.191 (develop)
 
 - fix(dci): give the admin-area chain priority in the farmer place name (#544) (Centre-for-Open-Societal-Systems/farmer-registry@73d94d60e1ea)
