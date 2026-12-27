@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-livestock-registry 1.0.4-develop.66 (develop)
+
+- Pin openg2p-data 7c216d4 (#119): ARTI logo and tab icon (#367) (Centre-for-Open-Societal-Systems/livestock-registry@58c740b3ec09)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-27
+
 ### openg2p-da-registry 1.0.3-develop.41 (develop)
 
 - fix(staff-ui): ARTI logo and tab icon for the DA registry (#135) (Centre-for-Open-Societal-Systems/da-registry@c67578a0e0dc)
