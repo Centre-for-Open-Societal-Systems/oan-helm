@@ -41,6 +41,9 @@ registry:
     keycloak:
       url: http://commons-keycloak.commons.svc.cluster.local:80
   postgres-init:
+    # Keep completed database init jobs visible through the deployment wait.
+    job:
+      ttlSecondsAfterFinished: 1800
     postgresql:
       host: commons-postgresql.commons.svc.cluster.local
   idgenerator:
@@ -49,6 +52,8 @@ registry:
       idGeneratorDB: farmer_registry_idgen
       idGeneratorDBUser: farmer_registry_idgen_user
     postgres-init:
+      job:
+        ttlSecondsAfterFinished: 1800
       postgresql:
         host: commons-postgresql.commons.svc.cluster.local
     idGenerator:
