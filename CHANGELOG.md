@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-a2c-gateway 0.0.1-staging.36 (staging)
+
+- Merge pull request #318 from arnavam/promote/develop-to-staging-auth-69 (Centre-for-Open-Societal-Systems/oan_a2c_service@ae9b698c86be)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.36 (staging)
+
+- Merge pull request #317 from arnavam/chore/rebuild-with-auth-69 (Centre-for-Open-Societal-Systems/oan_a2c_service@6e84bde25a48)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-staging.39 (staging)
 
 - Merge pull request #237 from arnavam/promote/develop-to-staging-20261227-internal-files (Centre-for-Open-Societal-Systems/oan_grievance_service@a3f0449fd23c)
