@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-ui 0.0.1-develop.106 (develop)
+
+- Merge pull request #144 from arnavam/refactor/remove-delete-attachment (Centre-for-Open-Societal-Systems/oan_grievance_ui@ae99fb88db22)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-27
+
 ### oan-campaigns-gateway 0.0.0-staging.18 (staging)
 
 - Merge pull request #48 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@9b12d9aad2fb)
