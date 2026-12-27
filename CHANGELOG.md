@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-campaigns-gateway 0.0.0-staging.18 (staging)
+
+- Merge pull request #48 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@9b12d9aad2fb)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.18 (staging)
+
+- Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-27
+
 ### oan-a2c-gateway 0.0.1-staging.36 (staging)
 
 - Merge pull request #318 from arnavam/promote/develop-to-staging-auth-69 (Centre-for-Open-Societal-Systems/oan_a2c_service@ae9b698c86be)

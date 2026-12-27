@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.18
+
+<!-- source-commit: 609d069ad8ada34ff09f5f1a9ad508f207cbddef version: 0.0.0-staging.18 -->
+Published 2026-12-27. Archive SHA-256 `7cb752dbf5e8528a4b59aa9da69491286225437b141b54b08cd859573e8e5ded`.
+
+- Change: Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/609d069ad8ada34ff09f5f1a9ad508f207cbddef)
+- Changes since 0.0.0-staging.17: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/1362f967e129db5be6c8cb904cd80b810dfa6df4...609d069ad8ada34ff09f5f1a9ad508f207cbddef
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-staging.18` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-campaigns-service-0.0.0-staging.18.tgz -n campaigns --reset-values -f helm/environments/staging/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.17
 
 <!-- source-commit: 1362f967e129db5be6c8cb904cd80b810dfa6df4 version: 0.0.0-staging.17 -->
