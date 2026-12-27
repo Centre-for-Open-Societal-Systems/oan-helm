@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-campaigns-gateway 0.0.0-develop.44 (develop)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.44 (develop)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.21-develop.144 (develop)
 
 - Pin openg2p-data 7c216d4 (#119): ARTI logo and tab icon (#527) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d308417e15f6)
