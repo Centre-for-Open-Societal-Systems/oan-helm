@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-a2c-service 0.0.1-develop.167 (develop)
+
+- Merge pull request #317 from arnavam/chore/rebuild-with-auth-69 (Centre-for-Open-Societal-Systems/oan_a2c_service@6e84bde25a48)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-27
+
 ### oan-campaigns-gateway 0.0.0-develop.43 (develop)
 
 - Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad)
