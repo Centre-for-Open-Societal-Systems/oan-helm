@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.35
+
+<!-- source-commit: 917f9f2766b9116db2a2a986b323b781a692ac6f version: 0.0.1-staging.35 -->
+Published 2026-12-27. Archive SHA-256 `ed6d9bb9e7a7b20a7265411c25993b1068a6ad7c936b8f68abb6c501a978841f`.
+
+- Change: Merge pull request #315 from arnavam/fix/da-picker-signed-in-on-da
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@917f9f2766b9](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/917f9f2766b9116db2a2a986b323b781a692ac6f)
+- Changes since 0.0.1-staging.34: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/4ce71f172cc817add8f3e846fc493a6f834da90e...917f9f2766b9116db2a2a986b323b781a692ac6f
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.35` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.35.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.34
 
 <!-- source-commit: 4ce71f172cc817add8f3e846fc493a6f834da90e version: 0.0.1-staging.34 -->

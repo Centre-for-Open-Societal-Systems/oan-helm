@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-a2c-gateway 0.0.1-staging.35 (staging)
+
+- Merge pull request #316 from arnavam/promote-develop-to-staging-da-picker-315 (Centre-for-Open-Societal-Systems/oan_a2c_service@8359a42da28e)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.35 (staging)
+
+- Merge pull request #315 from arnavam/fix/da-picker-signed-in-on-da (Centre-for-Open-Societal-Systems/oan_a2c_service@917f9f2766b9)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-27
+
 ### oan-a2c-service 0.0.1-develop.166 (develop)
 
 - Merge pull request #315 from arnavam/fix/da-picker-signed-in-on-da (Centre-for-Open-Societal-Systems/oan_a2c_service@917f9f2766b9)
