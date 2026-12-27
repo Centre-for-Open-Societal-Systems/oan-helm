@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-cropsown-registry 1.0.21-develop.144 (develop)
+
+- Pin openg2p-data 7c216d4 (#119): ARTI logo and tab icon (#527) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d308417e15f6)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.21-staging.38 (staging)
 
 - Take the place of a crop record from the kebele name of its land (#551) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d0b6693f6067)
