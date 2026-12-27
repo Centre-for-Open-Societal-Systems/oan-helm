@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.43
+
+<!-- source-commit: 609d069ad8ada34ff09f5f1a9ad508f207cbddef version: 0.0.0-develop.43 -->
+Published 2026-12-27. Archive SHA-256 `7036b9db79a26cf7737786a17eb47c800e3c664364def896030e996c8bc622a8`.
+
+- Change: Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/609d069ad8ada34ff09f5f1a9ad508f207cbddef)
+- Changes since 0.0.0-develop.42: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/eaf33386765497d1d78ceddfeb9e34a717881f1a...609d069ad8ada34ff09f5f1a9ad508f207cbddef
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.43.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.42
 
 <!-- source-commit: eaf33386765497d1d78ceddfeb9e34a717881f1a version: 0.0.0-develop.42 -->

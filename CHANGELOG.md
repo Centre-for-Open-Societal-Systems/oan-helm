@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-campaigns-gateway 0.0.0-develop.43 (develop)
+
+- Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.43 (develop)
+
+- Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-develop.178 (develop)
 
 - Merge pull request #236 from arnavam/fix/hide-internal-files-by-id (Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc)
