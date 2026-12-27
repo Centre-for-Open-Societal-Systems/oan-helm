@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-staging.41 (staging)
+
+- Merge pull request #241 from arnavam/promote/develop-to-staging-20261227-submit-on-reassignment (Centre-for-Open-Societal-Systems/oan_grievance_service@3128dc54d9fe)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.41 (staging)
+
+- Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications (Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-develop.180 (develop)
 
 - Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications (Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e)
