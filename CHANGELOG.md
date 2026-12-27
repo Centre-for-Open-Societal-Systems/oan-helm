@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-ui 0.0.1-staging.18 (staging)
+
+- Merge pull request #137 from arnavam/feat/officer-desk-view-gate (Centre-for-Open-Societal-Systems/oan_grievance_ui@e0cea9d11a8d)
+- Images and rollback: [releases/history/staging/oan-grievance-ui.md](releases/history/staging/oan-grievance-ui.md)
+
+## 2026-12-27
+
 ### oan-a2c-gateway 0.0.1-staging.35 (staging)
 
 - Merge pull request #316 from arnavam/promote-develop-to-staging-da-picker-315 (Centre-for-Open-Societal-Systems/oan_a2c_service@8359a42da28e)
