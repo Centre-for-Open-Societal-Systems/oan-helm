@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-staging.38 (staging)
+
+- Merge pull request #237 from arnavam/promote/develop-to-staging-20261227-internal-files (Centre-for-Open-Societal-Systems/oan_grievance_service@a3f0449fd23c)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.38 (staging)
+
+- Merge pull request #236 from arnavam/fix/hide-internal-files-by-id (Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-develop.177 (develop)
 
 - Merge pull request #236 from arnavam/fix/hide-internal-files-by-id (Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc)
