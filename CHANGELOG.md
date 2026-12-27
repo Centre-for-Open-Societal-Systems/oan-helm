@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-ui 0.0.1-develop.103 (develop)
+
+- Merge pull request #140 from arnavam/feat/skip-duplicate-check-voice (Centre-for-Open-Societal-Systems/oan_grievance_ui@6925d9cb8aa4)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.20-staging.37 (staging)
 
 - chore: bump release version to 1.0.20 (Centre-for-Open-Societal-Systems/cropsown-regsitry@3a307a264dda)

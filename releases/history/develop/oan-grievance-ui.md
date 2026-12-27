@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.103
+
+<!-- source-commit: 6925d9cb8aa4c4b1a8cb6666fbd485e120d19f92 version: 0.0.1-develop.103 -->
+Published 2026-12-27. Archive SHA-256 `430fdc7c583b4399b447872cbef8d723220602b7a0539444ed7e399b5a9671a2`.
+
+- Change: Merge pull request #140 from arnavam/feat/skip-duplicate-check-voice
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@6925d9cb8aa4](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/6925d9cb8aa4c4b1a8cb6666fbd485e120d19f92)
+- Changes since 0.0.1-develop.102: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/e0cea9d11a8dac78835488a0c9ac8f277ead3e64...6925d9cb8aa4c4b1a8cb6666fbd485e120d19f92
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.103@sha256:53299d8647e7d2d4f1ea74d29604b7eafa9bfeaeb79c609f25d2945052950ba9` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.103.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.102
 
 <!-- source-commit: e0cea9d11a8dac78835488a0c9ac8f277ead3e64 version: 0.0.1-develop.102 -->
