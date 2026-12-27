@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-cropsown-registry 1.0.20-develop.138 (develop)
+
+- Fill the cluster details of Cultivation from the approved plan (#544) (Centre-for-Open-Societal-Systems/cropsown-regsitry@81c2ae82e389)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-staging.38 (staging)
 
 - Merge pull request #237 from arnavam/promote/develop-to-staging-20261227-internal-files (Centre-for-Open-Societal-Systems/oan_grievance_service@a3f0449fd23c)
