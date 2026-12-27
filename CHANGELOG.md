@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-staging.40 (staging)
+
+- Merge pull request #240 from arnavam/promote/develop-to-staging-20261227-remove-delete-api (Centre-for-Open-Societal-Systems/oan_grievance_service@4ccc5f19d0c9)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.40 (staging)
+
+- Merge pull request #238 from arnavam/refactor/remove-delete-attachment-api (Centre-for-Open-Societal-Systems/oan_grievance_service@7932a31fa0a9)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-develop.179 (develop)
 
 - Merge pull request #238 from arnavam/refactor/remove-delete-attachment-api (Centre-for-Open-Societal-Systems/oan_grievance_service@7932a31fa0a9)
