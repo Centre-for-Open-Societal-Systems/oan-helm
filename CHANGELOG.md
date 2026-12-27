@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-cropsown-registry 1.0.22-develop.148 (develop)
+
+- Keep idle staff portal connections open longer (#559) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1128dcc36a7c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### oan-campaigns-gateway 0.0.0-develop.45 (develop)
 
 - Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
