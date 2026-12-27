@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-ui 0.0.1-develop.104 (develop)
+
+- Merge pull request #136 from arnavam/fix/same-file-twice-pick (Centre-for-Open-Societal-Systems/oan_grievance_ui@701b4b40f69a)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-27
+
 ### oan-grievance-ui 0.0.1-develop.103 (develop)
 
 - Merge pull request #140 from arnavam/feat/skip-duplicate-check-voice (Centre-for-Open-Societal-Systems/oan_grievance_ui@6925d9cb8aa4)
