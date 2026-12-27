@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-develop.175 (develop)
+
+- Merge pull request #233 from arnavam/feat/reattach-same-file (Centre-for-Open-Societal-Systems/oan_grievance_service@9b7d6cb1a13f)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.175 (develop)
+
+- Merge pull request #233 from arnavam/feat/reattach-same-file (Centre-for-Open-Societal-Systems/oan_grievance_service@9b7d6cb1a13f)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-ui 0.0.1-develop.104 (develop)
 
 - Merge pull request #136 from arnavam/fix/same-file-twice-pick (Centre-for-Open-Societal-Systems/oan_grievance_ui@701b4b40f69a)
