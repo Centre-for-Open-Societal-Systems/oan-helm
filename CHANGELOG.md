@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-ui 0.0.1-develop.101 (develop)
+
+- Merge pull request #138 from arnavam/feat/da-portal-resolve (Centre-for-Open-Societal-Systems/oan_grievance_ui@cbed7bfb5ea1)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-develop.174 (develop)
 
 - Merge pull request #231 from arnavam/feat/officer-desk-capability (Centre-for-Open-Societal-Systems/oan_grievance_service@9bb1dfb7b4bb)
