@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.174
+
+<!-- source-commit: 9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471 version: 0.0.1-develop.174 -->
+Published 2026-12-27. Archive SHA-256 `3548e42340bff3c06bbec4d472532905c4dcb822ee0bb93e81318649fbfed962`.
+
+- Change: Merge pull request #231 from arnavam/feat/officer-desk-capability
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@9bb1dfb7b4bb](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471)
+- Changes since 0.0.1-develop.173: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654...9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.174.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.173
 
 <!-- source-commit: 69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654 version: 0.0.1-develop.173 -->

@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-develop.174 (develop)
+
+- Merge pull request #231 from arnavam/feat/officer-desk-capability (Centre-for-Open-Societal-Systems/oan_grievance_service@9bb1dfb7b4bb)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.174 (develop)
+
+- Merge pull request #231 from arnavam/feat/officer-desk-capability (Centre-for-Open-Societal-Systems/oan_grievance_service@9bb1dfb7b4bb)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### openg2p-livestock-registry 1.0.4-develop.66 (develop)
 
 - Pin openg2p-data 7c216d4 (#119): ARTI logo and tab icon (#367) (Centre-for-Open-Societal-Systems/livestock-registry@58c740b3ec09)
