@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-da-services 0.0.11-develop.168 (develop)
+
+- Merge pull request #233 from arnavam/chore/apisix-delegated-users (Centre-for-Open-Societal-Systems/oan_da_app_services@6494fe723550)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.168 (develop)
+
+- Merge pull request #233 from arnavam/chore/apisix-delegated-users (Centre-for-Open-Societal-Systems/oan_da_app_services@6494fe723550)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-27
+
 ### oan-grievance-ui 0.0.1-staging.20 (staging)
 
 - Merge pull request #141 from arnavam/feat/shared-earlier-label (Centre-for-Open-Societal-Systems/oan_grievance_ui@7d9882613917)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.168
+
+<!-- source-commit: 6494fe723550856af65921f9867379029fd22751 version: 0.0.11-develop.168 -->
+Published 2026-12-27. Archive SHA-256 `1faa81c07b6323bc8aaf570fcd6cc4252782827e85b5d48594ea81ae498b25c3`.
+
+- Change: Merge pull request #233 from arnavam/chore/apisix-delegated-users
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6494fe723550](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6494fe723550856af65921f9867379029fd22751)
+- Changes since 0.0.11-develop.167: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/460fca1c986d8efbb8589dc2c9384ce21e392284...6494fe723550856af65921f9867379029fd22751
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.168` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.168.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.167
 
 <!-- source-commit: 460fca1c986d8efbb8589dc2c9384ce21e392284 version: 0.0.11-develop.167 -->

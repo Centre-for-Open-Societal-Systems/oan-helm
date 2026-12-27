@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.168
+
+<!-- source-commit: 6494fe723550856af65921f9867379029fd22751 version: 0.0.11-develop.168 -->
+Published 2026-12-27. Archive SHA-256 `6250bac09f8ee98e46723d09aaec16ee47c3bca3acbdf47281ccbdee66455fb4`.
+
+- Change: Merge pull request #233 from arnavam/chore/apisix-delegated-users
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6494fe723550](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6494fe723550856af65921f9867379029fd22751)
+- Changes since 0.0.11-develop.165: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/460fca1c986d8efbb8589dc2c9384ce21e392284...6494fe723550856af65921f9867379029fd22751
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.168.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.165
 
 <!-- source-commit: 460fca1c986d8efbb8589dc2c9384ce21e392284 version: 0.0.11-develop.165 -->
