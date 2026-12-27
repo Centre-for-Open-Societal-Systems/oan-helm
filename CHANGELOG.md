@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-cropsown-registry 1.0.23-develop.151 (develop)
+
+- chore: bump release version to 1.0.23 (Centre-for-Open-Societal-Systems/cropsown-regsitry@2618486f5130)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.22-develop.148 (develop)
 
 - Keep idle staff portal connections open longer (#559) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1128dcc36a7c)
