@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-livestock-registry 1.0.4-develop.67 (develop)
+
+- fix(dci): read the parent farmer in the livestock search response (#369) (Centre-for-Open-Societal-Systems/livestock-registry@89e9efbaa404)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-27
+
 ### oan-grievance-ui 0.0.1-develop.102 (develop)
 
 - Merge pull request #137 from arnavam/feat/officer-desk-view-gate (Centre-for-Open-Societal-Systems/oan_grievance_ui@e0cea9d11a8d)
