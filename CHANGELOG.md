@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-cropsown-registry 1.0.19-develop.136 (develop)
+
+- Accept the crop names of the list in Planning and Cultivation (#540) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a8daf7f592e5)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-develop.173 (develop)
 
 - Merge pull request #230 from arnavam/fix/routing-conflict-and-reassign-status (Centre-for-Open-Societal-Systems/oan_grievance_service@69f3e87ba3c0)
