@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-cropsown-registry 1.0.19-staging.36 (staging)
+
+- Serialize startup column conversion (#537) (Centre-for-Open-Societal-Systems/cropsown-regsitry@4086776ff7cc)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.19-develop.135 (develop)
 
 - Serialize startup column conversion (#537) (Centre-for-Open-Societal-Systems/cropsown-regsitry@4086776ff7cc)
