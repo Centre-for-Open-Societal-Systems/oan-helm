@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-develop.178 (develop)
+
+- Merge pull request #236 from arnavam/fix/hide-internal-files-by-id (Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.178 (develop)
+
+- Merge pull request #236 from arnavam/fix/hide-internal-files-by-id (Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### openg2p-da-registry 1.0.3-develop.43 (develop)
 
 - Show Ethiopian dates beside Gregorian DA dates (#137) (Centre-for-Open-Societal-Systems/da-registry@a8bee008775a)

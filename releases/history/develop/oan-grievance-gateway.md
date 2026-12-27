@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.178
+
+<!-- source-commit: ca7160dc51dca645769724602ffc2504edf40619 version: 0.0.1-develop.178 -->
+Published 2026-12-27. Archive SHA-256 `130e78180f2b29d267b9a79e3b17b814fee83bdee9f5acd3f1278a85379c36c4`.
+
+- Change: Merge pull request #236 from arnavam/fix/hide-internal-files-by-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/ca7160dc51dca645769724602ffc2504edf40619)
+- Changes since 0.0.1-develop.177: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ca7160dc51dca645769724602ffc2504edf40619...ca7160dc51dca645769724602ffc2504edf40619
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.178.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.177
 
 <!-- source-commit: ca7160dc51dca645769724602ffc2504edf40619 version: 0.0.1-develop.177 -->
