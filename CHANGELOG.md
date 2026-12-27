@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.19-develop.135 (develop)
+
+- Serialize startup column conversion (#537) (Centre-for-Open-Societal-Systems/cropsown-regsitry@4086776ff7cc)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
 ## 2026-12-26
 
 ### openg2p-cropsown-registry 1.0.19-develop.134 (develop)
