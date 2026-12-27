@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.176
+
+<!-- source-commit: 611b60a5768ef8142c90021ecad16490f0b3fb67 version: 0.0.1-develop.176 -->
+Published 2026-12-27. Archive SHA-256 `10bcbe18298419bb520be0371bff7aa9f02d3eeb2a70d09362fa94c70ff1b980`.
+
+- Change: Merge pull request #234 from arnavam/fix/hide-internal-attachments
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@611b60a5768e](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/611b60a5768ef8142c90021ecad16490f0b3fb67)
+- Changes since 0.0.1-develop.175: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/9b7d6cb1a13fb2c19f4baa629a781899cdefbadd...611b60a5768ef8142c90021ecad16490f0b3fb67
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.176.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.175
 
 <!-- source-commit: 9b7d6cb1a13fb2c19f4baa629a781899cdefbadd version: 0.0.1-develop.175 -->

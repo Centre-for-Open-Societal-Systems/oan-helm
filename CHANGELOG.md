@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-develop.176 (develop)
+
+- Merge pull request #234 from arnavam/fix/hide-internal-attachments (Centre-for-Open-Societal-Systems/oan_grievance_service@611b60a5768e)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.176 (develop)
+
+- Merge pull request #234 from arnavam/fix/hide-internal-attachments (Centre-for-Open-Societal-Systems/oan_grievance_service@611b60a5768e)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-ui 0.0.1-develop.105 (develop)
 
 - Merge pull request #141 from arnavam/feat/shared-earlier-label (Centre-for-Open-Societal-Systems/oan_grievance_ui@7d9882613917)
