@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-farmer-registry 1.0.14-develop.191 (develop)
+
+- fix(dci): give the admin-area chain priority in the farmer place name (#544) (Centre-for-Open-Societal-Systems/farmer-registry@73d94d60e1ea)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-27
+
 ### openg2p-livestock-registry 1.0.4-develop.67 (develop)
 
 - fix(dci): read the parent farmer in the livestock search response (#369) (Centre-for-Open-Societal-Systems/livestock-registry@89e9efbaa404)
