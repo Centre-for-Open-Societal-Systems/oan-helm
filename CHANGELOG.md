@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-farmer-registry 1.0.14-develop.192 (develop)
+
+- Send the required fields of a new intake row, so an incomplete one is still refused (#564) (Centre-for-Open-Societal-Systems/farmer-registry@814d12ca8bc9)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-27
+
 ### oan-grievance-ui 0.0.1-staging.18 (staging)
 
 - Merge pull request #137 from arnavam/feat/officer-desk-view-gate (Centre-for-Open-Societal-Systems/oan_grievance_ui@e0cea9d11a8d)
