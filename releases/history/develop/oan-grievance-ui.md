@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.102
+
+<!-- source-commit: e0cea9d11a8dac78835488a0c9ac8f277ead3e64 version: 0.0.1-develop.102 -->
+Published 2026-12-27. Archive SHA-256 `4cfbd36392df12b22e8b8df68fc54ffbac79aab26bf44bc5b3b171c93ca8f5aa`.
+
+- Change: Merge pull request #137 from arnavam/feat/officer-desk-view-gate
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@e0cea9d11a8d](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/e0cea9d11a8dac78835488a0c9ac8f277ead3e64)
+- Changes since 0.0.1-develop.101: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/cbed7bfb5ea1198118213340c46c4b6871a999fc...e0cea9d11a8dac78835488a0c9ac8f277ead3e64
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.102@sha256:a48117e03ed64c8b12143940520ad03ed7776c28b697938e60970903f190c328` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.102.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.101
 
 <!-- source-commit: cbed7bfb5ea1198118213340c46c4b6871a999fc version: 0.0.1-develop.101 -->

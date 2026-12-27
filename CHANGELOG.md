@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-ui 0.0.1-develop.102 (develop)
+
+- Merge pull request #137 from arnavam/feat/officer-desk-view-gate (Centre-for-Open-Societal-Systems/oan_grievance_ui@e0cea9d11a8d)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+### openg2p-cropsown-registry 1.0.20-develop.137 (develop)
+
+- chore: bump release version to 1.0.20 (Centre-for-Open-Societal-Systems/cropsown-regsitry@3a307a264dda)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### oan-grievance-ui 0.0.1-develop.101 (develop)
 
 - Merge pull request #138 from arnavam/feat/da-portal-resolve (Centre-for-Open-Societal-Systems/oan_grievance_ui@cbed7bfb5ea1)
