@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-cropsown-registry 1.0.21-staging.38 (staging)
+
+- Take the place of a crop record from the kebele name of its land (#551) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d0b6693f6067)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### oan-grievance-ui 0.0.1-staging.22 (staging)
 
 - ci: follow current oan-helm main (#146) (Centre-for-Open-Societal-Systems/oan_grievance_ui@ceee4c83a999)
