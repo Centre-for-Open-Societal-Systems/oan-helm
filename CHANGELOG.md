@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-ui 0.0.1-develop.107 (develop)
+
+- ci: follow current oan-helm main (#146) (Centre-for-Open-Societal-Systems/oan_grievance_ui@ceee4c83a999)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-staging.41 (staging)
 
 - Merge pull request #241 from arnavam/promote/develop-to-staging-20261227-submit-on-reassignment (Centre-for-Open-Societal-Systems/oan_grievance_service@3128dc54d9fe)
