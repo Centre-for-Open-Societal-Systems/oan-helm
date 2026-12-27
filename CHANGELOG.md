@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-develop.173 (develop)
+
+- Merge pull request #230 from arnavam/fix/routing-conflict-and-reassign-status (Centre-for-Open-Societal-Systems/oan_grievance_service@69f3e87ba3c0)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.173 (develop)
+
+- Merge pull request #230 from arnavam/fix/routing-conflict-and-reassign-status (Centre-for-Open-Societal-Systems/oan_grievance_service@69f3e87ba3c0)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### oan-a2c-gateway 0.0.1-staging.34 (staging)
 
 - Merge pull request #314 from arnavam/promote/develop-to-staging-20261227 (Centre-for-Open-Societal-Systems/oan_a2c_service@551ab2002949)

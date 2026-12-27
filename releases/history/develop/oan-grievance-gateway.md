@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.173
+
+<!-- source-commit: 69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654 version: 0.0.1-develop.173 -->
+Published 2026-12-27. Archive SHA-256 `954d5f20a1068074d0394b60f0248e4899f5cf059ec1b54493bc89cc1bf3b868`.
+
+- Change: Merge pull request #230 from arnavam/fix/routing-conflict-and-reassign-status
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@69f3e87ba3c0](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654)
+- Changes since 0.0.1-develop.172: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0...69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.173.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.172
 
 <!-- source-commit: e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0 version: 0.0.1-develop.172 -->
