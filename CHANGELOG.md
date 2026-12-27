@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-a2c-gateway 0.0.1-staging.34 (staging)
+
+- Merge pull request #314 from arnavam/promote/develop-to-staging-20261227 (Centre-for-Open-Societal-Systems/oan_a2c_service@551ab2002949)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.34 (staging)
+
+- Merge pull request #313 from arnavam/feat/lead-current-loan-amount (Centre-for-Open-Societal-Systems/oan_a2c_service@4ce71f172cc8)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-develop.172 (develop)
 
 - Merge pull request #227 from arnavam/chore/drop-login-user-type (Centre-for-Open-Societal-Systems/oan_grievance_service@e44c0f5c7b67)
