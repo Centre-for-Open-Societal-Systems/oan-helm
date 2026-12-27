@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.20
+
+<!-- source-commit: 908cc955b0c020103e911fa5c4074641d0d437eb version: 0.0.0-staging.20 -->
+Published 2026-12-27. Archive SHA-256 `980c973d3e96dec8fdf100d9ffd25f610dc9f1e6c3bda3c25af724855080a342`.
+
+- Change: Merge pull request #49 from arnavam/fix/bot-link-failure-reason
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/908cc955b0c020103e911fa5c4074641d0d437eb)
+- Changes since 0.0.0-staging.19: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/908cc955b0c020103e911fa5c4074641d0d437eb...908cc955b0c020103e911fa5c4074641d0d437eb
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-staging.20` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-campaigns-service-0.0.0-staging.20.tgz -n campaigns --reset-values -f helm/environments/staging/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.19
 
 <!-- source-commit: 908cc955b0c020103e911fa5c4074641d0d437eb version: 0.0.0-staging.19 -->

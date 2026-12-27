@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-campaigns-gateway 0.0.0-staging.20 (staging)
+
+- Merge pull request #50 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@f5f844ee070f)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.20 (staging)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.22-develop.147 (develop)
 
 - Keep idle staff portal connections open longer (#559) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1128dcc36a7c)
