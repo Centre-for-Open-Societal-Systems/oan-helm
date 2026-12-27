@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-farmer-registry 1.0.14-staging.32 (staging)
+
+- Merge pull request #561 from asmitonweb/record-page-original-sections (Centre-for-Open-Societal-Systems/farmer-registry@f0715fda60ee)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.19-staging.36 (staging)
 
 - Serialize startup column conversion (#537) (Centre-for-Open-Societal-Systems/cropsown-regsitry@4086776ff7cc)
