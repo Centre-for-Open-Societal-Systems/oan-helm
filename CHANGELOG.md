@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-cropsown-registry 1.0.22-develop.146 (develop)
+
+- chore: bump release version to 1.0.22 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1fb606115fe6)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
 ### oan-campaigns-gateway 0.0.0-staging.19 (staging)
 
 - Merge pull request #50 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@f5f844ee070f)
