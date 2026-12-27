@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-a2c-service 0.0.1-develop.166 (develop)
+
+- Merge pull request #315 from arnavam/fix/da-picker-signed-in-on-da (Centre-for-Open-Societal-Systems/oan_a2c_service@917f9f2766b9)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-27
+
 ### oan-grievance-gateway 0.0.1-staging.36 (staging)
 
 - Merge pull request #232 from arnavam/promote/develop-to-staging-20261227 (Centre-for-Open-Societal-Systems/oan_grievance_service@416adf493ad0)
