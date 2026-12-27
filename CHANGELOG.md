@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-develop.180 (develop)
+
+- Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications (Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.180 (develop)
+
+- Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications (Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.21-develop.143 (develop)
 
 - Take the place of a crop record from the kebele name of its land (#551) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d0b6693f6067)
