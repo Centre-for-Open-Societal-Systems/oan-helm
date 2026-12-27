@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-campaigns-gateway 0.0.0-develop.45 (develop)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.45 (develop)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-27
+
 ### oan-campaigns-gateway 0.0.0-staging.20 (staging)
 
 - Merge pull request #50 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@f5f844ee070f)
