@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.172
+
+<!-- source-commit: e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0 version: 0.0.1-develop.172 -->
+Published 2026-12-27. Archive SHA-256 `40d37862f3eb9933a72125c87ff59c20d0aac070a6634e41fb7737829bad4214`.
+
+- Change: Merge pull request #227 from arnavam/chore/drop-login-user-type
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@e44c0f5c7b67](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0)
+- Changes since 0.0.1-develop.171: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/c01ac1a6ce7fee09033beb65c6996d82cead0f27...e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.172.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.171
 
 <!-- source-commit: c01ac1a6ce7fee09033beb65c6996d82cead0f27 version: 0.0.1-develop.171 -->

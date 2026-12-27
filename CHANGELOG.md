@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### oan-grievance-gateway 0.0.1-develop.172 (develop)
+
+- Merge pull request #227 from arnavam/chore/drop-login-user-type (Centre-for-Open-Societal-Systems/oan_grievance_service@e44c0f5c7b67)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.172 (develop)
+
+- Merge pull request #227 from arnavam/chore/drop-login-user-type (Centre-for-Open-Societal-Systems/oan_grievance_service@e44c0f5c7b67)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
 ### openg2p-farmer-registry 1.0.14-staging.32 (staging)
 
 - Merge pull request #561 from asmitonweb/record-page-original-sections (Centre-for-Open-Societal-Systems/farmer-registry@f0715fda60ee)
