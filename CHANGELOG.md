@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-27
 
+### openg2p-da-registry 1.0.3-develop.41 (develop)
+
+- fix(staff-ui): ARTI logo and tab icon for the DA registry (#135) (Centre-for-Open-Societal-Systems/da-registry@c67578a0e0dc)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-27
+
 ### openg2p-cropsown-registry 1.0.19-develop.136 (develop)
 
 - Accept the crop names of the list in Planning and Cultivation (#540) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a8daf7f592e5)
