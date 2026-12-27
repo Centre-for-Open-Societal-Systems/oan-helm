@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.179
+
+<!-- source-commit: 7932a31fa0a92d614dd1d10e9aea5b842fa4050c version: 0.0.1-develop.179 -->
+Published 2026-12-27. Archive SHA-256 `2f1442b2a33cbad6967443021a2d9621be35fbab810e96f927e9967c12235ba7`.
+
+- Change: Merge pull request #238 from arnavam/refactor/remove-delete-attachment-api
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@7932a31fa0a9](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/7932a31fa0a92d614dd1d10e9aea5b842fa4050c)
+- Changes since 0.0.1-develop.178: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ca7160dc51dca645769724602ffc2504edf40619...7932a31fa0a92d614dd1d10e9aea5b842fa4050c
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.179.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.178
 
 <!-- source-commit: ca7160dc51dca645769724602ffc2504edf40619 version: 0.0.1-develop.178 -->
