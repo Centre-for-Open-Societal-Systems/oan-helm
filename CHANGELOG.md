@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-ui 0.0.1-staging.23 (staging)
+
+- Merge pull request #239 from arnavam/ci/use-current-oan-helm-main (Centre-for-Open-Societal-Systems/oan_a2c_ui@0b8ccddb2ea0)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-28
+
 ### oan-a2c-ui 0.0.1-develop.90 (develop)
 
 - Merge pull request #239 from arnavam/ci/use-current-oan-helm-main (Centre-for-Open-Societal-Systems/oan_a2c_ui@0b8ccddb2ea0)
