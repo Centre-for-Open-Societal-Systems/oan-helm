@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-develop.136 (develop)
+
+- Merge pull request #195 from VSV-Coders/feat/registry-intake-error-messages (Centre-for-Open-Societal-Systems/oan_da_app_ui@753c5daefb50)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
 ### oan-da-app-ui 0.0.1-develop.135 (develop)
 
 - Merge pull request #191 from meghamishra0708/fix/sonar-accessibility (Centre-for-Open-Societal-Systems/oan_da_app_ui@04709babe918)
