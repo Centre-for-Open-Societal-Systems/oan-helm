@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-da-registry 1.0.4-develop.44 (develop)
+
+- chore: bump release version to 1.0.4 (Centre-for-Open-Societal-Systems/da-registry@318879b92b87)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-28
+
 ### openg2p-livestock-registry 1.0.5-develop.70 (develop)
 
 - Merge pull request #376 from Centre-for-Open-Societal-Systems/fix/green-checks-latest-run (Centre-for-Open-Societal-Systems/livestock-registry@f2c79c18d3d5)
