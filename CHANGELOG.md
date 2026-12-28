@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-service 0.0.1-develop.169 (develop)
+
+- Merge pull request #322 from arnavam/feat/loan-status-webhook-log (Centre-for-Open-Societal-Systems/oan_a2c_service@d5d83df47599)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.24-develop.154 (develop)
 
 - chore: bump release version to 1.0.24 (Centre-for-Open-Societal-Systems/cropsown-regsitry@8670b3279dde)
