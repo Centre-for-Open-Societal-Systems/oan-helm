@@ -1,7 +1,7 @@
 """Add one packaged chart to repository/<channel>/ of oan-helm. Run by registry Jenkins pipelines.
 
 The channel follows from the version: N.N.N-develop.N goes to develop, N.N.N-staging.N (and the older N.N.N-rc.N)
-to staging and N.N.N to release. The archive is created through the GitHub contents API, so a file that already
+to staging, N.N.N-main.N to main and N.N.N to release. The archive is created through the GitHub contents API, so a file that already
 exists is refused and a published version can never be replaced. Only this new file is written;
 .github/workflows/publish-channels.yaml then updates the index, checksums and CHANGELOG.md, so
 pipelines of different registries never conflict with each other.
@@ -37,6 +37,7 @@ REPOSITORY = os.environ.get("OAN_HELM_REPOSITORY", "Centre-for-Open-Societal-Sys
 CHANNELS = (
     ("develop", re.compile(r"\d+\.\d+\.\d+-develop\.\d+")),
     ("staging", re.compile(r"\d+\.\d+\.\d+-(?:staging|rc)\.\d+")),
+    ("main", re.compile(r"\d+\.\d+\.\d+-main\.\d+")),
     ("release", re.compile(r"\d+\.\d+\.\d+")),
 )
 PUBLISHER = {"name": "oan-chart-publisher", "email": "oan-chart-publisher@users.noreply.github.com"}
@@ -57,7 +58,7 @@ def target_path(file_name):
     match = ARCHIVE.fullmatch(file_name)
     channel = channel_of(match.group("version")) if match else None
     if channel is None:
-        raise ValueError("%s is not <chart>-<version>.tgz with a develop, rc or release version" % file_name)
+        raise ValueError("%s is not <chart>-<version>.tgz with a develop, rc, main or release version" % file_name)
     return "repository/%s/%s" % (channel, file_name), match
 
 

@@ -7,6 +7,7 @@ repository keeps publishing them. Chart source for Commons Services stays here.
 | --- | --- | --- |
 | `develop` | `<version>-develop.<BUILD_NUMBER>` | `repository/develop/` |
 | `staging` | `<version>-staging.<BUILD_NUMBER>` | `repository/staging/` |
+| `main` | `<version>-main.<BUILD_NUMBER>` | `repository/main/` |
 | `main` of an application repository | `<version>-rc.<BUILD_NUMBER>` | `repository/staging/` |
 | tag `N.N.N` | `N.N.N` | `repository/release/` |
 
@@ -70,6 +71,12 @@ that source tree, adds `<version>-rc.<BUILD_NUMBER>` as a tag to the same images
 `repository/staging/`. The action `release-uat` (`scripts/ci/release_uat.py`) then opens a pull request here that moves the
 pins `environments/ati/<chart>.chart`. Merging it approves the version for UAT; an operator installs it. SemVer sorts
 `-rc.N` below `-staging.N` of the same version, so Rancher lists it as older: UAT installs the exact pinned version.
+
+A `main` build is not a promotion. A registry that delivers prod from `main` builds its images from `main`'s tree
+under `<version>-main.<BUILD_NUMBER>`, deploys that chart to prod and publishes it to `repository/main/`, as a
+develop build does to `repository/develop/`. `main` is updated only by merging `staging`, so its tree is one that
+develop and staging already ran. The rollback command recorded for it uses `helm/environments/prod/values.yaml`
+unless the chart names its overlay.
 
 A release tag does the same from the staging version. The `release` branch does not exist yet; it arrives with production.
 

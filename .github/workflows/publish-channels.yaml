@@ -8,6 +8,7 @@ on:
     paths:
       - 'repository/develop/**'
       - 'repository/staging/**'
+      - 'repository/main/**'
       - 'repository/release/**'
       - 'scripts/publish_channels.py'
   workflow_dispatch:
