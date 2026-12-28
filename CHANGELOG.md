@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-ui 0.0.1-develop.89 (develop)
+
+- Merge pull request #238 from arnavam/fix/a2c-657-schedule-visit-after-fetch (Centre-for-Open-Societal-Systems/oan_a2c_ui@9d18ae39f469)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-28
+
 ### oan-a2c-ui 0.0.1-develop.88 (develop)
 
 - Merge pull request #237 from arnavam/fix/no-consent-auto-select (Centre-for-Open-Societal-Systems/oan_a2c_ui@6bc6666c4219)
