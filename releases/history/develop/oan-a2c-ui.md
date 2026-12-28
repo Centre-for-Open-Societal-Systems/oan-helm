@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.91
+
+<!-- source-commit: e6a8b7c8a0ce5c4eade16d0f0a43e09ba7195f7f version: 0.0.1-develop.91 -->
+Published 2026-12-28. Archive SHA-256 `1694bbc4a5aaffbdc22c22dd781d2a15ac214be040b52f2c04c94437f11ddb63`.
+
+- Change: Merge pull request #221 from arnavam/feat/permission-map
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@e6a8b7c8a0ce](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/e6a8b7c8a0ce5c4eade16d0f0a43e09ba7195f7f)
+- Changes since 0.0.1-develop.90: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/0b8ccddb2ea057020edf5760ff1c89ceead258da...e6a8b7c8a0ce5c4eade16d0f0a43e09ba7195f7f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.91` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.91.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.90
 
 <!-- source-commit: 0b8ccddb2ea057020edf5760ff1c89ceead258da version: 0.0.1-develop.90 -->
