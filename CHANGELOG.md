@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-cropsown-registry 1.0.25-develop.160 (develop)
+
+- Merge pull request #572 from Centre-for-Open-Societal-Systems/ci/main-release-candidate (Centre-for-Open-Societal-Systems/cropsown-regsitry@fc2720dcd4b5)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
 ### openg2p-da-registry 1.0.4-staging.9 (staging)
 
 - chore: bump release version to 1.0.4 (Centre-for-Open-Societal-Systems/da-registry@318879b92b87)
