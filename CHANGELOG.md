@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-service 0.0.1-develop.170 (develop)
+
+- Merge pull request #300 from arnavam/feat/login-user-type (Centre-for-Open-Societal-Systems/oan_a2c_service@eb471acd75d7)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
 ### oan-a2c-gateway 0.0.1-staging.38 (staging)
 
 - Merge pull request #323 from arnavam/promote/develop-to-staging-322 (Centre-for-Open-Societal-Systems/oan_a2c_service@99607312e0a1)
