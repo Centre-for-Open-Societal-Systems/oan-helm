@@ -33,7 +33,7 @@ origin only. The three names need A records → 10.1.165.53 in ATI's DNS (HOSTS.
 
 | | develop (services-development) | ATI |
 |---|---|---|
-| Charts | `0.0.11-develop.*`, UI `0.0.1-develop.*` (Jenkins) | staging channel: service and gateway `0.0.11-staging.19`, UI `0.0.1-staging.11` |
+| Charts | `0.0.11-develop.*`, UI `0.0.1-develop.*` (Jenkins) | staging channel: the versions in the three pins above |
 | Entry | APISIX on the node's ports 80/443, wildcard certificate in APISIX | Traefik → Istio → APISIX; TLS ends at Traefik |
 | Database | `oan-frappe-common-db` PostgreSQL in the cluster | service-db (.205) through `db-proxy/service-db`, as A2C and grievance |
 | Sites volume | `nfs-csi` | `harvester-rwx` |
@@ -63,3 +63,10 @@ the sites volume: back it up with the database.
 2. `install/da-app.sh`.
 3. ATI's DNS for `da-app-oan`, `da-services-oan`, `da-services-desk-oan`.
 4. Check: `curl -s https://da-services-desk-oan.ati.gov.et/api/method/ping`, then the UI.
+
+## Releasing a new version
+
+1. In `oan_da_app_services` and `oan_da_app_ui`, merge `staging` into `main` (merge commit, no other changes). Jenkins runs
+   `ci/release-uat.sh`, which opens a pull request here that moves the pins to the staging build of the same source.
+2. Review and merge it. Nothing is deployed yet. Release the API and the UI together when API routes changed.
+3. Run `DRY=1 environments/ati/install/da-app.sh`, then without `DRY`.
