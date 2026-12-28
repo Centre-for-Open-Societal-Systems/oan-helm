@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-service 0.0.1-develop.172 (develop)
+
+- Merge pull request #326 from arnavam/fix/webhook-invalid-audit-in-lead-details (Centre-for-Open-Societal-Systems/oan_a2c_service@3dde3bf97d04)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
 ### oan-grievance-ui 0.0.1-develop.108 (develop)
 
 - Merge pull request #148 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_ui@c24b323074ec)
