@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-farmer-app-service 0.0.1-develop.21 (develop)
+
+- Merge pull request #26 from arnavam/ci/use-current-oan-helm-main (Centre-for-Open-Societal-Systems/oan_farmer_app_service@4a32342d9963)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.25-develop.159 (develop)
 
 - Wait for the edit window in the date of birth screen test (#571) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0480370a6153)
