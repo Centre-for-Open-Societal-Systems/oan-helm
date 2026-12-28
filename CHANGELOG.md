@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-farmer-registry 1.0.15-develop.200 (develop)
+
+- Ask the personal phone question only in the phone row (#573) (Centre-for-Open-Societal-Systems/farmer-registry@39181db0dd1a)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.26-staging.43 (staging)
 
 - chore: bump release version to 1.0.26 (Centre-for-Open-Societal-Systems/cropsown-regsitry@84b6ae2af3a3)
