@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-develop.133 (develop)
+
+- Merge pull request #193 from VSV-Coders/feat/farmer-status-land-id-geo-filters (Centre-for-Open-Societal-Systems/oan_da_app_ui@0622857d0e58)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
 ### oan-a2c-gateway 0.0.1-staging.39 (staging)
 
 - Merge pull request #325 from arnavam/promote/develop-to-staging-324-319-300 (Centre-for-Open-Societal-Systems/oan_a2c_service@d3a5ad24836e)

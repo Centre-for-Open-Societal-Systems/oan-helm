@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.133
+
+<!-- source-commit: 0622857d0e58b71b893d2b2a8c308776d1ae7190 version: 0.0.1-develop.133 -->
+Published 2026-12-28. Archive SHA-256 `3f1d47e043b169d400f2f3bc4b267be5747d0a1149f4aacf26f43d4576e5d31e`.
+
+- Change: Merge pull request #193 from VSV-Coders/feat/farmer-status-land-id-geo-filters
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@0622857d0e58](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/0622857d0e58b71b893d2b2a8c308776d1ae7190)
+- Changes since 0.0.1-develop.132: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/5123ece52b0c975afbe730a9823d7e4542277a83...0622857d0e58b71b893d2b2a8c308776d1ae7190
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.133` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.133.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.132
 
 <!-- source-commit: 5123ece52b0c975afbe730a9823d7e4542277a83 version: 0.0.1-develop.132 -->
