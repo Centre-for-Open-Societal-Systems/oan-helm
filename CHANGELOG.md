@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-campaigns-ui 0.0.0-develop.14 (develop)
+
+- ci(uat): publish main as a release candidate and point UAT at it (#16) (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@7e31847edccb)
+- Images and rollback: [releases/history/develop/oan-campaigns-ui.md](releases/history/develop/oan-campaigns-ui.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.26-develop.162 (develop)
 
 - Send farmer changes from other registries through review (#576) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6e3dca39fde0)
