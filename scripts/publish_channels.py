@@ -1,4 +1,4 @@
-"""Index the chart archives that registry pipelines add to repository/develop, staging and release.
+"""Index the chart archives that registry pipelines add to repository/develop, staging, main and release.
 
 Runs on main after scripts/ci/publish_chart.py adds an archive
 (.github/workflows/publish-channels.yaml). For each channel it checks every new archive, seals it in
@@ -37,9 +37,10 @@ RAW_URL = "https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oa
 CHANNELS = {
     "develop": re.compile(r"\d+\.\d+\.\d+-develop\.\d+"),
     "staging": re.compile(r"\d+\.\d+\.\d+-(?:staging|rc)\.\d+"),
+    "main": re.compile(r"\d+\.\d+\.\d+-main\.\d+"),
     "release": re.compile(r"\d+\.\d+\.\d+"),
 }
-ENVIRONMENT = {"develop": "dev", "staging": "staging", "release": "production"}
+ENVIRONMENT = {"develop": "dev", "staging": "staging", "main": "prod", "release": "production"}
 SOURCE_MARK = re.compile(r"<!-- source-commit: ([0-9a-f]+) version: (\S+) -->")
 
 

@@ -53,7 +53,9 @@ Commons services are upgraded from Rancher: choose the published chart version a
 (`docs/commons-upgrades.md`). Back up the affected databases first (section 8).
 
 Actions that drop data (`fresh-install`) are not part of a normal deploy. They are operator actions
-([delivery-pipeline.md](delivery-pipeline.md), section 4, pending merge).
+([delivery-pipeline.md](delivery-pipeline.md), section 4, pending merge). After wiping or reinstalling a
+registry, also clear that registry's stale approval requests and tasks in the shared AWE database
+(section 9, "Clear stale AWE state after a registry wipe or fresh install").
 
 ## 3. Roll back a release
 
@@ -215,6 +217,56 @@ any change that touches a database.
    Farmer `dev.groovy` parameter text); it is pending merge as an operator-only pipeline.
 5. Several test databases exist on New Dev (`oan_rehearsal_*`, `oan_preserve_*`). Not verified: whether they are
    safe to delete.
+
+### Clear stale AWE state after a registry wipe or fresh install
+
+Every OAN registry shares the single `awe` database in `commons-postgresql`. A registry wipe or `fresh-install`
+drops or renames only the registry and ID-generator databases, so the wiped registry's approval requests and
+tasks remain in `awe` (and `scripts/uninstall-registry.sh` in the registry repositories assumes a per-release
+`<release>_awe` database rather than the shared `awe` database).
+
+The AWE REST API offers cancellation (`POST /v1/awe/requests/{id}/cancel`, which keeps the rows with
+`status = 'cancelled'`), not deletion, and `GET /v1/awe/requests` has no filter for registry id or
+`callback_secret_id`. Use `scripts/clear-registry-awe.sh` against the shared `awe` database instead:
+
+- Documented OpenG2P references:
+  - [AWE API Reference](https://docs.openg2p.org/platform/platform-services/approval-workflow-engine/api-reference)
+  - [AWE Technical Architecture](https://docs.openg2p.org/platform/platform-services/approval-workflow-engine/technical-architecture) (`approval_request`, `approval_task`)
+  - [AWE Integration with Registry](https://docs.openg2p.org/platform/platform-services/approval-workflow-engine/integration-with-registry) (`callback_url`, `callback_secret_id`)
+
+Procedure (run during the wipe window after stopping the wiped registry and before opening traffic again):
+
+1. Back up the `awe` database with `pg_dump` before deleting anything.
+2. Run a dry-run using the registry's `callback_secret_id` (default `global.aweCallbackSecretId` is the Helm
+   release name: `farmer-registry`, `cropsown-registry`, `livestock-registry`):
+
+   ```sh
+   kubectl exec -i -n commons commons-postgresql-0 -- env PGUSER=postgres bash -s -- \
+     --registry-id <registry-id> --dry-run < scripts/clear-registry-awe.sh
+   ```
+
+   Review the printed counts for that registry, the untouched count for other registries, and any legacy rows
+   with `callback_secret_id IS NULL`.
+3. Execute with an explicit confirmation matching `--registry-id` (or use `kubectl port-forward` and answer the
+   interactive prompt):
+
+   ```sh
+   kubectl exec -i -n commons commons-postgresql-0 -- env PGUSER=postgres bash -s -- \
+     --registry-id <registry-id> --execute --confirm <registry-id> < scripts/clear-registry-awe.sh
+   ```
+
+   If PostgreSQL inside the pod requires a password, run the script locally through
+   `kubectl port-forward -n commons svc/commons-postgresql 5432:5432` with `PGHOST=127.0.0.1` and standard libpq
+   credentials (never print or paste secret values).
+
+The script scopes strictly by exact match on `public.approval_request.callback_secret_id` (never
+`source_service`, which stores the submitting user's JWT `sub`, or shared `artifact_type`), breaks the circular
+foreign key between `approval_task.decision_id` and `approval_decision.task_id`, and deletes only that
+registry's runtime rows (`approval_decision`, `webhook_delivery`, `approval_event`, `approval_task`, matching
+`idempotency_key`, and `approval_request`) in one transaction. Configuration and audit tables
+(`approval_policy`, `approval_stage`, `approver_rule`, `callback_secret`, `audit_action`, `user_delegation`),
+other registries' rows, and rows with `callback_secret_id IS NULL` are untouched. Legacy `NULL` rows reported by
+the dry-run must be inspected separately before removing them.
 
 ## 10. Known risks to keep in view
 

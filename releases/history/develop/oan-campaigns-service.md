@@ -2,6 +2,101 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.45
+
+<!-- source-commit: 908cc955b0c020103e911fa5c4074641d0d437eb version: 0.0.0-develop.45 -->
+Published 2026-12-27. Archive SHA-256 `9ac5a2713011e8ee01e7cab9a2359e2c038824818f0ea71a21ec4a5a527dc5f8`.
+
+- Change: Merge pull request #49 from arnavam/fix/bot-link-failure-reason
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/908cc955b0c020103e911fa5c4074641d0d437eb)
+- Changes since 0.0.0-develop.44: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/908cc955b0c020103e911fa5c4074641d0d437eb...908cc955b0c020103e911fa5c4074641d0d437eb
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.45` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.45.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.44
+
+<!-- source-commit: 908cc955b0c020103e911fa5c4074641d0d437eb version: 0.0.0-develop.44 -->
+Published 2026-12-27. Archive SHA-256 `97d378442fb4a92e49205416dacc95cd498465ba72aa9e4ace293f8f235af656`.
+
+- Change: Merge pull request #49 from arnavam/fix/bot-link-failure-reason
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/908cc955b0c020103e911fa5c4074641d0d437eb)
+- Changes since 0.0.0-develop.43: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/609d069ad8ada34ff09f5f1a9ad508f207cbddef...908cc955b0c020103e911fa5c4074641d0d437eb
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.44` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.44.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.43
+
+<!-- source-commit: 609d069ad8ada34ff09f5f1a9ad508f207cbddef version: 0.0.0-develop.43 -->
+Published 2026-12-27. Archive SHA-256 `8f0126b09b2805420f96f5cb301e146e5655763c802ace7ba2a296eee9e0f8f4`.
+
+- Change: Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/609d069ad8ada34ff09f5f1a9ad508f207cbddef)
+- Changes since 0.0.0-develop.42: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/eaf33386765497d1d78ceddfeb9e34a717881f1a...609d069ad8ada34ff09f5f1a9ad508f207cbddef
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.43` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.43.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.42
+
+<!-- source-commit: eaf33386765497d1d78ceddfeb9e34a717881f1a version: 0.0.0-develop.42 -->
+Published 2026-12-26. Archive SHA-256 `64ec8470dad574da51f6b874cb44f027cfed70e7dcc6388918418fc02f83430b`.
+
+- Change: Merge pull request #46 from arnavam/fix/frappe-service-no-xtrace
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@eaf333867654](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/eaf33386765497d1d78ceddfeb9e34a717881f1a)
+- Changes since 0.0.0-develop.41: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/b952856b19ec671ddfba63336bd065323bac46ec...eaf33386765497d1d78ceddfeb9e34a717881f1a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.42` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.42.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.41
+
+<!-- source-commit: b952856b19ec671ddfba63336bd065323bac46ec version: 0.0.0-develop.41 -->
+Published 2026-12-25. Archive SHA-256 `2814481f150980e657aa6b576c83292a9fddd70beca46dbaf52de607037b25de`.
+
+- Change: chore(apisix): regenerate gateway config for the delegated-users route (#45)
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b952856b19ec](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/b952856b19ec671ddfba63336bd065323bac46ec)
+- Changes since 0.0.0-develop.40: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/a068ce5ce31423c219c157a657c064189fa85ecd...b952856b19ec671ddfba63336bd065323bac46ec
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-service:0.0.0-develop.41` |
+
+Return to this version:
+
+```sh
+helm upgrade campaigns https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-service-0.0.0-develop.41.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.40
 
 <!-- source-commit: a068ce5ce31423c219c157a657c064189fa85ecd version: 0.0.0-develop.40 -->

@@ -194,7 +194,7 @@ registrantAuth:
   esignetBaseUrl: https://esignet.qa.oanstaging.com
   callbackUrl: https://staff-farmer.qa.oanstaging.com/registrant-auth/callback
   # Logo on the eSignet login page; the hook rewrites client_detail.logo_uri on every upgrade (served by the eSignet UI pod, see esignetUiBranding).
-  logoUri: https://esignet.qa.oanstaging.com/images/oan-logo.png
+  logoUri: https://esignet.qa.oanstaging.com/images/arti-logo.svg
   # Sign-in methods eSignet offers on "Verify with Fayda": a one-time code sent
   # to the person's registered phone or email first, the PIN second. The mock
   # identity system accepts the code 111111 and sends nothing; a real Fayda

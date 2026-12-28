@@ -1,7 +1,7 @@
 # ATI (oan-cluster) values for release `farmer-app`, namespace `farmer-app`: the farmer app's backend (mobile BFF,
 # github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service). Chart oan-farmer-app-service, pinned in
-# ../oan-farmer-app-service.chart ("<version> <sha256>"), from oan-helm's staging channel; the staging chart pins its own
-# image by digest, so no image is set here. Adapted from the app's helm/environments/staging/oan-farmer-app-service.yaml.
+# ../oan-farmer-app-service.chart ("<version> <sha256>"), from oan-helm's staging channel; the chart names its own
+# image, so no image is set here. Adapted from the app's helm/environments/staging/oan-farmer-app-service.yaml.
 # No secrets here (Rancher shows release values). Install: install/farmer-app.sh (FARMER-APP.md), which passes
 # values/domain.yaml first, then values/hosts/farmer-app.yaml, then this file, then the public address it builds from
 # values/domain.yaml.

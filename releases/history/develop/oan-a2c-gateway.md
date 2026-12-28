@@ -2,6 +2,51 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.161
+
+<!-- source-commit: 8d3e2f5b0220eb0b752da46e1af6e05340606205 version: 0.0.1-develop.161 -->
+Published 2026-12-26. Archive SHA-256 `3868680abe88b3d96cc4ae00c5633c524199a83ee40c5c6a7e58e2d3046e1beb`.
+
+- Change: Merge pull request #298 from arnavam/feat/rename-registration-number-to-tin
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@8d3e2f5b0220](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/8d3e2f5b0220eb0b752da46e1af6e05340606205)
+- Changes since 0.0.1-develop.160: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/c6e8801db660ea99c1378e06d1631abd451f5471...8d3e2f5b0220eb0b752da46e1af6e05340606205
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.161.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.160
+
+<!-- source-commit: c6e8801db660ea99c1378e06d1631abd451f5471 version: 0.0.1-develop.160 -->
+Published 2026-12-26. Archive SHA-256 `93727349f55a8dd847876cec326af43b2e47df4fca87f9453103130a097ed455`.
+
+- Change: Merge pull request #306 from arnavam/fix/profile-registry-phone
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@c6e8801db660](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/c6e8801db660ea99c1378e06d1631abd451f5471)
+- Changes since 0.0.1-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/b95004c8cbedbf0bff029609c5fe19384625b66c...c6e8801db660ea99c1378e06d1631abd451f5471
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.160.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.153
+
+<!-- source-commit: b95004c8cbedbf0bff029609c5fe19384625b66c version: 0.0.1-develop.153 -->
+Published 2026-12-26. Archive SHA-256 `880c19bae2dc37a1c561043b446b62f6bf1b9093f359848eacb6d2b137b79fb0`.
+
+- Change: Merge pull request #293 from arnavam/fix/da-visit-payload
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@b95004c8cbed](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/b95004c8cbedbf0bff029609c5fe19384625b66c)
+- Changes since 0.0.1-develop.147: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/90b7a79a1802285c05d168e69185e2109eb4f5e7...b95004c8cbedbf0bff029609c5fe19384625b66c
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.153.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.147
 
 <!-- source-commit: 90b7a79a1802285c05d168e69185e2109eb4f5e7 version: 0.0.1-develop.147 -->

@@ -106,7 +106,7 @@ Crop sown and Livestock connectors have an admin login.
 | --- | --- | --- |
 | Dashboard API per registry | runs with the registry release; authentication on (`AUTH_ENABLED: 'true'`), audience `<registry>-dashboard-api`, issuer URL `http://commons-services-iam-staff-portal-api.commons.svc.cluster.local`, required role `charts:read` | `environments/staging/values/farmer.yaml` |
 | Dashboard user interface per registry | its own release, calls its dashboard API | `docs/registry-refactor.md` |
-| Shared dashboard `oan-dashboards` | reads `http://farmer-registry-dashboard-api.farmer`, `http://cropsown-registry-dashboard-api.crop`, `http://livestock-registry-dashboard-api.live`, and for Access to Credit `https://a2c-develop-gateway.oanstaging.com` path `/v1/charts` | `environments/staging/values/oan-dashboards.yaml` |
+| Shared dashboard `oan-dashboards` | reads `http://farmer-registry-dashboard-api.farmer`, `http://cropsown-registry-dashboard-api.crop`, `http://livestock-registry-dashboard-api.live`, and the A2C and Grievance dashboard APIs through their gateways (`/v1/charts`). Delivered by the `oan_dashboards` Jenkins job, not by this repository | `helm/oan-dashboards/values-staging.yaml` in `oan_dashboards`, branch `staging` |
 | People vs services | people keep the role `Dashboard Viewer`; service accounts use `charts:read` | `docs/registry-refactor.md` |
 
 Drift: on staging the Crop sown dashboard API does not exist (see [versions.md](versions.md), section 6, item 8).

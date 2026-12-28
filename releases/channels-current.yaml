@@ -3,51 +3,51 @@ develop:
   frappe-common: 0.0.0-develop.47
   frappe-service: 0.0.0-develop.59
   leads-api: 0.1.0-develop.13
-  oan-a2c-gateway: 0.0.1-develop.147
-  oan-a2c-service: 0.0.1-develop.148
-  oan-a2c-ui: 0.0.1-develop.81
-  oan-aggregation-api: 0.0.0-develop.26
-  oan-campaigns-gateway: 0.0.0-develop.40
-  oan-campaigns-service: 0.0.0-develop.40
+  oan-a2c-gateway: 0.0.1-develop.161
+  oan-a2c-service: 0.0.1-develop.173
+  oan-a2c-ui: 0.0.1-develop.93
+  oan-aggregation-api: 0.0.0-develop.28
+  oan-campaigns-gateway: 0.0.0-develop.45
+  oan-campaigns-service: 0.0.0-develop.45
   oan-campaigns-ui: 0.0.0-develop.13
-  oan-da-app-ui: 0.0.1-develop.131
-  oan-da-services: 0.0.11-develop.167
-  oan-da-services-gateway: 0.0.11-develop.165
-  oan-dashboards: 0.0.0-develop.80
-  oan-farmer-app-gateway: 0.0.1-develop.17
-  oan-farmer-app-service: 0.0.1-develop.17
-  oan-grievance-gateway: 0.0.1-develop.157
-  oan-grievance-service: 0.0.1-develop.157
-  oan-grievance-ui: 0.0.1-develop.93
-  oan-identitygovernance-gateway: 0.0.0-develop.32
-  oan-identitygovernance-service: 0.0.0-develop.32
-  oan-identitygovernance-ui: 0.0.0-develop.17
+  oan-da-app-ui: 0.0.1-develop.141
+  oan-da-services: 0.0.11-develop.175
+  oan-da-services-gateway: 0.0.11-develop.175
+  oan-dashboards: 0.0.0-develop.90
+  oan-farmer-app-gateway: 0.0.1-develop.22
+  oan-farmer-app-service: 0.0.1-develop.22
+  oan-grievance-gateway: 0.0.1-develop.181
+  oan-grievance-service: 0.0.1-develop.181
+  oan-grievance-ui: 0.0.1-develop.108
+  oan-identitygovernance-gateway: 0.0.0-develop.34
+  oan-identitygovernance-service: 0.0.0-develop.34
+  oan-identitygovernance-ui: 0.0.0-develop.19
   oan-import-external-records: 0.1.0-develop.2
   oan-leads-gateway: 0.1.0-develop.13
   oan-pula-integration: 0.1.0-develop.9
-  oan-reports-central: 0.0.0-develop.7
+  oan-reports-central: 0.0.0-develop.24
   oan-sandbox: 1.0.0-develop.72
-  openg2p-cropsown-registry: 1.0.17-develop.123
-  openg2p-da-registry: 1.0.3-develop.40
-  openg2p-farmer-registry: 1.0.13-develop.186
-  openg2p-livestock-registry: 1.0.4-develop.65
-  openg2p-participant-registry: 0.1.0-develop.9
+  openg2p-cropsown-registry: 1.0.25-develop.159
+  openg2p-da-registry: 1.0.4-develop.44
+  openg2p-farmer-registry: 1.0.15-develop.199
+  openg2p-livestock-registry: 1.0.5-develop.70
+  openg2p-participant-registry: 0.1.1-develop.13
   ui-service: 0.0.0-develop.47
 staging:
   leads-api: 0.1.0-staging.10
-  oan-a2c-gateway: 0.0.1-staging.30
-  oan-a2c-service: 0.0.1-staging.30
-  oan-a2c-ui: 0.0.1-staging.19
-  oan-campaigns-gateway: 0.0.0-staging.16
-  oan-campaigns-service: 0.0.0-staging.16
+  oan-a2c-gateway: 0.0.1-staging.41
+  oan-a2c-service: 0.0.1-staging.41
+  oan-a2c-ui: 0.0.1-staging.24
+  oan-campaigns-gateway: 0.0.0-staging.20
+  oan-campaigns-service: 0.0.0-staging.20
   oan-campaigns-ui: 0.0.0-staging.3
-  oan-da-app-ui: 0.0.1-staging.28
-  oan-da-services: 0.0.11-staging.36
-  oan-da-services-gateway: 0.0.11-staging.36
-  oan-farmer-app-service: 0.0.1-staging.7
-  oan-grievance-gateway: 0.0.1-staging.29
-  oan-grievance-service: 0.0.1-staging.29
-  oan-grievance-ui: 0.0.1-staging.15
+  oan-da-app-ui: 0.0.1-staging.31
+  oan-da-services: 0.0.11-staging.39
+  oan-da-services-gateway: 0.0.11-staging.39
+  oan-farmer-app-service: 0.0.1-staging.9
+  oan-grievance-gateway: 0.0.1-staging.42
+  oan-grievance-service: 0.0.1-staging.42
+  oan-grievance-ui: 0.0.1-staging.23
   oan-identitygovernance-gateway: 0.0.0-staging.23
   oan-identitygovernance-service: 0.0.0-staging.23
   oan-identitygovernance-ui: 0.0.0-staging.15
@@ -55,9 +55,10 @@ staging:
   oan-leads-gateway: 0.1.0-staging.10
   oan-pula-integration: 0.1.0-staging.3
   oan-sandbox: 1.0.0-staging.9
-  openg2p-cropsown-registry: 1.0.17-staging.34
+  openg2p-cropsown-registry: 1.0.25-staging.42
   openg2p-da-registry: 1.0.3-staging.8
-  openg2p-farmer-registry: 1.0.13-staging.31
-  openg2p-livestock-registry: 1.0.2-staging.15
-  openg2p-participant-registry: 0.1.0-staging.1
+  openg2p-farmer-registry: 1.0.15-staging.34
+  openg2p-livestock-registry: 1.0.5-staging.18
+  openg2p-participant-registry: 0.1.1-staging.2
+main: {}
 release: {}
