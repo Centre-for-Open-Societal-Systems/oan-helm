@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-cropsown-registry 1.0.23-develop.152 (develop)
+
+- Repeat image build downloads that fail for a moment (#562) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f5ce938908bc)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.23-staging.40 (staging)
 
 - chore: bump release version to 1.0.23 (Centre-for-Open-Societal-Systems/cropsown-regsitry@2618486f5130)
