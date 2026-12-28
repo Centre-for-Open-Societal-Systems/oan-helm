@@ -86,5 +86,18 @@ The backend rows are written only when missing; edits in the desk (OAN Farmer Ap
   (2026-12-07, "The hot-plug volume ... is not ready", `ati-setup` note for ATI). A Redis restart drops queued background
   jobs; the scheduler queues its jobs again. Turning a volume back on for an installed release: delete the two Redis
   StatefulSets first (their volumeClaimTemplates cannot change), then `install/farmer-app.sh`.
-- **New chart version**: change the pin, re-run `ruby tools/hosts-values.rb <archive> farmer-app farmer-app
-  values/oan-farmer-app-service.yaml > values/hosts/farmer-app.yaml`, then `install/farmer-app.sh`.
+
+## Releasing a new version
+
+UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch of `oan_farmer_app_service`. They are in
+`repository/staging/`, the channel for `-rc` versions; `-staging` versions there are QA builds. The pins in the table above
+predate them.
+
+1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
+   staging image and chart the `-rc` version, publishes both charts and opens a pull request here that moves both pins.
+   Nothing is rebuilt.
+2. In that pull request, re-run `ruby tools/hosts-values.rb <archive> farmer-app farmer-app
+   values/oan-farmer-app-service.yaml > values/hosts/farmer-app.yaml` and commit the file if more than its version changed.
+   Review and merge. Nothing is deployed yet.
+3. Back up the site database and the `sites` volume: a Helm rollback does not undo Frappe migrations.
+4. Run `DRY=1 environments/ati/install/farmer-app.sh`, then without `DRY`.
