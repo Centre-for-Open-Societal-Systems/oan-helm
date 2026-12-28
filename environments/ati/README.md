@@ -35,6 +35,7 @@ ATI-specific differences kept here.
 | Dashboards: farmer dashboard API (`dashboardApi` in `values/farmer.yaml`; crop and livestock already on), the three registry dashboard UIs and the shared `oan-dashboards` (ns `farmer`, `crop`, `live`, `commons`) | **configured**: `install/farmer.sh`, then `install/dashboards.sh`; DNS for the four dashboard names | [DASHBOARDS.md](DASHBOARDS.md) |
 | DA services + DA app UI (`oan-da-services` / `oan-da-services-gateway`, `oan-da-app-ui`, versions in their `.chart` pins, ns `da-app`; not the DA registry) | **configured 2026-12-07**: `install/da-app.sh` after ati-platform (ECR + routes); DNS for `da-app-oan`, `da-services-oan`, `da-services-desk-oan` | [DA-APP.md](DA-APP.md) |
 | Campaigns (`oan-campaigns-service`, `oan-campaigns-gateway`, `oan-campaigns-ui`, ns `campaigns`) | **not released to UAT yet**: `install/campaigns.sh` once the applications' `main` builds have set the pins | [CAMPAIGNS.md](CAMPAIGNS.md) |
+| Identity governance, central RBAC (`oan-identitygovernance-service`, `oan-identitygovernance-gateway`, `oan-identitygovernance-ui`, ns `identitygovernance`) | **not released to UAT yet**: `install/identitygovernance.sh` once the applications' `main` builds have set the pins | [IDENTITYGOVERNANCE.md](IDENTITYGOVERNANCE.md) |
 
 **`ati-platform`** (release in `infra`, `install/ati-platform.sh`) holds everything the environment adds to the cluster
 besides Istio: Services for the VMs, the HAProxy proxy (PostgreSQL + Garage S3), the Commons names `commons-postgresql`
