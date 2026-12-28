@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-cropsown-registry 1.0.25-develop.158 (develop)
+
+- chore: bump release version to 1.0.25 (Centre-for-Open-Societal-Systems/cropsown-regsitry@161fb95b7a43)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
 ### openg2p-commons-services 1.0.0-dev.88
 
 Previous version: 1.0.0-dev.87.
