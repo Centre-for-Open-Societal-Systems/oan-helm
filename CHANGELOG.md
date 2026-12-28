@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-develop.140 (develop)
+
+- Merge pull request #192 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_da_app_ui@d7c8c11327bb)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
 ### oan-da-app-ui 0.0.1-staging.30 (staging)
 
 - Merge pull request #198 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@b444bbbd663e)
