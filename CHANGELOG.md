@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-cropsown-registry 1.0.24-develop.154 (develop)
+
+- chore: bump release version to 1.0.24 (Centre-for-Open-Societal-Systems/cropsown-regsitry@8670b3279dde)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
 ### oan-a2c-gateway 0.0.1-staging.37 (staging)
 
 - Merge pull request #321 from arnavam/promote/develop-to-staging-a2c-654 (Centre-for-Open-Societal-Systems/oan_a2c_service@8b8024147690)
