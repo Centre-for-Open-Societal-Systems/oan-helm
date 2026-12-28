@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-staging.30 (staging)
+
+- Merge pull request #198 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@b444bbbd663e)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+### oan-da-services 0.0.11-staging.38 (staging)
+
+- Merge pull request #245 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@b69c6e5a8edd)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.38 (staging)
+
+- Merge pull request #245 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@b69c6e5a8edd)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-28
+
 ### openg2p-livestock-registry 1.0.5-develop.68 (develop)
 
 - chore: bump release version to 1.0.5 (Centre-for-Open-Societal-Systems/livestock-registry@533381e7bd10)
