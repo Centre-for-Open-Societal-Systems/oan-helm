@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-cropsown-registry 1.0.24-staging.41 (staging)
+
+- chore: bump release version to 1.0.24 (Centre-for-Open-Societal-Systems/cropsown-regsitry@8670b3279dde)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
 ### openg2p-participant-registry 0.1.0-develop.10 (develop)
 
 - Merge pull request #14 from nirmalnr/carry-staff-email-to-keycloak (Centre-for-Open-Societal-Systems/participant-registry@9bfc85f12f79)
