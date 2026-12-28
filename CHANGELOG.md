@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-services 0.0.11-develop.171 (develop)
+
+- Merge pull request #240 from VSV-Coders/fix/pcr-approve-error-message (Centre-for-Open-Societal-Systems/oan_da_app_services@99b4ffb63600)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.171 (develop)
+
+- Merge pull request #240 from VSV-Coders/fix/pcr-approve-error-message (Centre-for-Open-Societal-Systems/oan_da_app_services@99b4ffb63600)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-28
+
 ### oan-grievance-ui 0.0.1-staging.23 (staging)
 
 - Merge pull request #148 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_ui@c24b323074ec)

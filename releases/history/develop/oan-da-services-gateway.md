@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.171
+
+<!-- source-commit: 99b4ffb636004bcc28ddb92814a83c1aee5a4ccc version: 0.0.11-develop.171 -->
+Published 2026-12-28. Archive SHA-256 `9c76b1dcec4f08f006d791cef4d4e35fef9691ace3c70e86aaee1cbe70000f38`.
+
+- Change: Merge pull request #240 from VSV-Coders/fix/pcr-approve-error-message
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@99b4ffb63600](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/99b4ffb636004bcc28ddb92814a83c1aee5a4ccc)
+- Changes since 0.0.11-develop.170: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/13d0d3acdf30f89b87d85cb82b625369ae525981...99b4ffb636004bcc28ddb92814a83c1aee5a4ccc
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.171.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.170
 
 <!-- source-commit: 13d0d3acdf30f89b87d85cb82b625369ae525981 version: 0.0.11-develop.170 -->
