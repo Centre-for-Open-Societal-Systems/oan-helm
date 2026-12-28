@@ -33,7 +33,7 @@ origin only. The three names need A records → 10.1.165.53 in ATI's DNS (HOSTS.
 
 | | develop (services-development) | ATI |
 |---|---|---|
-| Charts | `0.0.11-develop.*`, UI `0.0.1-develop.*` (Jenkins) | the versions in the three pins above: releases `N.N.N` from `repository/release/`; a version with `-staging` predates them |
+| Charts | `0.0.11-develop.*`, UI `0.0.1-develop.*` (Jenkins) | the versions in the three pins above: release candidates `N.N.N-rc.N` built from `main` (a `-staging` version predates them) |
 | Entry | APISIX on the node's ports 80/443, wildcard certificate in APISIX | Traefik → Istio → APISIX; TLS ends at Traefik |
 | Database | `oan-frappe-common-db` PostgreSQL in the cluster | service-db (.205) through `db-proxy/service-db`, as A2C and grievance |
 | Sites volume | `nfs-csi` | `harvester-rwx` |
@@ -66,12 +66,11 @@ the sites volume: back it up with the database.
 
 ## Releasing a new version
 
-UAT runs releases `N.N.N`, published by the `main` branch of `oan_da_app_services` and `oan_da_app_ui`.
+UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch of `oan_da_app_services` and
+`oan_da_app_ui`. They are in `repository/staging/`, the channel for `-rc` versions; `-staging` versions there are QA builds.
 
 1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
-   staging image and chart the release version, publishes the chart to `repository/release/` and opens a pull request here
-   that moves the pins. Nothing is rebuilt.
+   staging image and chart the `-rc` version, publishes the chart and opens a pull request here that moves the pins.
+   Nothing is rebuilt.
 2. Review and merge it. Nothing is deployed yet. Release the API and the UI together when API routes changed.
 3. Run `DRY=1 environments/ati/install/da-app.sh`, then without `DRY`.
-4. On `develop` of the application repository, raise the version (`__version__` in `da_services/__init__.py`, `version` in
-   `package.json`). A release version is used once; the next `main` build fails until it is raised.

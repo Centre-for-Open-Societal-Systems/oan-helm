@@ -29,7 +29,7 @@ cd "$(dirname "$0")/.."                       # environments/ati
 HELM=${HELM:-helm}
 KUBECTL=${KUBECTL:-kubectl}
 ns=da-app
-# A release (N.N.N, published by the application's main branch) is in repository/release/, a build with a suffix in staging/.
+# A version with a suffix (-rc.N from the application's main branch, -staging.N) is in repository/staging/, N.N.N in release/.
 repository=https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
