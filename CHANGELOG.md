@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-cropsown-registry 1.0.24-develop.156 (develop)
+
+- Check Farmer ID and FAN during crop intake (#564) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6b063d452833)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
 ### oan-grievance-gateway 0.0.1-develop.181 (develop)
 
 - Merge pull request #242 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a)
