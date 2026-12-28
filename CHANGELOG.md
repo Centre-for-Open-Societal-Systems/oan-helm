@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-farmer-registry 1.0.15-develop.202 (develop)
+
+- Add jenkinsfile for new pipeline (Centre-for-Open-Societal-Systems/farmer-registry@c3f31f3899d1)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
 ### oan-campaigns-gateway 0.0.0-develop.46 (develop)
 
 - Merge pull request #53 from pavanns/fix/uat-installer-in-oan-helm (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b992c1a03da0)
