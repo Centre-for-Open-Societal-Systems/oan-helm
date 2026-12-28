@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.173
+
+<!-- source-commit: ddc27e7b0a5f3189f3a8b356ca40d97ff6f4cc98 version: 0.0.11-develop.173 -->
+Published 2026-12-28. Archive SHA-256 `d180e3b790d3870615e5961635b28e632008fe13ff36e26b263df0022227611f`.
+
+- Change: Merge pull request #243 from VSV-Coders/fix/survey-declined-farmers
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@ddc27e7b0a5f](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/ddc27e7b0a5f3189f3a8b356ca40d97ff6f4cc98)
+- Changes since 0.0.11-develop.172: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c0c24564e586a7e52a3a9b4069c263a2140c1bd4...ddc27e7b0a5f3189f3a8b356ca40d97ff6f4cc98
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.173` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.173.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.172
 
 <!-- source-commit: c0c24564e586a7e52a3a9b4069c263a2140c1bd4 version: 0.0.11-develop.172 -->
