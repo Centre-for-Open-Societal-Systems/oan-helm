@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-commons-services 1.0.0-dev.89
+
+Previous version: 1.0.0-dev.88.
+
+- feat(commons-services): set partner-portal login theme on the partner realm (5e2b404f)
+
+## 2026-12-28
+
 ### oan-da-app-ui 0.0.1-develop.140 (develop)
 
 - Merge pull request #192 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_da_app_ui@d7c8c11327bb)
