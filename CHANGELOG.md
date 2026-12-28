@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-livestock-registry 1.0.5-develop.68 (develop)
+
+- chore: bump release version to 1.0.5 (Centre-for-Open-Societal-Systems/livestock-registry@533381e7bd10)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-28
+
 ### oan-da-services 0.0.11-develop.174 (develop)
 
 - Merge pull request #242 from Nikky-05/feat/amharic-translations (Centre-for-Open-Societal-Systems/oan_da_app_services@9a8c78163a28)
