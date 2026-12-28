@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-grievance-gateway 0.0.1-develop.181 (develop)
+
+- Merge pull request #242 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.181 (develop)
+
+- Merge pull request #242 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-28
+
 ### oan-a2c-gateway 0.0.1-staging.40 (staging)
 
 - Merge pull request #327 from arnavam/promote/develop-to-staging-326 (Centre-for-Open-Societal-Systems/oan_a2c_service@2627bdebb169)
