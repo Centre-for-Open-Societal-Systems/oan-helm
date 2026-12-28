@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-staging.31 (staging)
+
+- Merge pull request #200 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@cc41439d59c6)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-28
+
 ### oan-da-app-ui 0.0.1-develop.141 (develop)
 
 - Merge pull request #199 from VSV-Coders/fix/crop-intake-hide-location (Centre-for-Open-Societal-Systems/oan_da_app_ui@5d5d55ff0325)
