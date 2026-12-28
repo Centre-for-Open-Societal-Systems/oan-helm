@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-livestock-registry 1.0.5-rc.1 (staging)
+
+- Merge pull request #376 from Centre-for-Open-Societal-Systems/fix/green-checks-latest-run (Centre-for-Open-Societal-Systems/livestock-registry@f2c79c18d3d5)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2026-12-28
+
 ### openg2p-farmer-registry 1.0.15-develop.199 (develop)
 
 - Store the farmer's location as an object from ODK and file import (#572) (Centre-for-Open-Societal-Systems/farmer-registry@9d7b1ee9416f)
