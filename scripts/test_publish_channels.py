@@ -106,6 +106,15 @@ class PublishChannelsTest(unittest.TestCase):
         current = yaml.safe_load((self.root / "releases/channels-current.yaml").read_text())
         self.assertEqual(current["staging"], {"farmer": "1.0.0-staging.1"})
 
+    def test_a_main_build_has_its_own_channel(self):
+        self.archive("main", "1.0.15-main.3")
+        publish_channels.main()
+        current = yaml.safe_load((self.root / "releases/channels-current.yaml").read_text())
+        self.assertEqual(current["main"], {"farmer": "1.0.15-main.3"})
+        text = (self.root / "releases/history/main/farmer.md").read_text()
+        self.assertIn("repository/main/farmer-1.0.15-main.3.tgz -n farmer --reset-values "
+                      "-f helm/environments/prod/values.yaml", text)
+
     def test_second_run_changes_nothing(self):
         self.archive("staging", "1.0.0-rc.9")
         publish_channels.main()
@@ -141,6 +150,7 @@ class PublishChartTest(unittest.TestCase):
             ("openg2p-farmer-registry-0.0.0-develop.812.tgz", "repository/develop/"),
             ("openg2p-farmer-registry-1.0.2-rc.812.tgz", "repository/staging/"),
             ("openg2p-farmer-registry-1.0.0-staging.12.tgz", "repository/staging/"),
+            ("openg2p-farmer-registry-1.0.15-main.3.tgz", "repository/main/"),
             ("openg2p-farmer-registry-1.0.2.tgz", "repository/release/"),
         ):
             self.assertEqual(publish_chart.target_path(file_name)[0], expected + file_name)

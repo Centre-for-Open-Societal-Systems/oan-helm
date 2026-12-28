@@ -95,6 +95,10 @@ class PublishChartTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             publish_chart.target_path("openg2p-farmer-registry-1.0.0-feature-x.3.tgz")
 
+    def test_main_versions_go_to_the_main_channel(self):
+        self.assertEqual(publish_chart.target_path("openg2p-farmer-registry-1.0.15-main.3.tgz")[0],
+                         "repository/main/openg2p-farmer-registry-1.0.15-main.3.tgz")
+
     def test_other_refusals_are_not_retried(self):
         self.assertEqual(self.run_with(http_error(403)), (1, 1))
 
