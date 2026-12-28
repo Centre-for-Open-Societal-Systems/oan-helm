@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.22
+
+<!-- source-commit: 83a27fd3152812f380571f517a04c7c32ea0b5e4 version: 0.0.1-develop.22 -->
+Published 2026-12-28. Archive SHA-256 `349c49adc1874b80fe0c5378f67714ec65111895df00076e7c8fc072d31729c1`.
+
+- Change: Merge pull request #25 from arnavam/feat/consent-request-deny
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/83a27fd3152812f380571f517a04c7c32ea0b5e4)
+- Changes since 0.0.1-develop.17: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/ef23914b416355b6dae3d9ec453caec786f90651...83a27fd3152812f380571f517a04c7c32ea0b5e4
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-gateway-0.0.1-develop.22.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.17
 
 <!-- source-commit: ef23914b416355b6dae3d9ec453caec786f90651 version: 0.0.1-develop.17 -->

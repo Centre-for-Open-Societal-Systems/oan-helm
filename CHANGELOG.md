@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-farmer-app-gateway 0.0.1-develop.22 (develop)
+
+- Merge pull request #25 from arnavam/feat/consent-request-deny (Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528)
+- Images and rollback: [releases/history/develop/oan-farmer-app-gateway.md](releases/history/develop/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-develop.22 (develop)
+
+- Merge pull request #25 from arnavam/feat/consent-request-deny (Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-28
+
 ### oan-farmer-app-service 0.0.1-develop.21 (develop)
 
 - Merge pull request #26 from arnavam/ci/use-current-oan-helm-main (Centre-for-Open-Societal-Systems/oan_farmer_app_service@4a32342d9963)

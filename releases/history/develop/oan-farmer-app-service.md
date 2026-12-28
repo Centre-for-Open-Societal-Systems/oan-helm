@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.22
+
+<!-- source-commit: 83a27fd3152812f380571f517a04c7c32ea0b5e4 version: 0.0.1-develop.22 -->
+Published 2026-12-28. Archive SHA-256 `c27ecac252f89463a9397060328a0df14fe2d5ed8283405e0057267de42adbe2`.
+
+- Change: Merge pull request #25 from arnavam/feat/consent-request-deny
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/83a27fd3152812f380571f517a04c7c32ea0b5e4)
+- Changes since 0.0.1-develop.21: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/4a32342d9963c2a329b9b0c5876b5c4c8800e753...83a27fd3152812f380571f517a04c7c32ea0b5e4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-farmer-app-service/farmer-app-service:0.0.1-develop.22` |
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-farmer-app-service-0.0.1-develop.22.tgz -n farmer-app --reset-values -f helm/environments/dev/oan-farmer-app-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.21
 
 <!-- source-commit: 4a32342d9963c2a329b9b0c5876b5c4c8800e753 version: 0.0.1-develop.21 -->
