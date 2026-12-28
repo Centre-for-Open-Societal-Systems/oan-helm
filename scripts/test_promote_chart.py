@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest import mock
@@ -249,6 +250,41 @@ class WaitForTreeTests(unittest.TestCase):
         with mock.patch.object(promote_chart, "run", return_value="tree\n"):
             with self.assertRaisesRegex(ValueError, "needs the version"):
                 promote_chart.promote(mock.Mock(chart="c", channel="staging", version=None))
+
+    def test_a_release_candidate_names_the_staging_chart_it_came_from(self):
+        packaged = []
+
+        def run(command, cwd=None):
+            if command[:2] == ["helm", "package"]:
+                packaged.append([(command[2] / name).read_text(encoding="utf-8") for name in ("Chart.yaml", "values.yaml")])
+            return "tree\n"
+
+        def download(url, target, digest):
+            self.assertTrue(url.endswith("/repository/staging/c-0.0.1-staging.2.tgz"))
+            with tempfile.TemporaryDirectory() as folder:
+                chart = Path(folder) / "c"
+                chart.mkdir()
+                (chart / "Chart.yaml").write_text(
+                    "annotations:\n  oan.org/promoted-from: 0.0.1-develop.1\n  oan.org/values-overlay: staging.yaml\nname: c\n",
+                    encoding="utf-8")
+                (chart / "values.yaml").write_text(VALUES, encoding="utf-8")
+                with tarfile.open(str(target), "w:gz") as bundle:
+                    bundle.add(str(chart), arcname="c")
+
+        entry = {"version": "0.0.1-staging.2", "commit": "aaa", "digest": "d1"}
+        with tempfile.TemporaryDirectory() as output, \
+                mock.patch.dict(os.environ, {"DRY_RUN": "1"}), \
+                mock.patch.object(promote_chart, "run", side_effect=run), \
+                mock.patch.object(promote_chart, "download", side_effect=download), \
+                mock.patch.object(promote_chart, "wait_for_tree", return_value=("https://example.test/repository/staging/", entry)):
+            promote_chart.promote(mock.Mock(
+                chart="c", release="rel", namespace="ns", overlay="uat.yaml", output=output, version="0.0.1-rc.7", channel="staging"))
+        metadata, values = packaged[0]
+        self.assertEqual(metadata.count("oan.org/promoted-from"), 1)
+        self.assertIn("0.0.1-staging.2", metadata)
+        self.assertIn("uat.yaml", metadata)
+        self.assertNotIn("staging.yaml", metadata)
+        self.assertIn("0.0.1-rc.7@" + DIGEST, values)
 
 
 if __name__ == "__main__":

@@ -342,7 +342,7 @@ def promote(args):
             (chart / "values.yaml").write_text(with_plain_version_tag(values, version), encoding="utf-8")
         metadata = chart / "Chart.yaml"
         text = metadata.read_text(encoding="utf-8")
-        for key in ("release-name", "release-namespace", "values-overlay"):
+        for key in ("promoted-from", "release-name", "release-namespace", "values-overlay"):
             text = re.sub(r"(?m)^\s*oan\.org/%s:.*\n" % key, "", text)
         metadata.write_text(annotate(text, {
             "oan.org/promoted-from": entry["version"],
