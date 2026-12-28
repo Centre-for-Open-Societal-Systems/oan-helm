@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-grievance-ui 0.0.1-develop.108 (develop)
+
+- Merge pull request #148 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_ui@c24b323074ec)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.24-staging.41 (staging)
 
 - chore: bump release version to 1.0.24 (Centre-for-Open-Societal-Systems/cropsown-regsitry@8670b3279dde)
