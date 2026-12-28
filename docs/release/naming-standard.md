@@ -140,6 +140,7 @@ without arguments, so the version is not in `init.yaml` and no build passes `--b
 | Build | Version | Example |
 | --- | --- | --- |
 | `develop` | `<version>-develop.<BUILD_NUMBER>` | `1.0.0-develop.57` |
+| Open Agri Stack line (`develop_agristack`) | `<version>-agristack.<BUILD_NUMBER>` | `1.0.0-agristack.37` |
 | `staging` promotion | `<version>-staging.<BUILD_NUMBER>` | `1.0.0-staging.12` |
 | `main` (prod build) | `<version>-main.<BUILD_NUMBER>` | `1.0.0-main.3` |
 | release | `<version>` | `1.0.0` |
