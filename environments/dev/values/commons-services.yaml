@@ -476,7 +476,21 @@ iamBenePortalApi:
     host: bene-iam.development.oanstaging.com
     gateway: istio-system/development
   loginProvider:
-    seed: false
+    seed: true
+    id: 11
+    providerName: e-Signet
+    description: Sign in with e-Signet
+    clientId: oan-iam-bene
+    privateKeySecret:
+      name: iam-bene-esignet-key
+      key: private_key
+    issuer: https://esignet.development.oanstaging.com
+    serverMetadataUrl: https://esignet.development.oanstaging.com/v1/esignet/oidc/.well-known/openid-configuration
+    adapterName: esignet
+    jwtAssertionAud: https://esignet.development.oanstaging.com/v1/esignet/oauth/v2/token
+    scope: openid profile
+    enablePkce: true
+    extraAuthorizeParams: '{"claims":{"userinfo":{"individual_id":{"essential":true},"name":{"essential":false},"address":{"essential":false},"picture":{"essential":false}},"id_token":{}},"acr_values":"mosip:idp:acr:generated-code"}'
     defaultRedirectUri: https://bene-portal.development.oanstaging.com
 
 # The Agri Stack composite (openg2p-agri-composite below) stays on; the Aggregation API runs beside it so A2C can fall back
