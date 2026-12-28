@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-develop.132 (develop)
+
+- Merge pull request #188 from VSV-Coders/feat/registry-intake-earlier-records (Centre-for-Open-Societal-Systems/oan_da_app_ui@5123ece52b0c)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.23-develop.152 (develop)
 
 - Repeat image build downloads that fail for a moment (#562) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f5ce938908bc)
