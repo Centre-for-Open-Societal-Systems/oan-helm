@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-farmer-registry 1.0.15-develop.201 (develop)
+
+- Move the New Dev Farmer values pin (#575) (Centre-for-Open-Societal-Systems/farmer-registry@92bc2c6a3aac)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
 ### oan-campaigns-ui 0.0.0-develop.14 (develop)
 
 - ci(uat): publish main as a release candidate and point UAT at it (#16) (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@7e31847edccb)
