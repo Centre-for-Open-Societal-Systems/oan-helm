@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-cropsown-registry 1.0.25-develop.159 (develop)
+
+- Wait for the edit window in the date of birth screen test (#571) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0480370a6153)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
 ### openg2p-livestock-registry 1.0.5-staging.18 (staging)
 
 - Merge pull request #376 from Centre-for-Open-Societal-Systems/fix/green-checks-latest-run (Centre-for-Open-Societal-Systems/livestock-registry@f2c79c18d3d5)
