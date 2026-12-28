@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-commons-services 1.0.0-dev.88
+
+Previous version: 1.0.0-dev.87.
+
+- feat(esignet): use ARTI logo for eSignet login UI on dev (49e82682)
+
+## 2026-12-28
+
 ### oan-da-app-ui 0.0.1-develop.136 (develop)
 
 - Merge pull request #195 from VSV-Coders/feat/registry-intake-error-messages (Centre-for-Open-Societal-Systems/oan_da_app_ui@753c5daefb50)
