@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.181
+
+<!-- source-commit: 1764613f477adcbcb0aa38f20ece1f223cf4546d version: 0.0.1-develop.181 -->
+Published 2026-12-28. Archive SHA-256 `aec7f8c03b1624b19a4eeec6b5f9edae9ed4079f209c5dbe4e0d5d35637e70e6`.
+
+- Change: Merge pull request #242 from arnavam/feat/duplicate-reference-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/1764613f477adcbcb0aa38f20ece1f223cf4546d)
+- Changes since 0.0.1-develop.180: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/1b18e0c7ea6e022850c434ea9fccebb688099a59...1764613f477adcbcb0aa38f20ece1f223cf4546d
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.181.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.180
 
 <!-- source-commit: 1b18e0c7ea6e022850c434ea9fccebb688099a59 version: 0.0.1-develop.180 -->

@@ -169,7 +169,7 @@ esignet:
     istio:
       virtualservice:
         gateway: istio-system/development
-    # Login page: English and Amharic only, and the OAN logo for relying parties (see esignetUiBranding).
+    # Login page: English and Amharic only, and the ARTI logo for relying parties (see esignetUiBranding).
     extraVolumes:
       - name: ui-branding
         configMap:
@@ -187,7 +187,8 @@ esignet:
             - >-
               until curl -sf -o /dev/null http://localhost:3000/; do sleep 1; done;
               cp /branding/default.json /branding/am.json /usr/share/nginx/html/locales/ &&
-              cp /branding/oan-logo.png /usr/share/nginx/html/images/
+              cp /branding/oan-logo.png /usr/share/nginx/html/images/ &&
+              if [ -f /branding/arti-logo.svg ]; then cp /branding/arti-logo.svg /usr/share/nginx/html/images/; fi
 mock-identity-system:
   hostname: esignet.development.oanstaging.com
   istio:
@@ -469,7 +470,7 @@ esignetUiBranding:
 iamBenePortalApi:
   enabled: true
   esignetClient:
-    logoUri: https://esignet.development.oanstaging.com/images/oan-logo.png
+    logoUri: https://esignet.development.oanstaging.com/images/arti-logo.svg
   virtualService:
     enabled: true
     host: bene-iam.development.oanstaging.com
