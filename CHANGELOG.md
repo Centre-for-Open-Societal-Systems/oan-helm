@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-participant-registry 0.1.0-develop.10 (develop)
+
+- Merge pull request #14 from nirmalnr/carry-staff-email-to-keycloak (Centre-for-Open-Societal-Systems/participant-registry@9bfc85f12f79)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-28
+
 ### oan-da-app-ui 0.0.1-develop.133 (develop)
 
 - Merge pull request #193 from VSV-Coders/feat/farmer-status-land-id-geo-filters (Centre-for-Open-Societal-Systems/oan_da_app_ui@0622857d0e58)
