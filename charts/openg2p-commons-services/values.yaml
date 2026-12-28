@@ -1153,6 +1153,8 @@ keycloak-init:
     # staff-portal is in realm staff: the client the IAM signs people in with. The Participant Registry's partnerRealm
     # job puts partner_id in its token. New Dev has a hand-made one and turns this off.
     partner:
+      themes:
+        loginTheme: partner-portal
       clients:
       - clientId: partner-portal
         name: Partner Portal
