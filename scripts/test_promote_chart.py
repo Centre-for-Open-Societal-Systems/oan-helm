@@ -78,6 +78,10 @@ class IndexTests(unittest.TestCase):
         finally:
             promote_chart.run = real
 
+    def test_the_staging_channel_is_its_own_folder(self):
+        with mock.patch.object(promote_chart, "run", return_value="abc123\trefs/heads/main\n"):
+            self.assertTrue(promote_chart.channel("staging").endswith("/oan-helm/abc123/repository/staging/"))
+
 
 class TreeTests(unittest.TestCase):
     ENTRIES = [{"version": "2", "commit": "b"}, {"version": "1", "commit": "a"}]
@@ -200,7 +204,7 @@ class WaitForTreeTests(unittest.TestCase):
     def test_polls_until_develop_chart_is_published_when_tree_is_on_develop(self):
         empty_index = "entries:\n  openg2p-farmer: []\n"
         with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
-                mock.patch.object(promote_chart, "_tree_on_develop", return_value=True), \
+                mock.patch.object(promote_chart, "_tree_on_branch", return_value=True), \
                 mock.patch.object(promote_chart.time, "sleep") as sleep, \
                 self._mock_index([empty_index, INDEX]):
             _source, entry = promote_chart.wait_for_tree(
@@ -213,7 +217,7 @@ class WaitForTreeTests(unittest.TestCase):
     def test_fails_immediately_when_tree_is_not_on_develop(self):
         empty_index = "entries:\n  openg2p-farmer: []\n"
         with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
-                mock.patch.object(promote_chart, "_tree_on_develop", return_value=False), \
+                mock.patch.object(promote_chart, "_tree_on_branch", return_value=False), \
                 mock.patch.object(promote_chart.time, "sleep") as sleep, \
                 self._mock_index([empty_index]):
             with self.assertRaises(ValueError):
@@ -222,6 +226,29 @@ class WaitForTreeTests(unittest.TestCase):
                     wait_seconds=60, poll_seconds=10,
                 )
         sleep.assert_not_called()
+
+    def test_a_release_candidate_comes_from_a_staging_chart_and_not_from_an_older_candidate(self):
+        index = INDEX.replace("0.0.0-develop.10", "0.0.1-rc.3").replace("0.0.0-develop.9", "0.0.0-staging.9")
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/") as channel, \
+                self._mock_index([index]):
+            _source, entry = promote_chart.wait_for_tree(
+                "openg2p-farmer", "tree", {"aaa": "tree", "bbb": "tree"}.get, name="staging"
+            )
+        channel.assert_called_once_with("staging")
+        self.assertEqual(entry["version"], "0.0.0-staging.9")
+
+    def test_a_tree_staging_never_ran_is_refused(self):
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
+                mock.patch.object(promote_chart, "_tree_on_branch", return_value=False) as on_branch, \
+                self._mock_index([INDEX]):
+            with self.assertRaisesRegex(ValueError, "no staging chart"):
+                promote_chart.wait_for_tree("openg2p-farmer", "tree-a", {"aaa": "tree-a"}.get, name="staging")
+        self.assertEqual(on_branch.call_args[1]["name"], "staging")
+
+    def test_promoting_from_staging_needs_a_version(self):
+        with mock.patch.object(promote_chart, "run", return_value="tree\n"):
+            with self.assertRaisesRegex(ValueError, "needs the version"):
+                promote_chart.promote(mock.Mock(chart="c", channel="staging", version=None))
 
 
 if __name__ == "__main__":
