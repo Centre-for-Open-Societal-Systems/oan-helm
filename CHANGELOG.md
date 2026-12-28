@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-ui 0.0.1-develop.88 (develop)
+
+- Merge pull request #237 from arnavam/fix/no-consent-auto-select (Centre-for-Open-Societal-Systems/oan_a2c_ui@6bc6666c4219)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-28
+
 ### oan-da-services 0.0.11-staging.37 (staging)
 
 - Merge pull request #237 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@29f199d4a09b)
