@@ -1,7 +1,7 @@
 # ATI (oan-cluster) values for release `farmer-app-gateway`, namespace `farmer-app`: the farmer app's APISIX routes
-# (ApisixRoute/ApisixUpstream only). Chart oan-farmer-app-gateway, pinned in ../oan-farmer-app-gateway.chart, from
-# oan-helm's develop channel: the only channel it is published to; its route templates are the same as the app's staging
-# branch (apisix/k8s, checked 2026-12-05). Adapted from the app's helm/environments/staging/oan-farmer-app-gateway.yaml.
+# (ApisixRoute/ApisixUpstream only). Chart oan-farmer-app-gateway, pinned in ../oan-farmer-app-gateway.chart; the app's
+# main branch publishes it with the service chart, under the same -rc version. Adapted from the app's
+# helm/environments/staging/oan-farmer-app-gateway.yaml.
 # Install: install/farmer-app.sh (FARMER-APP.md), which adds `hosts` (the public API address, from values/domain.yaml).
 #
 # Path of a request: ATI's Traefik (TLS, *.ati.gov.et) -> Istio Gateway istio-system/oan -> ati-platform route
