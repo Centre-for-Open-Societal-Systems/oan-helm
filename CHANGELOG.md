@@ -10,6 +10,58 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-farmer-app-service 0.0.1-develop.20 (develop)
+
+- Merge pull request #27 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_farmer_app_service@73c63c79b4f2)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+### oan-a2c-ui 0.0.1-develop.93 (develop)
+
+- Merge pull request #242 from arnavam/fix/a2c-661-otp-attempts (Centre-for-Open-Societal-Systems/oan_a2c_ui@f182acf94575)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+### oan-da-app-ui 0.0.1-develop.137 (develop)
+
+- Merge pull request #194 from meghamishra0708/fix/da-665-da-676-visits-dashboard (Centre-for-Open-Societal-Systems/oan_da_app_ui@bd377312e43c)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+### oan-da-app-ui 0.0.1-develop.138 (develop)
+
+- Merge pull request #197 from VSV-Coders/fix/survey-declined-farmers (Centre-for-Open-Societal-Systems/oan_da_app_ui@c7cfdc6a8b85)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+### oan-a2c-service 0.0.1-develop.173 (develop)
+
+- Merge pull request #328 from arnavam/fix/otp-error-message (Centre-for-Open-Societal-Systems/oan_a2c_service@66daaf224bc3)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### oan-da-services 0.0.11-develop.172 (develop)
+
+- Merge pull request #241 from VSV-Coders/feat/registry-intake-error-messages (Centre-for-Open-Societal-Systems/oan_da_app_services@c0c24564e586)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.172 (develop)
+
+- Merge pull request #241 from VSV-Coders/feat/registry-intake-error-messages (Centre-for-Open-Societal-Systems/oan_da_app_services@c0c24564e586)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+### openg2p-participant-registry 0.1.1-develop.13 (develop)
+
+- Merge pull request #17 from nirmalnr/docs-staging-values (Centre-for-Open-Societal-Systems/participant-registry@50beb9a62d11)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+### openg2p-farmer-registry 1.0.15-develop.198 (develop)
+
+- Require phone ownership and omit head relationship choices (#568) (Centre-for-Open-Societal-Systems/farmer-registry@09a52494ff3d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+### openg2p-farmer-registry 1.0.15-staging.34 (staging)
+
+- chore: bump release version to 1.0.15 (Centre-for-Open-Societal-Systems/farmer-registry@48d92a958fad)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.25-develop.158 (develop)
 
 - chore: bump release version to 1.0.25 (Centre-for-Open-Societal-Systems/cropsown-regsitry@161fb95b7a43)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.173
+
+<!-- source-commit: 66daaf224bc3241e4a670c65dce9d97b54a45c88 version: 0.0.1-develop.173 -->
+Published 2026-12-28. Archive SHA-256 `05f29ea47e81479f5fcf0d884b77540d8f79fe5448a1309626f2170ba94baf8c`.
+
+- Change: Merge pull request #328 from arnavam/fix/otp-error-message
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@66daaf224bc3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/66daaf224bc3241e4a670c65dce9d97b54a45c88)
+- Changes since 0.0.1-develop.172: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/3dde3bf97d040ea2bbde1b1c6e989e3eb533de9d...66daaf224bc3241e4a670c65dce9d97b54a45c88
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.173` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.173.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.172
 
 <!-- source-commit: 3dde3bf97d040ea2bbde1b1c6e989e3eb533de9d version: 0.0.1-develop.172 -->

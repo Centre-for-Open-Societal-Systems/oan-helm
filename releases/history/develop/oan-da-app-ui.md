@@ -2,6 +2,44 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.138
+
+<!-- source-commit: c7cfdc6a8b85aefbf6150e7bba0ab4fadc73bcc3 version: 0.0.1-develop.138 -->
+Published 2026-12-28. Archive SHA-256 `8673b1122dcf80116105d18e4f7508f9ab148ab8f3aceb822cad21d52f2ffca5`.
+
+- Change: Merge pull request #197 from VSV-Coders/fix/survey-declined-farmers
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@c7cfdc6a8b85](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/c7cfdc6a8b85aefbf6150e7bba0ab4fadc73bcc3)
+- Changes since 0.0.1-develop.137: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/bd377312e43c49cea5a405a24f1a7bacff8bd218...c7cfdc6a8b85aefbf6150e7bba0ab4fadc73bcc3
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.138` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.138.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.137
+
+<!-- source-commit: bd377312e43c49cea5a405a24f1a7bacff8bd218 version: 0.0.1-develop.137 -->
+Published 2026-12-28. Archive SHA-256 `634ead72988151ce237aedab72d1efdd15ba71360e2c6d349c4aab3b9ed9841e`.
+
+- Change: Merge pull request #194 from meghamishra0708/fix/da-665-da-676-visits-dashboard
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@bd377312e43c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/bd377312e43c49cea5a405a24f1a7bacff8bd218)
+- Changes since 0.0.1-develop.136: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/753c5daefb50b67a82bab9ac6c0e8d56c606fc8a...bd377312e43c49cea5a405a24f1a7bacff8bd218
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.137` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.137.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.136
 
 <!-- source-commit: 753c5daefb50b67a82bab9ac6c0e8d56c606fc8a version: 0.0.1-develop.136 -->
