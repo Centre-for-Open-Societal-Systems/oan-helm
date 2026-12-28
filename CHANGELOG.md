@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-grievance-gateway 0.0.1-staging.42 (staging)
+
+- Merge pull request #243 from arnavam/promote/develop-to-staging-20261228-242 (Centre-for-Open-Societal-Systems/oan_grievance_service@2996a7e51db3)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.42 (staging)
+
+- Merge pull request #242 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-28
+
 ### openg2p-cropsown-registry 1.0.24-develop.156 (develop)
 
 - Check Farmer ID and FAN during crop intake (#564) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6b063d452833)
