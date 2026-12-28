@@ -41,7 +41,7 @@ CHANNELS = {
     "main": re.compile(r"\d+\.\d+\.\d+-main\.\d+"),
     "release": re.compile(r"\d+\.\d+\.\d+"),
 }
-ENVIRONMENT = {"develop": "dev", "agristack": "dev", "staging": "staging", "main": "prod", "release": "production"}
+ENVIRONMENT = {"develop": "dev", "staging": "staging", "main": "prod", "release": "production"}
 SOURCE_MARK = re.compile(r"<!-- source-commit: ([0-9a-f]+) version: (\S+) -->")
 
 
@@ -94,7 +94,10 @@ def rollback_command(channel, metadata):
     notes = metadata.get("annotations") or {}
     release = notes.get("oan.org/release-name", "<release>")
     namespace = notes.get("oan.org/release-namespace", "<namespace>")
-    overlay = notes.get("oan.org/values-overlay", f"helm/environments/{ENVIRONMENT[channel]}/values.yaml")
+    if channel == "agristack":
+        overlay = "<values file of the Open Agri Stack server>"
+    else:
+        overlay = notes.get("oan.org/values-overlay", f"helm/environments/{ENVIRONMENT[channel]}/values.yaml")
     url = f"{RAW_URL}/{channel}/{metadata['name']}-{metadata['version']}.tgz"
     return f"helm upgrade {release} {url} -n {namespace} --reset-values -f {overlay} --wait --timeout 15m"
 
@@ -117,7 +120,11 @@ def history_entry(channel, metadata, archive, today, previous):
     if pinned:
         lines += ["", "| Values path | Image |", "| --- | --- |"]
         lines += [f"| `{path}` | `{reference}` |" for path, reference in pinned]
-    lines += ["", "Return to this version:", "", "```sh", rollback_command(channel, metadata), "```", "", ""]
+    lines += [""]
+    if channel == "agristack":
+        lines.append("This chart is not for New Dev, staging or ATI; use the values file from the Open Agri Stack server.")
+        lines.append("")
+    lines += ["Return to this version:", "", "```sh", rollback_command(channel, metadata), "```", "", ""]
     return "\n".join(lines)
 
 

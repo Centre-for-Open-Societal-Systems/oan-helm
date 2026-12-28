@@ -126,6 +126,9 @@ class PublishChannelsTest(unittest.TestCase):
         self.assertTrue((self.root / "repository/agristack/SHA256SUMS").exists())
         text = (self.root / "releases/history/agristack/farmer.md").read_text()
         self.assertIn("repository/agristack/farmer-1.0.15-agristack.37.tgz", text)
+        self.assertIn("This chart is not for New Dev, staging or ATI", text)
+        self.assertIn("-f <values file of the Open Agri Stack server>", text)
+        self.assertNotIn("environments/", text)
 
     def test_agristack_version_is_refused_in_every_other_channel(self):
         for channel in ("develop", "staging", "main", "release"):
