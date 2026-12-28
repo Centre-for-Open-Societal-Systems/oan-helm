@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-develop.134 (develop)
+
+- Merge pull request #190 from meghamishra0708/fix/sonar-bugs-vulnerabilities (Centre-for-Open-Societal-Systems/oan_da_app_ui@e66374c7fabc)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
 ### oan-grievance-gateway 0.0.1-staging.42 (staging)
 
 - Merge pull request #243 from arnavam/promote/develop-to-staging-20261228-242 (Centre-for-Open-Societal-Systems/oan_grievance_service@2996a7e51db3)
