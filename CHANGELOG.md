@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-services 0.0.11-develop.169 (develop)
+
+- Merge pull request #236 from VSV-Coders/feat/registry-intake-plans (Centre-for-Open-Societal-Systems/oan_da_app_services@160e8cc7b7bc)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.169 (develop)
+
+- Merge pull request #236 from VSV-Coders/feat/registry-intake-plans (Centre-for-Open-Societal-Systems/oan_da_app_services@160e8cc7b7bc)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-28
+
 ### oan-da-app-ui 0.0.1-develop.132 (develop)
 
 - Merge pull request #188 from VSV-Coders/feat/registry-intake-earlier-records (Centre-for-Open-Societal-Systems/oan_da_app_ui@5123ece52b0c)
