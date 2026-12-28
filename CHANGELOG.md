@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-farmer-registry 1.0.15-develop.199 (develop)
+
+- Store the farmer's location as an object from ODK and file import (#572) (Centre-for-Open-Societal-Systems/farmer-registry@9d7b1ee9416f)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
 ### oan-da-services 0.0.11-staging.39 (staging)
 
 - Merge pull request #246 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@62283b743a78)
