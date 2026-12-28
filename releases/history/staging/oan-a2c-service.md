@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.39
+
+<!-- source-commit: 3101653ba8e6758a1001f78bd6795277771f7d6d version: 0.0.1-staging.39 -->
+Published 2026-12-28. Archive SHA-256 `bfaefed03902c4307ce92f1e15f380904ecda60565a58838d284081561890f97`.
+
+- Change: Merge pull request #324 from arnavam/fix/a2c-661-otp-attempts
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@3101653ba8e6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/3101653ba8e6758a1001f78bd6795277771f7d6d)
+- Changes since 0.0.1-staging.38: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/d5d83df47599a89de9cbd41907f1b4ee6249d305...3101653ba8e6758a1001f78bd6795277771f7d6d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.39` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.39.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.38
 
 <!-- source-commit: d5d83df47599a89de9cbd41907f1b4ee6249d305 version: 0.0.1-staging.38 -->

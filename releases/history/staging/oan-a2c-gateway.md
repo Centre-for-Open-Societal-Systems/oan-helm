@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.39
+
+<!-- source-commit: d3a5ad24836e4d31a48181eb5160bba97d55758c version: 0.0.1-staging.39 -->
+Published 2026-12-28. Archive SHA-256 `b8dacce0e9e602a218959cb176171a4851287a74efdc04c49d2c262757fccef5`.
+
+- Change: Merge pull request #325 from arnavam/promote/develop-to-staging-324-319-300
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@d3a5ad24836e](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/d3a5ad24836e4d31a48181eb5160bba97d55758c)
+- Changes since 0.0.1-staging.38: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/99607312e0a1cef418952d1dacf374c4f94fcc84...d3a5ad24836e4d31a48181eb5160bba97d55758c
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.39.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.38
 
 <!-- source-commit: 99607312e0a1cef418952d1dacf374c4f94fcc84 version: 0.0.1-staging.38 -->

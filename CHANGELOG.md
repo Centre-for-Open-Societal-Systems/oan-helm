@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-gateway 0.0.1-staging.39 (staging)
+
+- Merge pull request #325 from arnavam/promote/develop-to-staging-324-319-300 (Centre-for-Open-Societal-Systems/oan_a2c_service@d3a5ad24836e)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.39 (staging)
+
+- Merge pull request #324 from arnavam/fix/a2c-661-otp-attempts (Centre-for-Open-Societal-Systems/oan_a2c_service@3101653ba8e6)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-28
+
 ### oan-da-services 0.0.11-develop.170 (develop)
 
 - Merge pull request #239 from VSV-Coders/feat/farmers-record-status (Centre-for-Open-Societal-Systems/oan_da_app_services@13d0d3acdf30)
