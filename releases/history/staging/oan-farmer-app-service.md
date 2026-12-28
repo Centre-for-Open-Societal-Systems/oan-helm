@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.9
+
+<!-- source-commit: 83a27fd3152812f380571f517a04c7c32ea0b5e4 version: 0.0.1-staging.9 -->
+Published 2026-12-28. Archive SHA-256 `97da7c9871b3553df739b35a07733953dbc07acf214432ab5bb7cf596ef43c14`.
+
+- Change: Merge pull request #25 from arnavam/feat/consent-request-deny
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/83a27fd3152812f380571f517a04c7c32ea0b5e4)
+- Changes since 0.0.1-staging.7: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be...83a27fd3152812f380571f517a04c7c32ea0b5e4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-farmer-app-service/farmer-app-service:0.0.1-staging.9` |
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-farmer-app-service-0.0.1-staging.9.tgz -n farmer-app --reset-values -f helm/environments/staging/oan-farmer-app-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.7
 
 <!-- source-commit: a0c9c5fd5b7be0a52bcb2490dd9f7328dddb88be version: 0.0.1-staging.7 -->
