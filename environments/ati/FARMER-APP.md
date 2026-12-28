@@ -61,7 +61,7 @@ The chart generates and keeps (Helm `keep`) Secret `oan-farmer-app-service-admin
 | | Chart default (rows written by its site-settings Job, ATI names from `values/hosts/farmer-app.yaml`) | On ATI |
 |---|---|---|
 | Farmer login | one option: National ID through eSignet (`bene-iam-oan`, issuer `esignet-oan`) | eSignet and the IAM beneficiary portal are OFF in Commons (decided 2026-11-30): no farmer login until one is decided |
-| Backend `a2c` | `https://a2c-service-oan.ati.gov.et` | A2C has no public route and its site is named `a2c-service.oan.ati.gov.et` |
+| Backend `a2c` | `https://a2c-service-oan.ati.gov.et` | the route is in `values/ati-platform.yaml`; it answers once ati-platform is upgraded and release `a2c-gateway` is installed. The Frappe site is named `a2c-service.oan.ati.gov.et` |
 | Backend `grievance` (+ attachment routes) | `https://grievance-service-oan.ati.gov.et`; Service `grievance-backend` for the file routes | grievance is installed (2026-12-07), but `grievance-service-oan` has no DNS record yet: grievance calls through the farmer app answer 503 (2026-12-08). The file routes need a Service `grievance-backend` in `farmer-app` that reaches grievance over TLS: not made yet |
 | Backend `consent` | `https://consent-manager-bene-oan.ati.gov.et/api/consent-manager-bene` | the consent manager's beneficiary API is OFF on ATI |
 | Backend `marketplace` | `https://api.nmis.click/api` (outside ATI) | needs internet access from the cluster |
