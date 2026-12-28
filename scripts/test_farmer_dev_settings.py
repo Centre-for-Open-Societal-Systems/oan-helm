@@ -13,6 +13,17 @@ WORKER_AWE = {
     AWE_PREFIX + "CALLBACK_SECRET_ID": "{{ tpl .Values.global.aweCallbackSecretId $ }}",
     AWE_PREFIX + "HTTP_TIMEOUT_SECONDS": "{{ .Values.global.aweHttpTimeoutSeconds }}",
 }
+PARTNER_AWE_PREFIX = "REGISTRY_PARTNER_API_AWE_"
+PARTNER_AWE = {
+    PARTNER_AWE_PREFIX + "ENABLED": "{{ .Values.global.aweEnabled }}",
+    PARTNER_AWE_PREFIX + "BASE_URL": "http://commons-services-awe.commons.svc.cluster.local",
+    PARTNER_AWE_PREFIX + "DEFAULT_CALLBACK_URL": (
+        "http://{{ .Release.Name }}-staff-portal-api.{{ .Release.Namespace }}"
+        ".svc.cluster.local/awe/webhooks/decision"
+    ),
+    PARTNER_AWE_PREFIX + "CALLBACK_SECRET_ID": "{{ tpl .Values.global.aweCallbackSecretId $ }}",
+    PARTNER_AWE_PREFIX + "HTTP_TIMEOUT_SECONDS": "{{ .Values.global.aweHttpTimeoutSeconds }}",
+}
 DASHBOARD_AUTH = {
     "AUTH_ENABLED": "true",
     "AUTH_AUDIENCE": "farmer-registry-dashboard-api",
@@ -26,6 +37,12 @@ def farmer_values(environment):
 
 
 class FarmerDevSettingsTests(unittest.TestCase):
+    def test_new_dev_enables_awe_in_the_partner_api_process(self):
+        partner = farmer_values("dev")["registry"]["partnerApi"]["envVars"]
+        awe = {name: value for name, value in partner.items() if "_AWE_" in name}
+        self.assertEqual(awe, PARTNER_AWE)
+        self.assertFalse(any(name.startswith("REGISTRY_CORE_AWE_") for name in partner))
+
     def test_new_dev_keeps_approvals_and_worker_concurrency(self):
         worker = farmer_values("dev")["registry"]["celeryWorker"]["envVars"]
         for name, value in WORKER_AWE.items():
