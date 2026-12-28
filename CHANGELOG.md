@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-gateway 0.0.1-staging.40 (staging)
+
+- Merge pull request #327 from arnavam/promote/develop-to-staging-326 (Centre-for-Open-Societal-Systems/oan_a2c_service@2627bdebb169)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.40 (staging)
+
+- Merge pull request #326 from arnavam/fix/webhook-invalid-audit-in-lead-details (Centre-for-Open-Societal-Systems/oan_a2c_service@3dde3bf97d04)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-28
+
 ### oan-da-services 0.0.11-develop.171 (develop)
 
 - Merge pull request #240 from VSV-Coders/fix/pcr-approve-error-message (Centre-for-Open-Societal-Systems/oan_da_app_services@99b4ffb63600)
