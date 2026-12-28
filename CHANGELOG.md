@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-services 0.0.11-develop.174 (develop)
+
+- Merge pull request #242 from Nikky-05/feat/amharic-translations (Centre-for-Open-Societal-Systems/oan_da_app_services@9a8c78163a28)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.174 (develop)
+
+- Merge pull request #242 from Nikky-05/feat/amharic-translations (Centre-for-Open-Societal-Systems/oan_da_app_services@9a8c78163a28)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-28
+
 ### oan-da-services 0.0.11-develop.173 (develop)
 
 - Merge pull request #243 from VSV-Coders/fix/survey-declined-farmers (Centre-for-Open-Societal-Systems/oan_da_app_services@ddc27e7b0a5f)
