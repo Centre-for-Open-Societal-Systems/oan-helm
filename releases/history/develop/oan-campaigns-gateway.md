@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.46
+
+<!-- source-commit: b992c1a03da0803ae2b8e8e3ca5f8d8f218ac45b version: 0.0.0-develop.46 -->
+Published 2026-12-28. Archive SHA-256 `c40bd3d371f488f1516cdc1ff116cfb99a7a642887b2160fa73e46e163a26c63`.
+
+- Change: Merge pull request #53 from pavanns/fix/uat-installer-in-oan-helm
+- Source: [Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b992c1a03da0](https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/commit/b992c1a03da0803ae2b8e8e3ca5f8d8f218ac45b)
+- Changes since 0.0.0-develop.45: https://github.com/Centre-for-Open-Societal-Systems/oan_campaign_manager_service/compare/908cc955b0c020103e911fa5c4074641d0d437eb...b992c1a03da0803ae2b8e8e3ca5f8d8f218ac45b
+
+Return to this version:
+
+```sh
+helm upgrade campaigns-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-campaigns-gateway-0.0.0-develop.46.tgz -n campaigns --reset-values -f helm/environments/dev/oan-campaigns-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.45
 
 <!-- source-commit: 908cc955b0c020103e911fa5c4074641d0d437eb version: 0.0.0-develop.45 -->

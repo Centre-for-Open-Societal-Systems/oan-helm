@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-campaigns-gateway 0.0.0-develop.46 (develop)
+
+- Merge pull request #53 from pavanns/fix/uat-installer-in-oan-helm (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b992c1a03da0)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.46 (develop)
+
+- Merge pull request #53 from pavanns/fix/uat-installer-in-oan-helm (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b992c1a03da0)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-28
+
 ### openg2p-farmer-registry 1.0.15-develop.201 (develop)
 
 - Move the New Dev Farmer values pin (#575) (Centre-for-Open-Societal-Systems/farmer-registry@92bc2c6a3aac)
