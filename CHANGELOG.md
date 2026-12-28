@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-participant-registry 0.1.1-staging.2 (staging)
+
+- Merge pull request #17 from nirmalnr/docs-staging-values (Centre-for-Open-Societal-Systems/participant-registry@50beb9a62d11)
+- Images and rollback: [releases/history/staging/openg2p-participant-registry.md](releases/history/staging/openg2p-participant-registry.md)
+
+## 2026-12-28
+
 ### oan-a2c-gateway 0.0.1-staging.41 (staging)
 
 - Merge pull request #329 from arnavam/promote/develop-to-staging-328 (Centre-for-Open-Societal-Systems/oan_a2c_service@17dcd3fa4e15)
