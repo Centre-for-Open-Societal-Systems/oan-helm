@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-gateway 0.0.1-staging.37 (staging)
+
+- Merge pull request #321 from arnavam/promote/develop-to-staging-a2c-654 (Centre-for-Open-Societal-Systems/oan_a2c_service@8b8024147690)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.37 (staging)
+
+- Merge pull request #320 from arnavam/fix/a2c-654-lead-phone-and-webhook-routing (Centre-for-Open-Societal-Systems/oan_a2c_service@8b39d30f30f2)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-28
+
 ### oan-a2c-service 0.0.1-develop.168 (develop)
 
 - Merge pull request #320 from arnavam/fix/a2c-654-lead-phone-and-webhook-routing (Centre-for-Open-Societal-Systems/oan_a2c_service@8b39d30f30f2)
