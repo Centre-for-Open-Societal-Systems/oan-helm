@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### openg2p-farmer-registry 1.0.15-staging.33 (staging)
+
+- chore: bump release version to 1.0.15 (Centre-for-Open-Societal-Systems/farmer-registry@48d92a958fad)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
 ### oan-a2c-ui 0.0.1-staging.24 (staging)
 
 - Merge pull request #224 from arnavam/feat/login-user-type (Centre-for-Open-Societal-Systems/oan_a2c_ui@34daf9229af9)
