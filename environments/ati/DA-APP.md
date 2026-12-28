@@ -4,7 +4,7 @@ The OAN DA services (Frappe: `da_services` with `oan_auth_service` and `oan_mess
 and the DA app UI, installed as on the develop services cluster: three releases in namespace `da-app`. Not the DA
 registry (release `da-registry`, namespace `da-registry`, [install/da.sh](install/da.sh)).
 
-| Release | Chart (staging channel, pinned) | Values | Web address |
+| Release | Chart (pinned) | Values | Web address |
 |---|---|---|---|
 | `da-services` | `oan-da-services` ([pin](oan-da-services.chart)) | [values/da-services.yaml](values/da-services.yaml), [values/hosts/da-services.yaml](values/hosts/da-services.yaml) | `da-services-desk-oan` (Frappe desk, routed by ati-platform); site name `da-services-oan.ati.gov.et` |
 | `da-services-gateway` | `oan-da-services-gateway` ([pin](oan-da-services-gateway.chart)) | [values/da-services-gateway.yaml](values/da-services-gateway.yaml) | `da-services-oan` (API) |
@@ -33,7 +33,7 @@ origin only. The three names need A records → 10.1.165.53 in ATI's DNS (HOSTS.
 
 | | develop (services-development) | ATI |
 |---|---|---|
-| Charts | `0.0.11-develop.*`, UI `0.0.1-develop.*` (Jenkins) | staging channel: the versions in the three pins above |
+| Charts | `0.0.11-develop.*`, UI `0.0.1-develop.*` (Jenkins) | the versions in the three pins above: releases `N.N.N` from `repository/release/`; a version with `-staging` predates them |
 | Entry | APISIX on the node's ports 80/443, wildcard certificate in APISIX | Traefik → Istio → APISIX; TLS ends at Traefik |
 | Database | `oan-frappe-common-db` PostgreSQL in the cluster | service-db (.205) through `db-proxy/service-db`, as A2C and grievance |
 | Sites volume | `nfs-csi` | `harvester-rwx` |
@@ -66,7 +66,12 @@ the sites volume: back it up with the database.
 
 ## Releasing a new version
 
-1. In `oan_da_app_services` and `oan_da_app_ui`, merge `staging` into `main` (merge commit, no other changes). Jenkins runs
-   `ci/release-uat.sh`, which opens a pull request here that moves the pins to the staging build of the same source.
+UAT runs releases `N.N.N`, published by the `main` branch of `oan_da_app_services` and `oan_da_app_ui`.
+
+1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
+   staging image and chart the release version, publishes the chart to `repository/release/` and opens a pull request here
+   that moves the pins. Nothing is rebuilt.
 2. Review and merge it. Nothing is deployed yet. Release the API and the UI together when API routes changed.
 3. Run `DRY=1 environments/ati/install/da-app.sh`, then without `DRY`.
+4. On `develop` of the application repository, raise the version (`__version__` in `da_services/__init__.py`, `version` in
+   `package.json`). A release version is used once; the next `main` build fails until it is raised.

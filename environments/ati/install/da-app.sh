@@ -5,8 +5,9 @@
 #   da-services-gateway  chart oan-da-services-gateway  values/da-services-gateway.yaml  (APISIX routes)
 #   da-app-ui            chart oan-da-app-ui            values/da-app-ui.yaml            (UI, Ingress class apisix)
 # Not the DA registry (release da-registry, install/da.sh).
-# Each chart is pinned in environments/ati/<chart>.chart ("<version> <sha256>"), downloaded from oan-helm's staging
-# channel (repository/staging/) and checked against that sha256. Values: values/domain.yaml first, then the release's
+# Each chart is pinned in environments/ati/<chart>.chart ("<version> <sha256>"), downloaded from oan-helm's
+# repository/release/ (a release N.N.N) or repository/staging/ (a version with a suffix) and checked against that sha256.
+# Values: values/domain.yaml first, then the release's
 # web addresses (values/hosts/<release>.yaml), then the release's file (passed on stdin). Before Helm changes a release,
 # install/hosts-check.sh checks its render: every web address <name>-oan.<domain> (HOSTS.md). The public names reach
 # APISIX through ati-platform's ingress.routes (values/ati-platform.yaml).
@@ -28,7 +29,8 @@ cd "$(dirname "$0")/.."                       # environments/ati
 HELM=${HELM:-helm}
 KUBECTL=${KUBECTL:-kubectl}
 ns=da-app
-channel=${OAN_HELM_CHANNEL:-https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging}
+# A release (N.N.N, published by the application's main branch) is in repository/release/, a build with a suffix in staging/.
+repository=https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
 die() { echo "$*" >&2; exit 1; }
@@ -79,8 +81,9 @@ for r in "da-services oan-da-services values/da-services.yaml" \
 
   read -r version want < "$chart.chart" || true
   [ -n "${version:-}" ] && [ -n "${want:-}" ] || die "$chart.chart must be '<version> <sha256>'"
+  case $version in *-*) channel=staging ;; *) channel=release ;; esac
   archive="$tmp/$chart-$version.tgz"
-  curl -fsSL --retry 3 -o "$archive" "$channel/$chart-$version.tgz"
+  curl -fsSL --retry 3 -o "$archive" "${OAN_HELM_CHANNEL:-$repository/$channel}/$chart-$version.tgz"
   [ "$(sha256 "$archive")" = "$want" ] || die "$chart-$version.tgz does not match its pinned sha256"
   echo "== $release: $chart $version (sha256 ok), values $values"
 
