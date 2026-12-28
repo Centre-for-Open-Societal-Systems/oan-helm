@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-develop.139 (develop)
+
+- Merge pull request #196 from Nikky-05/feat/language-en-am (Centre-for-Open-Societal-Systems/oan_da_app_ui@931b7b5193c3)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
 ### openg2p-participant-registry 0.1.1-staging.2 (staging)
 
 - Merge pull request #17 from nirmalnr/docs-staging-values (Centre-for-Open-Societal-Systems/participant-registry@50beb9a62d11)
