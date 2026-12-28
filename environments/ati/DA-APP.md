@@ -10,6 +10,10 @@ registry (release `da-registry`, namespace `da-registry`, [install/da.sh](instal
 | `da-services-gateway` | `oan-da-services-gateway` ([pin](oan-da-services-gateway.chart)) | [values/da-services-gateway.yaml](values/da-services-gateway.yaml) | `da-services-oan` (API) |
 | `da-app-ui` | `oan-da-app-ui` ([pin](oan-da-app-ui.chart)) | [values/da-app-ui.yaml](values/da-app-ui.yaml) | `da-app-oan` |
 
+The values files in the table belong to the current pins. For an `-rc` version the installer uses
+`helm/environments/uat/<chart>.yaml` of the application repository instead, at the commit the chart was built from, as dev and
+staging do. Change UAT values there from then on; `values/hosts/` and `values/domain.yaml` are still read first.
+
 Install: [install/da-app.sh](install/da-app.sh) (all three in order; `ONLY=<release>` for one, `DRY=1` for a
 server-side dry run).
 

@@ -8,7 +8,9 @@
 # Each chart is pinned in environments/ati/<chart>.chart ("<version> <sha256>"), downloaded from oan-helm's
 # repository/release/ (a release N.N.N) or repository/staging/ (a version with a suffix) and checked against that sha256.
 # Values: values/domain.yaml first, then the release's
-# web addresses (values/hosts/<release>.yaml), then the release's file (passed on stdin). Before Helm changes a release,
+# web addresses (values/hosts/<release>.yaml), then the release's file (passed on stdin): for an -rc version
+# helm/environments/uat/<chart>.yaml of the application repository at the commit the chart was built from, for an older
+# pin the values/ file above. Before Helm changes a release,
 # install/hosts-check.sh checks its render: every web address <name>-oan.<domain> (HOSTS.md). The public names reach
 # APISIX through ati-platform's ingress.routes (values/ati-platform.yaml).
 #
@@ -85,7 +87,18 @@ for r in "da-services oan-da-services values/da-services.yaml" \
   archive="$tmp/$chart-$version.tgz"
   curl -fsSL --retry 3 -o "$archive" "${OAN_HELM_CHANNEL:-$repository/$channel}/$chart-$version.tgz"
   [ "$(sha256 "$archive")" = "$want" ] || die "$chart-$version.tgz does not match its pinned sha256"
-  echo "== $release: $chart $version (sha256 ok), values $values"
+  case $version in *-rc.*)
+    # The chart names its repository and commit; its sha256 is checked, so they are the released ones.
+    tar -xzOf "$archive" "$chart/Chart.yaml" > "$tmp/Chart.yaml"
+    source=$(sed -n 's/^  oan\.org\/source-repository: *//p' "$tmp/Chart.yaml" | tr -d "\"'\r")
+    commit=$(sed -n 's/^  oan\.org\/source-commit: *//p' "$tmp/Chart.yaml" | tr -d "\"'\r")
+    [ -n "$source" ] && [ -n "$commit" ] || die "$chart $version does not name its source repository and commit"
+    values="$tmp/values-$release.yaml"
+    curl -fsSL --retry 3 -o "$values" "${OAN_APP_SOURCE:-https://raw.githubusercontent.com}/$source/$commit/helm/environments/uat/$chart.yaml" \
+      || die "no helm/environments/uat/$chart.yaml in $source at $commit"
+    echo "== $release: $chart $version (sha256 ok), values helm/environments/uat/$chart.yaml of $source at $commit" ;;
+  *) echo "== $release: $chart $version (sha256 ok), values $values" ;;
+  esac
 
   if [ -n "${REMOTE:-}" ]; then
     target="/tmp/$chart-$version.tgz" hostsf="/tmp/ati-hosts-$release.yaml"
