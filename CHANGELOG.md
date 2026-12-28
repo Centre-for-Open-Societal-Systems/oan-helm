@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-services 0.0.11-develop.170 (develop)
+
+- Merge pull request #239 from VSV-Coders/feat/farmers-record-status (Centre-for-Open-Societal-Systems/oan_da_app_services@13d0d3acdf30)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.170 (develop)
+
+- Merge pull request #239 from VSV-Coders/feat/farmers-record-status (Centre-for-Open-Societal-Systems/oan_da_app_services@13d0d3acdf30)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+### openg2p-farmer-registry 1.0.15-develop.197 (develop)
+
+- Require phone ownership and omit head relationship choices (#568) (Centre-for-Open-Societal-Systems/farmer-registry@09a52494ff3d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
 ### oan-a2c-service 0.0.1-develop.171 (develop)
 
 - Merge pull request #324 from arnavam/fix/a2c-661-otp-attempts (Centre-for-Open-Societal-Systems/oan_a2c_service@3101653ba8e6)
