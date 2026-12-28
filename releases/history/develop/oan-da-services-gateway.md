@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.175
+
+<!-- source-commit: 9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4 version: 0.0.11-develop.175 -->
+Published 2026-12-28. Archive SHA-256 `5255a77aff52178f17cba0e99e04adff54ed5ee3ba1d5f7a0b869e9224a4b69d`.
+
+- Change: Merge pull request #244 from pushkar-srivastava-oan/feature/voice-grievance-skip-duplicate-check
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@9fb5b8f7f252](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4)
+- Changes since 0.0.11-develop.174: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/9a8c78163a28fe923b442054c920017096d68320...9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.175.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.174
 
 <!-- source-commit: 9a8c78163a28fe923b442054c920017096d68320 version: 0.0.11-develop.174 -->

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.175
+
+<!-- source-commit: 9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4 version: 0.0.11-develop.175 -->
+Published 2026-12-28. Archive SHA-256 `b75efd1c942a924dad7da8cf9bae9a3dc479efe85a3458bc0f5e9e828d0652af`.
+
+- Change: Merge pull request #244 from pushkar-srivastava-oan/feature/voice-grievance-skip-duplicate-check
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@9fb5b8f7f252](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4)
+- Changes since 0.0.11-develop.174: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/9a8c78163a28fe923b442054c920017096d68320...9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.175` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.175.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.174
 
 <!-- source-commit: 9a8c78163a28fe923b442054c920017096d68320 version: 0.0.11-develop.174 -->

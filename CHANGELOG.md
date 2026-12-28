@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-da-app-ui 0.0.1-develop.141 (develop)
+
+- Merge pull request #199 from VSV-Coders/fix/crop-intake-hide-location (Centre-for-Open-Societal-Systems/oan_da_app_ui@5d5d55ff0325)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+### oan-da-services 0.0.11-develop.175 (develop)
+
+- Merge pull request #244 from pushkar-srivastava-oan/feature/voice-grievance-skip-duplicate-check (Centre-for-Open-Societal-Systems/oan_da_app_services@9fb5b8f7f252)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.175 (develop)
+
+- Merge pull request #244 from pushkar-srivastava-oan/feature/voice-grievance-skip-duplicate-check (Centre-for-Open-Societal-Systems/oan_da_app_services@9fb5b8f7f252)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-28
+
 ### oan-farmer-app-service 0.0.1-staging.9 (staging)
 
 - Merge pull request #25 from arnavam/feat/consent-request-deny (Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528)
