@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-28
 
+### oan-a2c-service 0.0.1-develop.168 (develop)
+
+- Merge pull request #320 from arnavam/fix/a2c-654-lead-phone-and-webhook-routing (Centre-for-Open-Societal-Systems/oan_a2c_service@8b39d30f30f2)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
 ### openg2p-farmer-registry 1.0.15-staging.33 (staging)
 
 - chore: bump release version to 1.0.15 (Centre-for-Open-Societal-Systems/farmer-registry@48d92a958fad)
