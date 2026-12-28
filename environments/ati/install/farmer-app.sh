@@ -7,7 +7,8 @@
 # The version names the oan-helm channel: -rc.N (built from the app's main branch) and -staging.N are in
 # repository/staging/, -develop.N in repository/develop/.
 # Values: values/domain.yaml first, then (app) values/hosts/farmer-app.yaml + values/oan-farmer-app-service.yaml, or
-# (gateway) values/oan-farmer-app-gateway.yaml, then the public API address built here from values/domain.yaml:
+# (gateway) values/oan-farmer-app-gateway.yaml; for an -rc version, instead of the last file of each,
+# helm/environments/uat/<chart>.yaml of the application repository at the commit the chart was built from. Then the public API address built here from values/domain.yaml:
 # farmer-app-service<hostSuffix>.<baseDomain> (Frappe's host_name; the gateway's `hosts`). Before Helm changes anything,
 # install/hosts-check.sh checks both renders: every web address <name>-oan.<domain>.
 #
@@ -49,6 +50,21 @@ fetch() {   # fetch <chart>: downloads the pinned archive to $tmp, checks its sh
 }
 app_archive=$(fetch $app_chart)
 gw_archive=$(fetch $gw_chart)
+
+release_values() {   # release_values <chart> <archive> <values file of an older pin>: prints the values file to use
+  case ${2##*/} in *-rc.*) ;; *) echo "$3"; return ;; esac
+  # The chart names its repository and commit; its sha256 is checked, so they are the released ones.
+  tar -xzOf "$2" "$1/Chart.yaml" > "$tmp/$1.meta"
+  source=$(sed -n 's/^  oan\.org\/source-repository: *//p' "$tmp/$1.meta" | tr -d "\"'\r")
+  commit=$(sed -n 's/^  oan\.org\/source-commit: *//p' "$tmp/$1.meta" | tr -d "\"'\r")
+  [ -n "$source" ] && [ -n "$commit" ] || die "${2##*/} does not name its source repository and commit"
+  curl -fsSL --retry 3 -o "$tmp/values-$1.yaml" "${OAN_APP_SOURCE:-https://raw.githubusercontent.com}/$source/$commit/helm/environments/uat/$1.yaml" \
+    || die "no helm/environments/uat/$1.yaml in $source at $commit"
+  echo "   $1: values helm/environments/uat/$1.yaml of $source at $commit" >&2
+  echo "$tmp/values-$1.yaml"
+}
+app_values=$(release_values $app_chart "$app_archive" $app_values)
+gw_values=$(release_values $gw_chart "$gw_archive" $gw_values)
 
 domain_name=$(awk '/^[[:space:]]*baseDomain:/{gsub(/["'\'']/, "", $2); print $2}' values/domain.yaml)
 suffix=$(awk '/^[[:space:]]*hostSuffix:/{gsub(/["'\'']/, "", $2); print $2}' values/domain.yaml)

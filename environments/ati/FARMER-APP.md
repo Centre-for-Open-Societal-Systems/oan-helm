@@ -93,11 +93,14 @@ UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch o
 `repository/staging/`, the channel for `-rc` versions; `-staging` versions there are QA builds. The pins in the table above
 predate them.
 
+For an `-rc` version the installer uses `helm/environments/uat/<chart>.yaml` of the application repository, at the commit the
+chart was built from, instead of `values/oan-farmer-app-*.yaml` here, as dev and staging do. Change UAT values there from the
+first `-rc` release on, the web addresses of login options and backends included (`iamServices`, `upstreams`).
+`values/domain.yaml` and `values/hosts/` are still read first.
+
 1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
    staging image and chart the `-rc` version, publishes both charts and opens a pull request here that moves both pins.
    Nothing is rebuilt.
-2. In that pull request, re-run `ruby tools/hosts-values.rb <archive> farmer-app farmer-app
-   values/oan-farmer-app-service.yaml > values/hosts/farmer-app.yaml` and commit the file if more than its version changed.
-   Review and merge. Nothing is deployed yet.
+2. Review and merge it. Nothing is deployed yet.
 3. Back up the site database and the `sites` volume: a Helm rollback does not undo Frappe migrations.
 4. Run `DRY=1 environments/ati/install/farmer-app.sh`, then without `DRY`.
