@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.5-agristack.1 (agristack)
+
+- Test that a refused livestock table leaves nothing saved (#392) (Centre-for-Open-Societal-Systems/livestock-registry@bfe5c6193276)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.76 (develop)
 
 - Add a manual promotion workflow for develop, staging and main (#391) (Centre-for-Open-Societal-Systems/livestock-registry@2d484d7ca6ba)
