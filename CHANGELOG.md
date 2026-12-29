@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-develop.210 (develop)
+
+- Run the language test in the checks (#591) (Centre-for-Open-Societal-Systems/farmer-registry@084fcf799a1f)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.26-agristack.3 (agristack)
 
 - Run the language test in the checks (#596) (Centre-for-Open-Societal-Systems/cropsown-regsitry@04e6fae4e20b)
