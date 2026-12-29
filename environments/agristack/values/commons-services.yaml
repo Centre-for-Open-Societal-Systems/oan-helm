@@ -7,11 +7,23 @@
 # Master Data: the pack ETH-OAN (with kebeles and our lists) is only in our own data image. Replace IMAGE_HOST.
 # Without that image, install with --set masterData.geoSeed.enabled=false and load it with a later upgrade. Never load the
 # default pack ETH first: it has no kebeles, and the second geography then fails on the existing levels.
+# Partner Management reads the names of Farmer's data scopes from Farmer. Purposes and ID types are free text: the
+# Master Data lists do not have the ones our registries use, and a policy with an unlisted one is refused.
 global:
   baseDomain: agristack.oanstaging.com
   registryApplicationUrl: https://farmer-registry.agristack.oanstaging.com
   masterDataApplicationUrl: https://master-data.agristack.oanstaging.com
   aweApplicationUrl: https://awe.agristack.oanstaging.com
+partner-management:
+  staffPortalApi:
+    catalogueSources:
+      - kind: scopes
+        data_controller: farmer-registry
+        label: Farmer Registry
+        url: http://farmer-registry-partner-api.agristack.svc.cluster.local/partner/data_scopes
+    masterData:
+      purposeListCode: ""
+      subjectIdTypeListCode: ""
 openg2p-consent-manager:
   consentManagerApi:
     signingKey:

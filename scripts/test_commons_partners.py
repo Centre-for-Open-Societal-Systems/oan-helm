@@ -1,6 +1,8 @@
 """Exercise the partner onboarding job against a fake Partner Management, without a live cluster."""
+import base64
 import importlib.util
 import json
+import re
 import sys
 import threading
 import unittest
@@ -9,7 +11,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-source = Path(__file__).resolve().parents[1] / "addons/commons-partners/files/onboard_partners.py"
+ROOT = Path(__file__).resolve().parents[1]
+source = ROOT / "addons/commons-partners/files/onboard_partners.py"
 spec = importlib.util.spec_from_file_location("onboard_partners", source)
 onboard = importlib.util.module_from_spec(spec)
 previous_bytecode_setting = sys.dont_write_bytecode
@@ -34,6 +37,7 @@ class FakePartnerManager:
         self.keys = {}
         self.unavailable = 0
         self.race = False
+        self.policies = {}
 
 
 class OnboardingTests(unittest.TestCase):
@@ -66,6 +70,8 @@ class OnboardingTests(unittest.TestCase):
                 partner_id = url.path.removeprefix("/partners/")
                 if partner_id.endswith("/keys"):
                     return self.reply(200, pm.keys.get(partner_id[:-len("/keys")], []))
+                if partner_id.endswith("/policies"):
+                    return self.reply(200, pm.policies.get(partner_id[:-len("/policies")], []))
                 if partner_id in pm.partners:
                     return self.reply(200, pm.partners[partner_id])
                 self.reply(404, {"errors": [{"code": "PM-PRT-404", "message": "not found"}]})
@@ -89,7 +95,15 @@ class OnboardingTests(unittest.TestCase):
                     request_id = str(uuid.uuid4())
                     pm.partners[wanted["partner_id"]] = {"partner_id": wanted["partner_id"], "status": "created"}
                     pm.requests[request_id] = {"id": request_id, "partner_id": wanted["partner_id"],
-                                               "request_type": "onboarding", "status": "created"}
+                                               "request_type": "onboarding", "status": "created",
+                                               "policies": wanted.get("policies", [])}
+                    return self.reply(201, pm.requests[request_id])
+                if self.path == "/partners/requests/policy":
+                    wanted = json.loads(body)
+                    request_id = str(uuid.uuid4())
+                    pm.requests[request_id] = {"id": request_id, "partner_id": wanted["partner_id"],
+                                               "request_type": "policy", "status": "created",
+                                               "policies": wanted["policies"]}
                     return self.reply(201, pm.requests[request_id])
                 if self.path == "/partners/requests/key-update":
                     wanted = json.loads(body)
@@ -106,6 +120,9 @@ class OnboardingTests(unittest.TestCase):
                     if request["request_type"] == "key-update":
                         pm.keys.setdefault(request["partner_id"], []).extend(
                             {"kid": key["kid"], "status": "active"} for key in request["keys"])
+                    if request["request_type"] in ("policy", "onboarding"):
+                        pm.policies.setdefault(request["partner_id"], []).extend(
+                            {**policy, "status": "active"} for policy in request.get("policies", []))
                     return self.reply(200, request)
                 owner.fail("unexpected call " + self.path)
 
@@ -201,6 +218,55 @@ class OnboardingTests(unittest.TestCase):
         self.pm.race = True
         self.run_job()
         self.assertEqual(self.lines, ["PARTNER_STAFF_PORTAL: already active"])
+
+    POLICY = {"data_controller": "farmer-registry", "allowed_data_scopes": ["farmer-registry.farmer_reference"],
+              "allowed_purposes": ["registry_intake"], "allow_partner_consents": True}
+
+    def test_a_new_partner_is_onboarded_with_its_policy(self):
+        self.config["partners"][0]["policy"] = self.POLICY
+        self.run_job()
+        self.assertEqual(self.pm.policies["PARTNER_STAFF_PORTAL"], [{**self.POLICY, "status": "active"}])
+        self.assertEqual(len(self.writes()), 2)  # one request, one approval
+
+    def test_a_policy_is_added_once_and_a_different_one_stops_the_job(self):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        self.config["partners"][0]["policy"] = self.POLICY
+        self.run_job()
+        self.run_job()
+        self.assertEqual(self.lines, ["PARTNER_STAFF_PORTAL: policy added",
+                                      "PARTNER_STAFF_PORTAL: policy already active"])
+        self.pm.policies["PARTNER_STAFF_PORTAL"][0]["allowed_purposes"] = ["wider-purpose"]
+        before = len(self.writes())
+        with self.assertRaisesRegex(onboard.Refused, "differs from the values file in allowed_purposes"):
+            self.run_job()
+        self.assertEqual(len(self.writes()), before)
+
+    def test_agristack_partners_fit_what_crop_and_livestock_send(self):
+        import yaml
+
+        def values(name):
+            return yaml.safe_load((ROOT / f"environments/agristack/values/{name}.yaml").read_text(encoding="utf-8"))
+
+        partners = {partner["partnerId"]: partner for partner in values("commons-partners")["partners"]}
+        for partner in partners.values():
+            der = base64.b64decode("".join(partner["publicKey"].splitlines()[1:-1]), validate=True)
+            ed25519 = bytes.fromhex("302a300506032b6570032100")  # the fixed start of such a key; 32 bytes follow
+            if partner.get("algorithm") == "EdDSA":
+                self.assertEqual((der[:12], len(der)), (ed25519, 44))
+            else:  # RSA of 2048 bits: the length it states is the length it has
+                self.assertEqual((der[:2], int.from_bytes(der[2:4], "big")), (b"\x30\x82", len(der) - 4))
+        for registry in ("cropsown", "livestock"):
+            text = (ROOT / f"environments/agristack/values/{registry}.yaml").read_text(encoding="utf-8")
+            sent = dict(re.findall(r"REGISTRY_FARMER_REFERENCE_(\w+): (\S+)", text))
+            # The key and the policy are looked up under the sender and the consent's audience, both in this form.
+            self.assertEqual(sent["CONSENT_AUDIENCE"], sent["SENDER_ID"])
+            partner = partners["PARTNER_" + sent["SENDER_ID"].upper().replace("-", "_")]
+            policy = partner["policy"]
+            self.assertEqual(partner["keyId"], sent["SIGNING_KID"])
+            self.assertEqual(policy["data_controller"], sent["CONSENT_CONTROLLER"])
+            self.assertEqual(policy["allowed_data_scopes"], sent["CONSENT_SCOPES"].split(","))
+            self.assertEqual(policy["allowed_purposes"], [sent["CONSENT_PURPOSE"]])
+            self.assertIn(sent["SIGNING_ALGORITHM"], policy["allowed_signing_algs"])
 
     def test_unavailable_partner_manager_is_retried_then_gives_up(self):
         self.pm.unavailable = 1
