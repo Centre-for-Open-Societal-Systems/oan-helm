@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.5-agristack.8 (agristack)
+
+- Find the sample farmers by FAN instead of FIN (#404) (Centre-for-Open-Societal-Systems/livestock-registry@3626f5cc4d93)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.82 (develop)
 
 - Remove reminder emails and outbreak alerts (#362) (Centre-for-Open-Societal-Systems/livestock-registry@30e93a494119)
