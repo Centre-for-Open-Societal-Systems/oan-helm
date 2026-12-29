@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.27-develop.171 (develop)
+
+- Add the missing common words to the language file (#594) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5d5767c7ba36)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### openg2p-farmer-registry 1.0.16-develop.208 (develop)
 
 - Add the missing common words to the language file (#588) (Centre-for-Open-Societal-Systems/farmer-registry@fc5fb57a70f3)
