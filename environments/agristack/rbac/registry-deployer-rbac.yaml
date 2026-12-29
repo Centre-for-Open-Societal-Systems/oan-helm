@@ -18,7 +18,11 @@
 #   cat > agristack-kubeconfig <<EOF
 #   apiVersion: v1
 #   kind: Config
-#   clusters: [{name: agristack, cluster: {server: "https://$SERVER:6443", certificate-authority-data: "$(get 'ca\.crt')"}}]
+#   clusters:
+#   - name: agristack
+#     cluster:
+#       server: https://$SERVER:6443
+#       certificate-authority-data: $(get 'ca\.crt')
 #   users: [{name: registry-deployer, user: {token: "$(get token | base64 -d)"}}]
 #   contexts: [{name: agristack, context: {cluster: agristack, user: registry-deployer, namespace: agristack}}]
 #   current-context: agristack
