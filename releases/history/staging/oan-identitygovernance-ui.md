@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.18
+
+<!-- source-commit: 4f65e0d6a4532c01370d574725bec53d1d88aaeb version: 0.0.0-staging.18 -->
+Published 2026-12-29. Archive SHA-256 `1ab3f77f0fa9c5d09239b97c6bf8526d85172d2b915594aba47d0e47790fd75a`.
+
+- Change: Merge pull request #23 from arnavam/fix/ui-unused-auth-api-base-url
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@4f65e0d6a453](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/4f65e0d6a4532c01370d574725bec53d1d88aaeb)
+- Changes since 0.0.0-staging.17: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/4f65e0d6a4532c01370d574725bec53d1d88aaeb...4f65e0d6a4532c01370d574725bec53d1d88aaeb
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-staging.18` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-ui-0.0.0-staging.18.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.17
 
 <!-- source-commit: 4f65e0d6a4532c01370d574725bec53d1d88aaeb version: 0.0.0-staging.17 -->
