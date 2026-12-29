@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-da-registry 1.0.4-develop.49 (develop)
+
+- Set staff UI keep alive timeout (#143) (Centre-for-Open-Societal-Systems/da-registry@d2b12537bc46)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
 ### openg2p-farmer-registry 1.0.16-agristack.3 (agristack)
 
 - Add the missing common words to the language file (#589) (Centre-for-Open-Societal-Systems/farmer-registry@6d9c4baf8969)
