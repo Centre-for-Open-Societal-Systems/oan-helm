@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.5-develop.71 (develop)
+
+- Merge pull request #380 from Centre-for-Open-Societal-Systems/ci/prod-pin-1.0.5-rc.1 (Centre-for-Open-Societal-Systems/livestock-registry@e766539b15dd)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.164 (develop)
 
 - chore: bump release version to 1.0.27 (Centre-for-Open-Societal-Systems/cropsown-regsitry@2b8c587348e0)
