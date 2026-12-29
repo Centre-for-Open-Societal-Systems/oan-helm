@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-da-registry 1.0.4-develop.47 (develop)
+
+- Add a button that promotes a reviewed pull request (#141) (Centre-for-Open-Societal-Systems/da-registry@b75b6845cf28)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
 ### openg2p-commons-services 1.0.0-dev.90
 
 Previous version: 1.0.0-dev.89.
