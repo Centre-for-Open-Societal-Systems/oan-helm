@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-da-services 0.0.11-develop.177 (develop)
+
+- Merge pull request #250 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@849df8ff62f8)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.172 (develop)
 
 - Verify celery worker and beat import the intake hook in Images workflow (#468) (Centre-for-Open-Societal-Systems/cropsown-regsitry@79cb578c943c)
