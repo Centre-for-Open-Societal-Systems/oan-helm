@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.81 (develop)
+
+- Remove the unused approver resolver secret from the chart (#397) (Centre-for-Open-Societal-Systems/livestock-registry@585715bc6ecc)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.5-agristack.7 (agristack)
 
 - Ask Master Data for one place instead of the whole geography (#402) (Centre-for-Open-Societal-Systems/livestock-registry@20d2f80f4759)
