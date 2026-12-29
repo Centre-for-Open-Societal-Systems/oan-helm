@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-da-services 0.0.11-develop.176 (develop)
+
+- Merge pull request #247 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@6db4ee6a1d85)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.176 (develop)
+
+- Merge pull request #247 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@6db4ee6a1d85)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.168 (develop)
 
 - Merge main into develop (#588) (Centre-for-Open-Societal-Systems/cropsown-regsitry@93e381fb8512)
