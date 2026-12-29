@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-develop.213 (develop)
+
+- Send only sections the farmer form has from the file import (#595) (Centre-for-Open-Societal-Systems/farmer-registry@5ee0e4b42548)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.5-agristack.6 (agristack)
 
 - Check certificates in the sample load job (#400) (Centre-for-Open-Societal-Systems/livestock-registry@59de09974bf7)
