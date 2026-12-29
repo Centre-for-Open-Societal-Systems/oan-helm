@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-da-registry 1.0.4-develop.48 (develop)
+
+- Add the missing common words to the language file (#142) (Centre-for-Open-Societal-Systems/da-registry@9e4b85a6c9ea)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
 ### openg2p-farmer-registry 1.0.16-agristack.2 (agristack)
 
 - Move the location save test to platform 1.3.2 (#586) (Centre-for-Open-Societal-Systems/farmer-registry@417f75672b88)
