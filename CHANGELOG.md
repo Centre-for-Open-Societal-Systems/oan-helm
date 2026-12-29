@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-agristack.3 (agristack)
+
+- Add the missing common words to the language file (#589) (Centre-for-Open-Societal-Systems/farmer-registry@6d9c4baf8969)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.26-agristack.2 (agristack)
 
 - Add the missing common words to the language file (#595) (Centre-for-Open-Societal-Systems/cropsown-regsitry@abad072593ba)
