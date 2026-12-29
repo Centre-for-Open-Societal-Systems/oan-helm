@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-da-app-ui 0.0.1-develop.143 (develop)
+
+- Merge pull request #202 from meghamishra0708/feature/grievance-duplicate-of (Centre-for-Open-Societal-Systems/oan_da_app_ui@da6bab5ed0d4)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-29
+
 ### openg2p-farmer-registry 1.0.16-develop.206 (develop)
 
 - Merge main into develop (#581) (Centre-for-Open-Societal-Systems/farmer-registry@439ad42c82b1)
