@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.5-agristack.2 (agristack)
+
+- Add the missing common words to the language file (#394) (Centre-for-Open-Societal-Systems/livestock-registry@db29a4d5a561)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.79 (develop)
 
 - No event dated before the animal's date of birth (#371) (Centre-for-Open-Societal-Systems/livestock-registry@1531ef9a09d9)

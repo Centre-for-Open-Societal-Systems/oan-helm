@@ -20,7 +20,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T17:35:26.915074865Z"
+    created: "2026-12-29T18:32:04.055247662Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -70,7 +70,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T17:35:26.931216195Z"
+    created: "2026-12-29T18:32:04.072060846Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -114,6 +114,56 @@ entries:
       oan.org/promotion-ready: "true"
       oan.org/release-name: livestock-registry
       oan.org/release-namespace: agristack
+      oan.org/source-commit: db29a4d5a5615319195c43a043d340ed08f77d78
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/source-subject: Add the missing common words to the language file (#394)
+      oan.org/values-overlay: environments/agristack/values/livestock.yaml
+      openg2p.org/add-to-rancher: ""
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    apiVersion: v2
+    appVersion: 1.3.2
+    created: "2026-12-29T18:32:04.102218684Z"
+    dependencies:
+    - alias: registry
+      name: openg2p-registry
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.3.2
+    description: OAN Livestock Registry for OpenAgriNet (OAN), developed in OAN repositories;
+      reuses pinned OpenG2P platform templates. Component images have independent
+      versions.
+    digest: 9eac95a02e021b7f21ec3cc6821ab64e4e2d5a32eae4c62a9bfcb808c87fcfcd
+    home: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    icon: https://openg2p.github.io/openg2p-helm/openg2p-logo.png
+    keywords:
+    - oan
+    - openagrinet
+    - openg2p
+    - registry
+    - livestock-registry
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: openg2p-livestock-registry
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry-dashbaord-api
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_livestock_dashboard
+    - https://github.com/OpenG2P/livestock-registry
+    type: application
+    urls:
+    - openg2p-livestock-registry-1.0.5-agristack.2.tgz
+    version: 1.0.5-agristack.2
+  - annotations:
+      catalog.cattle.io/certified: partner
+      catalog.cattle.io/display-name: OAN Livestock Registry
+      catalog.cattle.io/kube-version: '>=1.23.0-0'
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/tree/develop/helm/openg2p-livestock-registry
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promotion-ready: "true"
+      oan.org/release-name: livestock-registry
+      oan.org/release-namespace: agristack
       oan.org/source-commit: bfe5c6193276cfefb1e473ffb8b0b3b493b64ff7
       oan.org/source-repository: Centre-for-Open-Societal-Systems/livestock-registry
       oan.org/source-subject: Test that a refused livestock table leaves nothing saved
@@ -123,7 +173,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T17:35:26.94479423Z"
+    created: "2026-12-29T18:32:04.087399121Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -155,4 +205,4 @@ entries:
     urls:
     - openg2p-livestock-registry-1.0.5-agristack.1.tgz
     version: 1.0.5-agristack.1
-generated: "2026-12-29T17:35:26.900042563Z"
+generated: "2026-12-29T18:32:04.039362246Z"
