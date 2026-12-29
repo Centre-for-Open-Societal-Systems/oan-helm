@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.76 (develop)
+
+- Add a manual promotion workflow for develop, staging and main (#391) (Centre-for-Open-Societal-Systems/livestock-registry@2d484d7ca6ba)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.169 (develop)
 
 - Add a manual promotion workflow for develop, staging and main (#593) (Centre-for-Open-Societal-Systems/cropsown-regsitry@927331368a66)
