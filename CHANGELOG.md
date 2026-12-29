@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-agristack.7 (agristack)
+
+- Ask Master Data only for the farmer's own location at Submit (#597) (Centre-for-Open-Societal-Systems/farmer-registry@c73b57172c5c)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-farmer-registry 1.0.16-develop.213 (develop)
 
 - Send only sections the farmer form has from the file import (#595) (Centre-for-Open-Societal-Systems/farmer-registry@5ee0e4b42548)
