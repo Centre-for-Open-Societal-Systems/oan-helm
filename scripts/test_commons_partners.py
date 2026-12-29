@@ -1,4 +1,5 @@
 """Exercise the partner onboarding job against a fake Partner Management, without a live cluster."""
+import base64
 import importlib.util
 import json
 import re
@@ -242,14 +243,18 @@ class OnboardingTests(unittest.TestCase):
 
     def test_agristack_partners_fit_what_crop_and_livestock_send(self):
         import yaml
-        from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
         def values(name):
             return yaml.safe_load((ROOT / f"environments/agristack/values/{name}.yaml").read_text(encoding="utf-8"))
 
         partners = {partner["partnerId"]: partner for partner in values("commons-partners")["partners"]}
         for partner in partners.values():
-            load_pem_public_key(partner["publicKey"].encode())
+            der = base64.b64decode("".join(partner["publicKey"].splitlines()[1:-1]), validate=True)
+            ed25519 = bytes.fromhex("302a300506032b6570032100")  # the fixed start of such a key; 32 bytes follow
+            if partner.get("algorithm") == "EdDSA":
+                self.assertEqual((der[:12], len(der)), (ed25519, 44))
+            else:  # RSA of 2048 bits: the length it states is the length it has
+                self.assertEqual((der[:2], int.from_bytes(der[2:4], "big")), (b"\x30\x82", len(der) - 4))
         for registry in ("cropsown", "livestock"):
             text = (ROOT / f"environments/agristack/values/{registry}.yaml").read_text(encoding="utf-8")
             sent = dict(re.findall(r"REGISTRY_FARMER_REFERENCE_(\w+): (\S+)", text))
