@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.94
+
+<!-- source-commit: eb328cafb20246f3276cc7e062498858ea4cb52d version: 0.0.1-develop.94 -->
+Published 2026-12-29. Archive SHA-256 `e5321bbb005a9c5668d8be69085612c7276e2bf1a78484fa87c93094bae20b64`.
+
+- Change: Merge pull request #245 from apoorvanengineer-cpu/feature/central-theme-ati-palette-v2
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@eb328cafb202](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/eb328cafb20246f3276cc7e062498858ea4cb52d)
+- Changes since 0.0.1-develop.93: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/f182acf9457506fd7717a4a80e2fc28eaf9d7129...eb328cafb20246f3276cc7e062498858ea4cb52d
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.94` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.94.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.93
 
 <!-- source-commit: f182acf9457506fd7717a4a80e2fc28eaf9d7129 version: 0.0.1-develop.93 -->

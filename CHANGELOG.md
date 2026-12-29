@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-a2c-ui 0.0.1-develop.94 (develop)
+
+- Merge pull request #245 from apoorvanengineer-cpu/feature/central-theme-ati-palette-v2 (Centre-for-Open-Societal-Systems/oan_a2c_ui@eb328cafb202)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-29
+
 ### oan-a2c-service 0.0.1-develop.178 (develop)
 
 - fix(leads): match bank agents by registry staff ID before email fallback (#336) (Centre-for-Open-Societal-Systems/oan_a2c_service@e4caf47c2a4a)
