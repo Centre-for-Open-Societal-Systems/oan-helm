@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-a2c-service 0.0.1-develop.178 (develop)
+
+- fix(leads): match bank agents by registry staff ID before email fallback (#336) (Centre-for-Open-Societal-Systems/oan_a2c_service@e4caf47c2a4a)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-29
+
 ### oan-a2c-service 0.0.1-develop.177 (develop)
 
 - Merge pull request #330 from arnavam/fix/a2c-661-otp-carry-over (Centre-for-Open-Societal-Systems/oan_a2c_service@fd9d89fae0f7)

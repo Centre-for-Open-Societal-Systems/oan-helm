@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.178
+
+<!-- source-commit: e4caf47c2a4ae5c93fdc08d800797b485691bcd3 version: 0.0.1-develop.178 -->
+Published 2026-12-29. Archive SHA-256 `8c20cb96dc13751264172bd0a000695132d77d637a79009de7082606daac5779`.
+
+- Change: fix(leads): match bank agents by registry staff ID before email fallback (#336)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@e4caf47c2a4a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/e4caf47c2a4ae5c93fdc08d800797b485691bcd3)
+- Changes since 0.0.1-develop.177: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/fd9d89fae0f729fbe1a122a8a2a312b8b5f21c59...e4caf47c2a4ae5c93fdc08d800797b485691bcd3
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.178` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.178.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.177
 
 <!-- source-commit: fd9d89fae0f729fbe1a122a8a2a312b8b5f21c59 version: 0.0.1-develop.177 -->
