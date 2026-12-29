@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-identitygovernance-ui 0.0.0-staging.16 (staging)
+
+- Merge pull request #25 from pavanns/feat/uat-release-candidates (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@389c325694d8)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2026-12-29
+
 ### oan-identitygovernance-gateway 0.0.0-staging.24 (staging)
 
 - Merge pull request #64 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@9cd8890823f4)
