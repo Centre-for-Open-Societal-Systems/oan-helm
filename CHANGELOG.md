@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.5-agristack.3 (agristack)
+
+- Run the language test in the checks (#396) (Centre-for-Open-Societal-Systems/livestock-registry@3aa1aa8bc630)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.80 (develop)
 
 - Set staff UI keep alive timeout (#395) (Centre-for-Open-Societal-Systems/livestock-registry@29daa0476c5a)
