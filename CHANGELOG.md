@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-develop.212 (develop)
+
+- Put PSUT back into the Identity section, editable by staff (#593) (Centre-for-Open-Societal-Systems/farmer-registry@6e5e0b199cb3)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.176 (develop)
 
 - Refuse negative quantities and losses above 100 percent in the row form (#602) (Centre-for-Open-Societal-Systems/cropsown-regsitry@29c80fa1a2f2)
