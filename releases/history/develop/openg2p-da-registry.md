@@ -2,6 +2,31 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.4-develop.45
+
+<!-- source-commit: 1832b6712bf5f462987c286542b764d69dc3140e version: 1.0.4-develop.45 -->
+Published 2026-12-29. Archive SHA-256 `6cdc839cd080a64b8f7ec8afa4886fd87e4ff777754b5f90845758363e3b70f8`.
+
+- Change: Pin openg2p-data 228300d: ARTI header logo 32 px (#138)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@1832b6712bf5](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/1832b6712bf5f462987c286542b764d69dc3140e)
+- Changes since 1.0.4-develop.44: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/318879b92b87ebbb5f613c8cfb07ea4145011bd2...1832b6712bf5f462987c286542b764d69dc3140e
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.4-develop.45@sha256:2080789c045448150a451142cfb5a8c69072bb93406ffb587ce3ec1468ec84b1` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.4-develop.45@sha256:727a03c30dc92c7dbba08f2ff19be5babe5f08bf8fc001539194f8d4c5bad0dc` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.45@sha256:c272ef2dfe64454573603d15b5210db59dac7d35e0fee6a52134bec2a7f8bcd0` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.45@sha256:c272ef2dfe64454573603d15b5210db59dac7d35e0fee6a52134bec2a7f8bcd0` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.4-develop.45@sha256:9f22eef842b93239ce074f5d5bf0564048be73f6fb0dfd1dcdc8d4c3db7461b6` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.4-develop.45@sha256:043bc7e58044b6e46d82586da143de917b39a93bf5f962d3f441f9b40ec22c76` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.4-develop.45@sha256:e384d2c5133016d9a0a4fd3dacbc8a2c4df37dae88857947a2268f9c6af843b6` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.4-develop.45.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
 ## 1.0.4-develop.44
 
 <!-- source-commit: 318879b92b87ebbb5f613c8cfb07ea4145011bd2 version: 1.0.4-develop.44 -->

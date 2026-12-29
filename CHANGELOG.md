@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-da-registry 1.0.4-develop.45 (develop)
+
+- Pin openg2p-data 228300d: ARTI header logo 32 px (#138) (Centre-for-Open-Societal-Systems/da-registry@1832b6712bf5)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
 ### oan-da-app-ui 0.0.1-develop.142 (develop)
 
 - Merge pull request #201 from meghamishra0708/feature/ati-theme (Centre-for-Open-Societal-Systems/oan_da_app_ui@18e5ba63126b)
