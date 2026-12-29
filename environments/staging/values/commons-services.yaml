@@ -395,6 +395,9 @@ openg2p-consent-manager:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
       tag: 0.0.0-develop.14
     envVars:
+      # A2C-661: three wrong codes per consent request in total, resends included; the request is
+      # then cancelled and A2C rejects the lead. The consent-management code default (config.py) is 6.
+      CONSENT_MANAGER_OTP_MAX_FAILURES_PER_REQUEST: '3'
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1), as on dev. An empty
       # endpoint URL means AWS. Keys: Secret consent-manager-otp-dev (minio-access-key and
       # minio-secret-key hold the AWS IAM user's keys).
