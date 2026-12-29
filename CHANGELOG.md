@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.17-develop.214 (develop)
+
+- chore: bump release version to 1.0.17 (Centre-for-Open-Societal-Systems/farmer-registry@f750bd953d89)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.83 (develop)
 
 - Answer the farmer messages with the reply template already seeded (#403) (Centre-for-Open-Societal-Systems/livestock-registry@fa8dc3ce5be6)
