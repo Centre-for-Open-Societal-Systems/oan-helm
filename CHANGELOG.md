@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.27-develop.175 (develop)
+
+- Say in the heading that a Farmer ID or a FAN is required (#600) (Centre-for-Open-Societal-Systems/cropsown-regsitry@83495d727270)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.5-agristack.5 (agristack)
 
 - Pin openg2p-data to the corrected sample pack (#399) (Centre-for-Open-Societal-Systems/livestock-registry@97280ae12acb)
