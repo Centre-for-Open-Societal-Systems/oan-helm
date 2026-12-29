@@ -10,6 +10,14 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-commons-services 1.0.0-dev.90
+
+Previous version: 1.0.0-dev.89.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.3-develop.14 (c8fd0ae8)
+
+## 2026-12-29
+
 ### oan-da-app-ui 0.0.1-staging.32 (staging)
 
 - Merge pull request #204 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@13c29910b099)
