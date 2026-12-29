@@ -7,6 +7,8 @@
 global:
   baseDomain: agristack.oanstaging.com
 registry:
+  dashboards:
+    enabled: true
   staffApi:
     extraVolumes: &id001
     - name: farmer-reference
@@ -59,3 +61,10 @@ registry:
 farmerReference:
   enabled: true
   sourcePublicKey: see Secret livestock-farmer-source-key
+# The views take place, species and breed names from Master Data. Commons Services keeps the
+# password of that database in the Secret master-data-db.
+reporting:
+  views:
+    enabled: true
+  masterData:
+    secret: master-data-db
