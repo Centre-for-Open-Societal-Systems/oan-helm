@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-participant-registry 0.1.1-develop.14 (develop)
+
+- Merge pull request #19 from nirmalnr/organisation-staff-tab (Centre-for-Open-Societal-Systems/participant-registry@c07104060bec)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-29
+
 ### oan-da-app-ui 0.0.1-develop.143 (develop)
 
 - Merge pull request #202 from meghamishra0708/feature/grievance-duplicate-of (Centre-for-Open-Societal-Systems/oan_da_app_ui@da6bab5ed0d4)
