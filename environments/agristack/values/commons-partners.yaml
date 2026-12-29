@@ -90,7 +90,7 @@ partners:
       data_controller: farmer-registry
       allowed_data_scopes: [farmer-registry.farmer_personal_details, farmer-registry.farmer_reference]
       allowed_purposes: [registry_intake]
-      allowed_subject_id_types: [farmer_id, fayda_fin]
+      allowed_subject_id_types: [farmer_id, fayda_fan_id]
       allowed_signing_algs: [EdDSA]
       allow_partner_consents: true
       allow_assisted_confirmation: false
