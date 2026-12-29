@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.27-develop.176 (develop)
+
+- Refuse negative quantities and losses above 100 percent in the row form (#602) (Centre-for-Open-Societal-Systems/cropsown-regsitry@29c80fa1a2f2)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.26-agristack.4 (agristack)
 
 - Pin openg2p-data to the corrected sample crop records (#601) (Centre-for-Open-Societal-Systems/cropsown-regsitry@870c96c07960)
