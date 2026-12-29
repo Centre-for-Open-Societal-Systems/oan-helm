@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-rc.1
+
+<!-- source-commit: bfab2a11031d2ed01f88e0fbc0e4eced2a741bd1 version: 0.0.1-rc.1 -->
+Published 2026-12-29. Archive SHA-256 `15ef8d8a40efcd5aa775578a559bed35422a5067ff85da3af0741d71c537ac93`.
+
+- Change: Merge pull request #33 from arnavam/fix/frappe-linter-findings
+- Source: [Centre-for-Open-Societal-Systems/oan_farmer_app_service@bfab2a11031d](https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/commit/bfab2a11031d2ed01f88e0fbc0e4eced2a741bd1)
+- Changes since 0.0.1-staging.10: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/compare/bfab2a11031d2ed01f88e0fbc0e4eced2a741bd1...bfab2a11031d2ed01f88e0fbc0e4eced2a741bd1
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-farmer-app-service/farmer-app-service:0.0.1-rc.1` |
+
+Return to this version:
+
+```sh
+helm upgrade farmer-app https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-farmer-app-service-0.0.1-rc.1.tgz -n farmer-app --reset-values -f helm/environments/uat/oan-farmer-app-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.10
 
 <!-- source-commit: bfab2a11031d2ed01f88e0fbc0e4eced2a741bd1 version: 0.0.1-staging.10 -->
