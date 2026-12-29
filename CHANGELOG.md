@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-agristack.2 (agristack)
+
+- Move the location save test to platform 1.3.2 (#586) (Centre-for-Open-Societal-Systems/farmer-registry@417f75672b88)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.77 (develop)
 
 - Health events: missing words and Yes/No in tables (#393) (Centre-for-Open-Societal-Systems/livestock-registry@e0088b133632)
