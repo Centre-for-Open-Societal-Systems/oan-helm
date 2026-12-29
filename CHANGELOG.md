@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.83 (develop)
+
+- Answer the farmer messages with the reply template already seeded (#403) (Centre-for-Open-Societal-Systems/livestock-registry@fa8dc3ce5be6)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.178 (develop)
 
 - Answer the short farmer changed message with the reply template already seeded (#604) (Centre-for-Open-Societal-Systems/cropsown-regsitry@40c323809c77)
