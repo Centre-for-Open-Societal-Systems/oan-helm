@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-agristack.5 (agristack)
+
+- Pin openg2p-data to the corrected sample farmers (#594) (Centre-for-Open-Societal-Systems/farmer-registry@b23d69b5ead8)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.174 (develop)
 
 - Show the farmer's estimated age in the identity section (#599) (Centre-for-Open-Societal-Systems/cropsown-regsitry@e73097018e61)
