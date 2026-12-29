@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-develop.204 (develop)
+
+- Keep the personal phone answer read-only in Personal information (#579) (Centre-for-Open-Societal-Systems/farmer-registry@b1fd43252801)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.26-develop.163 (develop)
 
 - Correct the note under the FAN and check current incident rows on Submit (#578) (Centre-for-Open-Societal-Systems/cropsown-regsitry@535765d76ee8)
