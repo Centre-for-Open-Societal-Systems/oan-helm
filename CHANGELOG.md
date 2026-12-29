@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.26-agristack.1 (agristack)
+
+- Keep the independent land fields when only Clustered is removed (#592) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f17394e76fc9)
+- Images and rollback: [releases/history/agristack/openg2p-cropsown-registry.md](releases/history/agristack/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.5-agristack.1 (agristack)
 
 - Test that a refused livestock table leaves nothing saved (#392) (Centre-for-Open-Societal-Systems/livestock-registry@bfe5c6193276)
