@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.78 (develop)
+
+- Pin openg2p-data 228300d (#120): ARTI header logo 32 px (#370) (Centre-for-Open-Societal-Systems/livestock-registry@501dbaf9d9a2)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.171 (develop)
 
 - Add the missing common words to the language file (#594) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5d5767c7ba36)
