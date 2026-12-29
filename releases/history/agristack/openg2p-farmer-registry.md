@@ -2,6 +2,39 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.16-agristack.6
+
+<!-- source-commit: b8b20df1e8fa78594c77e2a113045130a4fffc7d version: 1.0.16-agristack.6 -->
+Published 2026-12-29. Archive SHA-256 `7c852e9e2882a30a71de138748fe36f2277e9d9acbed06bcc1932a3e47b2612e`.
+
+- Change: Send only sections the farmer form has from the file import (#596)
+- Source: [Centre-for-Open-Societal-Systems/farmer-registry@b8b20df1e8fa](https://github.com/Centre-for-Open-Societal-Systems/farmer-registry/commit/b8b20df1e8fa78594c77e2a113045130a4fffc7d)
+- Changes since 1.0.16-agristack.5: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry/compare/b23d69b5ead8fe2fdd54cbcbdfb48aa4231c9a0b...b8b20df1e8fa78594c77e2a113045130a4fffc7d
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/staff-ui-1.3.2:1.0.16-agristack.6@sha256:43bd2b95fda98a4653c0310a29b04ca417a637daea38c39d344ab82850123c51` |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/staff-api-1.3.2:1.0.16-agristack.6@sha256:0e9e2f491ad6d115793f0af98df823c4b91e985b787e96699aaee7fdce6ed203` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/partner-api-1.3.2:1.0.16-agristack.6@sha256:f4b42fcfc9751d047bbb2220c04deac42aa8f811363ec78c37b216e79fba5227` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/celery-1.3.2:1.0.16-agristack.6@sha256:268559ef5983068d79094ed70a219c9f0c4fc99d61621d682e4a9b3fc839bdb3` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/celery-1.3.2:1.0.16-agristack.6@sha256:268559ef5983068d79094ed70a219c9f0c4fc99d61621d682e4a9b3fc839bdb3` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/db-seed-1.3.2:1.0.16-agristack.6@sha256:315f8bb3a7e2d2875cefdc1c33427f2334fd9598b8258788729c32ee38d24349` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/sanity-tests-1.3.2:1.0.16-agristack.6@sha256:4ed38cbb7ac8e1d687bac9bc1a40104ef596192f1164a26385f1c6e71f79bafd` |
+| `analytics.dashboards.image` | `apachesuperset.docker.scarf.sh/apache/superset:4.0.1` |
+| `dashboardApi.image` | `eoan/farmer-registry/dashboard-api:0.0.0-develop` |
+| `dciSigning.images.kubectl` | `docker.io/alpine/k8s@sha256:b0523f0a244ddc4c8e055aa335c040d3d78b3ead5528f4544395f7f9f69c7b68` |
+| `dciSigning.images.postgres` | `docker.io/openg2p/postgresql@sha256:65b6faa9f30de7dc89f63f055a3dd3e4ba0334172ee95c8badf49da0d08ef1c0` |
+| `registrantAuth.images.kubectl` | `docker.io/alpine/k8s@sha256:b0523f0a244ddc4c8e055aa335c040d3d78b3ead5528f4544395f7f9f69c7b68` |
+| `registrantAuth.images.postgres` | `docker.io/openg2p/postgresql@sha256:65b6faa9f30de7dc89f63f055a3dd3e4ba0334172ee95c8badf49da0d08ef1c0` |
+
+This chart is not for New Dev, staging or ATI; use the values file from the Open Agri Stack server.
+
+Return to this version:
+
+```sh
+helm upgrade farmer-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/agristack/openg2p-farmer-registry-1.0.16-agristack.6.tgz -n agristack --reset-values -f <values file of the Open Agri Stack server> --wait --timeout 15m
+```
+
 ## 1.0.16-agristack.5
 
 <!-- source-commit: b23d69b5ead8fe2fdd54cbcbdfb48aa4231c9a0b version: 1.0.16-agristack.5 -->

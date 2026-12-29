@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.5-agristack.6 (agristack)
+
+- Check certificates in the sample load job (#400) (Centre-for-Open-Societal-Systems/livestock-registry@59de09974bf7)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+### openg2p-farmer-registry 1.0.16-agristack.6 (agristack)
+
+- Send only sections the farmer form has from the file import (#596) (Centre-for-Open-Societal-Systems/farmer-registry@b8b20df1e8fa)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-farmer-registry 1.0.16-develop.212 (develop)
 
 - Put PSUT back into the Identity section, editable by staff (#593) (Centre-for-Open-Societal-Systems/farmer-registry@6e5e0b199cb3)
