@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.27-develop.166 (develop)
+
+- Merge pull request #582 from Centre-for-Open-Societal-Systems/ci/operator-groovy-quote (Centre-for-Open-Societal-Systems/cropsown-regsitry@d8e4f6f8faba)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.73 (develop)
 
 - Merge pull request #383 from Centre-for-Open-Societal-Systems/ci/operator-groovy-quote (Centre-for-Open-Societal-Systems/livestock-registry@c36384cb7ae2)
