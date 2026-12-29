@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.74 (develop)
+
+- Merge pull request #387 from Centre-for-Open-Societal-Systems/ci/rc-charts-main-channel (Centre-for-Open-Societal-Systems/livestock-registry@fcc90fc61736)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### oan-grievance-ui 0.0.1-develop.109 (develop)
 
 - Merge pull request #150 from apoorvanengineer-cpu/feature/central-theme-inline-colours (Centre-for-Open-Societal-Systems/oan_grievance_ui@c4ee1c06a5ee)
