@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-a2c-service 0.0.1-develop.177 (develop)
+
+- Merge pull request #330 from arnavam/fix/a2c-661-otp-carry-over (Centre-for-Open-Societal-Systems/oan_a2c_service@fd9d89fae0f7)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-29
+
 ### oan-identitygovernance-ui 0.0.0-develop.22 (develop)
 
 - Merge pull request #23 from arnavam/fix/ui-unused-auth-api-base-url (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@4f65e0d6a453)
