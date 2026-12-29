@@ -103,6 +103,13 @@ class PublishChartTest(unittest.TestCase):
         self.assertEqual(publish_chart.target_path("openg2p-farmer-registry-1.0.15-main.3.tgz")[0],
                          "repository/main/openg2p-farmer-registry-1.0.15-main.3.tgz")
 
+    def test_release_candidates_of_an_application_go_to_the_main_channel(self):
+        name = "oan-farmer-app-service-0.0.1-rc.2.tgz"
+        self.assertEqual(publish_chart.target_path(name, release_candidate=True)[0], "repository/main/" + name)
+        for version in ("0.0.1-staging.2", "0.0.1-develop.2", "0.0.1-main.2", "0.0.1"):
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, "release candidate"):
+                publish_chart.target_path("app-%s.tgz" % version, release_candidate=True)
+
     def test_other_refusals_are_not_retried(self):
         self.assertEqual(self.run_with(http_error(403)), (1, 1))
 

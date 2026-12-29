@@ -19,7 +19,7 @@ file at a pinned commit of oan-helm and calls main(config, root):
                                        build published (release_uat.py)
 
 main needs a "release_candidate" entry in config. Its version is <version of the app>-rc.<BUILD_NUMBER>, which
-publish_chart.py puts in repository/staging/; nothing is rebuilt and nothing is deployed.
+publish_chart.py puts in repository/main/; nothing is rebuilt and nothing is deployed.
 
 The gateway actions exist only for a repository whose config has a "gateway" entry.
 
@@ -108,7 +108,7 @@ def app_version(config, root):
 
 
 def chart_version(config, root, env):
-    """<version of the app>-<BRANCH_NAME>.<BUILD_NUMBER>, -rc.<BUILD_NUMBER> on main: publish_chart.py routes by it."""
+    """<version of the app>-<BRANCH_NAME>.<BUILD_NUMBER>, -rc.<BUILD_NUMBER> on main."""
     if on_main(env) and "release_candidate" not in config:
         raise ValueError('main needs a "release_candidate" entry in the config of ci/package_chart.py')
     suffix = "rc" if on_main(env) else env["BRANCH_NAME"]
@@ -239,7 +239,10 @@ def publish_directory(env, output, chart):
     archives = sorted(output.glob("*.tgz"))
     if len(archives) != 1:
         raise ValueError("expected the one archive of this build in %s" % output)
-    result = subprocess.run([sys.executable, str(HERE / "publish_chart.py"), str(archives[0])], env=env)
+    command = [sys.executable, str(HERE / "publish_chart.py"), str(archives[0])]
+    if env.get("BRANCH_NAME") == "main":
+        command.append("--release-candidate")  # to repository/main/; -rc charts of a registry stay in staging
+    result = subprocess.run(command, env=env)
     if result.returncode == ALREADY_PUBLISHED:
         # Build numbers can repeat (job recreated), so a taken version is only fine if it holds this commit.
         outcome = published_commit(env, archives[0].name, chart)

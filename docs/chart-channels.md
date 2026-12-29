@@ -9,7 +9,7 @@ repository keeps publishing them. Chart source for Commons Services stays here.
 | `develop_agristack` (Open Agri Stack line) | `<version>-agristack.<BUILD_NUMBER>` | `repository/agristack/` |
 | `staging` | `<version>-staging.<BUILD_NUMBER>` | `repository/staging/` |
 | `main` | `<version>-main.<BUILD_NUMBER>` | `repository/main/` |
-| `main` of an application repository | `<version>-rc.<BUILD_NUMBER>` | `repository/staging/` |
+| `main` of an application repository | `<version>-rc.<BUILD_NUMBER>` (release candidate for UAT) | `repository/main/` |
 | tag `N.N.N` | `N.N.N` | `repository/release/` |
 
 `<version>` is `version` in the registry's `init.yaml` and `<BUILD_NUMBER>` the Jenkins build number
@@ -73,9 +73,10 @@ of the tree: they are in `environments/staging/values/`.
 An application repository promotes once more on `main`, which must equal `staging` (merge commit, no squash). With a
 `release_candidate` entry in the config of its `ci/package_chart.py`, `scripts/ci/app_chart.py` takes the staging chart of
 that source tree, adds `<version>-rc.<BUILD_NUMBER>` as a tag to the same images and publishes the chart to
-`repository/staging/`. The action `release-uat` (`scripts/ci/release_uat.py`) then opens a pull request here that moves the
-pins `environments/ati/<chart>.chart`. Merging it approves the version for UAT; an operator installs it. SemVer sorts
-`-rc.N` below `-staging.N` of the same version, so Rancher lists it as older: UAT installs the exact pinned version.
+`repository/main/` (`publish_chart.py --release-candidate`). The action `release-uat` (`scripts/ci/release_uat.py`) then opens a pull request here that moves the
+pins `environments/ati/<chart>.chart`. Merging it approves the version for UAT; an operator installs it. UAT installs
+the exact pinned version. `-rc.N` charts published before this rule stay in `repository/staging/`; the installers look there
+second.
 
 A `main` build is not a promotion. A registry that delivers prod from `main` builds its images from `main`'s tree
 under `<version>-main.<BUILD_NUMBER>`, deploys that chart to prod and publishes it to `repository/main/`, as a

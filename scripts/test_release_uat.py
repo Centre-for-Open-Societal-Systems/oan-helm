@@ -56,13 +56,13 @@ class GitHub:
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         self.files = {
-            "repository/staging/app-%s.tgz" % VERSION: archive("app"),
-            "repository/staging/gw-%s.tgz" % VERSION: archive("gw"),
+            "repository/main/app-%s.tgz" % VERSION: archive("app"),
+            "repository/main/gw-%s.tgz" % VERSION: archive("gw"),
             "environments/ati/app.chart": b"0.0.1-staging.6 old\n",
         }
 
     def pin(self, chart):
-        data = self.files["repository/staging/%s-%s.tgz" % (chart, VERSION)]
+        data = self.files["repository/main/%s-%s.tgz" % (chart, VERSION)]
         return "%s %s" % (VERSION, hashlib.sha256(data).hexdigest())
 
     def release(self, github=None, env=None, version=VERSION, tree="tree"):
@@ -102,12 +102,12 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(self.github.calls, [])
 
     def test_a_chart_without_a_source_commit_is_refused(self):
-        self.files["repository/staging/gw-%s.tgz" % VERSION] = archive("gw", "unknown")
+        self.files["repository/main/gw-%s.tgz" % VERSION] = archive("gw", "unknown")
         with self.assertRaisesRegex(ValueError, "another source tree"):
             self.release()
 
     def test_an_unpublished_chart_is_refused(self):
-        del self.files["repository/staging/gw-%s.tgz" % VERSION]
+        del self.files["repository/main/gw-%s.tgz" % VERSION]
         with self.assertRaisesRegex(ValueError, "publish the chart first"):
             self.release()
 

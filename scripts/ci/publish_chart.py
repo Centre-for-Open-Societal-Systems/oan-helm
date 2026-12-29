@@ -1,7 +1,8 @@
 """Add one packaged chart to repository/<channel>/ of oan-helm. Run by registry Jenkins pipelines.
 
 The channel follows from the version: N.N.N-develop.N goes to develop, N.N.N-staging.N (and the older N.N.N-rc.N)
-to staging, N.N.N-main.N to main and N.N.N to release. The archive is created through the GitHub contents API, so a file that already
+to staging, N.N.N-main.N to main and N.N.N to release. With --release-candidate, which app_chart.py passes on the main branch of an
+application repository, N.N.N-rc.N goes to main instead. The archive is created through the GitHub contents API, so a file that already
 exists is refused and a published version can never be replaced. Only this new file is written;
 .github/workflows/publish-channels.yaml then updates the index, checksums and CHANGELOG.md, so
 pipelines of different registries never conflict with each other.
@@ -41,6 +42,7 @@ CHANNELS = (
     ("main", re.compile(r"\d+\.\d+\.\d+-main\.\d+")),
     ("release", re.compile(r"\d+\.\d+\.\d+")),
 )
+RELEASE_CANDIDATE = re.compile(r"\d+\.\d+\.\d+-rc\.\d+")
 PUBLISHER = {"name": "oan-chart-publisher", "email": "oan-chart-publisher@users.noreply.github.com"}
 CONFLICT_ATTEMPTS = 5
 CONFLICT_BACKOFF_SECONDS = 5
@@ -48,16 +50,20 @@ SOURCE_COMMIT = re.compile(r"""^\s+oan\.org/source-commit:\s*["']?([0-9a-f]{7,40
 ARCHIVE = re.compile(r"(?P<chart>[a-z0-9-]+?)-(?P<version>\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\.tgz")
 
 
-def channel_of(version):
+def channel_of(version, release_candidate=False):
+    if release_candidate:
+        return "main" if RELEASE_CANDIDATE.fullmatch(version) else None
     for channel, pattern in CHANNELS:
         if pattern.fullmatch(version):
             return channel
     return None
 
 
-def target_path(file_name):
+def target_path(file_name, release_candidate=False):
     match = ARCHIVE.fullmatch(file_name)
-    channel = channel_of(match.group("version")) if match else None
+    channel = channel_of(match.group("version"), release_candidate) if match else None
+    if channel is None and release_candidate:
+        raise ValueError("%s is not <chart>-<version>.tgz with a release candidate version N.N.N-rc.N" % file_name)
     if channel is None:
         raise ValueError("%s is not <chart>-<version>.tgz with a develop, agristack, rc, main or release version" % file_name)
     return "repository/%s/%s" % (channel, file_name), match
@@ -103,12 +109,13 @@ def taken(path, archive_bytes, token):
 
 
 def main(argv):
-    if len(argv) != 2 or not Path(argv[1]).is_file():
-        print("usage: publish_chart.py <chart archive>", file=sys.stderr)
+    release_candidate = argv[2:] == ["--release-candidate"]
+    if len(argv) != (3 if release_candidate else 2) or not Path(argv[1]).is_file():
+        print("usage: publish_chart.py <chart archive> [--release-candidate]", file=sys.stderr)
         return 2
     archive = Path(argv[1])
     try:
-        path, match = target_path(archive.name)
+        path, match = target_path(archive.name, release_candidate)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 2

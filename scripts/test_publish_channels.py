@@ -115,6 +115,12 @@ class PublishChannelsTest(unittest.TestCase):
         self.assertIn("repository/main/farmer-1.0.15-main.3.tgz -n farmer --reset-values "
                       "-f helm/environments/prod/values.yaml", text)
 
+    def test_an_application_release_candidate_is_indexed_in_main(self):
+        self.archive("main", "0.0.1-rc.2")
+        publish_channels.main()
+        current = yaml.safe_load((self.root / "releases/channels-current.yaml").read_text())
+        self.assertEqual((current["main"], current["staging"]), ({"farmer": "0.0.1-rc.2"}, {}))
+
     def test_open_agri_stack_archive_is_indexed_and_kept_out_of_develop_and_staging(self):
         self.archive("agristack", "1.0.15-agristack.37")
         publish_channels.main()

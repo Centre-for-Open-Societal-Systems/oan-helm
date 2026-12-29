@@ -4,8 +4,8 @@
 # sha256:
 #   farmer-app          chart oan-farmer-app-service (oan-farmer-app-service.chart)
 #   farmer-app-gateway  chart oan-farmer-app-gateway (oan-farmer-app-gateway.chart)
-# The version names the oan-helm channel: -rc.N (built from the app's main branch) and -staging.N are in
-# repository/staging/, -develop.N in repository/develop/.
+# The version names the oan-helm channel: -rc.N (built from the app's main branch) is in repository/main/
+# (0.0.1-rc.1: repository/staging/), -staging.N in repository/staging/, -develop.N in repository/develop/.
 # Values: values/domain.yaml first, then (app) values/hosts/farmer-app.yaml + values/oan-farmer-app-service.yaml, or
 # (gateway) values/oan-farmer-app-gateway.yaml; for an -rc version, instead of the last file of each,
 # helm/environments/uat/<chart>.yaml of the application repository at the commit the chart was built from. Then the public API address built here from values/domain.yaml:
@@ -44,7 +44,10 @@ fetch() {   # fetch <chart>: downloads the pinned archive to $tmp, checks its sh
     *-develop.*) channel=develop ;;
     *) die "$1.chart: version $v is not N.N.N-rc.N, -staging.N or -develop.N" ;;
   esac
-  curl -fsSL --retry 3 -o "$tmp/$1-$v.tgz" "$base/$channel/$1-$v.tgz"
+  case $v in *-rc.*)
+    curl -fsSL --retry 3 -o "$tmp/$1-$v.tgz" "$base/main/$1-$v.tgz" 2>/dev/null || rm -f "$tmp/$1-$v.tgz" ;;
+  esac
+  [ -f "$tmp/$1-$v.tgz" ] || curl -fsSL --retry 3 -o "$tmp/$1-$v.tgz" "$base/$channel/$1-$v.tgz"
   [ "$(sha256 "$tmp/$1-$v.tgz")" = "$w" ] || die "$1-$v.tgz does not match its pinned sha256"
   echo "$tmp/$1-$v.tgz"
 }

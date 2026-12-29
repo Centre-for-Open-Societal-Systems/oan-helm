@@ -38,7 +38,7 @@ CHANNELS = {
     "develop": re.compile(r"\d+\.\d+\.\d+-develop\.\d+"),
     "agristack": re.compile(r"\d+\.\d+\.\d+-agristack\.\d+"),
     "staging": re.compile(r"\d+\.\d+\.\d+-(?:staging|rc)\.\d+"),
-    "main": re.compile(r"\d+\.\d+\.\d+-main\.\d+"),
+    "main": re.compile(r"\d+\.\d+\.\d+-(?:main|rc)\.\d+"),  # -rc: release candidates of the applications
     "release": re.compile(r"\d+\.\d+\.\d+"),
 }
 ENVIRONMENT = {"develop": "dev", "staging": "staging", "main": "prod", "release": "production"}
