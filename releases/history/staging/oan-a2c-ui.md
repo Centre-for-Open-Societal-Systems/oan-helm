@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.26
+
+<!-- source-commit: f182acf9457506fd7717a4a80e2fc28eaf9d7129 version: 0.0.1-staging.26 -->
+Published 2026-12-29. Archive SHA-256 `561603437b853c7e2ed8b069e0008024a3d4bea3c75a6e66e2d0c7d423e6f884`.
+
+- Change: Merge pull request #242 from arnavam/fix/a2c-661-otp-attempts
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@f182acf94575](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/f182acf9457506fd7717a4a80e2fc28eaf9d7129)
+- Changes since 0.0.1-staging.24: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/34daf9229af965086f93f642f288fbf86c8f713f...f182acf9457506fd7717a4a80e2fc28eaf9d7129
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.26` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.26.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.24
 
 <!-- source-commit: 34daf9229af965086f93f642f288fbf86c8f713f version: 0.0.1-staging.24 -->

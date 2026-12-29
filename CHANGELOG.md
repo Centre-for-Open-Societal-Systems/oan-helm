@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-a2c-ui 0.0.1-staging.26 (staging)
+
+- Merge pull request #242 from arnavam/fix/a2c-661-otp-attempts (Centre-for-Open-Societal-Systems/oan_a2c_ui@f182acf94575)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-29
+
 ### oan-identitygovernance-ui 0.0.0-staging.17 (staging)
 
 - Merge pull request #23 from arnavam/fix/ui-unused-auth-api-base-url (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@4f65e0d6a453)
