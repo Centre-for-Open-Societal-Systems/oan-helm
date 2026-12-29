@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-da-app-ui 0.0.1-develop.144 (develop)
+
+- Merge pull request #203 from VSV-Coders/fix/plan-visit-plot-optional (Centre-for-Open-Societal-Systems/oan_da_app_ui@9aa11a3fa8d5)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.75 (develop)
 
 - Merge main into develop (#389) (Centre-for-Open-Societal-Systems/livestock-registry@44cc2d951a70)

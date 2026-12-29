@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.144
+
+<!-- source-commit: 9aa11a3fa8d58e59fd29004080c814a7fc218cc5 version: 0.0.1-develop.144 -->
+Published 2026-12-29. Archive SHA-256 `50756f3263affecdb7e3db3b1805fb338574f1fc08605d7d2c430a9d45a9e176`.
+
+- Change: Merge pull request #203 from VSV-Coders/fix/plan-visit-plot-optional
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@9aa11a3fa8d5](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/9aa11a3fa8d58e59fd29004080c814a7fc218cc5)
+- Changes since 0.0.1-develop.143: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/da6bab5ed0d485c0389fcb258dd3d0cea775395c...9aa11a3fa8d58e59fd29004080c814a7fc218cc5
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.144` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.144.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.143
 
 <!-- source-commit: da6bab5ed0d485c0389fcb258dd3d0cea775395c version: 0.0.1-develop.143 -->
