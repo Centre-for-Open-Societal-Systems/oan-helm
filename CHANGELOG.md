@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.27-develop.168 (develop)
+
+- Merge main into develop (#588) (Centre-for-Open-Societal-Systems/cropsown-regsitry@93e381fb8512)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### oan-da-app-ui 0.0.1-develop.144 (develop)
 
 - Merge pull request #203 from VSV-Coders/fix/plan-visit-plot-optional (Centre-for-Open-Societal-Systems/oan_da_app_ui@9aa11a3fa8d5)
