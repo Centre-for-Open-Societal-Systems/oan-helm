@@ -123,7 +123,7 @@ master-data:
     - agriculture
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
-      tag: 1.0.2-develop.18@sha256:9266c06d44b515c5143186a8c1fff43bd1510b6ae51802f550793a0dc0192f37
+      tag: 1.0.3-develop.15@sha256:60c136ec3bc0f256f63427ba68e703f7003abb59cb0de236e1be5154820931f8
     enabled: false
     autoPublish: false
     publishInitial: false
@@ -137,6 +137,8 @@ master-data:
   # hook elsewhere cannot leave Master Data unregistered in IAM. It is idempotent.
   iamRegister:
     runAsHook: false
+    # Staff portal tile label (the chart defaults to "OpenG2P Master Data").
+    applicationDescription: "Master Data"
   masterDataUi:
     iamPublicUrl: 'https://staff-iam.{{ .Values.global.baseDomain }}'
     envVars:
@@ -547,6 +549,38 @@ openg2p-iam-service:
     envVars:
       COMMON_AUTH_PROVIDER_API_URL: http://commons-services-iam-staff-portal-api
       IAM_STAFF_AUTH_PROVIDER_API_URL: http://commons-services-iam-staff-portal-api
+    # The login options of this API: staff (the subchart's own row, restated because Helm replaces a list whole) and
+    # partners, for the staff of a bank, through client partner-portal of keycloak-init.realms.partner below. The IAM
+    # inserts a row whose issuer it does not have yet and never changes one it has. clientSecret is a name: the IAM
+    # takes the value from the variable of that name (envVarsFrom), out of the Secret keycloak-init makes.
+    loginProviders:
+    - id: 1
+      userType: staff
+      providerName: Keycloak
+      description: Login with Keycloak
+      realm: staff
+      clientId: staff-portal
+      clientSecret: staff_portal_secret
+      tokenEndpointAuthMethod: client_secret_basic
+      scope: openid profile email
+      enablePkce: true
+      active: true
+    - id: 13
+      userType: staff
+      providerName: Keycloak (Partner)
+      description: Login with Keycloak (Partner)
+      realm: partner
+      clientId: partner-portal
+      clientSecret: partner_portal_secret
+      tokenEndpointAuthMethod: client_secret_basic
+      scope: openid profile email
+      enablePkce: true
+      active: true
+    envVarsFrom:
+      IAM_STAFF_DATA_CLIENT_SECRETS__PARTNER_PORTAL_SECRET:
+        secretKeyRef:
+          name: partner-portal
+          key: client_secret
   iamAgentPortalApi:
     hostname: '{{ tpl .Values.global.agentPortalApiHostname $ }}'
     resources:
@@ -1002,6 +1036,15 @@ keycloak-init:
       - clientId: da-services-backend
         name: DA Services backend
         redirectUris: []
+      # The OAN dashboards (oan_dashboards) read every service with this one service
+      # account. "Dashboard Viewer" is the role a person needs to open the dashboards.
+      # keycloak-init keeps the client secret in the Secret oan-dashboards (client_secret),
+      # which the dashboards read. Where the client already exists, its secret is replaced.
+      - clientId: oan-dashboards
+        name: OAN Dashboards
+        redirectUris: []
+        clientRoles:
+        - Dashboard Viewer
       # The Aggregation API reads each registry's staff API with client credentials
       # (aggregation-api.env AGGREGATION_LAYER_STAFF_API_CLIENT_ID). Confidential, with a
       # service account. Where the client already exists (New Dev, made by hand in
@@ -1037,6 +1080,65 @@ keycloak-init:
           - Data Editor
           - Intake Officer
           - Integration Manager
+      # The dashboards' service account: the registry dashboard APIs' charts, A2C's
+      # charts and Grievance's charts. A client or role that does not exist yet is
+      # skipped with a message; rerun the keycloak-init job once it does.
+      - username: service-account-oan-dashboards
+        clientRoleMappings:
+          farmer-registry-dashboard-api:
+          - charts:read
+          cropsown-registry-dashboard-api:
+          - charts:read
+          livestock-registry-dashboard-api:
+          - charts:read
+          a2c-service:
+          - A2C Dashboard Viewer
+          grievance-service:
+          - Grievance Admin
+      # OAN Reports Central's service account: the only identity it reads any service
+      # with. Its client was made by hand and is not under clients above on purpose:
+      # keycloak-init would replace its secret, which the release reports holds. Where
+      # it does not exist yet this is skipped with a message.
+      - username: service-account-oan-reports-central
+        clientRoleMappings:
+          farmer-registry-dashboard-api:
+          - charts:read
+          cropsown-registry-dashboard-api:
+          - charts:read
+          livestock-registry-dashboard-api:
+          - charts:read
+          a2c-service:
+          - A2C Dashboard Viewer
+          grievance-service:
+          - Grievance Admin
+      # A2C calls the registries' staff APIs server to server with its client a2c-service:
+      # - Participant Registry (release participant-reg): when a Bank Admin adds or changes a
+      #   person of their bank, it adds bank staff (Intake Officer) and reads and changes them
+      #   (Data Editor); participant-registry docs/a2c-staff-api.md.
+      # - DA registry: it reads DAs only (Data Supervisor, view only), to find those of a
+      #   farmer's kebele.
+      # It cannot approve in either. a2c-service was made by hand and is not under clients
+      # above on purpose: keycloak-init would replace its secret and settings. Where it does
+      # not exist, or a registry is installed after Commons, this is skipped with a message;
+      # rerun the keycloak-init job once both are there.
+      - username: service-account-a2c-service
+        clientRoleMappings:
+          participant-reg-staff-portal:
+          - Data Editor
+          - Intake Officer
+          da-registry-staff-portal:
+          - Data Supervisor
+      # The Participant Registry's own service account sets up an approved bank as a
+      # partner (participant-registry docs/partner-setup.md): it files and approves it in
+      # Partner Management and adds its binding and policy in the Consent Manager. Its own
+      # account, not the shared commons-services-staff-portal, which every registry uses.
+      # Exists once that registry is installed; skipped until then, as above.
+      - username: service-account-participant-reg-staff-portal
+        clientRoleMappings:
+          commons-services-staff-portal:
+          - partner_manager
+          consent-manager:
+          - CONSENT_MANAGER_ADMIN
       # The aggregation-layer-staff service account reads each registry's records
       # through its staff API (view only). Added to what it holds; nothing is removed.
       - username: service-account-aggregation-layer-staff
@@ -1047,6 +1149,20 @@ keycloak-init:
           - Data Supervisor
           livestock-registry-staff-portal:
           - Data Supervisor
+    # Partners, first the staff of a bank, whose accounts the Participant Registry makes. partner-portal is what
+    # staff-portal is in realm staff: the client the IAM signs people in with. The Participant Registry's partnerRealm
+    # job puts partner_id in its token. New Dev has a hand-made one and turns this off.
+    partner:
+      themes:
+        loginTheme: partner-portal
+      clients:
+      - clientId: partner-portal
+        name: Partner Portal
+        serviceAccountsEnabled: false
+        # The second is where the IAM's logout returns to; Keycloak refuses the logout without it.
+        redirectUris:
+        - https://{{ tpl .Values.global.staffPortalApiHostname $ }}/auth/callback
+        - https://{{ tpl .Values.global.staffPortalHostname $ }}
 # OAN Aggregation API: the oan-aggregation-api subchart (charts/oan-aggregation-api-<version>.tgz), bundled by
 # the oan-aggregation-api Jenkins pipeline through a pull request. Its image (tag@digest) is the one in that
 # archive, so no image is set here; set aggregation-api.image only to pin another. Names, selector and
@@ -1094,6 +1210,13 @@ aggregation-api:
           reg_type: Farmer
           reg_record_type: spdci-extensions-dci:FarmerRecord
           id_type: UIN
+          by_subject_type:
+            FARMER_ID:
+              id_type: FARMER_ID
+              value_prefix: FR-
+              match:
+                path: farmer_personal_details.member_identifier[]
+              match_fields: [functional_record_id]
           match:
             path: farmer_personal_details.member_identifier[]
             strip_prefixes:
@@ -1145,6 +1268,10 @@ aggregation-api:
           registers:
           - Farmer
           - Livestock
+          match_fields:
+          - foundational_id
+          - link_foundational_id
+          - fayda_fan_id
         binding:
           audience: agg-layer-livestock
           controller_id: livestock-registry
@@ -1155,6 +1282,15 @@ aggregation-api:
           reg_type: Livestock
           reg_record_type: spdci-extensions-dci:LivestockRecord
           id_type: UIN
+          by_subject_type:
+            FARMER_ID:
+              id_type: FARMER_ID
+              value_prefix: FR-
+              match:
+                path: livestock_details.farmer_info
+                value_key: farmer_id
+                type_key: null
+              match_fields: [farmer_id]
           match:
             path: livestock_details.farmer_info.member_identifier[]
             strip_prefixes:
@@ -1216,6 +1352,10 @@ aggregation-api:
           base_url: http://cropsown-registry-staff-portal-api.crop.svc.cluster.local
           registers:
           - CropSown
+          match_fields:
+          - foundational_id
+          - link_foundational_id
+          - fayda_fan_id
         binding:
           audience: agg-layer-cropsown
           controller_id: cropsown-registry
@@ -1226,6 +1366,15 @@ aggregation-api:
           reg_type: CropSown
           reg_record_type: spdci-extensions-dci:CropSownRecord
           id_type: UIN
+          by_subject_type:
+            FARMER_ID:
+              id_type: FARMER_ID
+              value_prefix: FR-
+              match:
+                path: crop_sown_details.farmer_info
+                value_key: farmer_id
+                type_key: null
+              match_fields: [farmer_id]
           match:
             path: crop_sown_details.farmer_info.member_identifier[]
             strip_prefixes:
@@ -1431,6 +1580,44 @@ iamLoginProviderIssuerSync:
       name: iam
       key: iam-db-user
 
+# Put the OAN icon on the staff portal tiles that carry the default one: a post-install/upgrade Job updates the
+# icon column of the listed rows in the IAM database and nothing else (templates/staff-portal-tile-icons.yaml).
+# The icon is files/oan-tile-icon.png unless iconBase64 is set. Tiles are named by application mnemonic (the
+# Keycloak client ID); one that is not registered yet is waited for up to waitSeconds, then skipped.
+staffPortalTileIcons:
+  enabled: false
+  image: postgres:16-alpine
+  imagePullSecrets: []
+  waitSeconds: 180
+  iconBase64: ''
+  # md5 of the icon_base64 the OpenG2P charts register their tiles with. A trigger stores the icon above in its place
+  # whenever an application registers again. Empty: no trigger (an existing one is removed on the next run).
+  defaultIconMd5: a5192b9ebca46599422e719457741fdf
+  # Same IAM database as iamLoginProviderIssuerSync.
+  db:
+    hostname: '{{ tpl .Values.global.postgresqlHost $ }}'
+    port: 5432
+    name: iam
+    username: iam_user
+    passwordSecret:
+      name: iam
+      key: iam-db-user
+  # Tiles the portal does not show (active = false), by application mnemonic.
+  hiddenTiles: []
+  tiles:
+  - iam-staff-ui
+  - master-data
+  - farmer-registry-staff-portal
+  - livestock-registry-staff-portal
+  - cropsown-registry-staff-portal
+  - da-registry-staff-portal
+  - agri-composite
+  - participant-reg-staff-portal
+  - awe-admin-portal
+  - commons-services-staff-portal
+  # Left out of the Job while consentStaffPortalTile is enabled: that hook registers the tile with the OAN icon.
+  - consent-manager
+
 # Deployments whose subchart templates take no pod annotations, so rollPodsOnValuesChange cannot reach them:
 # a post-upgrade Job rolls each one when a ConfigMap it reads has changed
 # (templates/configmap-change-pod-rollout.yaml).
@@ -1525,7 +1712,8 @@ consentStaffPortalTile:
   image: python:3.11.14-slim
   imagePullSecrets: []
   order: 40
-  iconBase64: PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjRTdGM0VFIi8+CiAgPHJlY3QgeD0iOSIgeT0iMjEiIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiByeD0iMS41IiBmaWxsPSIjMEU3QTVBIi8+CiAgPHJlY3QgeD0iMTcuNSIgeT0iMTQiIHdpZHRoPSI1IiBoZWlnaHQ9IjE3IiByeD0iMS41IiBmaWxsPSIjMTI5MzZEIi8+CiAgPHJlY3QgeD0iMjYiIHk9IjkiIHdpZHRoPSI1IiBoZWlnaHQ9IjIyIiByeD0iMS41IiBmaWxsPSIjMUZCMzg2Ii8+CiAgPHBhdGggZD0iTTggMzNoMjQiIHN0cm9rZT0iIzBFN0E1QSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K
+  # Tile icon the Job registers with. Empty: files/oan-tile-icon.png.
+  iconBase64: ''
 
 # Known test people for the mock identity system (templates/mock-identities.yaml),
 # in addition to whatever identitySeed loads from Master Data. Development data
@@ -1583,3 +1771,15 @@ objectStore:
     serviceAccount: commons-garage-init
     # Buckets the base chart's init Job does not create.
     buckets: a2c-webhook
+
+# ConfigMap with the Staff Portal header logo and tab icons (templates/staff-portal-branding.yaml).
+# Off by default: an environment turns it on and mounts it through openg2p-staff-portal-ui.staffPortalUi.
+staffPortalBranding:
+  enabled: false
+  # File name: base64 content.
+  files: {}
+
+# ConfigMap with the eSignet login UI's language list, translations and logo (templates/esignet-ui-branding.yaml).
+# Off by default: an environment turns it on and mounts it through esignet.oidcUi.extraVolumes/extraVolumeMounts.
+esignetUiBranding:
+  enabled: false

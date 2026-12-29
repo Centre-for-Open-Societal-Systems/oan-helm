@@ -39,7 +39,11 @@ class DeliverDevCommons(unittest.TestCase):
 
     def test_retired_keys_drop_only_the_hand_set_seed_image(self):
         retired = guard.retired_keys(ROOT / 'environments/dev/commons-services.retired-keys')
-        self.assertEqual(retired, ['master-data.geoSeed.image'])
+        self.assertEqual(retired, [
+            'master-data.geoSeed.image',
+            'openg2p-audit-manager.auditManager.istio.virtualservice.gateway',
+            'openg2p-audit-manager.global.auditManagerHostname',
+        ])
         saved = {'master-data': {'geoSeed': {'image': {'tag': 'old'}, 'enabled': True}}, 'keymanager': {'p': 'x'}}
         given = {'master-data': {'geoSeed': {'enabled': True}}}
         self.assertEqual(guard.missing(saved, given, retired), ['keymanager.p'])

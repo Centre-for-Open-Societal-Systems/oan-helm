@@ -30,9 +30,14 @@ namespaces:
   ci:
     allowFrom: []
 
-  # Shared PostgreSQL: the Frappe services, the sandbox API (database sandbox_db_oan) and leads-api (leads_db).
+  # Shared PostgreSQL: the Frappe services, the sandbox API (database sandbox_db_oan), leads-api (leads_db) and
+  # Audit Manager (audit_manager).
   frappe-common:
-    allowFrom: [a2c, grievance, da-app, farmer-app, sandbox, leads, campaigns]
+    allowFrom: [a2c, grievance, da-app, farmer-app, sandbox, leads, campaigns, audit]
+
+  # Audit Manager and its Kafka (oan-audit-manager): no route, only the services that send audit events.
+  audit:
+    allowFrom: [identitygovernance]
 
   # The services, deployed by Jenkins: only APISIX routes to them.
   a2c:

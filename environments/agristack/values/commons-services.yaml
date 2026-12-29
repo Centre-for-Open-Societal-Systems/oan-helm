@@ -1,0 +1,43 @@
+# Commons Services 2.4.1, release "commons-services".
+# Signs consents with our own key. The chart default is a demo key that anybody can download.
+# Before the install: Secret consent-manager-signing with cm_signing.p12 and password.
+# The three addresses are set because IAM's defaults do not follow the base domain.
+# ODK: Commons Base makes the bucket odk-central, not the chart default odk-central-blobs. ODK sends
+# downloads to a signed link on this storage host, so it has to be the public address. Its sign-in uses the public Keycloak.
+# Master Data: the pack ETH-OAN (with kebeles and our lists) is only in our own data image. Replace IMAGE_HOST.
+# Without that image, install with --set masterData.geoSeed.enabled=false and load it with a later upgrade. Never load the
+# default pack ETH first: it has no kebeles, and the second geography then fails on the existing levels.
+global:
+  baseDomain: agristack.oanstaging.com
+  registryApplicationUrl: https://farmer-registry.agristack.oanstaging.com
+  masterDataApplicationUrl: https://master-data.agristack.oanstaging.com
+  aweApplicationUrl: https://awe.agristack.oanstaging.com
+openg2p-consent-manager:
+  consentManagerApi:
+    signingKey:
+      mode: existing
+      secretName: consent-manager-signing
+      secretKey: cm_signing.p12
+      passwordSecretKey: password
+openg2p-iam-service:
+  iamStaffPortalApi:
+    envVars:
+      IAM_STAFF_CORS_ALLOW_ORIGINS: '["https://farmer-registry.agristack.oanstaging.com", "https://crop-registry.agristack.oanstaging.com", "https://livestock-registry.agristack.oanstaging.com",
+        "https://staff-portal.agristack.oanstaging.com", "https://iam.agristack.oanstaging.com"]'
+odk-central:
+  s3ServerUrl: https://garage.agristack.oanstaging.com
+  s3BucketName: odk-central
+  backend:
+    envVars:
+      OIDC_ISSUER_URL: https://keycloak.agristack.oanstaging.com/realms/staff
+masterData:
+  geoSeed:
+    countryPack: ETH-OAN
+    image:
+      repository: IMAGE_HOST/eoan/openg2p-data/master-data-db-seed
+      tag: 1.0.3-develop.14@sha256:6617086d4c29e55a33f8ceb3971ff4bec506fcc90fe7d7ea2d348308ffe85a86
+    load:
+      geo: true
+      codelists: true
+      samples: false
+    backoffLimit: 10

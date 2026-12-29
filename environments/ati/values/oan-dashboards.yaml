@@ -1,0 +1,39 @@
+# UAT (ATI) shared dashboard: release oan-dashboards, namespace commons, chart addons/oan-dashboards from this checkout
+# (install/dashboards.sh, DASHBOARDS.md). The same image and settings as staging (environments/staging/values/
+# oan-dashboards.yaml); only the address, the Gateway, the pull secret and A2C differ. It reads the three registry
+# dashboard APIs inside the cluster, so install it after them.
+image:
+  repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/oan-dashboards
+  tag: 3aecc3171303@sha256:a90465b3226732e780b64f9f7438addaca528c32086f61a6128eed2fd9de05e9
+dashboardServices:
+  FARMER_REGISTRY_DASHBOARD_API_URL: http://farmer-registry-dashboard-api.farmer
+  CROPSOWN_REGISTRY_DASHBOARD_API_URL: http://cropsown-registry-dashboard-api.crop
+  LIVESTOCK_REGISTRY_DASHBOARD_API_URL: http://livestock-registry-dashboard-api.live
+  # Empty: the Access to Credit dashboard is not offered. Set it to UAT's A2C gateway once that address is confirmed
+  # (with A2C_DASHBOARD_API_CHARTS_PATH: /v1/charts for a Kong gateway, as on staging).
+  A2C_DASHBOARD_API_URL: ""
+  A2C_DASHBOARD_API_CHARTS_PATH: ""
+masterData:
+  url: http://commons-services-master-data-api.commons
+# As on staging: off. Turning it on needs an image that sends DASHBOARD_API_AUTH and iamSetup below.
+dashboardApiAuth:
+  enabled: false
+  tokenUrl: https://keycloak-oan.ati.gov.et/realms/staff/protocol/openid-connect/token
+iamSetup:
+  enabled: false
+  keycloak:
+    url: http://commons-keycloak.commons
+    realm: staff
+ingress:
+  private:
+    enabled: true
+    gateway: istio-system/oan
+    host: oan-dashboard-oan.ati.gov.et
+  public:
+    enabled: false
+# ATI: the built-in ECR refresher needs the AWS node role and fails here (STAGING-TO-ATI-CONFIG.md §5.3); use
+# ati-platform's ecr-creds in commons (ECR-PULL.md).
+ecrPullSecret:
+  enabled: false
+imagePullSecrets:
+  - name: ecr-creds

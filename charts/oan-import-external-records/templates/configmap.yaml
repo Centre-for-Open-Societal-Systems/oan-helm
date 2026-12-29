@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "importer.fullname" . }}
+  labels:
+    {{- include "importer.labels" . | nindent 4 }}
+data:
+  # Odoo's settings without the passwords: the pod's first init container adds db_password and admin_passwd from
+  # the Secret and writes the file Odoo reads (ODOO_RC).
+  odoo.conf: |
+    [options]
+    addons_path = /mnt/extra-addons
+    data_dir = /var/lib/odoo
+    db_host = {{ include "importer.fullname" . }}-postgres
+    db_port = 5432
+    db_user = {{ .Values.postgres.user }}
+    db_name = {{ required "odoo.database is required" .Values.odoo.database }}
+    dbfilter = ^{{ .Values.odoo.database }}$
+    list_db = False
+    without_demo = all
+    http_port = {{ .Values.odoo.port }}
+    proxy_mode = {{ ternary "True" "False" .Values.virtualService.enabled }}
+    workers = 0
+    max_cron_threads = 1
+    {{- range $key, $value := .Values.odoo.config }}
+    {{ $key }} = {{ $value }}
+    {{- end }}
+  # The second init container: install the modules into a new database, or upgrade them, before Odoo serves.
+  modules.sh: |
+    set -eu
+    export PGHOST="$DB_HOST" PGPORT=5432 PGUSER="$DB_USER" PGPASSWORD="$DB_PASSWORD"
+    for _ in $(seq 1 60); do pg_isready -q && break; sleep 5; done
+    pg_isready
+    state=""
+    if [ "$(psql -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$ODOO_DATABASE'")" = 1 ] &&
+       [ "$(psql -d "$ODOO_DATABASE" -tAc "SELECT 1 FROM information_schema.tables WHERE table_name = 'ir_module_module'")" = 1 ]; then
+      state=$(psql -d "$ODOO_DATABASE" -tAc "SELECT state FROM ir_module_module WHERE name = '$ODOO_INSTALL'")
+    fi
+    if [ "$state" != installed ]; then
+      echo "installing $ODOO_INSTALL into database $ODOO_DATABASE"
+      odoo -d "$ODOO_DATABASE" -i "$ODOO_INSTALL" --stop-after-init --no-http
+    elif [ -n "$ODOO_UPDATE" ]; then
+      echo "upgrading $ODOO_UPDATE in database $ODOO_DATABASE"
+      odoo -d "$ODOO_DATABASE" -u "$ODOO_UPDATE" --stop-after-init --no-http
+    fi
+    # Once per database (a system parameter marks it done): the password of the user admin, from the Secret. Then
+    # the settings that have no value yet.
+    odoo shell -d "$ODOO_DATABASE" --no-http --log-level=warn <<'PY'
+    import json, os
+    params = env["ir.config_parameter"].sudo()
+    marker = "oan_import_external_records.admin_password_set"
+    if not params.get_param(marker):
+        env.ref("base.user_admin").sudo().write({"password": os.environ["ODOO_ADMIN_PASSWORD"]})
+        params.set_param(marker, "True")
+        print("set the password of the user admin from the Secret")
+    for key, value in json.loads(os.environ["ODOO_SETTINGS"]).items():
+        if not params.get_param(key):
+            params.set_param(key, value)
+            print("set", key)
+    env.cr.commit()
+    PY

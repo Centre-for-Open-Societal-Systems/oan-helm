@@ -4,11 +4,15 @@ The OAN DA services (Frappe: `da_services` with `oan_auth_service` and `oan_mess
 and the DA app UI, installed as on the develop services cluster: three releases in namespace `da-app`. Not the DA
 registry (release `da-registry`, namespace `da-registry`, [install/da.sh](install/da.sh)).
 
-| Release | Chart (staging channel, pinned) | Values | Web address |
+| Release | Chart (pinned) | Values | Web address |
 |---|---|---|---|
 | `da-services` | `oan-da-services` ([pin](oan-da-services.chart)) | [values/da-services.yaml](values/da-services.yaml), [values/hosts/da-services.yaml](values/hosts/da-services.yaml) | `da-services-desk-oan` (Frappe desk, routed by ati-platform); site name `da-services-oan.ati.gov.et` |
 | `da-services-gateway` | `oan-da-services-gateway` ([pin](oan-da-services-gateway.chart)) | [values/da-services-gateway.yaml](values/da-services-gateway.yaml) | `da-services-oan` (API) |
 | `da-app-ui` | `oan-da-app-ui` ([pin](oan-da-app-ui.chart)) | [values/da-app-ui.yaml](values/da-app-ui.yaml) | `da-app-oan` |
+
+The values files in the table belong to the current pins. For an `-rc` version the installer uses
+`helm/environments/uat/<chart>.yaml` of the application repository instead, at the commit the chart was built from, as dev and
+staging do. Change UAT values there from then on; `values/hosts/` and `values/domain.yaml` are still read first.
 
 Install: [install/da-app.sh](install/da-app.sh) (all three in order; `ONLY=<release>` for one, `DRY=1` for a
 server-side dry run).
@@ -33,7 +37,7 @@ origin only. The three names need A records → 10.1.165.53 in ATI's DNS (HOSTS.
 
 | | develop (services-development) | ATI |
 |---|---|---|
-| Charts | `0.0.11-develop.*`, UI `0.0.1-develop.*` (Jenkins) | staging channel: service and gateway `0.0.11-staging.19`, UI `0.0.1-staging.11` |
+| Charts | `0.0.11-develop.*`, UI `0.0.1-develop.*` (Jenkins) | the versions in the three pins above: release candidates `N.N.N-rc.N` built from `main` (a `-staging` version predates them) |
 | Entry | APISIX on the node's ports 80/443, wildcard certificate in APISIX | Traefik → Istio → APISIX; TLS ends at Traefik |
 | Database | `oan-frappe-common-db` PostgreSQL in the cluster | service-db (.205) through `db-proxy/service-db`, as A2C and grievance |
 | Sites volume | `nfs-csi` | `harvester-rwx` |
@@ -63,3 +67,14 @@ the sites volume: back it up with the database.
 2. `install/da-app.sh`.
 3. ATI's DNS for `da-app-oan`, `da-services-oan`, `da-services-desk-oan`.
 4. Check: `curl -s https://da-services-desk-oan.ati.gov.et/api/method/ping`, then the UI.
+
+## Releasing a new version
+
+UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch of `oan_da_app_services` and
+`oan_da_app_ui`. They are in `repository/main/`; `repository/staging/` holds the QA builds.
+
+1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
+   staging image and chart the `-rc` version, publishes the chart and opens a pull request here that moves the pins.
+   Nothing is rebuilt.
+2. Review and merge it. Nothing is deployed yet. Release the API and the UI together when API routes changed.
+3. Run `DRY=1 environments/ati/install/da-app.sh`, then without `DRY`.

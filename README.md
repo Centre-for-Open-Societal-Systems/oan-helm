@@ -39,6 +39,7 @@ Rancher sees is a reviewed pull request.
 | `oan-sandbox` | [charts/oan-sandbox](charts/oan-sandbox) | OAN Sandbox developer portal (disabled until its images exist) | not installed |
 | `oan-grievance-service` | [charts/oan-grievance-service](charts/oan-grievance-service) | Grievance service (Frappe) | `grievance` / `develop`, see [the guide](docs/grievance-service.md) |
 | `oan-apisix-gateway` | [charts/oan-apisix-gateway](charts/oan-apisix-gateway) | APISIX gateway, Ingress Controller and Redis | `apisix`, see [the guide](docs/apisix-gateway.md) |
+| `oan-audit-manager` | [charts/oan-audit-manager](charts/oan-audit-manager) | OpenG2P Audit Manager with its own single-node Kafka, internal only, on the OAN clusters | `audit-manager` / `audit`, see [qa-cluster.md](docs/qa-cluster.md) |
 | `oan-logging` | [charts/oan-logging](charts/oan-logging) | Node log agent, OTel gateway, Loki and Grafana | `oan-logging` / `observability`, see [the guide](docs/logging.md) |
 | `farmer-registry-dashboard`, `cropsown-registry-dashboard`, `livestock-registry-dashboard` | [addons/registry-dashboards](addons/registry-dashboards) | Per-registry dashboard UI and API | per registry |
 

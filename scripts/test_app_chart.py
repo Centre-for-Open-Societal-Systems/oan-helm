@@ -26,12 +26,19 @@ class ChartVersionTests(unittest.TestCase):
 
     def test_branch_name_is_used_in_version(self):
         config = {"version": {"fixed": "0.0.1"}}
-        for branch in ["staging", "main", "release"]:
+        for branch in ["staging", "release"]:
             with self.subTest(branch=branch):
                 self.assertEqual(
                     app_chart.chart_version(config, Path("."), {"BRANCH_NAME": branch, "BUILD_NUMBER": "1"}),
                     f"0.0.1-{branch}.1",
                 )
+
+    def test_main_gives_a_release_candidate_and_needs_its_config(self):
+        env = {"BRANCH_NAME": "main", "BUILD_NUMBER": "7"}
+        config = {"version": {"fixed": "0.0.1"}, "release_candidate": {}}
+        self.assertEqual(app_chart.chart_version(config, Path("."), env), "0.0.1-rc.7")
+        with self.assertRaisesRegex(ValueError, "release_candidate"):
+            app_chart.chart_version({"version": {"fixed": "0.0.1"}}, Path("."), env)
 
     def test_file_pattern_and_fixed_versions_both_work(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -255,6 +262,93 @@ class MainActionTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn("gateway-package", out.getvalue())
             self.assertIn("gateway-publish", out.getvalue())
+
+    def test_promote_build_passes_configured_version_to_promote_chart(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "pkg").mkdir()
+            (root / "pkg" / "__init__.py").write_text('__version__ = "0.0.1"\n', encoding="utf-8")
+            config = {
+                "chart": "test-app",
+                "version": {"file": "pkg/__init__.py", "pattern": r'(?m)^__version__ = "(\d+\.\d+\.\d+)"$'},
+                "promote": {
+                    "release_name": "rel",
+                    "release_namespace": "ns",
+                    "values_overlay": "helm/environments/staging/test-app.yaml",
+                },
+            }
+            fake_promote = mock.Mock(promote=mock.Mock(return_value=root / "built-chart" / "test-app-0.0.1-staging.12.tgz"))
+            env = {"BRANCH_NAME": "staging", "BUILD_NUMBER": "12"}
+            with mock.patch.object(app_chart, "load_promote", return_value=fake_promote):
+                code = app_chart.promote_build(config, root, env, root)
+            self.assertEqual(code, 0)
+            passed = fake_promote.promote.call_args[0][0]
+            self.assertEqual(passed.version, "0.0.1-staging.12")
+            self.assertEqual(passed.channel, "develop")
+            self.assertEqual(passed.overlay, "helm/environments/staging/test-app.yaml")
+
+
+class ReleaseCandidateTests(unittest.TestCase):
+    CONFIG = {
+        "chart": "test-app",
+        "source_repository": "oan/test_app",
+        "release_namespace": "ns",
+        "version": {"fixed": "0.0.1"},
+        "promote": {"release_name": "rel", "release_namespace": "ns", "values_overlay": "staging.yaml"},
+        "gateway": {"chart": "test-gw", "source": "gw", "release_name": "gw-rel", "values_overlay": "dev-gw.yaml"},
+        "release_candidate": {
+            "values_overlay": "uat.yaml",
+            "gateway_values_overlay": "uat-gw.yaml",
+            "install": "Then run the installer.",
+        },
+    }
+    ENV = {"BRANCH_NAME": "main", "BUILD_NUMBER": "7", "SOURCE_COMMIT": "a" * 40}
+
+    def test_promote_takes_the_staging_chart_with_the_uat_values(self):
+        fake_promote = mock.Mock(promote=mock.Mock(return_value="archive"))
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(app_chart, "load_promote", return_value=fake_promote):
+            self.assertEqual(app_chart.main(self.CONFIG, folder, argv=["promote"], env=self.ENV), 0)
+        passed = fake_promote.promote.call_args[0][0]
+        self.assertEqual((passed.version, passed.channel, passed.overlay), ("0.0.1-rc.7", "staging", "uat.yaml"))
+        self.assertEqual((passed.release, passed.namespace), ("rel", "ns"))
+
+    def test_only_main_publishes_as_a_release_candidate(self):
+        for branch, extra in (("main", ["--release-candidate"]), ("staging", []), ("develop", [])):
+            with self.subTest(branch=branch), tempfile.TemporaryDirectory() as folder:
+                archive = Path(folder) / "app-0.0.1-rc.7.tgz"
+                archive.write_bytes(b"")
+                with mock.patch.object(app_chart.subprocess, "run", return_value=mock.Mock(returncode=0)) as run:
+                    app_chart.publish_directory({"BRANCH_NAME": branch, "GH_TOKEN": "t"}, Path(folder), "app")
+                self.assertEqual(run.call_args[0][0][2:], [str(archive)] + extra)
+
+    def test_the_gateway_chart_names_the_values_of_its_environment(self):
+        for branch, version, overlay in (("main", "0.0.1-rc.7", "uat-gw.yaml"), ("staging", "0.0.1-staging.7", "dev-gw.yaml")):
+            with self.subTest(branch=branch), mock.patch.object(app_chart, "package_directory") as package:
+                app_chart.gateway_package_build(self.CONFIG, Path("."), dict(self.ENV, BRANCH_NAME=branch), Path("."))
+                self.assertEqual(package.call_args[0][4], version)
+                self.assertEqual(package.call_args[0][5]["oan.org/values-overlay"], overlay)
+
+    def test_release_uat_moves_both_charts_and_runs_on_main_only(self):
+        release_uat = mock.Mock(release=mock.Mock(return_value=0))
+        promote = mock.Mock(newest_main=mock.Mock(return_value="m" * 40))
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(app_chart, "load_promote", return_value=promote), \
+                mock.patch.object(app_chart, "load_release_uat", return_value=release_uat), \
+                mock.patch.object(app_chart, "run", return_value="sha\n"), \
+                mock.patch("sys.stdout", new_callable=io.StringIO):
+            self.assertEqual(app_chart.main(self.CONFIG, folder, argv=["release-uat"], env=self.ENV), 0)
+            passed = release_uat.release.call_args[1]
+            self.assertEqual(app_chart.main(self.CONFIG, folder, argv=["release-uat"], env=dict(self.ENV, BRANCH_NAME="staging")), 1)
+        self.assertEqual(release_uat.release.call_count, 1)
+        self.assertEqual(passed["charts"], ["test-app", "test-gw"])
+        self.assertEqual(passed["version"], "0.0.1-rc.7")
+        self.assertEqual(passed["source"], "test_app main sha")
+
+    def test_release_uat_exists_only_with_its_config(self):
+        config = {key: value for key, value in self.CONFIG.items() if key != "release_candidate"}
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(app_chart.main(config, Path("."), argv=["release-uat"], env=self.ENV), 1)
+        self.assertNotIn("release-uat", out.getvalue())
 
 
 if __name__ == "__main__":

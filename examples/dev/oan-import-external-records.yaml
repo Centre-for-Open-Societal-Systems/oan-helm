@@ -1,0 +1,18 @@
+# OAN Import External Records: dev enablement checklist (public values only).
+# Steps, in order:
+#   1. Publish the image from oan-import-external-records (Jenkinsfile, develop builds):
+#      379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/import-external-records/odoo:17.0.1.1.0-develop.<build>.
+#      The node IAM role must be able to pull eoan/import-external-records/*; the release keeps the pull secret
+#      oan-import-external-records-ecr fresh.
+#   2. The Secret oan-import-external-records in the namespace (the first deploy creates it with random
+#      POSTGRES_PASSWORD, ODOO_MASTER_PASSWORD and ODOO_ADMIN_PASSWORD; never committed).
+#   3. helm upgrade --install oan-import-external-records charts/oan-import-external-records -n farmer-services \
+#        -f environments/dev/values/oan-import-external-records.yaml
+#   4. kubectl -n farmer-services get pods -l app.kubernetes.io/instance=oan-import-external-records; the init
+#      container "modules" installs the modules into database oan. kubectl port-forward
+#      svc/oan-import-external-records-odoo 8069, then log in as admin with ODOO_ADMIN_PASSWORD.
+#   5. Only once agreed: turn on Send farmers to the Registry in Imported Records -> Configurations -> Settings.
+
+image:
+  repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/import-external-records/odoo
+  tag: 17.0.1.1.0-develop.1

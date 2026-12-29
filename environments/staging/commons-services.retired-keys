@@ -12,3 +12,6 @@ aggregationApi
 partner-management.staffPortalUi.image.tag
 partner-management.staffPortalApi.image.tag
 partner-management.partnerApi.image.tag
+# Audit Manager VirtualService removed in PR #429; no public route.
+openg2p-audit-manager.auditManager.istio.virtualservice.gateway
+openg2p-audit-manager.global.auditManagerHostname

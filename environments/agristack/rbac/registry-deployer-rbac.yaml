@@ -1,0 +1,94 @@
+# Agristack: the identity Jenkins uses for the three registry releases. Rights in the namespace agristack only, none for
+# the whole cluster. The Commons releases are not covered: the cluster administrator installs them.
+#
+# It can read every Secret in the namespace, because Helm keeps its release records there. Keep the kubeconfig only in the
+# Jenkins credential agristack-kubeconfig (kind "Secret file"), in the Jenkins folder for this server.
+#
+# Apply as the cluster administrator once the namespace exists. It is safe to repeat:
+#   kubectl apply -f registry-deployer-rbac.yaml
+# Check:
+#   A=system:serviceaccount:agristack:registry-deployer
+#   kubectl auth can-i patch deployments -n agristack --as=$A      # yes
+#   kubectl auth can-i get secrets -n kube-system --as=$A          # no
+#   kubectl auth can-i create clusterroles --as=$A                 # no
+# Make the kubeconfig. Run it where kubectl has the administrator's kubeconfig. SERVER is the private address of the
+# server. The token goes only into the file; delete the file after the upload to Jenkins:
+#   umask 077
+#   get() { kubectl -n agristack get secret registry-deployer-token -o jsonpath="{.data.$1}"; }
+#   cat > agristack-kubeconfig <<EOF
+#   apiVersion: v1
+#   kind: Config
+#   clusters:
+#   - name: agristack
+#     cluster:
+#       server: https://$SERVER:6443
+#       certificate-authority-data: $(get 'ca\.crt')
+#   users: [{name: registry-deployer, user: {token: "$(get token | base64 -d)"}}]
+#   contexts: [{name: agristack, context: {cluster: agristack, user: registry-deployer, namespace: agristack}}]
+#   current-context: agristack
+#   EOF
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: registry-deployer
+  namespace: agristack
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: registry-deployer-token
+  namespace: agristack
+  annotations:
+    kubernetes.io/service-account.name: registry-deployer
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: registry-deployer
+  namespace: agristack
+rules:
+  # Helm keeps its release records as Secrets. The others are objects of the charts.
+  - apiGroups: [""]
+    resources: ["secrets", "configmaps", "services", "serviceaccounts"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # Read only: for helm --wait and for finding a fault.
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["policy"]
+    resources: ["poddisruptionbudgets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["networking.istio.io"]
+    resources: ["virtualservices"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # The Farmer chart owns one Role and one RoleBinding. Kubernetes refuses a Role with more rights than this one.
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["roles", "rolebindings"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: registry-deployer
+  namespace: agristack
+subjects:
+  - kind: ServiceAccount
+    name: registry-deployer
+    namespace: agristack
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: registry-deployer

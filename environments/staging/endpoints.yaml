@@ -4,6 +4,8 @@ checkedAt: 2026-11-12T19:02:00Z  # read-only check: every public host below has 
 # 25 Nov 2026, 21:43 UTC: the Garage host and route (garage below) were added after a read-only check of the live
 # cluster: VirtualService commons-services-object-store-api on istio-system/staging; HTTPS answers 403 (S3 needs a
 # signature). The other entries were not re-read then.
+# 24 Dec 2026, 13:20 UTC: the Participant Registry's hosts and routes were added after its first install (0.1.0-staging.1).
+# The hosts answer over HTTPS; the route names are the chart's, not read from the cluster.
 server: 52.66.116.220  # staging: confirm (single-node RKE2 box today)
 publicHosts:
   keycloak: keycloak.qa.oanstaging.com
@@ -41,6 +43,10 @@ publicHosts:
   daStaff: staff-da-registry.qa.oanstaging.com
   daPartner: partner-da-registry.qa.oanstaging.com
   daId: idgenerator-da.qa.oanstaging.com
+  participant: participant-registry.qa.oanstaging.com
+  participantStaff: staff-participant-registry.qa.oanstaging.com
+  participantPartner: partner-participant-registry.qa.oanstaging.com
+  participantId: idgenerator-participant-registry.qa.oanstaging.com
   consentPartnerPortal: consent-partner-portal.qa.oanstaging.com
   farmerConnector: connector-farmer-registry.qa.oanstaging.com
   cropsownConnector: connector-cropsown-registry.qa.oanstaging.com
@@ -303,5 +309,29 @@ verifiedRoutes:
   name: livestock-registry-staff-portal-ui
   hosts:
   - livestock-registry.qa.oanstaging.com
+  gateways:
+  - istio-system/staging
+- namespace: participant-registry
+  name: participant-reg-id-generator
+  hosts:
+  - idgenerator-participant-registry.qa.oanstaging.com
+  gateways:
+  - istio-system/staging
+- namespace: participant-registry
+  name: participant-reg-partner-api
+  hosts:
+  - partner-participant-registry.qa.oanstaging.com
+  gateways:
+  - istio-system/staging
+- namespace: participant-registry
+  name: participant-reg-staff-portal-api
+  hosts:
+  - staff-participant-registry.qa.oanstaging.com
+  gateways:
+  - istio-system/staging
+- namespace: participant-registry
+  name: participant-reg-staff-portal-ui
+  hosts:
+  - participant-registry.qa.oanstaging.com
   gateways:
   - istio-system/staging

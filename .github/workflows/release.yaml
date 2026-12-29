@@ -7,6 +7,7 @@ on:
     paths:
       - 'charts/**'
       - 'addons/registry-dashboards/**'
+      - 'addons/oan-dashboards/**'
       - 'releases/retired.txt'
   workflow_dispatch:
 permissions:

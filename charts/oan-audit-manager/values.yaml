@@ -1,0 +1,113 @@
+# Defaults for the OAN Audit Manager. Install once per OAN cluster as release `audit-manager` in namespace `audit`
+# (environments/<env>/values/oan-audit-manager.yaml). OAN services post audit events to
+#   http://audit-manager.audit.svc.cluster.local/v1/auditmanager/events
+# There is no route: Audit Manager has no authentication of its own, and OpenG2P does not support exposing it
+# (https://docs.openg2p.org/platform/platform-services/audit-manager/deployment.md, "Security considerations").
+#
+# The events go through this release's own Kafka into a database on the cluster's shared PostgreSQL
+# (oan-frappe-common). Create before install, in namespace `audit`:
+# - Secret oan-frappe-common-db (key `password`): a copy of the `postgres` password from namespace frappe-common.
+#   The init Job logs in with it to create the audit_manager database and its user, whose generated password it
+#   keeps in Secret audit-manager.
+#
+# Sizes follow the commons Kafka on the OpenG2P QA cluster (28m CPU, 1.4 GiB with a 1 GiB heap, 18 Dec 2026),
+# halved: this broker carries only the two audit topics.
+
+kafka:
+  image:
+    # Bitnami's own images are no longer pullable from Docker Hub; OpenG2P's commons Kafka runs this copy.
+    registry: docker.io
+    repository: openg2p/kafka
+    tag: 3.7.1-debian-12-r4
+    digest: sha256:127446533dea8320bc2f5b904a0c479b67faca7caf7d1d3ecf1f690b49edd83c
+  # Plain connections inside the namespace, as the commons Kafka: Audit Manager has no SASL settings.
+  listeners:
+    client:
+      protocol: PLAINTEXT
+    controller:
+      protocol: PLAINTEXT
+    interbroker:
+      protocol: PLAINTEXT
+    external:
+      protocol: PLAINTEXT
+  # One combined controller and broker (KRaft).
+  controller:
+    replicaCount: 1
+    heapOpts: -Xmx512m -Xms512m
+    resourcesPreset: none
+    resources:
+      requests:
+        cpu: 100m
+        memory: 1Gi
+      limits:
+        memory: 2Gi
+    persistence:
+      size: 8Gi
+  extraConfig: |
+    default.replication.factor=1
+    offsets.topic.replication.factor=1
+    transaction.state.log.replication.factor=1
+    transaction.state.log.min.isr=1
+  # Only Kafka's own pods and Audit Manager may connect.
+  networkPolicy:
+    allowExternal: false
+    extraIngress:
+    - ports:
+      - port: 9092
+      from:
+      - podSelector:
+          matchLabels:
+            app.kubernetes.io/instance: '{{ .Release.Name }}'
+            app.kubernetes.io/name: openg2p-audit-manager
+  # The topics Audit Manager's own topic-init hook would create (below), made by Kafka's provisioning Job after
+  # the broker starts. Partitions bound consumer parallelism; one Audit Manager replica needs few.
+  provisioning:
+    enabled: true
+    numPartitions: 3
+    replicationFactor: 1
+    topics:
+    - name: openg2p.audit.events
+      config:
+        retention.ms: "604800000"
+        compression.type: gzip
+    - name: openg2p.audit.dlq
+      config:
+        retention.ms: "604800000"
+        compression.type: gzip
+
+openg2p-audit-manager:
+  global:
+    auditManagerHostname: ""
+    postgresqlHost: oan-frappe-common-db-postgresql-subchart.frappe-common.svc.cluster.local
+    auditManagerDB: audit_manager
+    auditManagerDBUser: audit_manager_user
+    auditManagerDBSecret: audit-manager
+    auditManagerDBUserPasswordKey: audit-manager-db-user
+    kafkaBootstrapServers: '{{ .Release.Name }}-kafka:9092'
+  postgres-init:
+    enabled: true
+    nameOverride: audit-pg-init
+    postgresql:
+      host: '{{ tpl .Values.global.postgresqlHost $ }}'
+      existingSecret: oan-frappe-common-db
+      existingSecretPostgresPasswordKey: password
+  auditManager:
+    enabled: true
+    replicaCount: 1
+    autoscaling:
+      enabled: false
+    image:
+      repository: openg2p/openg2p-audit-manager
+      tag: 1.2.0
+      digest: sha256:123855aae3794d48b829d6e5e43fa42282f1062cd2826333eb1df64b16191a19
+      pullPolicy: IfNotPresent
+    resources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+    # A pre-install hook here would run before this release's Kafka exists and fail; Kafka's provisioning Job
+    # creates the topics instead.
+    topicInit:
+      enabled: false
+    istio:
+      enabled: false

@@ -2,6 +2,234 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.36
+
+<!-- source-commit: 599482d132f364ac24dfcf5d823ecb21cd5c5be5 version: 0.0.0-develop.36 -->
+Published 2026-12-29. Archive SHA-256 `72ce485911b1a9dd6d84335dc6662af4df190382d5f79a5618430a74b5448e23`.
+
+- Change: Merge pull request #66 from pavanns/feat/uat-gateway
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@599482d132f3](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/599482d132f364ac24dfcf5d823ecb21cd5c5be5)
+- Changes since 0.0.0-develop.35: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/599482d132f364ac24dfcf5d823ecb21cd5c5be5...599482d132f364ac24dfcf5d823ecb21cd5c5be5
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.36` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.36.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.35
+
+<!-- source-commit: 599482d132f364ac24dfcf5d823ecb21cd5c5be5 version: 0.0.0-develop.35 -->
+Published 2026-12-29. Archive SHA-256 `99430544074ab81ecbdf916afac131cb37f852d352d14b4cad05eae32201bd4b`.
+
+- Change: Merge pull request #66 from pavanns/feat/uat-gateway
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@599482d132f3](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/599482d132f364ac24dfcf5d823ecb21cd5c5be5)
+- Changes since 0.0.0-develop.34: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d...599482d132f364ac24dfcf5d823ecb21cd5c5be5
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.35` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.35.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.34
+
+<!-- source-commit: f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d version: 0.0.0-develop.34 -->
+Published 2026-12-26. Archive SHA-256 `75f1121d1907edc1bf8906c34f848080d199ce08ae3f219fffecfa2e1746597d`.
+
+- Change: Merge pull request #65 from pavanns/feat/uat-release-from-main
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@f5f1be79e1f6](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d)
+- Changes since 0.0.0-develop.33: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d...f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.34` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.34.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.33
+
+<!-- source-commit: f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d version: 0.0.0-develop.33 -->
+Published 2026-12-25. Archive SHA-256 `cdefbfcabda718b89f75764f3a7e7020c5da3b8f7739629c923de18ace343f60`.
+
+- Change: Merge pull request #65 from pavanns/feat/uat-release-from-main
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@f5f1be79e1f6](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d)
+- Changes since 0.0.0-develop.32: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/808bba5969b30ee7974cb8b3614841f10a0acdd3...f5f1be79e1f6ba9bfcf8ff295740d0411fd49d4d
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.33` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.33.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.32
+
+<!-- source-commit: 808bba5969b30ee7974cb8b3614841f10a0acdd3 version: 0.0.0-develop.32 -->
+Published 2026-12-25. Archive SHA-256 `ec48d4bdb490179048ae613682dd6a9d1bc6da1db10b6426eb508e8e4721cb03`.
+
+- Change: Merge pull request #63 from arnavam/ci/add-checks
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@808bba5969b3](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/808bba5969b30ee7974cb8b3614841f10a0acdd3)
+- Changes since 0.0.0-develop.31: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/808bba5969b30ee7974cb8b3614841f10a0acdd3...808bba5969b30ee7974cb8b3614841f10a0acdd3
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.32` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.32.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.31
+
+<!-- source-commit: 808bba5969b30ee7974cb8b3614841f10a0acdd3 version: 0.0.0-develop.31 -->
+Published 2026-12-25. Archive SHA-256 `6440866505d1e9752b24f5c17aa07ef42db18c90e8794b6cd67bd2982e4059da`.
+
+- Change: Merge pull request #63 from arnavam/ci/add-checks
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@808bba5969b3](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/808bba5969b30ee7974cb8b3614841f10a0acdd3)
+- Changes since 0.0.0-develop.30: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/9dd5d230175a154e9b5b79e3093bf128ba007d78...808bba5969b30ee7974cb8b3614841f10a0acdd3
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.31` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.31.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.30
+
+<!-- source-commit: 9dd5d230175a154e9b5b79e3093bf128ba007d78 version: 0.0.0-develop.30 -->
+Published 2026-12-19. Archive SHA-256 `ba64ce1be5055d70553ef5c2e94cbab7562ed7352172c30e0b8458e0bd3a8555`.
+
+- Change: Merge pull request #61 from arnavam/ci/migrate-to-app-chart
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@9dd5d230175a](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/9dd5d230175a154e9b5b79e3093bf128ba007d78)
+- Changes since 0.0.0-develop.29: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/c7db2c81234e6184fdf1da7d086437f1eaaec6dd...9dd5d230175a154e9b5b79e3093bf128ba007d78
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.30` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.30.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.29
+
+<!-- source-commit: c7db2c81234e6184fdf1da7d086437f1eaaec6dd version: 0.0.0-develop.29 -->
+Published 2026-12-18. Archive SHA-256 `5e2fc48afb9a3c1a43a2c47a9ab9d9caa20ecc25e7f321a46b6d4264baa59410`.
+
+- Change: Merge pull request #59 from arnavam/feat/audit-manager-internal
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c7db2c81234e](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/c7db2c81234e6184fdf1da7d086437f1eaaec6dd)
+- Changes since 0.0.0-develop.28: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/0d4061b3ea45896493a837c4622ddda37f8eed60...c7db2c81234e6184fdf1da7d086437f1eaaec6dd
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.29` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.29.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.28
+
+<!-- source-commit: 0d4061b3ea45896493a837c4622ddda37f8eed60 version: 0.0.0-develop.28 -->
+Published 2026-12-17. Archive SHA-256 `e41a38e1a4e8ef6fcfb7d330d60ff7ec8fe90924ff539d524f0365ed727f48d2`.
+
+- Change: Merge pull request #57 from arnavam/feat/role-description
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@0d4061b3ea45](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/0d4061b3ea45896493a837c4622ddda37f8eed60)
+- Changes since 0.0.0-develop.27: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/1091e3a6aa3699218d95d12f20b73045e5875907...0d4061b3ea45896493a837c4622ddda37f8eed60
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.28` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.28.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.27
+
+<!-- source-commit: 1091e3a6aa3699218d95d12f20b73045e5875907 version: 0.0.0-develop.27 -->
+Published 2026-12-17. Archive SHA-256 `7b41d9a10fc655b06e25d64721f3699d75a2d6db445607c1c534adac27c339c8`.
+
+- Change: Merge pull request #53 from arnavam/feat/registry-permission-catalogue
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1091e3a6aa36](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/1091e3a6aa3699218d95d12f20b73045e5875907)
+- Changes since 0.0.0-develop.26: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/1091e3a6aa3699218d95d12f20b73045e5875907...1091e3a6aa3699218d95d12f20b73045e5875907
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.27` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.27.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.26
+
+<!-- source-commit: 1091e3a6aa3699218d95d12f20b73045e5875907 version: 0.0.0-develop.26 -->
+Published 2026-12-17. Archive SHA-256 `0ca14eb44309c1ddc03f4de0f440421548d2d628f46fb8e5c1a8b65fd7363e22`.
+
+- Change: Merge pull request #53 from arnavam/feat/registry-permission-catalogue
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@1091e3a6aa36](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/1091e3a6aa3699218d95d12f20b73045e5875907)
+- Changes since 0.0.0-develop.25: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/c5ed97569309eb3c9e8aff3a0393b6ab429ee82b...1091e3a6aa3699218d95d12f20b73045e5875907
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.26` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.26.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.0-develop.25
+
+<!-- source-commit: c5ed97569309eb3c9e8aff3a0393b6ab429ee82b version: 0.0.0-develop.25 -->
+Published 2026-12-15. Archive SHA-256 `a31d678d1a002b0e27e3844ebadd1d8b61b375fd1a59cc6076d783aa1aaa57b9`.
+
+- Change: Merge pull request #50 from Centre-for-Open-Societal-Systems/staging
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@c5ed97569309](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/c5ed97569309eb3c9e8aff3a0393b6ab429ee82b)
+- Changes since 0.0.0-develop.24: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/42471ed4a244a30de3723b2637a6cf3a1b623c1c...c5ed97569309eb3c9e8aff3a0393b6ab429ee82b
+
+| Values path | Image |
+| --- | --- |
+| `image` | `eoan/oan-identitygovernance-service/identitygovernance-service:0.0.0-develop.25` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-service-0.0.0-develop.25.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.24
 
 <!-- source-commit: 42471ed4a244a30de3723b2637a6cf3a1b623c1c version: 0.0.0-develop.24 -->

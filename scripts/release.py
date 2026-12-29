@@ -1,7 +1,7 @@
 """Version, package and record every chart whose source changed since its last release.
 
 Runs on main after a merge (.github/workflows/release.yaml). Each chart under
-charts/ and addons/registry-dashboards/ is fingerprinted and compared with the
+charts/, addons/registry-dashboards/ and addons/oan-dashboards/ is fingerprinted and compared with the
 fingerprint recorded for its current version's archive in releases/artifacts.json.
 A changed chart gets the next version (1.0.0-dev.16 -> 1.0.0-dev.17, stable
 1.0.0 -> 1.0.1), is packaged into repository/, added to index.yaml and
@@ -26,7 +26,8 @@ import tarfile
 
 from validate import ROOT, build_directory, digest, fingerprint, merge_index, package_chart, read
 
-CHARTS = sorted(ROOT.glob("charts/*/Chart.yaml")) + sorted(ROOT.glob("addons/registry-dashboards/*/Chart.yaml"))
+CHARTS = (sorted(ROOT.glob("charts/*/Chart.yaml")) + sorted(ROOT.glob("addons/registry-dashboards/*/Chart.yaml"))
+          + [ROOT / "addons/oan-dashboards/Chart.yaml"])
 PUBLIC = ROOT / "repository"
 ARTIFACTS = ROOT / "releases/artifacts.json"
 CHANGELOG = ROOT / "CHANGELOG.md"

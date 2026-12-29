@@ -71,6 +71,35 @@ mounted at `/srv/nfs` avoids that and can be resized.
 Use one directory per cluster. With grievance and A2C in separate clusters, each node
 serves its own `/srv/nfs/<cluster name>`.
 
+### A node that mounts its own export
+
+With the NFS server on an app node, that node is both NFS server and NFS client. This can
+deadlock. When the node reclaims memory, an `nfsd` thread can evict an NFS client inode and
+return its NFSv4 delegation to the same server. The thread then waits for another `nfsd`
+thread. If all threads (8 by default on Ubuntu) do this, every volume on `nfs-csi` hangs,
+PostgreSQL included. This stopped the QA cluster on 2026-12-25.
+
+On such a node, disable delegations and add `nfsd` threads:
+
+```sh
+printf 'fs.leases-enable = 0\n' > /etc/sysctl.d/99-nfs-loopback.conf
+sysctl -p /etc/sysctl.d/99-nfs-loopback.conf
+mkdir -p /etc/nfs.conf.d
+printf '[nfsd]\nthreads=64\n' > /etc/nfs.conf.d/99-nfsd-threads.conf
+echo 64 > /proc/fs/nfsd/threads
+```
+
+`fs.leases-enable=0` stops new delegations only. It also disables file leases for local
+processes on the node. To revert, delete both files, then run `sysctl -w fs.leases-enable=1`
+and `echo 8 > /proc/fs/nfsd/threads`.
+
+Signs of the deadlock: the kernel log shows `nfs: server <address> not responding`, the load
+average climbs while the disk is idle, and `cat /proc/<nfsd pid>/stack` shows
+`nfs4_proc_delegreturn`. The two commands that change the running node (`sysctl -w
+fs.leases-enable=0` and the write to `/proc/fs/nfsd/threads`) also clear a deadlock in
+progress, without a restart. Do not force-delete the PostgreSQL Pod: its blocked processes
+can still hold the data directory.
+
 ## 3. The cluster side
 
 Every node needs the NFS client (`nfs-common` on Debian and Ubuntu, `nfs-utils` on the

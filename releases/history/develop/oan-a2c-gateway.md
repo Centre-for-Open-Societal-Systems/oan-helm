@@ -2,6 +2,261 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.176
+
+<!-- source-commit: 0633b719143c41b2838c035f51dd0609887e05be version: 0.0.1-develop.176 -->
+Published 2026-12-29. Archive SHA-256 `bfa9e635a5c9d892d2a952faef0d1557fd0e7773132bf4cfebd234626eaba641`.
+
+- Change: Merge pull request #334 from arnavam/revert/332-331-webhook-conflict-refusal
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0633b719143c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0633b719143c41b2838c035f51dd0609887e05be)
+- Changes since 0.0.1-develop.175: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/ffe38fe0b86152ae0982f5744ad42e5b0c71ad3b...0633b719143c41b2838c035f51dd0609887e05be
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.176.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.175
+
+<!-- source-commit: ffe38fe0b86152ae0982f5744ad42e5b0c71ad3b version: 0.0.1-develop.175 -->
+Published 2026-12-29. Archive SHA-256 `fe33c14e146413663af004124d32c5cf861c385f142e4be6a863266d1d2ab225`.
+
+- Change: Merge pull request #332 from arnavam/fix/webhook-conflict-review-followups
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@ffe38fe0b861](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/ffe38fe0b86152ae0982f5744ad42e5b0c71ad3b)
+- Changes since 0.0.1-develop.161: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/8d3e2f5b0220eb0b752da46e1af6e05340606205...ffe38fe0b86152ae0982f5744ad42e5b0c71ad3b
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.175.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.161
+
+<!-- source-commit: 8d3e2f5b0220eb0b752da46e1af6e05340606205 version: 0.0.1-develop.161 -->
+Published 2026-12-26. Archive SHA-256 `3868680abe88b3d96cc4ae00c5633c524199a83ee40c5c6a7e58e2d3046e1beb`.
+
+- Change: Merge pull request #298 from arnavam/feat/rename-registration-number-to-tin
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@8d3e2f5b0220](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/8d3e2f5b0220eb0b752da46e1af6e05340606205)
+- Changes since 0.0.1-develop.160: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/c6e8801db660ea99c1378e06d1631abd451f5471...8d3e2f5b0220eb0b752da46e1af6e05340606205
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.161.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.160
+
+<!-- source-commit: c6e8801db660ea99c1378e06d1631abd451f5471 version: 0.0.1-develop.160 -->
+Published 2026-12-26. Archive SHA-256 `93727349f55a8dd847876cec326af43b2e47df4fca87f9453103130a097ed455`.
+
+- Change: Merge pull request #306 from arnavam/fix/profile-registry-phone
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@c6e8801db660](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/c6e8801db660ea99c1378e06d1631abd451f5471)
+- Changes since 0.0.1-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/b95004c8cbedbf0bff029609c5fe19384625b66c...c6e8801db660ea99c1378e06d1631abd451f5471
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.160.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.153
+
+<!-- source-commit: b95004c8cbedbf0bff029609c5fe19384625b66c version: 0.0.1-develop.153 -->
+Published 2026-12-26. Archive SHA-256 `880c19bae2dc37a1c561043b446b62f6bf1b9093f359848eacb6d2b137b79fb0`.
+
+- Change: Merge pull request #293 from arnavam/fix/da-visit-payload
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@b95004c8cbed](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/b95004c8cbedbf0bff029609c5fe19384625b66c)
+- Changes since 0.0.1-develop.147: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/90b7a79a1802285c05d168e69185e2109eb4f5e7...b95004c8cbedbf0bff029609c5fe19384625b66c
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.153.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.147
+
+<!-- source-commit: 90b7a79a1802285c05d168e69185e2109eb4f5e7 version: 0.0.1-develop.147 -->
+Published 2026-12-25. Archive SHA-256 `c4d58faef5dbc1a0a8b3eb3e64c67ae1f60332318ddd2dad5f7f48ef8e8b647e`.
+
+- Change: Merge pull request #282 from arnavam/feat/desk-admin-access
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@90b7a79a1802](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/90b7a79a1802285c05d168e69185e2109eb4f5e7)
+- Changes since 0.0.1-develop.143: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/fcb86131848bc7942993406c118e9251e96cad62...90b7a79a1802285c05d168e69185e2109eb4f5e7
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.147.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.143
+
+<!-- source-commit: fcb86131848bc7942993406c118e9251e96cad62 version: 0.0.1-develop.143 -->
+Published 2026-12-25. Archive SHA-256 `68ee06d421b2e232d78a36ed33dc57b0b9606bd39ac0ce9f336473d33b99986a`.
+
+- Change: Merge pull request #273 from pavanns/feat/uat-release-from-main
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@fcb86131848b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/fcb86131848bc7942993406c118e9251e96cad62)
+- Changes since 0.0.1-develop.136: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b...fcb86131848bc7942993406c118e9251e96cad62
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.143.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.136
+
+<!-- source-commit: 9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b version: 0.0.1-develop.136 -->
+Published 2026-12-24. Archive SHA-256 `a83202bf126232a5110cf340c468577e3387040c8669dc66a23b1ca1ab233a5e`.
+
+- Change: Merge pull request #271 from arnavam/feat/lead-voice-note-download
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@9636ed4e6b6b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b)
+- Changes since 0.0.1-develop.133: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869...9636ed4e6b6b8b6331423921e2bcdb21eadf2f1b
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.136.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.133
+
+<!-- source-commit: 618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869 version: 0.0.1-develop.133 -->
+Published 2026-12-24. Archive SHA-256 `6c236b463f456f04f80fbe3164b3f7560c8c7ee37c9651d3e8db8f0570bbdeb6`.
+
+- Change: Merge pull request #269 from arnavam/fix/farmer-data-exposure
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@618a8345be8a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869)
+- Changes since 0.0.1-develop.132: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0c26f1245fe6d2988fb72511b141bebe2290d00a...618a8345be8a60a8ba6e3a6f2c5925e2ff0aa869
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.133.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.132
+
+<!-- source-commit: 0c26f1245fe6d2988fb72511b141bebe2290d00a version: 0.0.1-develop.132 -->
+Published 2026-12-24. Archive SHA-256 `0891a8e95c7163e98c78eb787daac6bbad0e0fa0d50dedeecf6f3f30decf578f`.
+
+- Change: Merge pull request #268 from arnavam/refactor/openapi-from-routes
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0c26f1245fe6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0c26f1245fe6d2988fb72511b141bebe2290d00a)
+- Changes since 0.0.1-develop.130: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/c408259904e1778224b5d0a6be9b23aead84f73b...0c26f1245fe6d2988fb72511b141bebe2290d00a
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.132.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.130
+
+<!-- source-commit: c408259904e1778224b5d0a6be9b23aead84f73b version: 0.0.1-develop.130 -->
+Published 2026-12-24. Archive SHA-256 `b84e6ec606093307829177316cd7af37c8a3223768310b472de24aff93e21c28`.
+
+- Change: Merge pull request #267 from arnavam/feat/bank-admin-loan-webhook
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@c408259904e1](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/c408259904e1778224b5d0a6be9b23aead84f73b)
+- Changes since 0.0.1-develop.128: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/1ed9f5c0b0633f93b8d740f6649beab4b5a0469c...c408259904e1778224b5d0a6be9b23aead84f73b
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.130.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.128
+
+<!-- source-commit: 1ed9f5c0b0633f93b8d740f6649beab4b5a0469c version: 0.0.1-develop.128 -->
+Published 2026-12-24. Archive SHA-256 `8aa6265b411f489b5bef487a1a0789bd07e73149ae3ad11f1434706706609aa7`.
+
+- Change: Merge pull request #259 from arnavam/feat/da-services-visits
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@1ed9f5c0b063](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/1ed9f5c0b0633f93b8d740f6649beab4b5a0469c)
+- Changes since 0.0.1-develop.127: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/4a16d21978c059c771314b01485ddab6e173592f...1ed9f5c0b0633f93b8d740f6649beab4b5a0469c
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.128.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.127
+
+<!-- source-commit: 4a16d21978c059c771314b01485ddab6e173592f version: 0.0.1-develop.127 -->
+Published 2026-12-24. Archive SHA-256 `7f567f1ae9030ec80c455417b36078af8450dea231b25085bc43921a70eadbef`.
+
+- Change: Merge pull request #264 from arnavam/fix/da-held-leads-username
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@4a16d21978c0](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/4a16d21978c059c771314b01485ddab6e173592f)
+- Changes since 0.0.1-develop.124: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0efb82da19385b32f22f90cee8233b094b0e9d16...4a16d21978c059c771314b01485ddab6e173592f
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.127.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.124
+
+<!-- source-commit: 0efb82da19385b32f22f90cee8233b094b0e9d16 version: 0.0.1-develop.124 -->
+Published 2026-12-23. Archive SHA-256 `e2b9f2638de853b76e011b3eaea8125d6ab23bfc68b8167e2c34fdc96ad3ab95`.
+
+- Change: Merge pull request #260 from arnavam/refactor/remove-local-bank-staff
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0efb82da1938](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0efb82da19385b32f22f90cee8233b094b0e9d16)
+- Changes since 0.0.1-develop.122: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/80cf2e2d0aaa68910a9bad54d056d06ac3254ac9...0efb82da19385b32f22f90cee8233b094b0e9d16
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.124.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.122
+
+<!-- source-commit: 80cf2e2d0aaa68910a9bad54d056d06ac3254ac9 version: 0.0.1-develop.122 -->
+Published 2026-12-23. Archive SHA-256 `3469762d5daa2badfe6d226a5e3a9d1b3decbab5c70605211a3074c73135791b`.
+
+- Change: Merge pull request #257 from arnavam/feat/lead-freeze-and-app-mismatch
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@80cf2e2d0aaa](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/80cf2e2d0aaa68910a9bad54d056d06ac3254ac9)
+- Changes since 0.0.1-develop.108: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/bdb40066e6bec783dcdba1014b2d27cd43bea744...80cf2e2d0aaa68910a9bad54d056d06ac3254ac9
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.122.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.108
+
+<!-- source-commit: bdb40066e6bec783dcdba1014b2d27cd43bea744 version: 0.0.1-develop.108 -->
+Published 2026-12-19. Archive SHA-256 `2b6b74de8445dc6050437df726099351316090c47ef2746767307fe6e7074134`.
+
+- Change: Merge pull request #242 from arnavam/feat/dashboard-access-check
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@bdb40066e6be](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/bdb40066e6bec783dcdba1014b2d27cd43bea744)
+- Changes since 0.0.1-develop.102: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/87723b752b27b1a4fe4ef7afa01f256da956a0bf...bdb40066e6bec783dcdba1014b2d27cd43bea744
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.108.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.102
+
+<!-- source-commit: 87723b752b27b1a4fe4ef7afa01f256da956a0bf version: 0.0.1-develop.102 -->
+Published 2026-12-15. Archive SHA-256 `a1d9495177f8031ac8cda027fcaec962a39714a9ba1d6f9003ba4941b5289b16`.
+
+- Change: Merge pull request #231 from dhruvbhatt701/fix/A2C-562-farmer-save-draft
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c@87723b752b27](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/commit/87723b752b27b1a4fe4ef7afa01f256da956a0bf)
+- Changes since 0.0.1-develop.101: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c/compare/881a623bb5169b36a3a6bf66460a9bdb798ca82c...87723b752b27b1a4fe4ef7afa01f256da956a0bf
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.102.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.101
 
 <!-- source-commit: 881a623bb5169b36a3a6bf66460a9bdb798ca82c version: 0.0.1-develop.101 -->

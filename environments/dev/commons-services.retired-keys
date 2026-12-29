@@ -5,3 +5,6 @@
 # A hand-set seed image (master-data-db-seed 8c99b63725d7-mds-e569a59b). The chart's default seed image carries the
 # same pack (mds-e569a59b) from a later build; New Dev follows the chart from the first Jenkins delivery on.
 master-data.geoSeed.image
+# Audit Manager VirtualService removed in PR #429; no public route.
+openg2p-audit-manager.auditManager.istio.virtualservice.gateway
+openg2p-audit-manager.global.auditManagerHostname

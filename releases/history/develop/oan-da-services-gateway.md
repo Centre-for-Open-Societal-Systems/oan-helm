@@ -2,6 +2,426 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.176
+
+<!-- source-commit: 6db4ee6a1d85260cfca0f3a965a8dfc9de306669 version: 0.0.11-develop.176 -->
+Published 2026-12-29. Archive SHA-256 `cba21e8ed47007517207a16af616fa4ffc89e0069083584f5a4b37e21fca7d7e`.
+
+- Change: Merge pull request #247 from VSV-Coders/feat/da-clients-and-visit-fixes
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6db4ee6a1d85](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6db4ee6a1d85260cfca0f3a965a8dfc9de306669)
+- Changes since 0.0.11-develop.175: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4...6db4ee6a1d85260cfca0f3a965a8dfc9de306669
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.176.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.175
+
+<!-- source-commit: 9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4 version: 0.0.11-develop.175 -->
+Published 2026-12-28. Archive SHA-256 `5255a77aff52178f17cba0e99e04adff54ed5ee3ba1d5f7a0b869e9224a4b69d`.
+
+- Change: Merge pull request #244 from pushkar-srivastava-oan/feature/voice-grievance-skip-duplicate-check
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@9fb5b8f7f252](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4)
+- Changes since 0.0.11-develop.174: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/9a8c78163a28fe923b442054c920017096d68320...9fb5b8f7f25202f5e6cdd66fa617c3c9d72481d4
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.175.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.174
+
+<!-- source-commit: 9a8c78163a28fe923b442054c920017096d68320 version: 0.0.11-develop.174 -->
+Published 2026-12-28. Archive SHA-256 `c680ae3f70e589c268f561cda29c2a85710d9b1f61653b50d0cd07f06dd00449`.
+
+- Change: Merge pull request #242 from Nikky-05/feat/amharic-translations
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@9a8c78163a28](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/9a8c78163a28fe923b442054c920017096d68320)
+- Changes since 0.0.11-develop.172: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c0c24564e586a7e52a3a9b4069c263a2140c1bd4...9a8c78163a28fe923b442054c920017096d68320
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.174.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.172
+
+<!-- source-commit: c0c24564e586a7e52a3a9b4069c263a2140c1bd4 version: 0.0.11-develop.172 -->
+Published 2026-12-28. Archive SHA-256 `7d4a98b53c4af57f6851b2623e05485c7a9db31f17d2db5767dd7a6f48e878cc`.
+
+- Change: Merge pull request #241 from VSV-Coders/feat/registry-intake-error-messages
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@c0c24564e586](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/c0c24564e586a7e52a3a9b4069c263a2140c1bd4)
+- Changes since 0.0.11-develop.171: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/99b4ffb636004bcc28ddb92814a83c1aee5a4ccc...c0c24564e586a7e52a3a9b4069c263a2140c1bd4
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.172.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.171
+
+<!-- source-commit: 99b4ffb636004bcc28ddb92814a83c1aee5a4ccc version: 0.0.11-develop.171 -->
+Published 2026-12-28. Archive SHA-256 `9c76b1dcec4f08f006d791cef4d4e35fef9691ace3c70e86aaee1cbe70000f38`.
+
+- Change: Merge pull request #240 from VSV-Coders/fix/pcr-approve-error-message
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@99b4ffb63600](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/99b4ffb636004bcc28ddb92814a83c1aee5a4ccc)
+- Changes since 0.0.11-develop.170: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/13d0d3acdf30f89b87d85cb82b625369ae525981...99b4ffb636004bcc28ddb92814a83c1aee5a4ccc
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.171.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.170
+
+<!-- source-commit: 13d0d3acdf30f89b87d85cb82b625369ae525981 version: 0.0.11-develop.170 -->
+Published 2026-12-28. Archive SHA-256 `6cb6f537148032e820ddaf5446d130273f5d50256f426679d4a1d874bdf062c1`.
+
+- Change: Merge pull request #239 from VSV-Coders/feat/farmers-record-status
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@13d0d3acdf30](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/13d0d3acdf30f89b87d85cb82b625369ae525981)
+- Changes since 0.0.11-develop.169: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/160e8cc7b7bc2ae1d0254ae3d2cd6176f2c7d441...13d0d3acdf30f89b87d85cb82b625369ae525981
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.170.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.169
+
+<!-- source-commit: 160e8cc7b7bc2ae1d0254ae3d2cd6176f2c7d441 version: 0.0.11-develop.169 -->
+Published 2026-12-28. Archive SHA-256 `2897420886cb8526cf835648f27d6bdf208b67b5d84b93a53229b3cb15a25a15`.
+
+- Change: Merge pull request #236 from VSV-Coders/feat/registry-intake-plans
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@160e8cc7b7bc](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/160e8cc7b7bc2ae1d0254ae3d2cd6176f2c7d441)
+- Changes since 0.0.11-develop.168: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6494fe723550856af65921f9867379029fd22751...160e8cc7b7bc2ae1d0254ae3d2cd6176f2c7d441
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.169.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.168
+
+<!-- source-commit: 6494fe723550856af65921f9867379029fd22751 version: 0.0.11-develop.168 -->
+Published 2026-12-27. Archive SHA-256 `6250bac09f8ee98e46723d09aaec16ee47c3bca3acbdf47281ccbdee66455fb4`.
+
+- Change: Merge pull request #233 from arnavam/chore/apisix-delegated-users
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6494fe723550](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6494fe723550856af65921f9867379029fd22751)
+- Changes since 0.0.11-develop.165: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/460fca1c986d8efbb8589dc2c9384ce21e392284...6494fe723550856af65921f9867379029fd22751
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.168.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.165
+
+<!-- source-commit: 460fca1c986d8efbb8589dc2c9384ce21e392284 version: 0.0.11-develop.165 -->
+Published 2026-12-24. Archive SHA-256 `f7bef303b25ad3ac78adc9969c614e1a8615783a65b684bc16f27b72d003dc86`.
+
+- Change: Merge pull request #231 from VSV-Coders/feat/visit-plot-ref-optional
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@460fca1c986d](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/460fca1c986d8efbb8589dc2c9384ce21e392284)
+- Changes since 0.0.11-develop.163: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/4d3a01844a5b0f36b0428544b33866ef24091748...460fca1c986d8efbb8589dc2c9384ce21e392284
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.165.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.163
+
+<!-- source-commit: 4d3a01844a5b0f36b0428544b33866ef24091748 version: 0.0.11-develop.163 -->
+Published 2026-12-23. Archive SHA-256 `fc22c40e1be7d2cc577da8e123cd50c876d27389a69d0686c9a1da495a6f2f4a`.
+
+- Change: Merge pull request #227 from VSV-Coders/feat/telegram-delivery
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@4d3a01844a5b](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/4d3a01844a5b0f36b0428544b33866ef24091748)
+- Changes since 0.0.11-develop.160: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/e622eb75389a7f692fa5e3568c64a5b3a7f5e406...4d3a01844a5b0f36b0428544b33866ef24091748
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.163.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.160
+
+<!-- source-commit: e622eb75389a7f692fa5e3568c64a5b3a7f5e406 version: 0.0.11-develop.160 -->
+Published 2026-12-23. Archive SHA-256 `c59372018dbd48f8c9d1b8882040cd76eda38cd55360ca20887f16b0ea679e87`.
+
+- Change: Merge pull request #223 from VSV-Coders/feat/da-hierarchy-status-reports-to
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@e622eb75389a](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/e622eb75389a7f692fa5e3568c64a5b3a7f5e406)
+- Changes since 0.0.11-develop.159: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6bebb0a7fec2aab8e8b991b667d6cacf75450439...e622eb75389a7f692fa5e3568c64a5b3a7f5e406
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.160.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.159
+
+<!-- source-commit: 6bebb0a7fec2aab8e8b991b667d6cacf75450439 version: 0.0.11-develop.159 -->
+Published 2026-12-23. Archive SHA-256 `de798d36a0607b89a8cc6d43e22d6da7e78f426841cd49af5e31216ee5de40fd`.
+
+- Change: Merge pull request #221 from pushkar-srivastava-oan/grievance-list-sorting
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6bebb0a7fec2](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6bebb0a7fec2aab8e8b991b667d6cacf75450439)
+- Changes since 0.0.11-develop.158: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6886afc3f8d50d3412d46114a8b99c24f3480633...6bebb0a7fec2aab8e8b991b667d6cacf75450439
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.159.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.158
+
+<!-- source-commit: 6886afc3f8d50d3412d46114a8b99c24f3480633 version: 0.0.11-develop.158 -->
+Published 2026-12-23. Archive SHA-256 `2b32b9a3839fb10d996eca847f9f4991efb12b724f28be98f5feb1dd9f296b7b`.
+
+- Change: Merge pull request #220 from Nikky-05/chore/remove-unused-apis
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6886afc3f8d5](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6886afc3f8d50d3412d46114a8b99c24f3480633)
+- Changes since 0.0.11-develop.155: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/152ff74fd4ed6044a7fb60a7b0dc665965b49e12...6886afc3f8d50d3412d46114a8b99c24f3480633
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.158.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.155
+
+<!-- source-commit: 152ff74fd4ed6044a7fb60a7b0dc665965b49e12 version: 0.0.11-develop.155 -->
+Published 2026-12-22. Archive SHA-256 `5436580647841b4acfec76736bc578a8b505d883212598a120b84ba7c447cdc8`.
+
+- Change: Merge pull request #217 from pushkar-srivastava-oan/feat/visit-plot-conflict-split-schedule-geo
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@152ff74fd4ed](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/152ff74fd4ed6044a7fb60a7b0dc665965b49e12)
+- Changes since 0.0.11-develop.154: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/8c97905c7d6816864d30a92041530debb0a9cca8...152ff74fd4ed6044a7fb60a7b0dc665965b49e12
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.155.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.154
+
+<!-- source-commit: 8c97905c7d6816864d30a92041530debb0a9cca8 version: 0.0.11-develop.154 -->
+Published 2026-12-21. Archive SHA-256 `51a2fe263928a087e0705c67c5e25e48b0330f760a10c463ee0f859b0607872d`.
+
+- Change: Merge pull request #218 from VSV-Coders/refactor/farmer-count-woreda-jobs
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@8c97905c7d68](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/8c97905c7d6816864d30a92041530debb0a9cca8)
+- Changes since 0.0.11-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/211301e9dd0f6be3aa47de03d86e0852f55aaf51...8c97905c7d6816864d30a92041530debb0a9cca8
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.154.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.153
+
+<!-- source-commit: 211301e9dd0f6be3aa47de03d86e0852f55aaf51 version: 0.0.11-develop.153 -->
+Published 2026-12-21. Archive SHA-256 `6da310322600102a86bce7d7dd6b5e3438e0c698fb74d906c3f4e5863d677e06`.
+
+- Change: Merge pull request #213 from Nikky-05/feat/model-farmer-eligibility
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@211301e9dd0f](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/211301e9dd0f6be3aa47de03d86e0852f55aaf51)
+- Changes since 0.0.11-develop.152: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/8a21de1bb251bb8ab4bfb14302c46d457eac130d...211301e9dd0f6be3aa47de03d86e0852f55aaf51
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.153.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.152
+
+<!-- source-commit: 8a21de1bb251bb8ab4bfb14302c46d457eac130d version: 0.0.11-develop.152 -->
+Published 2026-12-21. Archive SHA-256 `1b513d5e052bf7839799312a5b47b46312f830dac5c953c60619e33ca68b304a`.
+
+- Change: Merge pull request #216 from pushkar-srivastava-oan/gathering-sms-skip-unregistered-mobile
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@8a21de1bb251](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/8a21de1bb251bb8ab4bfb14302c46d457eac130d)
+- Changes since 0.0.11-develop.151: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/18d1aa89161d3944c0cbc1f9f2f228f9857f74b6...8a21de1bb251bb8ab4bfb14302c46d457eac130d
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.152.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.151
+
+<!-- source-commit: 18d1aa89161d3944c0cbc1f9f2f228f9857f74b6 version: 0.0.11-develop.151 -->
+Published 2026-12-21. Archive SHA-256 `929f8110a1f2eff75d0596d844b209b818277cd43960c388596bb333e2e5b4ad`.
+
+- Change: Merge pull request #215 from pushkar-srivastava-oan/feat/broadcast-approval-and-send-roles
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@18d1aa89161d](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/18d1aa89161d3944c0cbc1f9f2f228f9857f74b6)
+- Changes since 0.0.11-develop.150: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/bbf6fc303910108c80f8e0a7f8efe63b48046b1b...18d1aa89161d3944c0cbc1f9f2f228f9857f74b6
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.151.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.150
+
+<!-- source-commit: bbf6fc303910108c80f8e0a7f8efe63b48046b1b version: 0.0.11-develop.150 -->
+Published 2026-12-17. Archive SHA-256 `597d4a5f0fb644462327314d9303fae5e70a760bafcd6cfec61b423cd83b0124`.
+
+- Change: Merge pull request #211 from VSV-Coders/chore/apisix-gateway-routes
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@bbf6fc303910](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/bbf6fc303910108c80f8e0a7f8efe63b48046b1b)
+- Changes since 0.0.11-develop.149: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6e78359b3d4c08ffeafb05dbbbb32502da3049eb...bbf6fc303910108c80f8e0a7f8efe63b48046b1b
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.150.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.149
+
+<!-- source-commit: 6e78359b3d4c08ffeafb05dbbbb32502da3049eb version: 0.0.11-develop.149 -->
+Published 2026-12-17. Archive SHA-256 `35b4f50cdd88706c27ef5ff173c5ecd30283177e07bef6474409fc3987fa8333`.
+
+- Change: Merge pull request #209 from pushkar-srivastava-oan/feat/visit-gathering-inline-sms-queue
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6e78359b3d4c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6e78359b3d4c08ffeafb05dbbbb32502da3049eb)
+- Changes since 0.0.11-develop.148: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/940acd36ef534bf15034b03a38d9f2bfd3ac2799...6e78359b3d4c08ffeafb05dbbbb32502da3049eb
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.149.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.148
+
+<!-- source-commit: 940acd36ef534bf15034b03a38d9f2bfd3ac2799 version: 0.0.11-develop.148 -->
+Published 2026-12-17. Archive SHA-256 `7971868fc9ff1e363d7420c0a6d22ff421465bd450985fc6d907c89b0db4f472`.
+
+- Change: Merge pull request #208 from VSV-Coders/DA-529
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@940acd36ef53](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/940acd36ef534bf15034b03a38d9f2bfd3ac2799)
+- Changes since 0.0.11-develop.147: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/a5b9500af41c3f04fb36e9d24a458fa251709abb...940acd36ef534bf15034b03a38d9f2bfd3ac2799
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.148.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.147
+
+<!-- source-commit: a5b9500af41c3f04fb36e9d24a458fa251709abb version: 0.0.11-develop.147 -->
+Published 2026-12-17. Archive SHA-256 `bbdf748d1b4313a2818d6390684a2d52402007f9c83a9251ee39fa2d9b92ce95`.
+
+- Change: Merge pull request #204 from pushkar-srivastava-oan/feat/broadcast-garage-evidence
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@a5b9500af41c](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/a5b9500af41c3f04fb36e9d24a458fa251709abb)
+- Changes since 0.0.11-develop.146: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/5790f9646dc4dd5e5c53f622787b2f080bb7c6a6...a5b9500af41c3f04fb36e9d24a458fa251709abb
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.147.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.146
+
+<!-- source-commit: 5790f9646dc4dd5e5c53f622787b2f080bb7c6a6 version: 0.0.11-develop.146 -->
+Published 2026-12-17. Archive SHA-256 `8d355756be5006a9a79bd5fcb8b79c9cd36728420a9e560ddd3c26be4083e2a9`.
+
+- Change: Merge pull request #206 from VSV-Coders/DA-529
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@5790f9646dc4](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/5790f9646dc4dd5e5c53f622787b2f080bb7c6a6)
+- Changes since 0.0.11-develop.144: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/45efc68b4495d70f3d25ab046f6ddbc80a62685d...5790f9646dc4dd5e5c53f622787b2f080bb7c6a6
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.146.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.144
+
+<!-- source-commit: 45efc68b4495d70f3d25ab046f6ddbc80a62685d version: 0.0.11-develop.144 -->
+Published 2026-12-16. Archive SHA-256 `1aa7ab000fc8378c5e5782f34624d5aaf12199624626ea7bece38bb5bb1b79d3`.
+
+- Change: Merge pull request #201 from Nikky-05/feat/broadcast-sent-list
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@45efc68b4495](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/45efc68b4495d70f3d25ab046f6ddbc80a62685d)
+- Changes since 0.0.11-develop.143: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/824b0ed4298070b27d82e0fb1fe73a58c9cc144d...45efc68b4495d70f3d25ab046f6ddbc80a62685d
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.144.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.143
+
+<!-- source-commit: 824b0ed4298070b27d82e0fb1fe73a58c9cc144d version: 0.0.11-develop.143 -->
+Published 2026-12-16. Archive SHA-256 `0e154a9058cc8837ab16147969473c8e5572d4d2f28dfbdfcb601d4dda8c622c`.
+
+- Change: Merge pull request #203 from VSV-Coders/DA-529
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@824b0ed42980](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/824b0ed4298070b27d82e0fb1fe73a58c9cc144d)
+- Changes since 0.0.11-develop.142: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/41d9e6e85926e6535ec40583894fae0440f62449...824b0ed4298070b27d82e0fb1fe73a58c9cc144d
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.143.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.142
+
+<!-- source-commit: 41d9e6e85926e6535ec40583894fae0440f62449 version: 0.0.11-develop.142 -->
+Published 2026-12-16. Archive SHA-256 `2670f8befa8e741daff5fc00f1fac1f659a6de37ad62434a3f528ee4356b04e3`.
+
+- Change: Merge pull request #202 from pushkar-srivastava-oan/feat/grievance-contact-email
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@41d9e6e85926](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/41d9e6e85926e6535ec40583894fae0440f62449)
+- Changes since 0.0.11-develop.141: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/0aff7db91f57f41e0eed6b8e6a0cbb20535883fa...41d9e6e85926e6535ec40583894fae0440f62449
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.142.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.141
+
+<!-- source-commit: 0aff7db91f57f41e0eed6b8e6a0cbb20535883fa version: 0.0.11-develop.141 -->
+Published 2026-12-16. Archive SHA-256 `4a5897cad763391fac129530ba21e5a87db7bc3525bbd28b6b2d86614993f569`.
+
+- Change: Merge pull request #193 from pushkar-srivastava-oan/DA-517-da-reg-ser-edit-profile-executive-upload-profile-photo-error-message-on-click-of-save-button
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@0aff7db91f57](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/0aff7db91f57f41e0eed6b8e6a0cbb20535883fa)
+- Changes since 0.0.11-develop.140: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/f7be561ad22aff313c4fdbdc6947c706f40971ee...0aff7db91f57f41e0eed6b8e6a0cbb20535883fa
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.141.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.11-develop.140
+
+<!-- source-commit: f7be561ad22aff313c4fdbdc6947c706f40971ee version: 0.0.11-develop.140 -->
+Published 2026-12-16. Archive SHA-256 `b6fab602cc3e73d01fa76cc8cc32d24f8420c78a4b6c9b23fcf9f42cf75ab79b`.
+
+- Change: Merge pull request #197 from pushkar-srivastava-oan/feat/dashboard-geography-breakdown
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@f7be561ad22a](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/f7be561ad22aff313c4fdbdc6947c706f40971ee)
+- Changes since 0.0.11-develop.139: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/c6a3d11a73a430d0b154640876da7e38ad0f8d56...f7be561ad22aff313c4fdbdc6947c706f40971ee
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.140.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.139
 
 <!-- source-commit: c6a3d11a73a430d0b154640876da7e38ad0f8d56 version: 0.0.11-develop.139 -->

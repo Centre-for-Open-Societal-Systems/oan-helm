@@ -1,0 +1,15 @@
+# Values for the oan-audit-manager chart (charts/oan-audit-manager) on the oan_dev cluster, next to
+# oan-frappe-common. Release `audit-manager`, namespace `audit`. No route: services call
+#   http://audit-manager.audit.svc.cluster.local/v1/auditmanager/events
+# Needs Secret oan-frappe-common-db in namespace `audit`, a copy of the one in frappe-common:
+#   kubectl create namespace audit
+#   kubectl -n frappe-common get secret oan-frappe-common-db -o json \
+#     | jq '{apiVersion, kind, type, data, metadata: {name: .metadata.name}}' | kubectl -n audit apply -f -
+#   helm -n audit upgrade --install audit-manager oan-helm/oan-audit-manager --devel \
+#     -f environments/dev/values/oan-audit-manager.yaml
+
+kafka:
+  controller:
+    persistence:
+      # Named, as the shared PostgreSQL, so the volume does not move if the default StorageClass changes.
+      storageClass: nfs-csi

@@ -1,0 +1,10 @@
+# Values for the oan-audit-manager chart on QA. Release `audit-manager`, namespace `audit` (oan-namespace-guard.yaml
+# lets the identity governance service in and lets Audit Manager reach frappe-common). No route: services call
+#   http://audit-manager.audit.svc.cluster.local/v1/auditmanager/events
+# Needs Secret oan-frappe-common-db in namespace `audit`, a copy of the one in frappe-common (docs/qa-cluster.md).
+
+kafka:
+  controller:
+    persistence:
+      # Named, as the shared PostgreSQL, so the volume does not move if the default StorageClass changes.
+      storageClass: nfs-csi

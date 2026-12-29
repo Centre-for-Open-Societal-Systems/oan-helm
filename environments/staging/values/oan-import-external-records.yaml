@@ -1,0 +1,17 @@
+# Staging (QA, the registry-qa box) values for the oan-import-external-records chart. Release
+# `oan-import-external-records`, namespace `farmer-services`, next to the staging Farmer Registry (namespace farmer).
+# Deployed by the oan-import-external-records Jenkinsfile on `staging`: a merge from develop deploys the image develop
+# built from the same source tree (nothing is rebuilt), with these values, --reset-values and --atomic. The deployer
+# is farmer/farmer-ci (Jenkins credential staging-farmer-kubeconfig), allowed in the namespace by
+# environments/staging/rbac/farmer-services-deployer-rbac.yaml. Passwords are in the Secret
+# oan-import-external-records (charts/oan-import-external-records/README.md), never here.
+#
+# Nothing here sends to the registry: Send farmers to the Registry (g2p_ati_gen2_publish.enabled) is off at install
+# and is turned on in Imported Records -> Configurations -> Settings once agreed. The Partner API URL below is only
+# filled in when the parameter has no value yet. No public route: reach Odoo with kubectl port-forward.
+odoo:
+  settings:
+    g2p_ati_gen2_publish.partner_api_url: http://farmer-registry-partner-api.farmer.svc.cluster.local
+
+postgres:
+  storage: 10Gi

@@ -1,7 +1,9 @@
 import importlib.util
 import os
 from pathlib import Path
+import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest import mock
@@ -77,6 +79,10 @@ class IndexTests(unittest.TestCase):
         finally:
             promote_chart.run = real
 
+    def test_the_staging_channel_is_its_own_folder(self):
+        with mock.patch.object(promote_chart, "run", return_value="abc123\trefs/heads/main\n"):
+            self.assertTrue(promote_chart.channel("staging").endswith("/oan-helm/abc123/repository/staging/"))
+
 
 class TreeTests(unittest.TestCase):
     ENTRIES = [{"version": "2", "commit": "b"}, {"version": "1", "commit": "a"}]
@@ -88,6 +94,56 @@ class TreeTests(unittest.TestCase):
     def test_a_tree_develop_never_built_is_refused(self):
         with self.assertRaises(ValueError):
             promote_chart.built_from_tree(self.ENTRIES, "tree-c", {"a": "tree-a", "b": "tree-b"}.get)
+
+
+class SourceTreeTests(unittest.TestCase):
+    """A staging checkout holds only the staging branch, shallow: most source commits of the develop charts are absent."""
+
+    def setUp(self):
+        start = os.getcwd()
+        self.scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(self.scratch.cleanup)
+        self.addCleanup(os.chdir, start)
+        self.origin = Path(self.scratch.name) / "origin"
+        self.origin.mkdir()
+        self.git(self.origin, "init", "--quiet", "--initial-branch=develop")
+        self.develop = [self.commit("one"), self.commit("two")]
+        self.trees = [self.git(self.origin, "rev-parse", sha + "^{tree}") for sha in self.develop]
+        self.checkout = Path(self.scratch.name) / "checkout"
+        subprocess.run(["git", "clone", "--quiet", "--depth", "1", "--branch", "develop", self.origin.as_uri(),
+                        str(self.checkout)], check=True)
+        os.chdir(str(self.checkout))
+
+    @staticmethod
+    def git(folder, *command):
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.org",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.org")
+        return subprocess.run(["git", "-C", str(folder)] + list(command), check=True, env=env, stdout=subprocess.PIPE,
+                              universal_newlines=True).stdout.strip()
+
+    def commit(self, name):
+        (self.origin / "file").write_text(name)
+        self.git(self.origin, "add", "file")
+        self.git(self.origin, "commit", "--quiet", "-m", name)
+        return self.git(self.origin, "rev-parse", "HEAD")
+
+    def test_a_commit_missing_from_the_checkout_is_fetched(self):
+        self.assertEqual(subprocess.run(["git", "rev-parse", "--verify", "--quiet", self.develop[0] + "^{commit}"]).returncode, 1)
+        self.assertEqual(promote_chart.source_tree(self.develop[0]), self.trees[0])
+
+    def test_a_commit_that_cannot_be_fetched_is_skipped(self):
+        self.assertIsNone(promote_chart.source_tree("f" * 40))
+
+    def test_a_malformed_commit_is_skipped_without_calling_git(self):
+        for commit in ("--upload-pack=touch /tmp/x", "abc123", self.develop[0][:39], self.develop[0] + "0", ""):
+            with self.subTest(commit=commit), mock.patch.object(promote_chart.subprocess, "run") as run:
+                self.assertIsNone(promote_chart.source_tree(commit))
+                run.assert_not_called()
+
+    def test_the_chart_after_an_unfetchable_commit_is_still_found(self):
+        entries = [{"version": "3", "commit": "f" * 40}, {"version": "2", "commit": self.develop[0]}]
+        entry = promote_chart.built_from_tree(entries, self.trees[0], promote_chart.source_tree)
+        self.assertEqual(entry["version"], "2")
 
 
 class ImageTests(unittest.TestCase):
@@ -123,6 +179,112 @@ class StagingVersionTests(unittest.TestCase):
                 mock.patch.object(sys.modules["package_chart"], "derive_version", return_value="1.0.0-rc.554") as older:
             self.assertEqual(promote_chart.staging_version(folder), "1.0.0-rc.554")
         older.assert_called_once_with("staging")
+
+    def test_staging_version_from_develop_replaces_develop_tag_without_init_yaml(self):
+        with mock.patch.dict(os.environ, {"BUILD_NUMBER": "42"}):
+            self.assertEqual(
+                promote_chart._staging_version_from_develop("0.0.1-develop.106"),
+                "0.0.1-staging.42",
+            )
+
+
+class WaitForTreeTests(unittest.TestCase):
+    def _mock_index(self, bodies):
+        responses = [mock.MagicMock(read=mock.Mock(return_value=b.encode("utf-8"))) for b in bodies]
+        return mock.patch.object(promote_chart.urllib.request, "urlopen", side_effect=responses)
+
+    def test_returns_immediately_when_chart_is_already_published(self):
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
+                self._mock_index([INDEX]):
+            source, entry = promote_chart.wait_for_tree(
+                "openg2p-farmer", "tree-a", {"aaa": "tree-a", "bbb": "tree-b"}.get
+            )
+        self.assertEqual(source, "https://example.test/")
+        self.assertEqual(entry["version"], "0.0.0-develop.9")
+
+    def test_polls_until_develop_chart_is_published_when_tree_is_on_develop(self):
+        empty_index = "entries:\n  openg2p-farmer: []\n"
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
+                mock.patch.object(promote_chart, "_tree_on_branch", return_value=True), \
+                mock.patch.object(promote_chart.time, "sleep") as sleep, \
+                self._mock_index([empty_index, INDEX]):
+            _source, entry = promote_chart.wait_for_tree(
+                "openg2p-farmer", "tree-a", {"aaa": "tree-a", "bbb": "tree-b"}.get,
+                wait_seconds=60, poll_seconds=10,
+            )
+        self.assertEqual(entry["version"], "0.0.0-develop.9")
+        sleep.assert_called_once_with(10)
+
+    def test_fails_immediately_when_tree_is_not_on_develop(self):
+        empty_index = "entries:\n  openg2p-farmer: []\n"
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
+                mock.patch.object(promote_chart, "_tree_on_branch", return_value=False), \
+                mock.patch.object(promote_chart.time, "sleep") as sleep, \
+                self._mock_index([empty_index]):
+            with self.assertRaises(ValueError):
+                promote_chart.wait_for_tree(
+                    "openg2p-farmer", "tree-c", {"a": "tree-a"}.get,
+                    wait_seconds=60, poll_seconds=10,
+                )
+        sleep.assert_not_called()
+
+    def test_a_release_candidate_comes_from_a_staging_chart_and_not_from_an_older_candidate(self):
+        index = INDEX.replace("0.0.0-develop.10", "0.0.1-rc.3").replace("0.0.0-develop.9", "0.0.0-staging.9")
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/") as channel, \
+                self._mock_index([index]):
+            _source, entry = promote_chart.wait_for_tree(
+                "openg2p-farmer", "tree", {"aaa": "tree", "bbb": "tree"}.get, name="staging"
+            )
+        channel.assert_called_once_with("staging")
+        self.assertEqual(entry["version"], "0.0.0-staging.9")
+
+    def test_a_tree_staging_never_ran_is_refused(self):
+        with mock.patch.object(promote_chart, "channel", return_value="https://example.test/"), \
+                mock.patch.object(promote_chart, "_tree_on_branch", return_value=False) as on_branch, \
+                self._mock_index([INDEX]):
+            with self.assertRaisesRegex(ValueError, "no staging chart"):
+                promote_chart.wait_for_tree("openg2p-farmer", "tree-a", {"aaa": "tree-a"}.get, name="staging")
+        self.assertEqual(on_branch.call_args[1]["name"], "staging")
+
+    def test_promoting_from_staging_needs_a_version(self):
+        with mock.patch.object(promote_chart, "run", return_value="tree\n"):
+            with self.assertRaisesRegex(ValueError, "needs the version"):
+                promote_chart.promote(mock.Mock(chart="c", channel="staging", version=None))
+
+    def test_a_release_candidate_names_the_staging_chart_it_came_from(self):
+        packaged = []
+
+        def run(command, cwd=None):
+            if command[:2] == ["helm", "package"]:
+                packaged.append([(command[2] / name).read_text(encoding="utf-8") for name in ("Chart.yaml", "values.yaml")])
+            return "tree\n"
+
+        def download(url, target, digest):
+            self.assertTrue(url.endswith("/repository/staging/c-0.0.1-staging.2.tgz"))
+            with tempfile.TemporaryDirectory() as folder:
+                chart = Path(folder) / "c"
+                chart.mkdir()
+                (chart / "Chart.yaml").write_text(
+                    "annotations:\n  oan.org/promoted-from: 0.0.1-develop.1\n  oan.org/values-overlay: staging.yaml\nname: c\n",
+                    encoding="utf-8")
+                (chart / "values.yaml").write_text(VALUES, encoding="utf-8")
+                with tarfile.open(str(target), "w:gz") as bundle:
+                    bundle.add(str(chart), arcname="c")
+
+        entry = {"version": "0.0.1-staging.2", "commit": "aaa", "digest": "d1"}
+        with tempfile.TemporaryDirectory() as output, \
+                mock.patch.dict(os.environ, {"DRY_RUN": "1"}), \
+                mock.patch.object(promote_chart, "run", side_effect=run), \
+                mock.patch.object(promote_chart, "download", side_effect=download), \
+                mock.patch.object(promote_chart, "wait_for_tree", return_value=("https://example.test/repository/staging/", entry)):
+            promote_chart.promote(mock.Mock(
+                chart="c", release="rel", namespace="ns", overlay="uat.yaml", output=output, version="0.0.1-rc.7", channel="staging"))
+        metadata, values = packaged[0]
+        self.assertEqual(metadata.count("oan.org/promoted-from"), 1)
+        self.assertIn("0.0.1-staging.2", metadata)
+        self.assertIn("uat.yaml", metadata)
+        self.assertNotIn("staging.yaml", metadata)
+        self.assertIn("0.0.1-rc.7@" + DIGEST, values)
 
 
 if __name__ == "__main__":

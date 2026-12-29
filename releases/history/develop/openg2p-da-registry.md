@@ -2,6 +2,631 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.4-develop.48
+
+<!-- source-commit: 9e4b85a6c9ea6e8b0e80e4cc5507bb7d58801f92 version: 1.0.4-develop.48 -->
+Published 2026-12-29. Archive SHA-256 `4bfd14526137fdae882d50cc3d9ece0212d10abe5b57e853386f3c7c227fffef`.
+
+- Change: Add the missing common words to the language file (#142)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@9e4b85a6c9ea](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/9e4b85a6c9ea6e8b0e80e4cc5507bb7d58801f92)
+- Changes since 1.0.4-develop.47: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/b75b6845cf284b8498647338c1f1c914d9289162...9e4b85a6c9ea6e8b0e80e4cc5507bb7d58801f92
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.4-develop.48@sha256:eab29cb5891b26f4240cfaadf960c4e1e555833324eba13ac4fb19ee263ffee1` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.4-develop.48@sha256:8ae0912744fd7c5c2f1d518436cd53954a0365fc45b9f07d4e431a1ca43a5f6c` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.48@sha256:7e6ee7a84029e7187a8cf7f4569eeb4ad9835df5ea0394bef9012266c7eceb1b` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.48@sha256:7e6ee7a84029e7187a8cf7f4569eeb4ad9835df5ea0394bef9012266c7eceb1b` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.4-develop.48@sha256:44494b05c6eb45a35039bc30498ac5c9cb71711a69df533f53d1632063ac7c80` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.4-develop.48@sha256:b2d1588377eb15d0cf6d01aae2e8c675126b4dafe0b306e547bf65b9d6805f79` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.4-develop.48@sha256:a6146c7267b79abb7d70855c232afaa1a01a8523f0b7d9042ce4e2fb3a99767b` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.4-develop.48.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.4-develop.47
+
+<!-- source-commit: b75b6845cf284b8498647338c1f1c914d9289162 version: 1.0.4-develop.47 -->
+Published 2026-12-29. Archive SHA-256 `3ed44f31dfb2dbf37768be3759809bad2d3f4948d693eac8abe445c9b6601744`.
+
+- Change: Add a button that promotes a reviewed pull request (#141)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@b75b6845cf28](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/b75b6845cf284b8498647338c1f1c914d9289162)
+- Changes since 1.0.4-develop.46: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/9bbe2c2a0ede81f827fe39aedefcbddfd787f3fa...b75b6845cf284b8498647338c1f1c914d9289162
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.4-develop.47@sha256:688cff562786e17509cf667aa86873e484c9591e0051fd9149622a60c2482ef4` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.4-develop.47@sha256:e80ba5d3d8e07c1c4af50398830ce84d47facdf40ae0203c6f9a0fa34d472684` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.47@sha256:6c9fde7dc37ac5a1693af51e28d99be4d1bc6153ddb21796cb6033831f6d6610` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.47@sha256:6c9fde7dc37ac5a1693af51e28d99be4d1bc6153ddb21796cb6033831f6d6610` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.4-develop.47@sha256:cce770532191e3b067bc5754151427a0055e195611200374abb2aa8c861847a6` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.4-develop.47@sha256:268d23c5424175b6745e8074603085de797df9f8961e47acca7766b61f54b096` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.4-develop.47@sha256:361a5384ba14405e6a56df5189aca0afec5504c6d3c70c32151fb1b87f7736ae` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.4-develop.47.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.4-develop.46
+
+<!-- source-commit: 9bbe2c2a0ede81f827fe39aedefcbddfd787f3fa version: 1.0.4-develop.46 -->
+Published 2026-12-29. Archive SHA-256 `40a3766c8fdcac7f157a1dfd11ceae7ef0d3088d95ec1c4c758498f8cd11ec42`.
+
+- Change: Merge staging into develop (#140)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@9bbe2c2a0ede](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/9bbe2c2a0ede81f827fe39aedefcbddfd787f3fa)
+- Changes since 1.0.4-develop.45: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/1832b6712bf5f462987c286542b764d69dc3140e...9bbe2c2a0ede81f827fe39aedefcbddfd787f3fa
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.4-develop.46@sha256:a63f8cfd820d9f2cbf02e0ac8c66f288a420fb1a3e0c3bc90613eabda90c5340` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.4-develop.46@sha256:177cb5b0330ffd1a2fbcb679695c930d10c46ef532474b7c35ba2451d695157d` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.46@sha256:00eb687abe679c1d1dd0c21916f698cc4dbf7197b6f42a2e53f859351b3014a9` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.46@sha256:00eb687abe679c1d1dd0c21916f698cc4dbf7197b6f42a2e53f859351b3014a9` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.4-develop.46@sha256:fa1d9b82bce51bd9e249956925a3da97907b08e111eef9ad3ef4a228a51270b7` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.4-develop.46@sha256:965f75d187e609790c53cdf7c90066f1c568e86d3f9007bee5001613402998ca` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.4-develop.46@sha256:7bb0fcf3e85ce19784dafe91043af4c5abcf2b47769273dff3264b496dcba8e5` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.4-develop.46.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.4-develop.45
+
+<!-- source-commit: 1832b6712bf5f462987c286542b764d69dc3140e version: 1.0.4-develop.45 -->
+Published 2026-12-29. Archive SHA-256 `6cdc839cd080a64b8f7ec8afa4886fd87e4ff777754b5f90845758363e3b70f8`.
+
+- Change: Pin openg2p-data 228300d: ARTI header logo 32 px (#138)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@1832b6712bf5](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/1832b6712bf5f462987c286542b764d69dc3140e)
+- Changes since 1.0.4-develop.44: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/318879b92b87ebbb5f613c8cfb07ea4145011bd2...1832b6712bf5f462987c286542b764d69dc3140e
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.4-develop.45@sha256:2080789c045448150a451142cfb5a8c69072bb93406ffb587ce3ec1468ec84b1` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.4-develop.45@sha256:727a03c30dc92c7dbba08f2ff19be5babe5f08bf8fc001539194f8d4c5bad0dc` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.45@sha256:c272ef2dfe64454573603d15b5210db59dac7d35e0fee6a52134bec2a7f8bcd0` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.45@sha256:c272ef2dfe64454573603d15b5210db59dac7d35e0fee6a52134bec2a7f8bcd0` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.4-develop.45@sha256:9f22eef842b93239ce074f5d5bf0564048be73f6fb0dfd1dcdc8d4c3db7461b6` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.4-develop.45@sha256:043bc7e58044b6e46d82586da143de917b39a93bf5f962d3f441f9b40ec22c76` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.4-develop.45@sha256:e384d2c5133016d9a0a4fd3dacbc8a2c4df37dae88857947a2268f9c6af843b6` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.4-develop.45.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.4-develop.44
+
+<!-- source-commit: 318879b92b87ebbb5f613c8cfb07ea4145011bd2 version: 1.0.4-develop.44 -->
+Published 2026-12-28. Archive SHA-256 `79e5f7e0c9e8ffab9dafc904bd607c88ca00cd20c7481e6f253e5fc5a658a065`.
+
+- Change: chore: bump release version to 1.0.4
+- Source: [Centre-for-Open-Societal-Systems/da-registry@318879b92b87](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/318879b92b87ebbb5f613c8cfb07ea4145011bd2)
+- Changes since 1.0.3-develop.43: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/a8bee008775ac8f0a9d54616a9f83d5b8bf20540...318879b92b87ebbb5f613c8cfb07ea4145011bd2
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.4-develop.44@sha256:4859acb740b5cff432281ebe4178a3447d3143111968717c251c44bef3dec4a4` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.4-develop.44@sha256:7d87b223b5436fcdd1a339daa017827cd4e1a0175b552c62c059efdd58c85b6d` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.44@sha256:17671f7154eef8fdc922af8627f1bc45d7a483bbc3b12faaebe3e6077c6b92e3` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.4-develop.44@sha256:17671f7154eef8fdc922af8627f1bc45d7a483bbc3b12faaebe3e6077c6b92e3` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.4-develop.44@sha256:953bfd3cb27051f680f5a5eb1d4c63b936d4cef44d06afa89975e34edffbab4f` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.4-develop.44@sha256:35e7b5e0a5c69e7996c572d7640f27337b38b1cc9d5db6f860402a3fe9129129` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.4-develop.44@sha256:cff4fbcecc957f7f895c7a63eebe39f11c5304e2ef800a5a568a8695a194f0a8` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.4-develop.44.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.43
+
+<!-- source-commit: a8bee008775ac8f0a9d54616a9f83d5b8bf20540 version: 1.0.3-develop.43 -->
+Published 2026-12-27. Archive SHA-256 `6f4719247fccd8972747d5925f21aaa20bc1802fd835425333ec18b02c1e63fc`.
+
+- Change: Show Ethiopian dates beside Gregorian DA dates (#137)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@a8bee008775a](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/a8bee008775ac8f0a9d54616a9f83d5b8bf20540)
+- Changes since 1.0.3-develop.42: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/e87f9a23dd6a39db9ab3d5b0008d7ca13fad699f...a8bee008775ac8f0a9d54616a9f83d5b8bf20540
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.43@sha256:a04480c45713e3e6bc0a333a05ad81dfaf08005cfea95a94fdf9900cd52aaec7` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.43@sha256:2f58fe00d7709b1866822687ad35f4d7884b15b076889ef39f5c3fb4726cb257` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.43@sha256:9c6b41852d403696b9afde66baff138464062d4bb6eff8677551c8c20c1c4fb4` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.43@sha256:9c6b41852d403696b9afde66baff138464062d4bb6eff8677551c8c20c1c4fb4` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.43@sha256:cc6c45fcf5780c706e6e344cc53503c4c9df5edda2e576bc3ed33115fbee3e6f` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.43@sha256:f327a06fcca9793ee87a92b4f87fcbd122d28f1ee4a0143f54b32503197aa85b` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.43@sha256:e14ce999ba10cbce332bdebd9749ad230617ffce3bc7a3545f770d6cb74f97ee` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.43.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.42
+
+<!-- source-commit: e87f9a23dd6a39db9ab3d5b0008d7ca13fad699f version: 1.0.3-develop.42 -->
+Published 2026-12-27. Archive SHA-256 `f171894c2bda839ece9060cb074582c7f16c8b6897365229816ffed7ced32f91`.
+
+- Change: Pin openg2p-data 7c216d4 (#119): ARTI logo and tab icon (#136)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@e87f9a23dd6a](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/e87f9a23dd6a39db9ab3d5b0008d7ca13fad699f)
+- Changes since 1.0.3-develop.41: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/c67578a0e0dc4e0b72300f6b08c29e93d2f77cba...e87f9a23dd6a39db9ab3d5b0008d7ca13fad699f
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.42@sha256:4b3be290eb7fb6c6c1697ef76fcfefddd0db29fdd088873c525eaca85234c172` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.42@sha256:2e5667c490e2b6bdc0998a322c6cc4b1b1c9e8e0c5b7472ef765362e7251b48c` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.42@sha256:376a599a3bc1466e04416b95e75861867eaf6de79de6fe26e84af826d3d72b95` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.42@sha256:376a599a3bc1466e04416b95e75861867eaf6de79de6fe26e84af826d3d72b95` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.42@sha256:8a731ffd22373540c12ce70b5764c6b59cd4a81967a642241548d0f272427dd5` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.42@sha256:dce175708f48a77b749502016ec2f7bd6af1b0330041e191ff3d4a0fc6946cd4` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.42@sha256:7838178c82e440cfe6fb8f8537de12f99f881bbbaa18261c71d0c892529ea798` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.42.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.41
+
+<!-- source-commit: c67578a0e0dc4e0b72300f6b08c29e93d2f77cba version: 1.0.3-develop.41 -->
+Published 2026-12-27. Archive SHA-256 `8d74318e8500445b0309212c99f5b580da35fb36d63d85b22e4877836383ee45`.
+
+- Change: fix(staff-ui): ARTI logo and tab icon for the DA registry (#135)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@c67578a0e0dc](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/c67578a0e0dc4e0b72300f6b08c29e93d2f77cba)
+- Changes since 1.0.3-develop.40: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/79f2c3bca9748aeb9949a2dc8b61b1d3086ba0d6...c67578a0e0dc4e0b72300f6b08c29e93d2f77cba
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.41@sha256:748bff76c896585978bfb603146264cf1f30dd1d4f0d834461aa55c93e2d0df3` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.41@sha256:ac525fb7ba2a79213ae0094e262ecfd3d0e90b8e3acaf8bac866c8fa193ed568` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.41@sha256:f00da10da57eb1b9e09c6724b8e403b2e74cbe9dbaf1b755d739158699dcbd00` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.41@sha256:f00da10da57eb1b9e09c6724b8e403b2e74cbe9dbaf1b755d739158699dcbd00` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.41@sha256:6cf8ff0f64326bd15fd83a9f0cf66786e3b55d807d085c162aafb0b051a9837a` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.41@sha256:dc56f78e387c3ab9a049118b4999208ccd7dc08e923dec5c8cb997e09537e8f9` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.41@sha256:7ba84bfd79cc1a36c07c01e67b4e94896c1c36e2aea42b7245626bc565b9c60e` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.41.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.40
+
+<!-- source-commit: 79f2c3bca9748aeb9949a2dc8b61b1d3086ba0d6 version: 1.0.3-develop.40 -->
+Published 2026-12-24. Archive SHA-256 `5d78187f7549c0258e76e550432a63fc5ad9db87d5b1c645e2a907491d830cd1`.
+
+- Change: Merge pull request #134 from yash7473/feat/staff-keycloak-accounts
+- Source: [Centre-for-Open-Societal-Systems/da-registry@79f2c3bca974](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/79f2c3bca9748aeb9949a2dc8b61b1d3086ba0d6)
+- Changes since 1.0.3-develop.39: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/70a5b56b9e6e83236ace570aa533f2c5dfc8ca26...79f2c3bca9748aeb9949a2dc8b61b1d3086ba0d6
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.40@sha256:f39041692ebd2dc8427732bf3d2b238012495cd6ca167841c90e284b34c2b0b4` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.40@sha256:8c7367f3ff4e8e71702408ee8595e54899548df5a31720cfc2b2054903bc0463` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.40@sha256:3b5e887e2d626206fd7f90d1d652c94b2f6f33243c67b85ccdce6746be76b123` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.40@sha256:3b5e887e2d626206fd7f90d1d652c94b2f6f33243c67b85ccdce6746be76b123` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.40@sha256:7906b46a0ef7e291f5390178c019eabdffa4f43fd33f159b92f736d9b1f409a4` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.40@sha256:e06f2427619c6ede69ad8f6fbae61288adb2ed85a925c9f734939fe5cfffbc27` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.40@sha256:08a1880f360499a2917fb08ed800294b1107f597e36038a50a5c32cdcae82436` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.40.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.39
+
+<!-- source-commit: 70a5b56b9e6e83236ace570aa533f2c5dfc8ca26 version: 1.0.3-develop.39 -->
+Published 2026-12-23. Archive SHA-256 `ce1fdadb937bfff2f66796043cd298bc7127805f9033e7af02a5f0e4765f3fe2`.
+
+- Change: Add the registry developer guide and shared team skills (#133)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@70a5b56b9e6e](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/70a5b56b9e6e83236ace570aa533f2c5dfc8ca26)
+- Changes since 1.0.3-develop.38: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/3210241ee4fba5c7929828108d3d28cf9113c7ef...70a5b56b9e6e83236ace570aa533f2c5dfc8ca26
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.39@sha256:bc489bb8308c9050ddd4129cc286a362b79202c6450f0042d335706915079972` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.39@sha256:a1bd51cce40040ac22f92d476f2b517201fc732e7055c753019bf815cadd9518` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.39@sha256:75f9434884de80b9859be23f99ef69256bf5430beaf18d5bad095fed4b9944f5` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.39@sha256:75f9434884de80b9859be23f99ef69256bf5430beaf18d5bad095fed4b9944f5` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.39@sha256:76eb9715624fe88e464cd79e8a47a2571013c7211830623ec5aa1d43beec013a` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.39@sha256:bf4af91b1b1cb8564e4e07948afe47ce50e119bf4073e4115746ca5f41a3cacb` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.39@sha256:e00a094704e821b0d0fda0085ab4a4a0d7c55259edbd647d6041214d0307c94b` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.39.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.38
+
+<!-- source-commit: 3210241ee4fba5c7929828108d3d28cf9113c7ef version: 1.0.3-develop.38 -->
+Published 2026-12-23. Archive SHA-256 `036d612ecf85c476e88e7af11215d21c6502f217e21c56b96b122554c3f8259a`.
+
+- Change: Show the OAN tab icon in the DA staff portal (#132)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@3210241ee4fb](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/3210241ee4fba5c7929828108d3d28cf9113c7ef)
+- Changes since 1.0.3-develop.37: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/2d7c0f962ff7165ce146f7348da78255eb27dc05...3210241ee4fba5c7929828108d3d28cf9113c7ef
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.38@sha256:d1d6ce2560e4f9adbf28c23ede77c1ff95c421a09fe3c25e146e6509c9274a75` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.38@sha256:5ae8950988eed1f8d217a7fc82bf0aa4ad526106c32f11e771eee2e951b9523d` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.38@sha256:871b5ab36be899c4898d050ad5adaa7f381561d7d24fdef18f7faed25ffaa3ca` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.38@sha256:871b5ab36be899c4898d050ad5adaa7f381561d7d24fdef18f7faed25ffaa3ca` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.38@sha256:9f9dc4c6917749e19184eeebb92133659976b82022280420ad8d2c7c9bbb3528` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.38@sha256:1293bc1229b29e052577d48a081e529525d26938f4d184a3369fddc78e8ed455` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.38@sha256:2beab57ad8102471fbb3bf7ee580f4bcd47e2dc264e8e4ae8e99fbeee2dc6108` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.38.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.37
+
+<!-- source-commit: 2d7c0f962ff7165ce146f7348da78255eb27dc05 version: 1.0.3-develop.37 -->
+Published 2026-12-22. Archive SHA-256 `7ceb893874593a012d103e91b138d0bd7efd6c3924711c881aea357705512d91`.
+
+- Change: Test the ID generator database the chart renders (#118)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@2d7c0f962ff7](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/2d7c0f962ff7165ce146f7348da78255eb27dc05)
+- Changes since 1.0.3-develop.36: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/8f4f8db7f0bf858667d6c29de30c927cb36e89da...2d7c0f962ff7165ce146f7348da78255eb27dc05
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.37@sha256:bb79f14995ea90d8defc1892948a63ddb58b0fd5554c77392321b7c746614034` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.37@sha256:2d48d8186727e96fe4f6a0b6499367b4afde1a388eacc7e07eb63277abe8705a` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.37@sha256:643b2594f34d27d04a0f8ad449493f6bc23e178b181ff67dce0a58a479cd7ae6` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.37@sha256:643b2594f34d27d04a0f8ad449493f6bc23e178b181ff67dce0a58a479cd7ae6` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.37@sha256:082b23ac056f2ea3e2691d0b8485ee335c657366985d17c67b110136a1320f56` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.37@sha256:6ca8b3e529f52832240ccc0458464af177f5fd42cdb3ead83b5debf4b31ad319` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.37@sha256:f5be962854363cba8803e7feca5c3d78e62a36c3b403e2185ab0fdebef1e1a4c` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.37.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.36
+
+<!-- source-commit: 8f4f8db7f0bf858667d6c29de30c927cb36e89da version: 1.0.3-develop.36 -->
+Published 2026-12-22. Archive SHA-256 `2515ad83c89f13a00a1a7351b0ae38c0b5e528c705cd44c6e8954d8e11beb993`.
+
+- Change: Make a failed startup migration stop the DA pods (#116)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@8f4f8db7f0bf](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/8f4f8db7f0bf858667d6c29de30c927cb36e89da)
+- Changes since 1.0.3-develop.35: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/2c1558628d26440b495a91057eef91c2104bc50e...8f4f8db7f0bf858667d6c29de30c927cb36e89da
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.36@sha256:7871b0953f1eb377b3257a2203c8ff2262952bfb6851636445f2246ebdf8c393` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.36@sha256:a4d0fd5d36d892cbfba282d89c414b069f894e2d0208c791923e922cdbb95a85` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.36@sha256:a627f19cea4dfcf577c3eaca38127e3483defa350cf58aeab2cf36dcfd34ac14` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.36@sha256:a627f19cea4dfcf577c3eaca38127e3483defa350cf58aeab2cf36dcfd34ac14` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.36@sha256:c328aadba96854e504317359926ea7f1ad7f9582a2c665a61614d931e4d07e59` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.36@sha256:481911faec0bd86d6570a246514b07779284cde31a958d62164c15c1af02f893` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.36@sha256:7757a78b65bd0a6a8c216bc060e3773c41e60a4991906493895431d9e3db3071` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.36.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.3-develop.35
+
+<!-- source-commit: 2c1558628d26440b495a91057eef91c2104bc50e version: 1.0.3-develop.35 -->
+Published 2026-12-18. Archive SHA-256 `e6f5d30f3b60f17520f6250ab0ff9e8c0df5e067cebbe8dc66e72028d8262db8`.
+
+- Change: chore: bump release version to 1.0.3
+- Source: [Centre-for-Open-Societal-Systems/da-registry@2c1558628d26](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/2c1558628d26440b495a91057eef91c2104bc50e)
+- Changes since 1.0.2-develop.34: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/172f934ac2c0bd3d8ed4b2795ebfcb915e0f80e3...2c1558628d26440b495a91057eef91c2104bc50e
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.3-develop.35@sha256:abcbb0774c51d862115d3d4629e5c9728054fa7c00e48380eb1d4908b8a2156f` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.3-develop.35@sha256:c69ffb098f67c4dcfd42a4393249240efac1b44ebfbbd13197f3e9c2f9b2177f` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.35@sha256:415ac6e1de9eb0f440d84a6bea9d1cb49f37750185dd2420be1c675b65c2362c` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.3-develop.35@sha256:415ac6e1de9eb0f440d84a6bea9d1cb49f37750185dd2420be1c675b65c2362c` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.3-develop.35@sha256:be46a808f71bab62a3cfea6270dc624cdef73259096fa8a385cd7cd9bd4dbdb1` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.3-develop.35@sha256:45233ffa339c687fb6da1d7b6bbfe503313f2b363149b0cae7f10f3e2518317b` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.3-develop.35@sha256:4135e4b70977d4470ca70746a8e21e365fe3493348fc69d1ba320f30ebe0e5dc` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.3-develop.35.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.2-develop.34
+
+<!-- source-commit: 172f934ac2c0bd3d8ed4b2795ebfcb915e0f80e3 version: 1.0.2-develop.34 -->
+Published 2026-12-18. Archive SHA-256 `0d55b68ab7c1e740bf8051c84101104170ed3d77f401892184da14638a92ea7f`.
+
+- Change: Merge pull request #130 from yash7473/fix/id-generator-restart-on-id-types
+- Source: [Centre-for-Open-Societal-Systems/da-registry@172f934ac2c0](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/172f934ac2c0bd3d8ed4b2795ebfcb915e0f80e3)
+- Changes since 1.0.2-develop.33: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/28264abb1f0bd363f0dd34653fd091452f2f89cf...172f934ac2c0bd3d8ed4b2795ebfcb915e0f80e3
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.2-develop.34@sha256:714b9c684ed54789c2b8c9c4841567b9d9ebb82a435608c9c68642f6a18cd41a` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.2-develop.34@sha256:60f4b7698d805456b918deddfad03adee8f1df9d3d1a608277b9b6bdd9154093` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.2-develop.34@sha256:f8539f8615f11262442a4955f57d667e859ade1746741d415525c4b382c37bfe` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.2-develop.34@sha256:f8539f8615f11262442a4955f57d667e859ade1746741d415525c4b382c37bfe` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.2-develop.34@sha256:6daa1bee0a3cae83a1b90f685e39991607751ea78222a19931f55bfcdf6a81cb` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.2-develop.34@sha256:34b1945fefc543f0af2017d846f74f200d5dc7c92bc6872f825e01891abf22fb` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.2-develop.34@sha256:3a6115f5e293f2f998ea181559ca24db4a885df31fde23ff205164a61e9b34b1` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.2-develop.34.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.2-develop.33
+
+<!-- source-commit: 28264abb1f0bd363f0dd34653fd091452f2f89cf version: 1.0.2-develop.33 -->
+Published 2026-12-18. Archive SHA-256 `8eeebab8a0c2f0504a947897c1e2e7436cbae55a896108eddbbb9fdaee503eb9`.
+
+- Change: Give the Staff register its ID type in the chart, so a Staff record gets its Staff ID (#129)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@28264abb1f0b](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/28264abb1f0bd363f0dd34653fd091452f2f89cf)
+- Changes since 1.0.2-develop.32: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/d17b942eb2a97acffabcc1a1a08ed56563e37cae...28264abb1f0bd363f0dd34653fd091452f2f89cf
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.2-develop.33@sha256:1009e820abdc3c2003174f456c12f932d3488b86f3b8d09ec8f9de120803b250` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.2-develop.33@sha256:dcaa8494ffd1ce9489cb2e9e1b8ea635bdb81e852b0f6a044055156e9781e185` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.2-develop.33@sha256:6097fc46f98204f2211f47b21a19778df35d7806e33f89351247c2bf3b2d2c37` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.2-develop.33@sha256:6097fc46f98204f2211f47b21a19778df35d7806e33f89351247c2bf3b2d2c37` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.2-develop.33@sha256:025852607bfa18429110c9d72d9382d2ab6c307435a4d37ee3fb4a301095a261` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.2-develop.33@sha256:898464fa58a3993f312a0ad86953666b5812e0b63ddbf83a600b5099521da4c8` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.2-develop.33@sha256:c1a0b057f242fe123993ad932f4105270560be70c4d09da55f3b49486876760d` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.2-develop.33.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.2-develop.32
+
+<!-- source-commit: d17b942eb2a97acffabcc1a1a08ed56563e37cae version: 1.0.2-develop.32 -->
+Published 2026-12-16. Archive SHA-256 `8954424634adf3ee150a8f3b6cb81b58b307d470570a8a66ca1f12083bde6a53`.
+
+- Change: chore: bump release version to 1.0.2
+- Source: [Centre-for-Open-Societal-Systems/da-registry@d17b942eb2a9](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/d17b942eb2a97acffabcc1a1a08ed56563e37cae)
+- Changes since 1.0.1-develop.31: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/2a8d61c40f64315a787df1b7657c08862d256d86...d17b942eb2a97acffabcc1a1a08ed56563e37cae
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.2-develop.32@sha256:cdf9e3bdba6bd5978e223f168a386e7d780c5563faebce822a51a33f7f9565a6` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.2-develop.32@sha256:4066c818cf127084f5f259ae54714d9a510f436f0f0a336bb2ec5210a69f028a` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.2-develop.32@sha256:1fe36cd448442edd9b037b4cc78e0c70a63e24e807ca34e4dba6093411603329` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.2-develop.32@sha256:1fe36cd448442edd9b037b4cc78e0c70a63e24e807ca34e4dba6093411603329` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.2-develop.32@sha256:5362d58bdd4d4528d1d66b062bd90ef289c39fc913f180e408cac053eb8e5a4a` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.2-develop.32@sha256:0de7996b6a4e399a3eb89f457da9c23b593cdc05f0a901d0b01e0f12234bcf06` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.2-develop.32@sha256:3e3d49b91a3192785692ae818037618a441faea733db4c949b81f4ebf3f26c79` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.2-develop.32.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.1-develop.31
+
+<!-- source-commit: 2a8d61c40f64315a787df1b7657c08862d256d86 version: 1.0.1-develop.31 -->
+Published 2026-12-16. Archive SHA-256 `c1697f17eb38cddfd7afa95902317fccc852eddd0c6f391869de2ae31a6a00c3`.
+
+- Change: Merge pull request #127 from yash7473/fix/da-import-sheet-and-grandfather-name
+- Source: [Centre-for-Open-Societal-Systems/da-registry@2a8d61c40f64](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/2a8d61c40f64315a787df1b7657c08862d256d86)
+- Changes since 1.0.1-develop.30: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/7646b335bd63aeb5166cde1a9800a672c6daaa4d...2a8d61c40f64315a787df1b7657c08862d256d86
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.31@sha256:0c34adfb6e9dd8c0b0cce4f6dbd82efc8690b6b3a13b475516276d474c7ebb20` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.31@sha256:98eaf3ddfc5b449bcd924ffbae781db4c59eab9150ba1d3d770c42d326426cab` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.31@sha256:93a9f77c8d59fce7d91ae5615e1ba58c2a4413200cb7355c07b492c800f62e08` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.31@sha256:93a9f77c8d59fce7d91ae5615e1ba58c2a4413200cb7355c07b492c800f62e08` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.31@sha256:16632928a95ea85758d5cd3c08583f0a8c6834601878755077b212563b41fc9e` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.31@sha256:02c1fbfcc479e6931cf9a334c913709fcd27aa4f34612bbbbdd834d9a7bc7f33` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.31@sha256:6cd8423837a9cc2c311729541422367cdb09c61f753a9a3cff941cea599ddf71` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.31.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.1-develop.30
+
+<!-- source-commit: 7646b335bd63aeb5166cde1a9800a672c6daaa4d version: 1.0.1-develop.30 -->
+Published 2026-12-16. Archive SHA-256 `64e9e03687bf363a5fd8575134e9967ae1ba5d62bb3b435188c0bd3196eaedab`.
+
+- Change: fix(staff-ui): smaller header logo and full OAN wordmark as tab icon (#126)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@7646b335bd63](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/7646b335bd63aeb5166cde1a9800a672c6daaa4d)
+- Changes since 1.0.1-develop.29: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/a5d677109e41fba85a3f2bced7c77eb1f23d18cb...7646b335bd63aeb5166cde1a9800a672c6daaa4d
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.30@sha256:e67b149baae5f20f22ecb5fd057b4f31647e148430666829bdf014061ec3599f` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.30@sha256:8f06521705270a070a979ddbd86f0b91331a0e06589ae75a4c1f4c5513825727` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.30@sha256:eaba70443a49c2ec49041e6e5db1030ceefd6d827b417ccd2fc3ddb845563bf7` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.30@sha256:eaba70443a49c2ec49041e6e5db1030ceefd6d827b417ccd2fc3ddb845563bf7` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.30@sha256:e09dd89f8994da506cd86dca69fb1d129dbc45ed90d96f3516331cdd1bec4be0` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.30@sha256:57f9a95ccfe0176396aefd7d7b4b42347533af5491bfbb8b90ba0e0a8ef6f0d2` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.30@sha256:d077700ae94a249045c7b74a11e296e6608b76ad67db0d3fe1670bb0437afb8b` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.30.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.1-develop.29
+
+<!-- source-commit: a5d677109e41fba85a3f2bced7c77eb1f23d18cb version: 1.0.1-develop.29 -->
+Published 2026-12-16. Archive SHA-256 `ca880e508d8f257faa0e5e096266b922958d4b5a7a19b5d436390974c575ac6b`.
+
+- Change: Guard extension Python growth in pull requests (#121)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@a5d677109e41](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/a5d677109e41fba85a3f2bced7c77eb1f23d18cb)
+- Changes since 1.0.1-develop.28: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/282b4a31144194dd33881e735f33c05fd3026a46...a5d677109e41fba85a3f2bced7c77eb1f23d18cb
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.29@sha256:a3a4eea47545945ec232a6682f9fd4c91563ec0c561b814e01b24ab16f870553` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.29@sha256:b5e8592c593a001a9d935f6fba4ebba088cf3c81bf3ae9f3b6dec029261c515f` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.29@sha256:87c51b5698b4246298c5e252d865ce3390a399d105816a106fa240138166027b` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.29@sha256:87c51b5698b4246298c5e252d865ce3390a399d105816a106fa240138166027b` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.29@sha256:2abd8952418e47f60290e57c0f8aff33817162c8539fb3925a47c999524e7497` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.29@sha256:f7031074fb5a85c6b2edb8f4ba9a75c789dedc93cd13b3697cecba34587252db` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.29@sha256:ce67c5f200734dc7cb4d69d8292f28a2716a57f3c557d80bd242225012555311` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.29.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.1-develop.28
+
+<!-- source-commit: 282b4a31144194dd33881e735f33c05fd3026a46 version: 1.0.1-develop.28 -->
+Published 2026-12-16. Archive SHA-256 `36bed29addf16dec5b0d95cb91f2a880ebb01213e10d7087ca7f3a32d633234b`.
+
+- Change: Release bot: do not require the workflow on the default branch (#125)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@282b4a311441](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/282b4a31144194dd33881e735f33c05fd3026a46)
+- Changes since 1.0.1-develop.27: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/b514a0752e12a2f183cdcf8d4b5a9e746e5e2831...282b4a31144194dd33881e735f33c05fd3026a46
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.28@sha256:55d9d54f25fc261d6429c5b832ca42bd6b7290488decca00564fb6bee45b92f9` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.28@sha256:034036c933359c470f148e503a921e7cc130cdf11a2370d2afc61aeb31f82fdb` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.28@sha256:bcfd210303b354c7faec76214c7e17b2fc7a8f17c041b792d2dd3992b0ceddf6` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.28@sha256:bcfd210303b354c7faec76214c7e17b2fc7a8f17c041b792d2dd3992b0ceddf6` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.28@sha256:52da09f8e44bdf2263422a56256826e5457da968a5b117cfda3adfa92539f9e3` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.28@sha256:0f0404387ec37278d0623f56928bb6c24d6aefb508543dc37995451172e34203` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.28@sha256:760895cb82597e476f1b10330454c2b638f561b1cfbc9b6981307b0c2fc03bef` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.28.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.1-develop.27
+
+<!-- source-commit: b514a0752e12a2f183cdcf8d4b5a9e746e5e2831 version: 1.0.1-develop.27 -->
+Published 2026-12-16. Archive SHA-256 `8957eb9f644194d3ec9070efc71e24fffece40e70f4384646f460e5c8f05caa5`.
+
+- Change: Merge pull request #123 from yash7473/feature/da-record-status
+- Source: [Centre-for-Open-Societal-Systems/da-registry@b514a0752e12](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/b514a0752e12a2f183cdcf8d4b5a9e746e5e2831)
+- Changes since 1.0.1-develop.24: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/55fc61583e975d5ff922fe9f2ab9e20fb23a6ac9...b514a0752e12a2f183cdcf8d4b5a9e746e5e2831
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.27@sha256:5d7e69af262e2c9da59dba6561b214801a08a8c7c094e4658ae2fe6a8a8fd71f` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.27@sha256:53dfab1fdf0a42fea61492446adc84fd43de4788695712d5d7fac4de3928841e` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.27@sha256:79a7a957ad09b601a230e0bffacff2d4014c2d74c4456c4b31884fb7ea241ed8` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.27@sha256:79a7a957ad09b601a230e0bffacff2d4014c2d74c4456c4b31884fb7ea241ed8` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.27@sha256:8ea2ee4ec1bb76daa5e65857137afff761a0dc8fbe93505e2cc3d7c97995b657` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.27@sha256:48ef3460fc87e5cacfc67d6ba929e0aaa0bac20a6a9224b465955cc46c0e074f` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.27@sha256:4004f9c008ea068988c983dc8d15fa4f3d15be434cfa308ae4e43a8e47617ff9` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.27.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.1-develop.24
+
+<!-- source-commit: 55fc61583e975d5ff922fe9f2ab9e20fb23a6ac9 version: 1.0.1-develop.24 -->
+Published 2026-12-15. Archive SHA-256 `5b97de21ba275069e31478bc0af2f1cf170432f64ea7bc6b6b46f3a7686ae333`.
+
+- Change: Merge pull request #122 from yash7473/fix/keycloak-role-name-and-invite
+- Source: [Centre-for-Open-Societal-Systems/da-registry@55fc61583e97](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/55fc61583e975d5ff922fe9f2ab9e20fb23a6ac9)
+- Changes since 1.0.1-develop.23: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/aaefdae06d443c73b15d04de1fcb81ba0dfa2ea9...55fc61583e975d5ff922fe9f2ab9e20fb23a6ac9
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.24@sha256:c08b40192b746119e6a6ba732a24791d5717bcd44026c099246c1dd3e070f8e0` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.24@sha256:6a63e5d774f2266156ac31fddad799fbaed58ae5925cfdb0a9832fd05fee12b4` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.24@sha256:5140d0e28203da8e9aad01475f384f4374ec4731d8991711801f8ba96fa96b80` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.24@sha256:5140d0e28203da8e9aad01475f384f4374ec4731d8991711801f8ba96fa96b80` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.24@sha256:14f2a54ee53b91c76449a3cb563eda53c23cb719c2e14e39a765a02384967387` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.24@sha256:f8da012557d628e45bb7e55ddde8e87a7bb628bb74db5df5ef499d51ae67a0a5` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.24@sha256:b12aa308c551e419968d0ff6934527c49bd1c7ae82ecd43efe6cb387644eed27` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.24.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.1-develop.23
+
+<!-- source-commit: aaefdae06d443c73b15d04de1fcb81ba0dfa2ea9 version: 1.0.1-develop.23 -->
+Published 2026-12-15. Archive SHA-256 `110de2b9f9283fc34d4193cdbd41a89b292fdf181960d0037ee32aa89005dbfa`.
+
+- Change: Localize the DA staff UI page not found (#120)
+- Source: [Centre-for-Open-Societal-Systems/da-registry@aaefdae06d44](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/aaefdae06d443c73b15d04de1fcb81ba0dfa2ea9)
+- Changes since 1.0.1-develop.22: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/5e0bfd108b22aaa3ec18e113e3d134e3452958fa...aaefdae06d443c73b15d04de1fcb81ba0dfa2ea9
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.23@sha256:fc59c297ff1df3df2fd1e51ccd08322d90e38e2dc5b8b416d040e26b5bccff1c` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.23@sha256:ab0d34db2ef61f660e5907f691f82e7b4d0067a53630de1a354b5365178e608f` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.23@sha256:9c795b99126cf16bd4921e352f9f8f1ac7c2e21883d5bd0f68bf7d5e08c60af7` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.23@sha256:9c795b99126cf16bd4921e352f9f8f1ac7c2e21883d5bd0f68bf7d5e08c60af7` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.23@sha256:f643204a235ac91a4396da2bb2f944d61afa2c9a5384195ced53d5ab9a8e1d47` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.23@sha256:10e7842c00cff972793180099cb30777698d9e0d83757785ab30b75edb45b341` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.23@sha256:e10487524f44566655f9c097350c8548d4bc12f4604913c0c5b53d2743300bc2` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.23.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
+## 1.0.1-develop.22
+
+<!-- source-commit: 5e0bfd108b22aaa3ec18e113e3d134e3452958fa version: 1.0.1-develop.22 -->
+Published 2026-12-15. Archive SHA-256 `8be8685a3b6ca6ed7d0ac58bf4d8104896bb3e7c71b09dc02887df64af3d43a2`.
+
+- Change: Merge pull request #119 from yash7473/fix/keycloak-users-no-stall
+- Source: [Centre-for-Open-Societal-Systems/da-registry@5e0bfd108b22](https://github.com/Centre-for-Open-Societal-Systems/da-registry/commit/5e0bfd108b22aaa3ec18e113e3d134e3452958fa)
+- Changes since 1.0.1-develop.20: https://github.com/Centre-for-Open-Societal-Systems/da-registry/compare/672622d351c01a1ba145d74019266491f2ab6eed...5e0bfd108b22aaa3ec18e113e3d134e3452958fa
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-api-1.2.2-rc.614:1.0.1-develop.22@sha256:bfc8d4635fd29564d430a7bd264e8300699e801e5b5f384e8104cbcb6d4b0c48` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/partner-api-1.2.2-rc.614:1.0.1-develop.22@sha256:f2291e3517e659f904c1a889b1c995252b78f8da11a35eb29440d267b24bb03c` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.22@sha256:08df0f598644493bb2878086945ac28dacb2c36b07fb4fd189c90629fdef5aa8` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/celery-1.2.2-rc.614:1.0.1-develop.22@sha256:08df0f598644493bb2878086945ac28dacb2c36b07fb4fd189c90629fdef5aa8` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/db-seed-1.2.2-rc.614:1.0.1-develop.22@sha256:baf41af76055a2d05ee0e43b7eac2db3f24922b06ff8fd770714216d8daad5d6` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/sanity-tests-1.2.2-rc.614:1.0.1-develop.22@sha256:9d1e95a60c79aaf3592ccdb238721f4ea5fdf8afae1a4c9bd4675c53206422a9` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/da-registry/staff-ui-1.2.2-rc.614:1.0.1-develop.22@sha256:0e426790a01d5046c7b02d81276724cc0ea1e644904a915d2664bfe5e3012a9f` |
+
+Return to this version:
+
+```sh
+helm upgrade da-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-da-registry-1.0.1-develop.22.tgz -n da-registry --reset-values -f environments/dev/values/da.yaml --wait --timeout 15m
+```
+
 ## 1.0.1-develop.20
 
 <!-- source-commit: 672622d351c01a1ba145d74019266491f2ab6eed version: 1.0.1-develop.20 -->

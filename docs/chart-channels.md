@@ -6,13 +6,20 @@ repository keeps publishing them. Chart source for Commons Services stays here.
 | Registry ref | Version | Published to |
 | --- | --- | --- |
 | `develop` | `<version>-develop.<BUILD_NUMBER>` | `repository/develop/` |
+| `develop_agristack` (Open Agri Stack line) | `<version>-agristack.<BUILD_NUMBER>` | `repository/agristack/` |
 | `staging` | `<version>-staging.<BUILD_NUMBER>` | `repository/staging/` |
+| `main` | `<version>-main.<BUILD_NUMBER>` | `repository/main/` |
+| `main` of an application repository | `<version>-rc.<BUILD_NUMBER>` (release candidate for UAT) | `repository/main/` |
 | tag `N.N.N` | `N.N.N` | `repository/release/` |
 
 `<version>` is `version` in the registry's `init.yaml` and `<BUILD_NUMBER>` the Jenkins build number
 (`scripts/ci/oan_version.py`). The chart and all images of a build share that one version, and the images are
 tagged with it. Section 6 of [naming-standard.md](release/naming-standard.md) has the full rule, image paths
 included.
+
+`repository/agristack/` is an isolated preview channel for the Open Agri Stack line. Its versions are
+not candidates for staging promotion, UAT release candidates, or production pins. Each channel has its
+own index, history, and latest-version entry.
 
 A registry without `init.yaml` keeps the older versions until it adopts the standard: `0.0.0-develop.<n>` on
 develop and `<line>.<next>-rc.<n>` on staging, `<n>` being the commit count of the branch
@@ -60,6 +67,22 @@ Staging is promoted from develop, never rebuilt. A pull request brings develop i
 that version. There is no moving `staging` tag. The annotation `oan.org/promoted-from` names the develop chart. The promotion fails if develop never built
 that tree, so anything that must reach staging goes through develop and New Dev first. Environment settings are not part
 of the tree: they are in `environments/staging/values/`.
+
+### Release candidates for UAT
+
+An application repository promotes once more on `main`, which must equal `staging` (merge commit, no squash). With a
+`release_candidate` entry in the config of its `ci/package_chart.py`, `scripts/ci/app_chart.py` takes the staging chart of
+that source tree, adds `<version>-rc.<BUILD_NUMBER>` as a tag to the same images and publishes the chart to
+`repository/main/` (`publish_chart.py --release-candidate`). The action `release-uat` (`scripts/ci/release_uat.py`) then opens a pull request here that moves the
+pins `environments/ati/<chart>.chart`. Merging it approves the version for UAT; an operator installs it. UAT installs
+the exact pinned version. `-rc.N` charts published before this rule stay in `repository/staging/`; the installers look there
+second.
+
+A `main` build is not a promotion. A registry that delivers prod from `main` builds its images from `main`'s tree
+under `<version>-main.<BUILD_NUMBER>`, deploys that chart to prod and publishes it to `repository/main/`, as a
+develop build does to `repository/develop/`. `main` is updated only by merging `staging`, so its tree is one that
+develop and staging already ran. The rollback command recorded for it uses `helm/environments/prod/values.yaml`
+unless the chart names its overlay.
 
 A release tag does the same from the staging version. The `release` branch does not exist yet; it arrives with production.
 

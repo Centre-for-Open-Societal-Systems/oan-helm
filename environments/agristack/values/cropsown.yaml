@@ -1,0 +1,61 @@
+# Crop Sown Registry, release "cropsown-registry", namespace agristack.
+# The images come with the chart that the build packages.
+# Farmer is reached only by its public address.
+# Before the install: Secret crop-farmer-lookup-signing-ed25519 with private-key.pem,
+# and Secret crop-farmer-source-key with source-public-key.pem (Farmer's public signing key).
+# The farmer look-up of the web form uses the sign-in of the Crop user: that person needs a Farmer role with register:view only.
+global:
+  baseDomain: agristack.oanstaging.com
+  farmerStaffApiUrl: https://staff-farmer.agristack.oanstaging.com
+registry:
+  staffApi:
+    extraVolumes: &id001
+    - name: farmer-source-key
+      secret:
+        secretName: crop-farmer-source-key
+    - name: farmer-reference-key
+      secret:
+        secretName: crop-farmer-lookup-signing-ed25519
+    - name: farmer-reference-awe
+      secret:
+        secretName: cropsown-registry-staff-portal
+    extraVolumeMounts: &id002
+    - name: farmer-source-key
+      mountPath: /etc/farmer-reference/source-key
+      readOnly: true
+    - name: farmer-reference-key
+      mountPath: /etc/farmer-reference/lookup-signing-key
+      readOnly: true
+    - name: farmer-reference-awe
+      mountPath: /etc/farmer-reference/awe-client
+      readOnly: true
+    envVars: &id003
+      REGISTRY_FARMER_REFERENCE_DCI_URL: https://partner-farmer.agristack.oanstaging.com/dci/registry/sync/search
+      REGISTRY_FARMER_REFERENCE_ASYNC_SEARCH_URL: https://partner-farmer.agristack.oanstaging.com/dci/registry/async/search
+      REGISTRY_FARMER_REFERENCE_SENDER_ID: Crop_sown_partner_internal
+      REGISTRY_FARMER_REFERENCE_SOURCE_ID: farmer-registry
+      REGISTRY_FARMER_REFERENCE_SIGNING_KEY_FILE: /etc/farmer-reference/lookup-signing-key/private-key.pem
+      REGISTRY_FARMER_REFERENCE_SIGNING_KID: crop-lookup-1
+      REGISTRY_FARMER_REFERENCE_SIGNING_ALGORITHM: EdDSA
+      REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY_FILE: /etc/farmer-reference/source-key/source-public-key.pem
+      REGISTRY_FARMER_REFERENCE_SOURCE_KID: farmer-registry-dci-rsa
+      REGISTRY_FARMER_REFERENCE_SOURCE_ALGORITHM: RS256
+      REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: crop-registry
+      REGISTRY_FARMER_REFERENCE_CONSENT_CONTROLLER: farmer-registry
+      REGISTRY_FARMER_REFERENCE_CONSENT_PURPOSE: registry_intake
+      REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer_personal_details,farmer_reference
+      REGISTRY_FARMER_REFERENCE_AWE_TOKEN_URL: https://keycloak.agristack.oanstaging.com/realms/staff/protocol/openid-connect/token
+      REGISTRY_FARMER_REFERENCE_AWE_CLIENT_ID: cropsown-registry-staff-portal
+      REGISTRY_FARMER_REFERENCE_AWE_CLIENT_SECRET_FILE: /etc/farmer-reference/awe-client/client_secret
+  partnerApi:
+    extraVolumes: *id001
+    extraVolumeMounts: *id002
+    envVars: *id003
+  celeryWorker:
+    extraVolumes: *id001
+    extraVolumeMounts: *id002
+    envVars: *id003
+  celeryBeat:
+    extraVolumes: *id001
+    extraVolumeMounts: *id002
+    envVars: *id003

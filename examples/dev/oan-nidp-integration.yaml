@@ -1,0 +1,18 @@
+# OAN NIDP Integration: dev enablement checklist (public values only).
+# Steps, in order:
+#   1. Publish the image from oan-nidp-integration (Jenkinsfile, develop builds):
+#      379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/nidp-integration/farmer-profile-dedup:0.1.0-develop.<build>.
+#      The node IAM role must be able to pull eoan/nidp-integration/*; the release keeps the pull secret
+#      oan-nidp-integration-ecr fresh.
+#   2. The Secret oan-nidp-integration in the namespace (the first deploy creates a starter one with
+#      POSTGRES_PASSWORD; the other keys are in the chart README, never committed).
+#   3. helm upgrade --install oan-nidp-integration charts/oan-nidp-integration -n farmer-services \
+#        -f environments/dev/values/oan-nidp-integration.yaml
+#   4. kubectl -n farmer-services get pods -l app.kubernetes.io/instance=oan-nidp-integration; GET /health answers
+#      {"status": "ok", ...} through kubectl port-forward svc/oan-nidp-integration-api 8001. Nothing is public.
+#   5. Only once agreed: registry accounts (Partner Management partner nidp-dedup-partner, RS256, key id nidp-dev-1;
+#      a registry DB login with UPDATE on g2p_intake_form_farmers), then FARMER_DEDUP_GEN2_BACKGROUND_ENABLED=true.
+
+image:
+  repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/nidp-integration/farmer-profile-dedup
+  tag: 0.1.0-develop.1

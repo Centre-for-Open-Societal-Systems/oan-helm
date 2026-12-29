@@ -2,6 +2,471 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.181
+
+<!-- source-commit: 1764613f477adcbcb0aa38f20ece1f223cf4546d version: 0.0.1-develop.181 -->
+Published 2026-12-28. Archive SHA-256 `aec7f8c03b1624b19a4eeec6b5f9edae9ed4079f209c5dbe4e0d5d35637e70e6`.
+
+- Change: Merge pull request #242 from arnavam/feat/duplicate-reference-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/1764613f477adcbcb0aa38f20ece1f223cf4546d)
+- Changes since 0.0.1-develop.180: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/1b18e0c7ea6e022850c434ea9fccebb688099a59...1764613f477adcbcb0aa38f20ece1f223cf4546d
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.181.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.180
+
+<!-- source-commit: 1b18e0c7ea6e022850c434ea9fccebb688099a59 version: 0.0.1-develop.180 -->
+Published 2026-12-27. Archive SHA-256 `ac493708fa6df5be900fd467b6d5590c05bb5f9f4a2aaf9d67b5f31fd5acbed6`.
+
+- Change: Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/1b18e0c7ea6e022850c434ea9fccebb688099a59)
+- Changes since 0.0.1-develop.179: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/7932a31fa0a92d614dd1d10e9aea5b842fa4050c...1b18e0c7ea6e022850c434ea9fccebb688099a59
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.180.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.179
+
+<!-- source-commit: 7932a31fa0a92d614dd1d10e9aea5b842fa4050c version: 0.0.1-develop.179 -->
+Published 2026-12-27. Archive SHA-256 `2f1442b2a33cbad6967443021a2d9621be35fbab810e96f927e9967c12235ba7`.
+
+- Change: Merge pull request #238 from arnavam/refactor/remove-delete-attachment-api
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@7932a31fa0a9](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/7932a31fa0a92d614dd1d10e9aea5b842fa4050c)
+- Changes since 0.0.1-develop.178: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ca7160dc51dca645769724602ffc2504edf40619...7932a31fa0a92d614dd1d10e9aea5b842fa4050c
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.179.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.178
+
+<!-- source-commit: ca7160dc51dca645769724602ffc2504edf40619 version: 0.0.1-develop.178 -->
+Published 2026-12-27. Archive SHA-256 `130e78180f2b29d267b9a79e3b17b814fee83bdee9f5acd3f1278a85379c36c4`.
+
+- Change: Merge pull request #236 from arnavam/fix/hide-internal-files-by-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/ca7160dc51dca645769724602ffc2504edf40619)
+- Changes since 0.0.1-develop.177: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ca7160dc51dca645769724602ffc2504edf40619...ca7160dc51dca645769724602ffc2504edf40619
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.178.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.177
+
+<!-- source-commit: ca7160dc51dca645769724602ffc2504edf40619 version: 0.0.1-develop.177 -->
+Published 2026-12-27. Archive SHA-256 `bd8ee4e7d9bd8653f2be71b584b13e3678866663d59bd58f6a036a87bcd1fe18`.
+
+- Change: Merge pull request #236 from arnavam/fix/hide-internal-files-by-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/ca7160dc51dca645769724602ffc2504edf40619)
+- Changes since 0.0.1-develop.176: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/611b60a5768ef8142c90021ecad16490f0b3fb67...ca7160dc51dca645769724602ffc2504edf40619
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.177.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.176
+
+<!-- source-commit: 611b60a5768ef8142c90021ecad16490f0b3fb67 version: 0.0.1-develop.176 -->
+Published 2026-12-27. Archive SHA-256 `10bcbe18298419bb520be0371bff7aa9f02d3eeb2a70d09362fa94c70ff1b980`.
+
+- Change: Merge pull request #234 from arnavam/fix/hide-internal-attachments
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@611b60a5768e](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/611b60a5768ef8142c90021ecad16490f0b3fb67)
+- Changes since 0.0.1-develop.175: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/9b7d6cb1a13fb2c19f4baa629a781899cdefbadd...611b60a5768ef8142c90021ecad16490f0b3fb67
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.176.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.175
+
+<!-- source-commit: 9b7d6cb1a13fb2c19f4baa629a781899cdefbadd version: 0.0.1-develop.175 -->
+Published 2026-12-27. Archive SHA-256 `f66f8bfd794e0c23c0afd5658a8aa4fb51699ccf7771b63ff0e2942fdd60fa4c`.
+
+- Change: Merge pull request #233 from arnavam/feat/reattach-same-file
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@9b7d6cb1a13f](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/9b7d6cb1a13fb2c19f4baa629a781899cdefbadd)
+- Changes since 0.0.1-develop.174: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471...9b7d6cb1a13fb2c19f4baa629a781899cdefbadd
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.175.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.174
+
+<!-- source-commit: 9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471 version: 0.0.1-develop.174 -->
+Published 2026-12-27. Archive SHA-256 `3548e42340bff3c06bbec4d472532905c4dcb822ee0bb93e81318649fbfed962`.
+
+- Change: Merge pull request #231 from arnavam/feat/officer-desk-capability
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@9bb1dfb7b4bb](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471)
+- Changes since 0.0.1-develop.173: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654...9bb1dfb7b4bbeafc47168d5cbfd16e2c0e81b471
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.174.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.173
+
+<!-- source-commit: 69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654 version: 0.0.1-develop.173 -->
+Published 2026-12-27. Archive SHA-256 `954d5f20a1068074d0394b60f0248e4899f5cf059ec1b54493bc89cc1bf3b868`.
+
+- Change: Merge pull request #230 from arnavam/fix/routing-conflict-and-reassign-status
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@69f3e87ba3c0](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654)
+- Changes since 0.0.1-develop.172: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0...69f3e87ba3c0dfa75a05eaf9aa8bfcfed075b654
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.173.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.172
+
+<!-- source-commit: e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0 version: 0.0.1-develop.172 -->
+Published 2026-12-27. Archive SHA-256 `40d37862f3eb9933a72125c87ff59c20d0aac070a6634e41fb7737829bad4214`.
+
+- Change: Merge pull request #227 from arnavam/chore/drop-login-user-type
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@e44c0f5c7b67](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0)
+- Changes since 0.0.1-develop.171: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/c01ac1a6ce7fee09033beb65c6996d82cead0f27...e44c0f5c7b672bf0f33b8c0590e99e4f91a3b0f0
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.172.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.171
+
+<!-- source-commit: c01ac1a6ce7fee09033beb65c6996d82cead0f27 version: 0.0.1-develop.171 -->
+Published 2026-12-26. Archive SHA-256 `2236986141dcc5f5680f17af49c4e7e52c65cb9a1aa7804b06655d292d708662`.
+
+- Change: Merge pull request #229 from arnavam/fix/same-file-twice-message
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@c01ac1a6ce7f](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/c01ac1a6ce7fee09033beb65c6996d82cead0f27)
+- Changes since 0.0.1-develop.170: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/53323246e27a3c046adef63dcf815c501edc72c4...c01ac1a6ce7fee09033beb65c6996d82cead0f27
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.171.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.170
+
+<!-- source-commit: 53323246e27a3c046adef63dcf815c501edc72c4 version: 0.0.1-develop.170 -->
+Published 2026-12-26. Archive SHA-256 `9869dd44ed1a976eb39c36a712cc9d6d05f4b8a6aafb2c67e4f9fff3baec7ca4`.
+
+- Change: Merge pull request #228 from arnavam/fix/submitter-move-own-case
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@53323246e27a](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/53323246e27a3c046adef63dcf815c501edc72c4)
+- Changes since 0.0.1-develop.169: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/3826a87d6365d6ce051e9842e5510a809158a9a8...53323246e27a3c046adef63dcf815c501edc72c4
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.170.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.169
+
+<!-- source-commit: 3826a87d6365d6ce051e9842e5510a809158a9a8 version: 0.0.1-develop.169 -->
+Published 2026-12-26. Archive SHA-256 `479a83457cb4630fd48a857cace4eca8b6bc25cc4a56e79bbab03525f630d1e8`.
+
+- Change: Merge pull request #226 from arnavam/fix/integration-admin-perm-race
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@3826a87d6365](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/3826a87d6365d6ce051e9842e5510a809158a9a8)
+- Changes since 0.0.1-develop.168: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/2a991faf9a66c86999ca073f48e8746ea8d93ba8...3826a87d6365d6ce051e9842e5510a809158a9a8
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.169.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.168
+
+<!-- source-commit: 2a991faf9a66c86999ca073f48e8746ea8d93ba8 version: 0.0.1-develop.168 -->
+Published 2026-12-26. Archive SHA-256 `737182e1a1d0db56bc4e1a732a8e17c5b32174a88fca2fba85958fbc63a6498c`.
+
+- Change: Merge pull request #225 from arnavam/fix/officer-candidates-rate-limit
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@2a991faf9a66](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/2a991faf9a66c86999ca073f48e8746ea8d93ba8)
+- Changes since 0.0.1-develop.167: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/0e54ee28ea924619b64b5a9668816d606bc4a337...2a991faf9a66c86999ca073f48e8746ea8d93ba8
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.168.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.167
+
+<!-- source-commit: 0e54ee28ea924619b64b5a9668816d606bc4a337 version: 0.0.1-develop.167 -->
+Published 2026-12-26. Archive SHA-256 `19dc84a70c9cafd884edf6509ffe41289c52a64b427e1bd5ab3ed15cf0fbaa15`.
+
+- Change: Merge pull request #223 from arnavam/fix/frappe-service-no-xtrace
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@0e54ee28ea92](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/0e54ee28ea924619b64b5a9668816d606bc4a337)
+- Changes since 0.0.1-develop.166: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/4d38efe0a29779a5842c2de0d52705040d59c2e5...0e54ee28ea924619b64b5a9668816d606bc4a337
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.167.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.166
+
+<!-- source-commit: 4d38efe0a29779a5842c2de0d52705040d59c2e5 version: 0.0.1-develop.166 -->
+Published 2026-12-26. Archive SHA-256 `84a0200a476ae268843e30ff0f8e5d1defda225dc8942065f99bcc06ccbcbd5b`.
+
+- Change: Merge pull request #222 from arnavam/fix/stg-549-reassign-officer-list
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@4d38efe0a297](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/4d38efe0a29779a5842c2de0d52705040d59c2e5)
+- Changes since 0.0.1-develop.165: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/65b82fd8112bf1d04b4259d087ae260d0a0a82bb...4d38efe0a29779a5842c2de0d52705040d59c2e5
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.166.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.165
+
+<!-- source-commit: 65b82fd8112bf1d04b4259d087ae260d0a0a82bb version: 0.0.1-develop.165 -->
+Published 2026-12-26. Archive SHA-256 `e3c1a08ae0776700d1e9b62cd226626523a0514ab5fc6fe6cc1a0e2962833e31`.
+
+- Change: Merge pull request #220 from arnavam/feat/user-type-view
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@65b82fd8112b](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/65b82fd8112bf1d04b4259d087ae260d0a0a82bb)
+- Changes since 0.0.1-develop.164: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/16dc92c915805fc8c8ab422ea9a702c27d022fcd...65b82fd8112bf1d04b4259d087ae260d0a0a82bb
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.165.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.164
+
+<!-- source-commit: 16dc92c915805fc8c8ab422ea9a702c27d022fcd version: 0.0.1-develop.164 -->
+Published 2026-12-26. Archive SHA-256 `641f27b6b16bb82d57f63cf4ee2e532062e190645bec693cf772314139bfecee`.
+
+- Change: Merge pull request #216 from arnavam/feat/da-lower-level-self-resolution
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@16dc92c91580](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/16dc92c915805fc8c8ab422ea9a702c27d022fcd)
+- Changes since 0.0.1-develop.163: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/1eae9f1c281924108265060a6bcadd0afec8eaa9...16dc92c915805fc8c8ab422ea9a702c27d022fcd
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.164.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.163
+
+<!-- source-commit: 1eae9f1c281924108265060a6bcadd0afec8eaa9 version: 0.0.1-develop.163 -->
+Published 2026-12-26. Archive SHA-256 `63af5d598db611b15c5123073197efff6eb9aae52e3ec4db573cde5929cc1f05`.
+
+- Change: Merge pull request #218 from arnavam/chore/qa-seed-off
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@1eae9f1c2819](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/1eae9f1c281924108265060a6bcadd0afec8eaa9)
+- Changes since 0.0.1-develop.162: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/e65917a78c6ef5372189b0c933acf439b8068dd3...1eae9f1c281924108265060a6bcadd0afec8eaa9
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.163.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.162
+
+<!-- source-commit: e65917a78c6ef5372189b0c933acf439b8068dd3 version: 0.0.1-develop.162 -->
+Published 2026-12-25. Archive SHA-256 `767a5601740f09068955048ca7162fe1bc4d26f21bdfb86911b76de2614041f8`.
+
+- Change: Merge pull request #215 from arnavam/feat/skip-duplicate-check-voice
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@e65917a78c6e](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/e65917a78c6ef5372189b0c933acf439b8068dd3)
+- Changes since 0.0.1-develop.161: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a...e65917a78c6ef5372189b0c933acf439b8068dd3
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.162.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.161
+
+<!-- source-commit: c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a version: 0.0.1-develop.161 -->
+Published 2026-12-25. Archive SHA-256 `6519a353dbe06e1c42330dcfc151d6861cfe400942ff191a80727321175b6120`.
+
+- Change: Merge pull request #210 from arnavam/feat/officer-keycloak-prefill
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@c8f58ea7c5e5](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a)
+- Changes since 0.0.1-develop.160: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/e495a7296ba66236039532ef2b1ecb2098532a55...c8f58ea7c5e5ebbef4176ec2e60f94f1bc98511a
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.161.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.160
+
+<!-- source-commit: e495a7296ba66236039532ef2b1ecb2098532a55 version: 0.0.1-develop.160 -->
+Published 2026-12-25. Archive SHA-256 `9199e9d2f57bda7c384c276ee2f10c31bb672f1283e1083687d969b7bc92b2ca`.
+
+- Change: Merge pull request #212 from arnavam/fix/stg-549-officer-list
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@e495a7296ba6](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/e495a7296ba66236039532ef2b1ecb2098532a55)
+- Changes since 0.0.1-develop.159: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/3280f586c8f52082621a838b58657eea8476e845...e495a7296ba66236039532ef2b1ecb2098532a55
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.160.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.159
+
+<!-- source-commit: 3280f586c8f52082621a838b58657eea8476e845 version: 0.0.1-develop.159 -->
+Published 2026-12-25. Archive SHA-256 `8324292aa9709122f56e9266909582f6a76b2d59ecad70c0a5619e92c2a28567`.
+
+- Change: Merge pull request #213 from arnavam/fix/seed-area-match-by-code
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@3280f586c8f5](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/3280f586c8f52082621a838b58657eea8476e845)
+- Changes since 0.0.1-develop.158: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5...3280f586c8f52082621a838b58657eea8476e845
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.159.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.158
+
+<!-- source-commit: 8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5 version: 0.0.1-develop.158 -->
+Published 2026-12-25. Archive SHA-256 `aab79b72e3da4b2299e66f8b52a48f3270492257eaa2cd6a15cdcf169c2fda50`.
+
+- Change: Merge pull request #211 from arnavam/fix/evidence-upload-limits
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@8dea5f8b55d4](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5)
+- Changes since 0.0.1-develop.157: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/d8a7d2dcb83a7cdec99955a29b220143df61f90a...8dea5f8b55d4fc034dff20bbd73cf96cdb8e63a5
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.158.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.157
+
+<!-- source-commit: d8a7d2dcb83a7cdec99955a29b220143df61f90a version: 0.0.1-develop.157 -->
+Published 2026-12-25. Archive SHA-256 `b4019562ab61bf7b7288d290b2bedc5ba6ff16e6678a87ac2c8269be83b3d098`.
+
+- Change: Merge pull request #207 from arnavam/feat/integration-admin
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@d8a7d2dcb83a](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/d8a7d2dcb83a7cdec99955a29b220143df61f90a)
+- Changes since 0.0.1-develop.156: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/e060aff547c4c1260ecd8f4105a9b386a738c897...d8a7d2dcb83a7cdec99955a29b220143df61f90a
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.157.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.156
+
+<!-- source-commit: e060aff547c4c1260ecd8f4105a9b386a738c897 version: 0.0.1-develop.156 -->
+Published 2026-12-25. Archive SHA-256 `5795cc634132e7dc244073063b1a0782a810a9ef92d7ef4590585d4ea083d157`.
+
+- Change: Merge pull request #206 from arnavam/fix/apisix-delegated-users
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@e060aff547c4](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/e060aff547c4c1260ecd8f4105a9b386a738c897)
+- Changes since 0.0.1-develop.155: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/4986a02e6fcfb7b03bcaaee01afe8db19b372721...e060aff547c4c1260ecd8f4105a9b386a738c897
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.156.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.155
+
+<!-- source-commit: 4986a02e6fcfb7b03bcaaee01afe8db19b372721 version: 0.0.1-develop.155 -->
+Published 2026-12-25. Archive SHA-256 `6a5b62ee9f8c1ea030b8014c0804907bcee686a3cc35b06c8c3df38793be9bc2`.
+
+- Change: Merge pull request #204 from arnavam/fix/reassign-one-level-up
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@4986a02e6fcf](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/4986a02e6fcfb7b03bcaaee01afe8db19b372721)
+- Changes since 0.0.1-develop.154: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/0a488db0c6fbcee6db03d18e508a676a4c585bc6...4986a02e6fcfb7b03bcaaee01afe8db19b372721
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.155.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.154
+
+<!-- source-commit: 0a488db0c6fbcee6db03d18e508a676a4c585bc6 version: 0.0.1-develop.154 -->
+Published 2026-12-18. Archive SHA-256 `cd97f721ff1b6dc0acaba3da5c20a18e81d3f5572715ca19aeb1d1ccad912a94`.
+
+- Change: Merge pull request #201 from arnavam/ci/migrate-to-app-chart
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@0a488db0c6fb](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/0a488db0c6fbcee6db03d18e508a676a4c585bc6)
+- Changes since 0.0.1-develop.153: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/7bec3e9c3c08232e94d1075694806b07ecb9f1cc...0a488db0c6fbcee6db03d18e508a676a4c585bc6
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.154.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.153
+
+<!-- source-commit: 7bec3e9c3c08232e94d1075694806b07ecb9f1cc version: 0.0.1-develop.153 -->
+Published 2026-12-17. Archive SHA-256 `b01ddc77d59ed7f52c6e5670d08887d4876b72fce16a19c66d4a22c9f46ae2e7`.
+
+- Change: Merge pull request #198 from arnavam/fix/socketio-webserver-config
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@7bec3e9c3c08](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/7bec3e9c3c08232e94d1075694806b07ecb9f1cc)
+- Changes since 0.0.1-develop.149: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/6ced27b04346cfe3a2aceca5a128e2c9e8861902...7bec3e9c3c08232e94d1075694806b07ecb9f1cc
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.153.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.149
+
+<!-- source-commit: 6ced27b04346cfe3a2aceca5a128e2c9e8861902 version: 0.0.1-develop.149 -->
+Published 2026-12-16. Archive SHA-256 `74ab845914d6429b61a8a4420c6854196573a0b543d1a224e6d52f1b51e0f5d8`.
+
+- Change: Merge pull request #194 from arnavam/fix/ivr-skip-jurisdiction-check
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@6ced27b04346](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/6ced27b04346cfe3a2aceca5a128e2c9e8861902)
+- Changes since 0.0.1-develop.148: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ffabeddd9c718b455cc15d207663c4f72f1be02a...6ced27b04346cfe3a2aceca5a128e2c9e8861902
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.149.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.148
+
+<!-- source-commit: ffabeddd9c718b455cc15d207663c4f72f1be02a version: 0.0.1-develop.148 -->
+Published 2026-12-15. Archive SHA-256 `5c7c27b54fe55aa0c4734ec0233cf3482a9af78990679d1b67342bbedb205ba9`.
+
+- Change: Merge pull request #193 from dhruvbhatt701/feature/STG-540-charts-da-registry-scope
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@ffabeddd9c71](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/ffabeddd9c718b455cc15d207663c4f72f1be02a)
+- Changes since 0.0.1-develop.147: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/4767f546602f0f6bea81b62cc627bd5023ae9690...ffabeddd9c718b455cc15d207663c4f72f1be02a
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.148.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.147
 
 <!-- source-commit: 4767f546602f0f6bea81b62cc627bd5023ae9690 version: 0.0.1-develop.147 -->

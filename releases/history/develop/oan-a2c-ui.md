@@ -2,6 +2,785 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.94
+
+<!-- source-commit: eb328cafb20246f3276cc7e062498858ea4cb52d version: 0.0.1-develop.94 -->
+Published 2026-12-29. Archive SHA-256 `e5321bbb005a9c5668d8be69085612c7276e2bf1a78484fa87c93094bae20b64`.
+
+- Change: Merge pull request #245 from apoorvanengineer-cpu/feature/central-theme-ati-palette-v2
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@eb328cafb202](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/eb328cafb20246f3276cc7e062498858ea4cb52d)
+- Changes since 0.0.1-develop.93: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/f182acf9457506fd7717a4a80e2fc28eaf9d7129...eb328cafb20246f3276cc7e062498858ea4cb52d
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.94` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.94.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.93
+
+<!-- source-commit: f182acf9457506fd7717a4a80e2fc28eaf9d7129 version: 0.0.1-develop.93 -->
+Published 2026-12-28. Archive SHA-256 `00c1bc0c5a1ffeae91e168f43224a3a681224bfbc0c8392bf3b12c8d623dd4b1`.
+
+- Change: Merge pull request #242 from arnavam/fix/a2c-661-otp-attempts
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@f182acf94575](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/f182acf9457506fd7717a4a80e2fc28eaf9d7129)
+- Changes since 0.0.1-develop.92: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/34daf9229af965086f93f642f288fbf86c8f713f...f182acf9457506fd7717a4a80e2fc28eaf9d7129
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.93` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.93.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.92
+
+<!-- source-commit: 34daf9229af965086f93f642f288fbf86c8f713f version: 0.0.1-develop.92 -->
+Published 2026-12-28. Archive SHA-256 `f17464eb616773d9bec537307833e40b12f22d977ec449eebd8b657e488de571`.
+
+- Change: Merge pull request #224 from arnavam/feat/login-user-type
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@34daf9229af9](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/34daf9229af965086f93f642f288fbf86c8f713f)
+- Changes since 0.0.1-develop.91: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/e6a8b7c8a0ce5c4eade16d0f0a43e09ba7195f7f...34daf9229af965086f93f642f288fbf86c8f713f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.92` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.92.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.91
+
+<!-- source-commit: e6a8b7c8a0ce5c4eade16d0f0a43e09ba7195f7f version: 0.0.1-develop.91 -->
+Published 2026-12-28. Archive SHA-256 `1694bbc4a5aaffbdc22c22dd781d2a15ac214be040b52f2c04c94437f11ddb63`.
+
+- Change: Merge pull request #221 from arnavam/feat/permission-map
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@e6a8b7c8a0ce](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/e6a8b7c8a0ce5c4eade16d0f0a43e09ba7195f7f)
+- Changes since 0.0.1-develop.90: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/0b8ccddb2ea057020edf5760ff1c89ceead258da...e6a8b7c8a0ce5c4eade16d0f0a43e09ba7195f7f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.91` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.91.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.90
+
+<!-- source-commit: 0b8ccddb2ea057020edf5760ff1c89ceead258da version: 0.0.1-develop.90 -->
+Published 2026-12-28. Archive SHA-256 `54d9c089152d2b2d61f1dc34c4b8dcd654ad525d51a2c88fff2634fceb74c0ff`.
+
+- Change: Merge pull request #239 from arnavam/ci/use-current-oan-helm-main
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@0b8ccddb2ea0](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/0b8ccddb2ea057020edf5760ff1c89ceead258da)
+- Changes since 0.0.1-develop.89: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/9d18ae39f4690eac73660022abb1a7fedd145fd3...0b8ccddb2ea057020edf5760ff1c89ceead258da
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.90` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.90.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.89
+
+<!-- source-commit: 9d18ae39f4690eac73660022abb1a7fedd145fd3 version: 0.0.1-develop.89 -->
+Published 2026-12-28. Archive SHA-256 `4fb701e3f54bdf4c582b5084fc591e9d561b7f4dcbbb088c6da4672bbc34b520`.
+
+- Change: Merge pull request #238 from arnavam/fix/a2c-657-schedule-visit-after-fetch
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@9d18ae39f469](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/9d18ae39f4690eac73660022abb1a7fedd145fd3)
+- Changes since 0.0.1-develop.88: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/6bc6666c4219e80b27937676eba779075b68a331...9d18ae39f4690eac73660022abb1a7fedd145fd3
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.89@sha256:e652ccf4b5ea0670e9e3d38fad365823ce721f8b291d324ac6c8786d5b2f6d0a` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.89.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.88
+
+<!-- source-commit: 6bc6666c4219e80b27937676eba779075b68a331 version: 0.0.1-develop.88 -->
+Published 2026-12-28. Archive SHA-256 `b49842a121ea5f6d18a1f9bdbfd4f5761622c9d3245756257b2ce9fbbb2f3e6a`.
+
+- Change: Merge pull request #237 from arnavam/fix/no-consent-auto-select
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@6bc6666c4219](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/6bc6666c4219e80b27937676eba779075b68a331)
+- Changes since 0.0.1-develop.87: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/bf0726c4b4e361108ebf464a5df61eee2dedf67c...6bc6666c4219e80b27937676eba779075b68a331
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.88@sha256:10c1753b839180941c69006e05c1c3bd20f99d32d2ec4662d6521c6e67a056f6` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.88.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.87
+
+<!-- source-commit: bf0726c4b4e361108ebf464a5df61eee2dedf67c version: 0.0.1-develop.87 -->
+Published 2026-12-26. Archive SHA-256 `82f0cfc84942cf587b65f18ee6783c62b9fc5abeae7c3a75de437abc49b1280a`.
+
+- Change: Merge pull request #235 from arnavam/fix/a2c-649-dashboard-assign-cards
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@bf0726c4b4e3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/bf0726c4b4e361108ebf464a5df61eee2dedf67c)
+- Changes since 0.0.1-develop.86: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f...bf0726c4b4e361108ebf464a5df61eee2dedf67c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.87@sha256:f96e681da8986f7ab2fb5a7643272ae4ac1af31b2e204a77ca6e2d4841df84c1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.87.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.86
+
+<!-- source-commit: 40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f version: 0.0.1-develop.86 -->
+Published 2026-12-26. Archive SHA-256 `0b3ac20222f4f0f2ebed4a171e5fa7f32d8589fc93576998190bfffd6c771392`.
+
+- Change: Merge pull request #225 from arnavam/fix/a2c-profile-password-leads-status
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@40ebd9dd78a8](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f)
+- Changes since 0.0.1-develop.85: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ab0595b7ad2232896bff92c454b32d0e26e2f3ab...40ebd9dd78a8888e3d78db111f2d2d3fbfcdb69f
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.86@sha256:a36599ee5526a1450cea4df466883a0c9196a78aa2b8f7878b7e053b93344e62` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.86.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.85
+
+<!-- source-commit: ab0595b7ad2232896bff92c454b32d0e26e2f3ab version: 0.0.1-develop.85 -->
+Published 2026-12-26. Archive SHA-256 `8e813b75c244681ecc4101619c55e0bc7d59b0aa65fb6e3cfc4e73e31cbea480`.
+
+- Change: Merge pull request #226 from arnavam/fix/agent-picker-paging
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ab0595b7ad22](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ab0595b7ad2232896bff92c454b32d0e26e2f3ab)
+- Changes since 0.0.1-develop.84: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/fadfc537b8de0cfb1851fb6ed4405ac70dea6e0c...ab0595b7ad2232896bff92c454b32d0e26e2f3ab
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.85@sha256:186e88e9ce8f114ec11f89aad965debe68c6564c792b6a373aefcdafc80c93f1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.85.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.84
+
+<!-- source-commit: fadfc537b8de0cfb1851fb6ed4405ac70dea6e0c version: 0.0.1-develop.84 -->
+Published 2026-12-26. Archive SHA-256 `c877587b6ae49401ccb54036f00233460cf19e4effb6b360ac61440581fb796e`.
+
+- Change: Merge pull request #231 from arnavam/feat/lead-reject-permission
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@fadfc537b8de](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/fadfc537b8de0cfb1851fb6ed4405ac70dea6e0c)
+- Changes since 0.0.1-develop.83: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/4fe6f1e1bc03047b7c71e75c22bae1aff476775b...fadfc537b8de0cfb1851fb6ed4405ac70dea6e0c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.84@sha256:9ffd5daff85785c528db85ccda64988e01b93e9a248e23dbb258f6d8f07b60a6` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.84.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.83
+
+<!-- source-commit: 4fe6f1e1bc03047b7c71e75c22bae1aff476775b version: 0.0.1-develop.83 -->
+Published 2026-12-26. Archive SHA-256 `2288bf80e9e8712b642b54bda34f79fd5286108a81b4caee44850cba98e3b846`.
+
+- Change: Merge pull request #222 from arnavam/feat/rename-registration-number-to-tin
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@4fe6f1e1bc03](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/4fe6f1e1bc03047b7c71e75c22bae1aff476775b)
+- Changes since 0.0.1-develop.82: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1ff431d7d3fe6c08c79a8bd33112129155828c73...4fe6f1e1bc03047b7c71e75c22bae1aff476775b
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.83@sha256:ed77ebd4ac150452174c8367f770e0e6287a2762557dad1bcde062087d82a95d` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.83.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.82
+
+<!-- source-commit: 1ff431d7d3fe6c08c79a8bd33112129155828c73 version: 0.0.1-develop.82 -->
+Published 2026-12-26. Archive SHA-256 `4989a50f343f8a4dce8b9ff067c2748008ed103ec18202fd0c4d15e86550e571`.
+
+- Change: Merge pull request #219 from arnavam/fix/reschedule-visit
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@1ff431d7d3fe](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/1ff431d7d3fe6c08c79a8bd33112129155828c73)
+- Changes since 0.0.1-develop.81: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/b6d1264811d12943294f6d24e195eca400e1ac31...1ff431d7d3fe6c08c79a8bd33112129155828c73
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.82@sha256:ddee3217dc9b7a28167efa09a73cb97f1040624f71459bf39289754504e28bc1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.82.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.81
+
+<!-- source-commit: b6d1264811d12943294f6d24e195eca400e1ac31 version: 0.0.1-develop.81 -->
+Published 2026-12-25. Archive SHA-256 `5d49ad33cf06f3c25987a779552a7b4a9104ba32076d1eafa0569096bd456893`.
+
+- Change: Merge pull request #217 from arnavam/feat/bank-status-loan-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@b6d1264811d1](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/b6d1264811d12943294f6d24e195eca400e1ac31)
+- Changes since 0.0.1-develop.80: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/e20ed2cbf97af3e385b2d910bc35261ad0729ee2...b6d1264811d12943294f6d24e195eca400e1ac31
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.81@sha256:0861b92546a834f38d9a9ec68032c89356989a8d993de9d68ca5e9e7d0f6c5bc` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.81.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.80
+
+<!-- source-commit: e20ed2cbf97af3e385b2d910bc35261ad0729ee2 version: 0.0.1-develop.80 -->
+Published 2026-12-25. Archive SHA-256 `f2ff800cbee86c11980ad4d56a6ac7a0c9a3872cb13fb269b419baacd8a9a06d`.
+
+- Change: Merge pull request #216 from arnavam/fix/lead-consent-farmer-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@e20ed2cbf97a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/e20ed2cbf97af3e385b2d910bc35261ad0729ee2)
+- Changes since 0.0.1-develop.79: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/56bf5dbdcaa187ffa474dcea80cbbac66d46ad26...e20ed2cbf97af3e385b2d910bc35261ad0729ee2
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.80@sha256:b5feee0c79350adb094c86d6857c99ff9718869e493dc640fbc6fa803953ed77` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.80.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.79
+
+<!-- source-commit: 56bf5dbdcaa187ffa474dcea80cbbac66d46ad26 version: 0.0.1-develop.79 -->
+Published 2026-12-24. Archive SHA-256 `43d1c977cc86547e0cced65b03d69f35c7920c3c4509ccb2c0cdf20196c525ef`.
+
+- Change: Merge pull request #213 from apoorvanengineer-cpu/feat/i18n-farmer
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@56bf5dbdcaa1](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/56bf5dbdcaa187ffa474dcea80cbbac66d46ad26)
+- Changes since 0.0.1-develop.78: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/355a846ecf24af3924084f69c2fea9bf9a9bcebf...56bf5dbdcaa187ffa474dcea80cbbac66d46ad26
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.79@sha256:d6484a59c2f7937cd27f301249272a6f7265f23d26e9579de030997a1f8dc67e` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.79.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.78
+
+<!-- source-commit: 355a846ecf24af3924084f69c2fea9bf9a9bcebf version: 0.0.1-develop.78 -->
+Published 2026-12-24. Archive SHA-256 `8976567a5531a98e233bb845f2639a2f0647eff5ef9efeac0c97f66be2e83c14`.
+
+- Change: Merge pull request #210 from apoorvanengineer-cpu/feat/i18n-setup-signin
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@355a846ecf24](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/355a846ecf24af3924084f69c2fea9bf9a9bcebf)
+- Changes since 0.0.1-develop.77: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/467dd1f88b14f0d32ee851fd0a4b41b3177c6d64...355a846ecf24af3924084f69c2fea9bf9a9bcebf
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.78@sha256:353ddb944f8302d96629caf80eb1bf0d270830a60b84c7b3232da61f6f3d33e1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.78.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.77
+
+<!-- source-commit: 467dd1f88b14f0d32ee851fd0a4b41b3177c6d64 version: 0.0.1-develop.77 -->
+Published 2026-12-24. Archive SHA-256 `674c643f46baddf277eb27afd73ec7c7f0d76caece3f5ca83bbc6d493281de54`.
+
+- Change: Merge pull request #211 from arnavam/fix/agent-lead-tabs
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@467dd1f88b14](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/467dd1f88b14f0d32ee851fd0a4b41b3177c6d64)
+- Changes since 0.0.1-develop.76: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/86d3119ca44995cbdc45e82d50e0e1185b0e4ac6...467dd1f88b14f0d32ee851fd0a4b41b3177c6d64
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.77@sha256:81a2fe6cb812e3b266463489d94bd4ca232ef2e4ba88f03d52b1d70d9a94d285` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.77.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.76
+
+<!-- source-commit: 86d3119ca44995cbdc45e82d50e0e1185b0e4ac6 version: 0.0.1-develop.76 -->
+Published 2026-12-24. Archive SHA-256 `8f6b36acced420ec489ef588c7a8c1dd9f095350b51367d52a4e0bc8a73cefea`.
+
+- Change: Merge pull request #208 from arnavam/fix/bank-admin-readonly-leads
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@86d3119ca449](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/86d3119ca44995cbdc45e82d50e0e1185b0e4ac6)
+- Changes since 0.0.1-develop.75: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/b96a1b1ebdbc5bae7c8050ee6ee7ffb74753ed02...86d3119ca44995cbdc45e82d50e0e1185b0e4ac6
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.76@sha256:f0fb0465ece710b28021a73d75398a29f2b287de2aeb7f04c8734cb82c8e832d` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.76.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.75
+
+<!-- source-commit: b96a1b1ebdbc5bae7c8050ee6ee7ffb74753ed02 version: 0.0.1-develop.75 -->
+Published 2026-12-24. Archive SHA-256 `4eee433fdab9d143e5737e158fbec27cf856d7b02027682160e71f3a66e3f8ed`.
+
+- Change: Merge pull request #205 from arnavam/feat/hide-bank-catalog-runtime
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@b96a1b1ebdbc](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/b96a1b1ebdbc5bae7c8050ee6ee7ffb74753ed02)
+- Changes since 0.0.1-develop.74: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1077b4c1b75b07b0b2345ada2232756d9ae0ea2c...b96a1b1ebdbc5bae7c8050ee6ee7ffb74753ed02
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.75@sha256:d6c4758d5f2124fd2776619da81dc2efe3156b1a08c352a672cfc4dc713724e6` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.75.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.74
+
+<!-- source-commit: 1077b4c1b75b07b0b2345ada2232756d9ae0ea2c version: 0.0.1-develop.74 -->
+Published 2026-12-24. Archive SHA-256 `bfac68c4617698383e25deb1cad8c7e440f65479218fd0082b109cb6806ec762`.
+
+- Change: Merge pull request #207 from arnavam/fix/lead-status-after-assign
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@1077b4c1b75b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/1077b4c1b75b07b0b2345ada2232756d9ae0ea2c)
+- Changes since 0.0.1-develop.73: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/9aa4f3714f3cd7d5c7109f578f488762d23bebd7...1077b4c1b75b07b0b2345ada2232756d9ae0ea2c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.74@sha256:747604923023ef46d92a0e6cbfe318d88dd229f7631596080a63e38da09735c0` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.74.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.73
+
+<!-- source-commit: 9aa4f3714f3cd7d5c7109f578f488762d23bebd7 version: 0.0.1-develop.73 -->
+Published 2026-12-24. Archive SHA-256 `8ec4535ee1e31d652e4a46a969cf98b4651af0c903c438fbbd215d6625785611`.
+
+- Change: Merge pull request #206 from arnavam/fix/assigned-lead-application-button
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@9aa4f3714f3c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/9aa4f3714f3cd7d5c7109f578f488762d23bebd7)
+- Changes since 0.0.1-develop.72: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/de9aae9cb83726325e3b441d0fbf2d53cdfe68a6...9aa4f3714f3cd7d5c7109f578f488762d23bebd7
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.73@sha256:efba49f3a73b913da9bd92813be67adc95f8f254b9f8f73c7facab1137b1e948` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.73.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.72
+
+<!-- source-commit: de9aae9cb83726325e3b441d0fbf2d53cdfe68a6 version: 0.0.1-develop.72 -->
+Published 2026-12-24. Archive SHA-256 `b15d6fe5ecec4668f7bdbc7688e90a6229a27e5bdc0af8bdac3c2e5bfbdc8249`.
+
+- Change: Merge pull request #200 from arnavam/feat/hide-bank-catalog-global
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@de9aae9cb837](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/de9aae9cb83726325e3b441d0fbf2d53cdfe68a6)
+- Changes since 0.0.1-develop.71: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/0769c5e0caaeb496e72e6b3929dc1d956d8d4280...de9aae9cb83726325e3b441d0fbf2d53cdfe68a6
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.72@sha256:ea2079e2bd0da790f09cfb770ca5a7ff504c86830f3ab01ba5f2d1cdecabf1ad` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.72.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.71
+
+<!-- source-commit: 0769c5e0caaeb496e72e6b3929dc1d956d8d4280 version: 0.0.1-develop.71 -->
+Published 2026-12-24. Archive SHA-256 `cd5bb21b05f09d5d6c819ba979b324b67a443a7ccc89ed4f321a08989e4efe2d`.
+
+- Change: Merge pull request #199 from arnavam/feat/lead-freeze-and-app-mismatch
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@0769c5e0caae](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/0769c5e0caaeb496e72e6b3929dc1d956d8d4280)
+- Changes since 0.0.1-develop.70: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/0769c5e0caaeb496e72e6b3929dc1d956d8d4280...0769c5e0caaeb496e72e6b3929dc1d956d8d4280
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.71@sha256:fcd5acc41db9d5a5fb9ed59a68dc213cff4ac627aba42f089b54234304bb7dca` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.71.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.70
+
+<!-- source-commit: 0769c5e0caaeb496e72e6b3929dc1d956d8d4280 version: 0.0.1-develop.70 -->
+Published 2026-12-24. Archive SHA-256 `40f6868615818def087f47b684ad8b2fd1e497b20251ae959c163213811e41bd`.
+
+- Change: Merge pull request #199 from arnavam/feat/lead-freeze-and-app-mismatch
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@0769c5e0caae](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/0769c5e0caaeb496e72e6b3929dc1d956d8d4280)
+- Changes since 0.0.1-develop.69: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/3244a1ff689cf8e2d8240dc3427a6cc46d6a4767...0769c5e0caaeb496e72e6b3929dc1d956d8d4280
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.70@sha256:1d8c83536a0982737cbbe2ac899e1118c49f2f9eb5bebc5f0c406b411497c3d7` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.70.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.69
+
+<!-- source-commit: 3244a1ff689cf8e2d8240dc3427a6cc46d6a4767 version: 0.0.1-develop.69 -->
+Published 2026-12-24. Archive SHA-256 `9978b0e5112b3b3d830278472d0e945d382abc37f06873424020f5d917109c82`.
+
+- Change: Merge pull request #202 from arnavam/feat/registry-team-invite
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@3244a1ff689c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/3244a1ff689cf8e2d8240dc3427a6cc46d6a4767)
+- Changes since 0.0.1-develop.68: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/f600639b7e86d60bc99e627cbef0fc6710d3a362...3244a1ff689cf8e2d8240dc3427a6cc46d6a4767
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.69@sha256:76b5def77fe66b5ee4e675186c84fa921beca0ec68da14384274e47586036d70` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.69.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.68
+
+<!-- source-commit: f600639b7e86d60bc99e627cbef0fc6710d3a362 version: 0.0.1-develop.68 -->
+Published 2026-12-24. Archive SHA-256 `dc5a3d1ef6aa0a3cefbdea293072f4b7afa77b62da8441390146723445858b26`.
+
+- Change: Merge pull request #203 from arnavam/feat/consent-evidence-on-otp-request
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@f600639b7e86](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/f600639b7e86d60bc99e627cbef0fc6710d3a362)
+- Changes since 0.0.1-develop.67: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/d37917ac05e3bfd45bf52e5a677dd9d538888453...f600639b7e86d60bc99e627cbef0fc6710d3a362
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.68@sha256:7dc4e99808d463e58e84a35a2b08cb7ff40a0b93ad64b3c07fdeb1aea9d4510c` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.68.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.67
+
+<!-- source-commit: d37917ac05e3bfd45bf52e5a677dd9d538888453 version: 0.0.1-develop.67 -->
+Published 2026-12-24. Archive SHA-256 `16999b906c03abb94510af712e9862f3410ba80ff9977d39a85bf16a8c7d75da`.
+
+- Change: Merge pull request #196 from arnavam/fix/leads-dashboard-layout
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@d37917ac05e3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/d37917ac05e3bfd45bf52e5a677dd9d538888453)
+- Changes since 0.0.1-develop.66: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/aa34543b01e9e51b8849312422c95abce9751937...d37917ac05e3bfd45bf52e5a677dd9d538888453
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.67@sha256:f77dba11a17ff0fc4ccd64aa9d1f5a3237d8b71fc5e43562b2c250c49a9b3047` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.67.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.66
+
+<!-- source-commit: aa34543b01e9e51b8849312422c95abce9751937 version: 0.0.1-develop.66 -->
+Published 2026-12-23. Archive SHA-256 `93d65abb466f5553b4d369a3fc01f1d95eb8bafeb88829072d8528c8548addc0`.
+
+- Change: Merge pull request #198 from pavanns/feat/uat-release-from-main
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@aa34543b01e9](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/aa34543b01e9e51b8849312422c95abce9751937)
+- Changes since 0.0.1-develop.65: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/f1098492fc8b078ca813829fa151897d22a8c387...aa34543b01e9e51b8849312422c95abce9751937
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.66@sha256:6cbfcf0df1184bab7dc5fe9b0ac9f14b0b884b24398d9482bd1cb47b52e2957c` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.66.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.65
+
+<!-- source-commit: f1098492fc8b078ca813829fa151897d22a8c387 version: 0.0.1-develop.65 -->
+Published 2026-12-23. Archive SHA-256 `e516b8f6d017e9d06faf0eeea809630b5709fad4e295dc7da9a8ec8743fbaf07`.
+
+- Change: Merge pull request #195 from arnavam/feat/bank-registry-readonly
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@f1098492fc8b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/f1098492fc8b078ca813829fa151897d22a8c387)
+- Changes since 0.0.1-develop.64: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/741682ae1255e95a30ba941031903cb47205d0d7...f1098492fc8b078ca813829fa151897d22a8c387
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.65@sha256:f41f48eaf73d1734be89120835b191c4694cca3cfa030071cfe1c4bbafd297aa` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.65.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.64
+
+<!-- source-commit: 741682ae1255e95a30ba941031903cb47205d0d7 version: 0.0.1-develop.64 -->
+Published 2026-12-22. Archive SHA-256 `60f7f3579cdb52218c95146f4a71ee6a0e4670dd3d4ed0ea81af89c517da3520`.
+
+- Change: Merge pull request #193 from apoorvanengineer-cpu/fix/profile-modal-long-name-overflow
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@741682ae1255](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/741682ae1255e95a30ba941031903cb47205d0d7)
+- Changes since 0.0.1-develop.63: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/965e728b79934b253b1d6386daf88a60ea2c9c4b...741682ae1255e95a30ba941031903cb47205d0d7
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.64@sha256:c33e841858f1dc5ae60d31f63478a455d5e68a2d9a4abc77d40eca1bff30ef09` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.64.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.63
+
+<!-- source-commit: 965e728b79934b253b1d6386daf88a60ea2c9c4b version: 0.0.1-develop.63 -->
+Published 2026-12-22. Archive SHA-256 `ae79871b2299a2a4853b6dda80715d3eeef63898928f8e20c30ad11675b5e2fc`.
+
+- Change: Merge pull request #192 from arnavam/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@965e728b7993](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/965e728b79934b253b1d6386daf88a60ea2c9c4b)
+- Changes since 0.0.1-develop.62: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/57a6391d333d57a1693271ed57383cc1861c9549...965e728b79934b253b1d6386daf88a60ea2c9c4b
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.63@sha256:5b9baac3306d71ec48f032a2c3b16e9ad15fd5b384c1b9d4bb0dfc96c4f4afb1` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.63.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.62
+
+<!-- source-commit: 57a6391d333d57a1693271ed57383cc1861c9549 version: 0.0.1-develop.62 -->
+Published 2026-12-18. Archive SHA-256 `2f97eba61a3147d9a103f8aa8d19e1997ffee8fa46f27f610f42f3456cdf798e`.
+
+- Change: Merge pull request #190 from apoorvanengineer-cpu/fix/A2C-596-card-bank-name
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@57a6391d333d](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/57a6391d333d57a1693271ed57383cc1861c9549)
+- Changes since 0.0.1-develop.61: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ebc4bd08641a4f6d85d3cd4c2258d4257bd44636...57a6391d333d57a1693271ed57383cc1861c9549
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.62@sha256:62649df7b9f76f4a8c7597fa5f4e32f88d4c2557bbb69b31eb46e6f0c8f2fcf0` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.62.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.61
+
+<!-- source-commit: ebc4bd08641a4f6d85d3cd4c2258d4257bd44636 version: 0.0.1-develop.61 -->
+Published 2026-12-18. Archive SHA-256 `fc42442dd999644c980e38d37978c6c4010c0ae5de5d813be45a5396dd4e4f30`.
+
+- Change: Merge pull request #189 from apoorvanengineer-cpu/fix/A2C-603-edit-prefill-optional-zero
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ebc4bd08641a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ebc4bd08641a4f6d85d3cd4c2258d4257bd44636)
+- Changes since 0.0.1-develop.60: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ac05889adc8aa6ade1592b9254f06dd55ac05488...ebc4bd08641a4f6d85d3cd4c2258d4257bd44636
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.61@sha256:1663df0a2aa8b40e196d7abd80a2381f7855faa63b1d1d1bf64a22987c1d7719` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.61.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.60
+
+<!-- source-commit: ac05889adc8aa6ade1592b9254f06dd55ac05488 version: 0.0.1-develop.60 -->
+Published 2026-12-18. Archive SHA-256 `8286a42648a394a25eba9250e8fc773eee046728d68f859c67b2061cd8ba7244`.
+
+- Change: Merge pull request #187 from apoorvanengineer-cpu/test/A2C-605-status-picker
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ac05889adc8a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ac05889adc8aa6ade1592b9254f06dd55ac05488)
+- Changes since 0.0.1-develop.59: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ae783195701a2afeb0a859f540aea760f3a613cb...ac05889adc8aa6ade1592b9254f06dd55ac05488
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.60@sha256:a5106855024a2c3143d656b9c71005f1dbef225bb282ccef93f39c1027e1cc92` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.60.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.59
+
+<!-- source-commit: ae783195701a2afeb0a859f540aea760f3a613cb version: 0.0.1-develop.59 -->
+Published 2026-12-18. Archive SHA-256 `cdbef540d3775b7ac71f5ea065157f01d0470eb9e997d8dbf4c145a983cb5568`.
+
+- Change: Merge pull request #186 from apoorvanengineer-cpu/fix/A2C-596-bank-registration-validation
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ae783195701a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ae783195701a2afeb0a859f540aea760f3a613cb)
+- Changes since 0.0.1-develop.58: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/8fbbafb34c510ebef22e18e74283b40d06297601...ae783195701a2afeb0a859f540aea760f3a613cb
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.59@sha256:65f4fd2de745d18f8110484285116095da2629c25cb514f0cfe66327b5f8650f` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.59.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.58
+
+<!-- source-commit: 8fbbafb34c510ebef22e18e74283b40d06297601 version: 0.0.1-develop.58 -->
+Published 2026-12-18. Archive SHA-256 `f302101af36db3fde223dbd9f81c1b84605b088defcab6cb6b743a1bcb47baed`.
+
+- Change: Merge pull request #184 from arnavam/fix/loan-type-on-product-create
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@8fbbafb34c51](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/8fbbafb34c510ebef22e18e74283b40d06297601)
+- Changes since 0.0.1-develop.57: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/85ca577a3222c4e111bd4773e725a24d0f66a4fa...8fbbafb34c510ebef22e18e74283b40d06297601
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.58@sha256:6a4a63b46de7bab002b792e1a675e5cb781d91234f04efc805aab0ffa095ec8b` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.58.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.57
+
+<!-- source-commit: 85ca577a3222c4e111bd4773e725a24d0f66a4fa version: 0.0.1-develop.57 -->
+Published 2026-12-17. Archive SHA-256 `07abb0bfa7414b6e7ff1723d8fd53ef1dafbc9b411b7119f79af5b3c8eb861c9`.
+
+- Change: Merge pull request #181 from arnavam/feat/da-farmer-linked-leads
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@85ca577a3222](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/85ca577a3222c4e111bd4773e725a24d0f66a4fa)
+- Changes since 0.0.1-develop.56: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/1565d9e0a6a8be1b530cf5f0d04caa85bdf40ea8...85ca577a3222c4e111bd4773e725a24d0f66a4fa
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.57@sha256:331108ec3c35a06e0709ffaab1db123c08714e02fc47ead37eef2917ff78fb35` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.57.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.56
+
+<!-- source-commit: 1565d9e0a6a8be1b530cf5f0d04caa85bdf40ea8 version: 0.0.1-develop.56 -->
+Published 2026-12-16. Archive SHA-256 `57a8bb3e1ef43d438c9bbc9970fcb110f1d11f1268d1194f95aedbc95ce56ee6`.
+
+- Change: Merge pull request #182 from apoorvanengineer-cpu/fix/A2C-595-signup-name-email-limits
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@1565d9e0a6a8](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/1565d9e0a6a8be1b530cf5f0d04caa85bdf40ea8)
+- Changes since 0.0.1-develop.55: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ed1c9e392e0253e3c2e3bc25721bb8e046feddf4...1565d9e0a6a8be1b530cf5f0d04caa85bdf40ea8
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.56@sha256:82653dc8995b6b64b80352ebcea28c50c91b9bfcd82fd564de5cf81a388f98ea` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.56.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.55
+
+<!-- source-commit: ed1c9e392e0253e3c2e3bc25721bb8e046feddf4 version: 0.0.1-develop.55 -->
+Published 2026-12-16. Archive SHA-256 `5d682759da32377ea4347906dccc89b31f94d33f9accd2aac5ba83dcf08445b1`.
+
+- Change: Merge pull request #180 from apoorvanengineer-cpu/fix/A2C-562-ui-save-draft
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ed1c9e392e02](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ed1c9e392e0253e3c2e3bc25721bb8e046feddf4)
+- Changes since 0.0.1-develop.54: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/2a2a5de80f08b014fd58f30a12593938a0706596...ed1c9e392e0253e3c2e3bc25721bb8e046feddf4
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.55@sha256:bbc72f257079499c3324dd06b604b16e405f6fab89633284dbdb968c28f4889c` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.55.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
+## 0.0.1-develop.54
+
+<!-- source-commit: 2a2a5de80f08b014fd58f30a12593938a0706596 version: 0.0.1-develop.54 -->
+Published 2026-12-16. Archive SHA-256 `46c1a49fb1292df3f1e868a7c8d1e1e54c3f3e97e5dd5772fb190b53e61afd30`.
+
+- Change: Merge pull request #179 from apoorvanengineer-cpu/fix/A2C-563-restore-otp-consent
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@2a2a5de80f08](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/2a2a5de80f08b014fd58f30a12593938a0706596)
+- Changes since 0.0.1-develop.53: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/fe7690270cb8b6e55b4f1ac3b102e27e57539140...2a2a5de80f08b014fd58f30a12593938a0706596
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.54@sha256:d20d0ed850c1afed5332bc06dffbf3f684aa0dc2729aba9c28a205014301dd81` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.54.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.53
 
 <!-- source-commit: fe7690270cb8b6e55b4f1ac3b102e27e57539140 version: 0.0.1-develop.53 -->

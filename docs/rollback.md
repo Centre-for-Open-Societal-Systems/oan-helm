@@ -55,9 +55,11 @@ Published versions are never replaced or removed, and ECR keeps every image a pu
 
 ## Staging dashboards
 
-`scripts/ci/deliver_staging_dashboards.sh` installs the dashboard UIs and `oan-dashboards` from
-`environments/staging/values/*-dashboard.yaml` and `oan-dashboards.yaml`. Each is its own Helm release, so roll one back
-with `helm rollback <release> -n <namespace>`. The dashboard API of a registry is part of the registry release.
+`scripts/ci/deliver_staging_dashboards.sh` installs the dashboard UIs from
+`environments/staging/values/*-dashboard.yaml`. Each is its own Helm release, so roll one back
+with `helm rollback <release> -n <namespace>`. The shared `oan-dashboards` release belongs to the `oan_dashboards`
+Jenkins job (branch `staging`), which keeps its release records in ConfigMaps: roll it back with
+`HELM_DRIVER=configmap helm rollback oan-dashboards <revision> -n commons`. The dashboard API of a registry is part of the registry release.
 
 ## Staging Farmer connector
 

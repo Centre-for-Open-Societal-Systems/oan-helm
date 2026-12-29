@@ -140,7 +140,9 @@ without arguments, so the version is not in `init.yaml` and no build passes `--b
 | Build | Version | Example |
 | --- | --- | --- |
 | `develop` | `<version>-develop.<BUILD_NUMBER>` | `1.0.0-develop.57` |
+| Open Agri Stack line (`develop_agristack`) | `<version>-agristack.<BUILD_NUMBER>` | `1.0.0-agristack.37` |
 | `staging` promotion | `<version>-staging.<BUILD_NUMBER>` | `1.0.0-staging.12` |
+| `main` (prod build) | `<version>-main.<BUILD_NUMBER>` | `1.0.0-main.3` |
 | release | `<version>` | `1.0.0` |
 | any other branch | `<version>-<branch slug>.<BUILD_NUMBER>` | `1.0.0-fix-roster.3`, never published |
 
@@ -151,6 +153,8 @@ packages the chart again under that version ([chart-channels.md](../chart-channe
 
 Versions sort as SemVer 2.0.0. A `-staging.N` version sorts after every `-rc.N` of the same release, so the older
 staging charts (`1.0.0-rc.553`) stay in `repository/staging/` and the first `1.0.0-staging.1` becomes current.
+Each channel is ordered on its own: `1.0.0-main.3` sorts before `1.0.0-staging.12` (`main` < `staging`), so a
+deployment that moves from staging charts to main charts must move to a higher `<version>`.
 
 There are no moving tags: no `latest`, `staging`, `develop` or `develop-<n>`. Charts pin each image as
 `tag: "<version>@sha256:<digest>"`; the digest decides what runs, the tag says where it came from.
