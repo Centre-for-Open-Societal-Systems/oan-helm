@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.73 (develop)
+
+- Merge pull request #383 from Centre-for-Open-Societal-Systems/ci/operator-groovy-quote (Centre-for-Open-Societal-Systems/livestock-registry@c36384cb7ae2)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.72 (develop)
 
 - chore: bump release version to 1.0.6 (Centre-for-Open-Societal-Systems/livestock-registry@a25c463cb6d1)
