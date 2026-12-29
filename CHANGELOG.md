@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.5-agristack.5 (agristack)
+
+- Pin openg2p-data to the corrected sample pack (#399) (Centre-for-Open-Societal-Systems/livestock-registry@97280ae12acb)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-farmer-registry 1.0.16-agristack.5 (agristack)
 
 - Pin openg2p-data to the corrected sample farmers (#594) (Centre-for-Open-Societal-Systems/farmer-registry@b23d69b5ead8)
