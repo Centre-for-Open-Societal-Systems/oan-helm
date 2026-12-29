@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-farmer-app-service 0.0.1-staging.10 (staging)
+
+- Merge pull request #33 from arnavam/fix/frappe-linter-findings (Centre-for-Open-Societal-Systems/oan_farmer_app_service@bfab2a11031d)
+- Images and rollback: [releases/history/staging/oan-farmer-app-service.md](releases/history/staging/oan-farmer-app-service.md)
+
+## 2026-12-29
+
 ### oan-farmer-app-gateway 0.0.1-develop.23 (develop)
 
 - Merge pull request #33 from arnavam/fix/frappe-linter-findings (Centre-for-Open-Societal-Systems/oan_farmer_app_service@bfab2a11031d)
