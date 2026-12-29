@@ -119,7 +119,7 @@ def wait_for_tree(chart, tree, tree_of, root=".", wait_seconds=None, poll_second
         source = channel(name)
         index = urllib.request.urlopen(source + "index.yaml", timeout=60).read().decode("utf-8")
         entries = index_entries(index, chart)
-        if name == "staging":  # repository/staging/ also holds the release candidates made from its charts
+        if name == "staging":  # repository/staging/ also holds older release candidates
             entries = [entry for entry in entries if "-staging." in entry["version"]]
         return source, built_from_tree(entries, tree, tree_of, name)
 

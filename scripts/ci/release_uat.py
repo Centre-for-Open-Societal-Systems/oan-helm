@@ -2,7 +2,7 @@
 
 app_chart.py calls release() for the action `release-uat` of an application repository's ci/package_chart.py, on main,
 after both charts are published. UAT runs the versions pinned in environments/ati/<chart>.chart ("<version> <sha256>").
-release() reads each <chart>-<version>.tgz from repository/staging/ at the newest commit of main, checks that it was built
+release() reads each <chart>-<version>.tgz from repository/main/ at the newest commit of main, checks that it was built
 from the source tree of this checkout, and opens one pull request that moves the pins. It deploys nothing: merging the
 pull request approves the version, an operator then installs it.
 
@@ -63,7 +63,7 @@ def source_commit(archive, chart):
 def new_pin(commit, chart, version, tree, tree_of):
     """The pin line of the published chart, refused unless it was built from source tree `tree`. Trees are compared, not
     commits: a promoted chart names the develop commit its image was built from."""
-    path = "repository/staging/%s-%s.tgz" % (chart, version)
+    path = "repository/main/%s-%s.tgz" % (chart, version)
     archive = read(commit, path)
     if archive is None:
         raise ValueError("%s is not in oan-helm: publish the chart first" % path)

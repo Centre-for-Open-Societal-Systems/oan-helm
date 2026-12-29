@@ -312,6 +312,15 @@ class ReleaseCandidateTests(unittest.TestCase):
         self.assertEqual((passed.version, passed.channel, passed.overlay), ("0.0.1-rc.7", "staging", "uat.yaml"))
         self.assertEqual((passed.release, passed.namespace), ("rel", "ns"))
 
+    def test_only_main_publishes_as_a_release_candidate(self):
+        for branch, extra in (("main", ["--release-candidate"]), ("staging", []), ("develop", [])):
+            with self.subTest(branch=branch), tempfile.TemporaryDirectory() as folder:
+                archive = Path(folder) / "app-0.0.1-rc.7.tgz"
+                archive.write_bytes(b"")
+                with mock.patch.object(app_chart.subprocess, "run", return_value=mock.Mock(returncode=0)) as run:
+                    app_chart.publish_directory({"BRANCH_NAME": branch, "GH_TOKEN": "t"}, Path(folder), "app")
+                self.assertEqual(run.call_args[0][0][2:], [str(archive)] + extra)
+
     def test_the_gateway_chart_names_the_values_of_its_environment(self):
         for branch, version, overlay in (("main", "0.0.1-rc.7", "uat-gw.yaml"), ("staging", "0.0.1-staging.7", "dev-gw.yaml")):
             with self.subTest(branch=branch), mock.patch.object(app_chart, "package_directory") as package:

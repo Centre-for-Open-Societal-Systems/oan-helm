@@ -6,7 +6,7 @@
 #   da-app-ui            chart oan-da-app-ui            values/da-app-ui.yaml            (UI, Ingress class apisix)
 # Not the DA registry (release da-registry, install/da.sh).
 # Each chart is pinned in environments/ati/<chart>.chart ("<version> <sha256>"), downloaded from oan-helm's
-# repository/release/ (a release N.N.N) or repository/staging/ (a version with a suffix) and checked against that sha256.
+# repository/release/ (a release N.N.N), repository/main/ (N.N.N-rc.N; the first ones: staging) or repository/staging/ (another suffix) and checked against that sha256.
 # Values: values/domain.yaml first, then the release's
 # web addresses (values/hosts/<release>.yaml), then the release's file (passed on stdin): for an -rc version
 # helm/environments/uat/<chart>.yaml of the application repository at the commit the chart was built from, for an older
@@ -31,7 +31,7 @@ cd "$(dirname "$0")/.."                       # environments/ati
 HELM=${HELM:-helm}
 KUBECTL=${KUBECTL:-kubectl}
 ns=da-app
-# A version with a suffix (-rc.N from the application's main branch, -staging.N) is in repository/staging/, N.N.N in release/.
+# -rc.N (from the application's main branch) is in repository/main/, the first ones and -staging.N in staging/, N.N.N in release/.
 repository=https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
@@ -85,7 +85,10 @@ for r in "da-services oan-da-services values/da-services.yaml" \
   [ -n "${version:-}" ] && [ -n "${want:-}" ] || die "$chart.chart must be '<version> <sha256>'"
   case $version in *-*) channel=staging ;; *) channel=release ;; esac
   archive="$tmp/$chart-$version.tgz"
-  curl -fsSL --retry 3 -o "$archive" "${OAN_HELM_CHANNEL:-$repository/$channel}/$chart-$version.tgz"
+  case $version in *-rc.*)
+    curl -fsSL --retry 3 -o "$archive" "${OAN_HELM_CHANNEL:-$repository/main}/$chart-$version.tgz" 2>/dev/null || rm -f "$archive" ;;
+  esac
+  [ -f "$archive" ] || curl -fsSL --retry 3 -o "$archive" "${OAN_HELM_CHANNEL:-$repository/$channel}/$chart-$version.tgz"
   [ "$(sha256 "$archive")" = "$want" ] || die "$chart-$version.tgz does not match its pinned sha256"
   case $version in *-rc.*)
     # The chart names its repository and commit; its sha256 is checked, so they are the released ones.

@@ -71,7 +71,7 @@ the sites volume: back it up with the database.
 ## Releasing a new version
 
 UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch of `oan_da_app_services` and
-`oan_da_app_ui`. They are in `repository/staging/`, the channel for `-rc` versions; `-staging` versions there are QA builds.
+`oan_da_app_ui`. They are in `repository/main/`; `repository/staging/` holds the QA builds.
 
 1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
    staging image and chart the `-rc` version, publishes the chart and opens a pull request here that moves the pins.

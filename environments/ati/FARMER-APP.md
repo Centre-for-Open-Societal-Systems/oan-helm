@@ -90,7 +90,7 @@ The backend rows are written only when missing; edits in the desk (OAN Farmer Ap
 ## Releasing a new version
 
 UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch of `oan_farmer_app_service`. They are in
-`repository/staging/`, the channel for `-rc` versions; `-staging` versions there are QA builds. The pins in the table above
+`repository/main/`, except the first, `0.0.1-rc.1`, which stays in `repository/staging/` with the QA builds. The pins in the table above
 predate them.
 
 For an `-rc` version the installer uses `helm/environments/uat/<chart>.yaml` of the application repository, at the commit the

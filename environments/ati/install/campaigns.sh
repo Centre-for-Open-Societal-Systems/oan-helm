@@ -5,7 +5,7 @@
 #   campaigns-gateway  chart oan-campaigns-gateway  (APISIX routes)
 #   campaigns-ui       chart oan-campaigns-ui       (portal, with its APISIX route)
 # Each chart is pinned in environments/ati/<chart>.chart ("<version> <sha256>"): a release candidate N.N.N-rc.N, built
-# from the application's main branch, downloaded from repository/staging/ and checked against that sha256.
+# from the application's main branch, downloaded from repository/main/ (the first ones: repository/staging/) and checked against that sha256.
 # Values: helm/environments/uat/<chart>.yaml of the application repository at the commit the chart was built from. Before
 # Helm changes anything, install/hosts-check.sh checks every render: web addresses <name>-oan.<domain> (HOSTS.md).
 #
@@ -26,7 +26,7 @@ cd "$(dirname "$0")/.."                       # environments/ati
 HELM=${HELM:-helm}
 KUBECTL=${KUBECTL:-kubectl}
 ns=campaigns
-channel=${OAN_HELM_CHANNEL:-https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging}
+repository=https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
 die() { echo "$*" >&2; exit 1; }
@@ -47,7 +47,9 @@ for release in $releases; do
   [ -n "${version:-}" ] && [ -n "${want:-}" ] || die "$chart.chart must be '<version> <sha256>'"
   case $version in *-rc.*) ;; *) die "$chart.chart: $version is not a release candidate N.N.N-rc.N" ;; esac
   archive="$tmp/$release.tgz"
-  curl -fsSL --retry 3 -o "$archive" "$channel/$chart-$version.tgz" || die "cannot download $chart-$version.tgz"
+  curl -fsSL --retry 3 -o "$archive" "${OAN_HELM_CHANNEL:-$repository/main}/$chart-$version.tgz" 2>/dev/null \
+    || curl -fsSL --retry 3 -o "$archive" "${OAN_HELM_CHANNEL:-$repository/staging}/$chart-$version.tgz" \
+    || die "cannot download $chart-$version.tgz"
   [ "$(sha256 "$archive")" = "$want" ] || die "$chart-$version.tgz does not match its pinned sha256"
   # The chart names its repository and commit; its sha256 is checked, so they are the released ones.
   tar -xzOf - "$chart/Chart.yaml" < "$archive" > "$tmp/Chart.yaml"

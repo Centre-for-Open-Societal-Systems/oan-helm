@@ -10,7 +10,7 @@ Three releases in namespace `identitygovernance`, installed by
 | `identitygovernance-ui` | `oan-identitygovernance-ui.chart` | `oan_identitygovernance_ui` |
 
 - **Versions**: release candidates `N.N.N-rc.N`. The `main` build of an application publishes its charts to
-  `repository/staging/` and opens the pull request here that sets its pins ([chart channels](../../docs/chart-channels.md)).
+  `repository/main/` and opens the pull request here that sets its pins ([chart channels](../../docs/chart-channels.md)).
   A pin file exists once that first pull request is merged.
 - **Values**: not here. `helm/environments/uat/<chart>.yaml` of the application repository, read at the commit the pinned
   chart was built from.
