@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-da-registry 1.0.4-develop.46 (develop)
+
+- Merge staging into develop (#140) (Centre-for-Open-Societal-Systems/da-registry@9bbe2c2a0ede)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
 ### openg2p-participant-registry 0.1.1-develop.14 (develop)
 
 - Merge pull request #19 from nirmalnr/organisation-staff-tab (Centre-for-Open-Societal-Systems/participant-registry@c07104060bec)
