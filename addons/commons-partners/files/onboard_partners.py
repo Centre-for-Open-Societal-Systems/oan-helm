@@ -7,15 +7,22 @@ platform/platform-services/partner-management/api-reference.md):
   POST /partners/requests/{request_id}/approve     activate it
   GET  /partners/{partner_id}/keys                 keys of an active partner (ensure_key only)
   POST /partners/requests/key-update               add a declared key it lacks (ensure_key only), then approve
+  GET  /partners/{partner_id}/policies              check a declared data-controller policy
+  POST /partners/requests/policy                    add or version a declared policy, then approve
   GET  /partners/requests?status=created&request_type=onboarding&partner_id=...
                                                    finish an onboarding a previous run left unapproved
+  GET  /partners/requests?status=created&request_type=policy&partner_id=...
+                                                   finish this service account's exact pending policy request
 
 A partner that is already active is left alone. A disabled partner, or one whose onboarding was rejected, stops the
 Job: turning it back on is a partner manager's decision. Partner Management onboards no partner without a public key
 ("At least one public key is required"), so each partner is onboarded with the public key its values declare. For a
 sender that signs nothing, like the staff portal, that key's private half was discarded when it was made: nobody can
-sign as the partner. No policies are added. An existing partner's keys are not changed unless its entry sets
-ensure_key: then a declared kid the partner does not hold is added, and one that is held but not active stops the Job.
+sign as the partner. Declared policies are added or versioned through Partner Management requests. A differing policy
+last created and approved by this service account is replaced; a person's policy requires allowPolicyReplacement.
+An exact pending policy request submitted by this service account is continued. An existing partner's keys are not
+changed unless its entry sets ensure_key: then a declared kid the partner does not hold is added, and one that is
+held but not active stops the Job.
 """
 import base64
 import json
@@ -95,6 +102,58 @@ def _ec_p256_jwk_to_pem(jwk):
     return f"-----BEGIN PUBLIC KEY-----\n{lines}\n-----END PUBLIC KEY-----\n"
 
 
+def _token_identity(token, client_id):
+    """Return the Keycloak service-account username only for our client token."""
+    try:
+        claims = json.loads(_b64url_decode(token.split(".")[1]))
+    except (IndexError, ValueError, TypeError, UnicodeDecodeError):
+        return None
+    if not isinstance(claims, dict):
+        return None
+    username = claims.get("preferred_username")
+    if claims.get("azp") != client_id or not isinstance(username, str) or not username:
+        return None
+    return username
+
+
+POLICY_DEFAULTS = {
+    "data_controller": None,
+    "use_case": None,
+    "allowed_data_scopes": [],
+    "allowed_purposes": [],
+    "allowed_subject_id_types": [],
+    "allowed_signing_algs": ["EdDSA", "ES256"],
+    "max_validity_duration": None,
+    "fetch_type": "oneshot",
+    "max_fetch_frequency": None,
+    "data_life": None,
+    "allow_partner_consents": False,
+    "allow_assisted_confirmation": True,
+}
+
+
+def policy_differences(actual, declared, *, require_defaults=False):
+    """Compare declared fields and optionally require PolicyInput defaults elsewhere."""
+    differing = {}
+    for field, value in declared.items():
+        current = actual.get(field)
+        equal = sorted(current or []) == sorted(value) if isinstance(value, list) else current == value
+        if not equal:
+            differing[field] = (current, value)
+    if require_defaults:
+        for field, default in POLICY_DEFAULTS.items():
+            if field not in declared:
+                current = actual.get(field)
+                equal = sorted(current or []) == sorted(default) if isinstance(default, list) else current == default
+                if not equal:
+                    return None
+    return differing
+
+
+def format_policy_differences(differing):
+    return "; ".join(f"{field}: {old!r} -> {new!r}" for field, (old, new) in sorted(differing.items()))
+
+
 def resolve_keys(wanted):
     if wanted.get("keys"):
         return wanted["keys"]
@@ -120,6 +179,7 @@ class PartnerManager:
         self.config = config
         self.secret = secret
         self.token = None
+        self.identity = None
 
     def sign_in(self):
         status, payload = send("POST", self.config["tokenUrl"], {
@@ -129,6 +189,7 @@ class PartnerManager:
         if not isinstance(token, str) or not token:
             raise Retry(f"no token for client {self.config['clientId']} (HTTP {status})")
         self.token = token
+        self.identity = _token_identity(token, self.config["clientId"])
 
     def call(self, method, path, body=None):
         return send(method, self.base + path, body, {"Authorization": "Bearer " + self.token})
@@ -144,13 +205,20 @@ class PartnerManager:
     def approve(self, partner_id, request_id):
         status, payload = self.call("POST", f"/partners/requests/{quote(str(request_id), safe='')}/approve", {})
         if status >= 300:
-            raise Refused(f"approval of the onboarding of {partner_id} answered HTTP {status} {sorted(error_codes(payload))}")
+            raise Refused(f"approval of the request for {partner_id} answered HTTP {status} {sorted(error_codes(payload))}")
 
     def open_onboarding(self, partner_id):
         query = urlencode({"status": "created", "request_type": "onboarding", "partner_id": partner_id})
         status, payload = self.call("GET", "/partners/requests?" + query)
         if status != 200:
             raise Refused(f"request lookup for {partner_id} answered HTTP {status}")
+        return [item for item in items(payload) if item.get("partner_id") in (None, partner_id)]
+
+    def open_policy_requests(self, partner_id):
+        query = urlencode({"status": "created", "request_type": "policy", "partner_id": partner_id})
+        status, payload = self.call("GET", "/partners/requests?" + query)
+        if status != 200:
+            raise Refused(f"policy request lookup for {partner_id} answered HTTP {status}")
         return [item for item in items(payload) if item.get("partner_id") in (None, partner_id)]
 
     def ensure_key(self, wanted):
@@ -181,30 +249,68 @@ class PartnerManager:
         self.approve(partner_id, payload["id"])
         return "key " + ", ".join(key["kid"] for key in missing) + " added"
 
-    def ensure_policy(self, wanted):
-        """Add the declared policy unless the partner has one for that data controller. A policy that differs
-        from the declared one was changed by a person: the job stops and leaves it."""
+    def ensure_policy(self, wanted, out=print):
+        """Ensure the declared policy is active, continuing only our own matching request."""
         partner_id, policy = wanted["partner_id"], wanted["policy"]
         status, active = self.call("GET", "/partners/" + quote(partner_id, safe="") + "/policies")
         if status != 200 or not isinstance(active, list):
             raise Refused(f"policy lookup of {partner_id} answered HTTP {status}")
         found = next((item for item in active if item.get("status") == "active"
                       and item.get("data_controller") == policy["data_controller"]), None)
-        if found:
-            differing = sorted(field for field, value in policy.items() if (
-                sorted(found.get(field) or []) != sorted(value) if isinstance(value, list)
-                else found.get(field) != value))
-            if differing:
-                raise Refused(f"the policy of {partner_id} differs from the values file in {', '.join(differing)}")
+        differing = policy_differences(found, policy) if found else None
+        if found and differing == {}:
             return "policy already active"
+        pending = []
+        for request in self.open_policy_requests(partner_id):
+            proposed = request.get("proposed_policies")
+            if isinstance(proposed, list) and any(
+                    isinstance(item, dict) and item.get("data_controller") == policy["data_controller"]
+                    for item in proposed):
+                pending.append(request)
+        if pending:
+            if len(pending) != 1:
+                raise Refused(f"multiple pending policy requests for {partner_id} and {policy['data_controller']}; "
+                              "a partner manager has to decide")
+            request = pending[0]
+            proposed = request["proposed_policies"]
+            exact = (isinstance(proposed, list) and len(proposed) == 1 and isinstance(proposed[0], dict)
+                     and policy_differences(proposed[0], policy, require_defaults=True) == {}
+                     and request.get("revoke", []) == [])
+            own_active = (found is not None and self.identity is not None
+                          and found.get("created_by") == self.identity and found.get("approved_by") == self.identity)
+            allowed = wanted.get("allow_policy_replacement", False)
+            if self.identity is None or request.get("submitted_by") != self.identity or not exact:
+                raise Refused(f"pending policy request for {partner_id} and {policy['data_controller']} was not "
+                              "submitted by this service account with the exact values policy; a partner manager "
+                              "has to decide")
+            if found is not None and differing and not (own_active or allowed):
+                raise Refused(f"the policy of {partner_id} differs from the values file in "
+                              f"{', '.join(sorted(differing))}; a partner manager has to decide")
+            if found is not None and differing:
+                out(f"{partner_id}: policy differences: {format_policy_differences(differing)}")
+            self.approve(partner_id, request["id"])
+            return "pending policy approved"
+        if differing:
+            own = (self.identity is not None and found.get("created_by") == self.identity
+                   and found.get("approved_by") == self.identity)
+            if not own and not wanted.get("allow_policy_replacement", False):
+                raise Refused(f"the policy of {partner_id} differs from the values file in "
+                              f"{', '.join(sorted(differing))}: {format_policy_differences(differing)}")
+            out(f"{partner_id}: policy differences: {format_policy_differences(differing)}")
+            self.request_policy(wanted)
+            return "policy replaced"
+        self.request_policy(wanted)
+        return "policy added"
+
+    def request_policy(self, wanted):
+        partner_id = wanted["partner_id"]
         status, payload = self.call("POST", "/partners/requests/policy", {
-            "partner_id": partner_id, "description": wanted["description"], "policies": [policy]})
+            "partner_id": partner_id, "description": wanted["description"], "policies": [wanted["policy"]]})
         if status >= 300 or not isinstance(payload, dict) or not payload.get("id"):
             raise Refused(f"policy request for {partner_id} answered HTTP {status} {sorted(error_codes(payload))}")
         self.approve(partner_id, payload["id"])
-        return "policy added"
 
-    def ensure(self, wanted):
+    def ensure(self, wanted, out=print):
         partner_id = wanted["partner_id"]
         found = self.partner(partner_id)
         if found is None:
@@ -225,7 +331,7 @@ class PartnerManager:
         if state == "active":
             done = [self.ensure_key(wanted)] if wanted.get("ensure_key") else []
             if wanted.get("policy"):
-                done.append(self.ensure_policy(wanted))
+                done.append(self.ensure_policy(wanted, out=out))
             return "; ".join(done) or "already active"
         if state == "created":
             pending = self.open_onboarding(partner_id)
@@ -244,7 +350,7 @@ def run(config, secret, out=print):
         try:
             manager.sign_in()
             while remaining:
-                out(f"{remaining[0]['partner_id']}: {manager.ensure(remaining[0])}")
+                out(f"{remaining[0]['partner_id']}: {manager.ensure(remaining[0], out=out)}")
                 remaining.pop(0)
             return
         except Retry as reason:

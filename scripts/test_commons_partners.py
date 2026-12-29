@@ -25,6 +25,12 @@ finally:
 
 KEY = {"public_key": "-----BEGIN PUBLIC KEY-----\nfixture\n-----END PUBLIC KEY-----", "kid": "staff-portal-2026-11",
        "algorithm": "RS256"}
+IDENTITY = "service-account-commons-services-staff-portal"
+
+
+def fixture_token(username=IDENTITY, azp="commons-services-staff-portal"):
+    claims = base64.urlsafe_b64encode(json.dumps({"preferred_username": username, "azp": azp}).encode()).decode().rstrip("=")
+    return "e30." + claims + ".sig"
 
 
 class FakePartnerManager:
@@ -38,6 +44,19 @@ class FakePartnerManager:
         self.unavailable = 0
         self.race = False
         self.policies = {}
+        self.identity_unknown = False
+
+
+POLICY_DEFAULTS = {
+    "data_controller": None, "use_case": None, "allowed_data_scopes": [], "allowed_purposes": [],
+    "allowed_subject_id_types": [], "allowed_signing_algs": ["EdDSA", "ES256"],
+    "max_validity_duration": None, "fetch_type": "oneshot", "max_fetch_frequency": None, "data_life": None,
+    "allow_partner_consents": False, "allow_assisted_confirmation": True,
+}
+
+
+def api_policy(policy):
+    return {**POLICY_DEFAULTS, **policy}
 
 
 class OnboardingTests(unittest.TestCase):
@@ -58,7 +77,8 @@ class OnboardingTests(unittest.TestCase):
             def do_GET(self):
                 url = urlsplit(self.path)
                 pm.calls.append(("GET", url.path))
-                owner.assertEqual(self.headers["Authorization"], "Bearer fixture-token")
+                owner.assertEqual(self.headers["Authorization"], "Bearer " + fixture_token(None)
+                                  if pm.identity_unknown else "Bearer " + fixture_token())
                 if pm.unavailable:
                     pm.unavailable -= 1
                     return self.reply(503, {})
@@ -83,8 +103,9 @@ class OnboardingTests(unittest.TestCase):
                     form = parse_qs(body.decode())
                     owner.assertEqual(form["client_id"], ["commons-services-staff-portal"])
                     owner.assertEqual(form["client_secret"], ["fixture-secret"])
-                    return self.reply(200, {"access_token": "fixture-token"})
-                owner.assertEqual(self.headers["Authorization"], "Bearer fixture-token")
+                    return self.reply(200, {"access_token": fixture_token(None) if pm.identity_unknown else fixture_token()})
+                owner.assertEqual(self.headers["Authorization"], "Bearer " + fixture_token(None)
+                                  if pm.identity_unknown else "Bearer " + fixture_token())
                 if self.path == "/partners/requests/onboarding":
                     wanted = json.loads(body)
                     owner.assertEqual(wanted["keys"], [KEY])
@@ -96,14 +117,15 @@ class OnboardingTests(unittest.TestCase):
                     pm.partners[wanted["partner_id"]] = {"partner_id": wanted["partner_id"], "status": "created"}
                     pm.requests[request_id] = {"id": request_id, "partner_id": wanted["partner_id"],
                                                "request_type": "onboarding", "status": "created",
-                                               "policies": wanted.get("policies", [])}
+                                               "proposed_policies": [api_policy(p) for p in wanted.get("policies", [])]}
                     return self.reply(201, pm.requests[request_id])
                 if self.path == "/partners/requests/policy":
                     wanted = json.loads(body)
                     request_id = str(uuid.uuid4())
                     pm.requests[request_id] = {"id": request_id, "partner_id": wanted["partner_id"],
                                                "request_type": "policy", "status": "created",
-                                               "policies": wanted["policies"]}
+                                               "proposed_policies": [api_policy(p) for p in wanted["policies"]],
+                                               "revoke": [], "submitted_by": IDENTITY}
                     return self.reply(201, pm.requests[request_id])
                 if self.path == "/partners/requests/key-update":
                     wanted = json.loads(body)
@@ -121,8 +143,15 @@ class OnboardingTests(unittest.TestCase):
                         pm.keys.setdefault(request["partner_id"], []).extend(
                             {"kid": key["kid"], "status": "active"} for key in request["keys"])
                     if request["request_type"] in ("policy", "onboarding"):
-                        pm.policies.setdefault(request["partner_id"], []).extend(
-                            {**policy, "status": "active"} for policy in request.get("policies", []))
+                        versions = pm.policies.setdefault(request["partner_id"], [])
+                        for old in versions:
+                            if old.get("status") == "active" and any(
+                                    old.get("data_controller") == item.get("data_controller")
+                                    for item in request.get("proposed_policies", request.get("policies", []))):
+                                old["status"] = "superseded"
+                        versions.extend({**api_policy(policy), "status": "active", "created_by": IDENTITY,
+                                         "approved_by": IDENTITY}
+                                        for policy in request.get("proposed_policies", request.get("policies", [])))
                     return self.reply(200, request)
                 owner.fail("unexpected call " + self.path)
 
@@ -225,7 +254,9 @@ class OnboardingTests(unittest.TestCase):
     def test_a_new_partner_is_onboarded_with_its_policy(self):
         self.config["partners"][0]["policy"] = self.POLICY
         self.run_job()
-        self.assertEqual(self.pm.policies["PARTNER_STAFF_PORTAL"], [{**self.POLICY, "status": "active"}])
+        self.assertEqual(self.pm.policies["PARTNER_STAFF_PORTAL"], [{**api_policy(self.POLICY), "status": "active",
+                                                                       "created_by": IDENTITY,
+                                                                       "approved_by": IDENTITY}])
         self.assertEqual(len(self.writes()), 2)  # one request, one approval
 
     def test_a_policy_is_added_once_and_a_different_one_stops_the_job(self):
@@ -236,10 +267,139 @@ class OnboardingTests(unittest.TestCase):
         self.assertEqual(self.lines, ["PARTNER_STAFF_PORTAL: policy added",
                                       "PARTNER_STAFF_PORTAL: policy already active"])
         self.pm.policies["PARTNER_STAFF_PORTAL"][0]["allowed_purposes"] = ["wider-purpose"]
+        self.pm.policies["PARTNER_STAFF_PORTAL"][0]["created_by"] = "human.operator"
+        self.pm.policies["PARTNER_STAFF_PORTAL"][0]["approved_by"] = "human.operator"
         before = len(self.writes())
         with self.assertRaisesRegex(onboard.Refused, "differs from the values file in allowed_purposes"):
             self.run_job()
         self.assertEqual(len(self.writes()), before)
+
+    def seed_active_policy(self, identity=IDENTITY):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        self.pm.policies["PARTNER_STAFF_PORTAL"] = [{**self.POLICY, "status": "active",
+                                                       "created_by": identity, "approved_by": identity}]
+        changed = dict(self.POLICY, allowed_purposes=["wider-purpose"])
+        self.config["partners"][0]["policy"] = changed
+        return changed
+
+    def test_own_policy_is_replaced(self):
+        changed = self.seed_active_policy()
+        self.run_job()
+        self.assertIn("PARTNER_STAFF_PORTAL: policy differences: allowed_purposes: ['registry_intake'] -> ['wider-purpose']",
+                      self.lines[0])
+        self.assertEqual(self.lines[1], "PARTNER_STAFF_PORTAL: policy replaced")
+        active = [p for p in self.pm.policies["PARTNER_STAFF_PORTAL"] if p["status"] == "active"]
+        self.assertEqual(active[0]["allowed_purposes"], changed["allowed_purposes"])
+        before = len(self.writes())
+        self.run_job()
+        self.assertEqual(len(self.writes()), before)
+        self.assertEqual(self.lines[-1], "PARTNER_STAFF_PORTAL: policy already active")
+
+    def test_person_policy_stops(self):
+        self.seed_active_policy("human.operator")
+        with self.assertRaisesRegex(onboard.Refused, "differs from the values file"):
+            self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_person_policy_is_replaced_when_values_allow_it(self):
+        self.seed_active_policy("human.operator")
+        self.config["partners"][0]["allow_policy_replacement"] = True
+        self.run_job()
+        self.assertIn("policy differences:", self.lines[0])
+        self.assertEqual(self.lines[1], "PARTNER_STAFF_PORTAL: policy replaced")
+
+    def test_difference_is_printed_old_to_new_without_keys(self):
+        changed = self.seed_active_policy("human.operator")
+        with self.assertRaises(onboard.Refused) as raised:
+            self.run_job()
+        self.assertIn("allowed_purposes: ['registry_intake'] -> ['wider-purpose']", str(raised.exception))
+        self.assertNotIn("public_key", str(raised.exception))
+
+    def seed_pending_policy(self, submitted_by=IDENTITY, policy=None, existing=False):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        if existing:
+            self.pm.policies["PARTNER_STAFF_PORTAL"] = [{**self.POLICY, "status": "active",
+                                                           "created_by": IDENTITY, "approved_by": IDENTITY}]
+            wanted = dict(self.POLICY, allowed_purposes=["wider-purpose"])
+        else:
+            wanted = self.POLICY
+        self.config["partners"][0]["policy"] = wanted
+        request_policy = policy or wanted
+        self.pm.requests["pending-1"] = {"id": "pending-1", "partner_id": "PARTNER_STAFF_PORTAL",
+                                          "request_type": "policy", "status": "created",
+                                          "submitted_by": submitted_by, "proposed_policies": [api_policy(request_policy)],
+                                          "revoke": []}
+
+    def test_own_pending_first_policy_is_continued(self):
+        wanted = dict(self.POLICY, allowed_data_scopes=["scope-one", "scope-two"])
+        self.seed_pending_policy(policy=dict(wanted, allowed_data_scopes=list(reversed(wanted["allowed_data_scopes"]))))
+        self.config["partners"][0]["policy"] = wanted
+        self.run_job()
+        self.assertEqual(self.writes(), ["/partners/requests/pending-1/approve"])
+
+    def test_own_pending_replacement_is_continued(self):
+        self.seed_pending_policy(existing=True)
+        self.run_job()
+        self.assertEqual(self.writes(), ["/partners/requests/pending-1/approve"])
+        self.assertIn("policy differences:", self.lines[0])
+        self.assertEqual(self.lines[1], "PARTNER_STAFF_PORTAL: pending policy approved")
+
+    def test_own_pending_replacement_of_person_policy_stops_without_permission(self):
+        self.seed_pending_policy(existing=True)
+        active = self.pm.policies["PARTNER_STAFF_PORTAL"][0]
+        active["created_by"] = active["approved_by"] = "human.operator"
+        with self.assertRaisesRegex(onboard.Refused, "a partner manager has to decide"):
+            self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_matching_active_policy_ignores_person_pending_request(self):
+        self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+        scopes = ["scope-one", "scope-two"]
+        policy = dict(self.POLICY, allowed_data_scopes=scopes)
+        unordered = dict(api_policy(policy), allowed_data_scopes=list(reversed(scopes)))
+        self.pm.policies["PARTNER_STAFF_PORTAL"] = [{**unordered, "status": "active",
+                                                       "created_by": "human.operator", "approved_by": "human.operator"}]
+        self.config["partners"][0]["policy"] = policy
+        self.pm.requests["pending-person"] = {"id": "pending-person", "partner_id": "PARTNER_STAFF_PORTAL",
+                                               "request_type": "policy", "status": "created",
+                                               "submitted_by": "human.operator", "proposed_policies": [],
+                                               "revoke": []}
+        self.run_job()
+        self.assertEqual(self.writes(), [])
+        self.assertEqual(self.lines, ["PARTNER_STAFF_PORTAL: policy already active"])
+
+    def test_person_pending_policy_stops(self):
+        self.seed_pending_policy("human.operator")
+        with self.assertRaisesRegex(onboard.Refused, "pending policy request"):
+            self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_own_pending_policy_with_different_contents_stops(self):
+        self.seed_pending_policy(policy=dict(self.POLICY, allowed_purposes=["other-purpose"]))
+        with self.assertRaisesRegex(onboard.Refused, "exact values policy"):
+            self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_own_pending_policy_with_revocation_stops(self):
+        self.seed_pending_policy()
+        self.pm.requests["pending-1"]["revoke"] = [{"use_case": "unrelated@1"}]
+        with self.assertRaisesRegex(onboard.Refused, "exact values policy"):
+            self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_unknown_identity_does_not_replace_or_approve(self):
+        self.seed_active_policy("human.operator")
+        self.pm.identity_unknown = True
+        with self.assertRaisesRegex(onboard.Refused, "differs from the values file"):
+            self.run_job()
+        self.assertEqual(self.writes(), [])
+
+    def test_unknown_identity_does_not_continue_own_looking_pending_request(self):
+        self.seed_pending_policy()
+        self.pm.identity_unknown = True
+        with self.assertRaisesRegex(onboard.Refused, "pending policy request"):
+            self.run_job()
+        self.assertEqual(self.writes(), [])
 
     def test_agristack_partners_fit_what_crop_and_livestock_send(self):
         import yaml

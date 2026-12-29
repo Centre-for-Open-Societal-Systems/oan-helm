@@ -3,6 +3,8 @@
 # the same values changes nothing. A partner that exists but is disabled, or whose onboarding was rejected, fails the
 # Job: re-enabling it is a decision for a partner manager, not for a deployment.
 # Set ensureKey: true on a partner to also add its declared key when the partner is active but does not hold that kid.
+# A differing policy is versioned and approved when this service account created and approved the active version.
+# allowPolicyReplacement defaults to false; set it true to replace a differing policy last changed by a person.
 #   - partnerId: PARTNER_STAFF_PORTAL      # what the registry checks (registry-platform helpers/partner_management.py)
 #     name: Staff Portal (file import)
 #     orgName: OpenAgriNet
