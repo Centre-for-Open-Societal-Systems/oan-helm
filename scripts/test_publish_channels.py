@@ -115,6 +115,29 @@ class PublishChannelsTest(unittest.TestCase):
         self.assertIn("repository/main/farmer-1.0.15-main.3.tgz -n farmer --reset-values "
                       "-f helm/environments/prod/values.yaml", text)
 
+    def test_open_agri_stack_archive_is_indexed_and_kept_out_of_develop_and_staging(self):
+        self.archive("agristack", "1.0.15-agristack.37")
+        publish_channels.main()
+        current = yaml.safe_load((self.root / "releases/channels-current.yaml").read_text())
+        self.assertEqual(current["agristack"], {"farmer": "1.0.15-agristack.37"})
+        self.assertEqual(current["develop"], {})
+        self.assertEqual(current["staging"], {})
+        self.assertTrue((self.root / "repository/agristack/index.yaml").exists())
+        self.assertTrue((self.root / "repository/agristack/SHA256SUMS").exists())
+        text = (self.root / "releases/history/agristack/farmer.md").read_text()
+        self.assertIn("repository/agristack/farmer-1.0.15-agristack.37.tgz", text)
+        self.assertIn("This chart is not for New Dev, staging or ATI", text)
+        self.assertIn("-f <values file of the Open Agri Stack server>", text)
+        self.assertNotIn("environments/", text)
+
+    def test_agristack_version_is_refused_in_every_other_channel(self):
+        for channel in ("develop", "staging", "main", "release"):
+            with self.subTest(channel=channel):
+                self.archive(channel, "1.0.15-agristack.37")
+                with self.assertRaisesRegex(AssertionError, "does not belong"):
+                    publish_channels.main()
+                shutil.rmtree(self.root / "repository" / channel)
+
     def test_second_run_changes_nothing(self):
         self.archive("staging", "1.0.0-rc.9")
         publish_channels.main()

@@ -36,6 +36,7 @@ import urllib.request
 REPOSITORY = os.environ.get("OAN_HELM_REPOSITORY", "Centre-for-Open-Societal-Systems/oan-helm")
 CHANNELS = (
     ("develop", re.compile(r"\d+\.\d+\.\d+-develop\.\d+")),
+    ("agristack", re.compile(r"\d+\.\d+\.\d+-agristack\.\d+")),
     ("staging", re.compile(r"\d+\.\d+\.\d+-(?:staging|rc)\.\d+")),
     ("main", re.compile(r"\d+\.\d+\.\d+-main\.\d+")),
     ("release", re.compile(r"\d+\.\d+\.\d+")),
@@ -58,7 +59,7 @@ def target_path(file_name):
     match = ARCHIVE.fullmatch(file_name)
     channel = channel_of(match.group("version")) if match else None
     if channel is None:
-        raise ValueError("%s is not <chart>-<version>.tgz with a develop, rc, main or release version" % file_name)
+        raise ValueError("%s is not <chart>-<version>.tgz with a develop, agristack, rc, main or release version" % file_name)
     return "repository/%s/%s" % (channel, file_name), match
 
 

@@ -95,6 +95,10 @@ class PublishChartTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             publish_chart.target_path("openg2p-farmer-registry-1.0.0-feature-x.3.tgz")
 
+    def test_open_agri_stack_versions_go_only_to_their_channel(self):
+        name = "openg2p-farmer-registry-1.0.15-agristack.37.tgz"
+        self.assertEqual(publish_chart.target_path(name)[0], "repository/agristack/" + name)
+
     def test_main_versions_go_to_the_main_channel(self):
         self.assertEqual(publish_chart.target_path("openg2p-farmer-registry-1.0.15-main.3.tgz")[0],
                          "repository/main/openg2p-farmer-registry-1.0.15-main.3.tgz")

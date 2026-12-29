@@ -6,6 +6,7 @@ repository keeps publishing them. Chart source for Commons Services stays here.
 | Registry ref | Version | Published to |
 | --- | --- | --- |
 | `develop` | `<version>-develop.<BUILD_NUMBER>` | `repository/develop/` |
+| `develop_agristack` (Open Agri Stack line) | `<version>-agristack.<BUILD_NUMBER>` | `repository/agristack/` |
 | `staging` | `<version>-staging.<BUILD_NUMBER>` | `repository/staging/` |
 | `main` | `<version>-main.<BUILD_NUMBER>` | `repository/main/` |
 | `main` of an application repository | `<version>-rc.<BUILD_NUMBER>` | `repository/staging/` |
@@ -15,6 +16,10 @@ repository keeps publishing them. Chart source for Commons Services stays here.
 (`scripts/ci/oan_version.py`). The chart and all images of a build share that one version, and the images are
 tagged with it. Section 6 of [naming-standard.md](release/naming-standard.md) has the full rule, image paths
 included.
+
+`repository/agristack/` is an isolated preview channel for the Open Agri Stack line. Its versions are
+not candidates for staging promotion, UAT release candidates, or production pins. Each channel has its
+own index, history, and latest-version entry.
 
 A registry without `init.yaml` keeps the older versions until it adopts the standard: `0.0.0-develop.<n>` on
 develop and `<line>.<next>-rc.<n>` on staging, `<n>` being the commit count of the branch

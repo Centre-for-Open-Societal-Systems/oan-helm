@@ -12,6 +12,7 @@ Sources: `Jenkinsfile`, `ci/pipelines/dev.groovy` and `ci/pipelines/staging.groo
 | Branch of a registry repository | Target | What a build does |
 | --- | --- | --- |
 | `develop` | New Dev | Tests, builds the images, pushes them to the Amazon container registry (ECR), packages the chart with those images, upgrades the New Dev release, publishes the chart to `repository/develop/` of this repository |
+| `develop_agristack` (Open Agri Stack line) | No deployment | Tests, builds and publishes images, packages the chart with those images and publishes it to `repository/agristack/` |
 | `staging` | staging | Builds nothing. Promotes the chart `develop` already built from the same source tree (same image digests, new release-candidate tag), upgrades the staging release, publishes the chart to `repository/staging/` |
 
 Staging is reached only by a pull request from `develop` into `staging` (head `develop`, base `staging`). The
@@ -47,6 +48,7 @@ still required now that the chart is packaged with the build's own images.
 | Registry ref | Chart version | Published to |
 | --- | --- | --- |
 | `develop` | `0.0.0-develop.<n>` | `repository/develop/` |
+| `develop_agristack` | `<version>-agristack.<n>` | `repository/agristack/` |
 | `staging` | `<line>.<next>-rc.<n>` | `repository/staging/` |
 | tag `N.N.N` | `N.N.N` | `repository/release/` (the `release` branch does not exist yet) |
 
