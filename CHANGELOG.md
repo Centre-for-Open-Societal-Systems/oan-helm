@@ -10,6 +10,15 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-commons-services 1.0.0-dev.91
+
+Previous version: 1.0.0-dev.90.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.3-develop.16 (680deea1)
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.3-develop.15 (a25e3038)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.173 (develop)
 
 - Run the language test in the checks (#597) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d514ab3fc321)
