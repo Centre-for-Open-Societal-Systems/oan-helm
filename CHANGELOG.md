@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-grievance-ui 0.0.1-develop.109 (develop)
+
+- Merge pull request #150 from apoorvanengineer-cpu/feature/central-theme-inline-colours (Centre-for-Open-Societal-Systems/oan_grievance_ui@c4ee1c06a5ee)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-29
+
 ### oan-a2c-ui 0.0.1-develop.94 (develop)
 
 - Merge pull request #245 from apoorvanengineer-cpu/feature/central-theme-ati-palette-v2 (Centre-for-Open-Societal-Systems/oan_a2c_ui@eb328cafb202)

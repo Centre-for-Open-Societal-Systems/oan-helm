@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.109
+
+<!-- source-commit: c4ee1c06a5ee8b6a4750cb0461a007691ad0fdbc version: 0.0.1-develop.109 -->
+Published 2026-12-29. Archive SHA-256 `f4bf1f7e089c5d4b6909c0e459a019b089a45ebd00f7267aed9823cf995e4f11`.
+
+- Change: Merge pull request #150 from apoorvanengineer-cpu/feature/central-theme-inline-colours
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@c4ee1c06a5ee](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/c4ee1c06a5ee8b6a4750cb0461a007691ad0fdbc)
+- Changes since 0.0.1-develop.108: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/c24b323074ecc2406522fd85488c56ad8a27c2e8...c4ee1c06a5ee8b6a4750cb0461a007691ad0fdbc
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.109` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.109.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.108
 
 <!-- source-commit: c24b323074ecc2406522fd85488c56ad8a27c2e8 version: 0.0.1-develop.108 -->
