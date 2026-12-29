@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.77 (develop)
+
+- Health events: missing words and Yes/No in tables (#393) (Centre-for-Open-Societal-Systems/livestock-registry@e0088b133632)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.170 (develop)
 
 - Farmer lookup: no required marks on the empty form, FAN help text, clearer import column (#591) (Centre-for-Open-Societal-Systems/cropsown-regsitry@40c4ebec9e5b)
