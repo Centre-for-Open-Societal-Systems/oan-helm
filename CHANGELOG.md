@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-da-app-ui 0.0.1-develop.142 (develop)
+
+- Merge pull request #201 from meghamishra0708/feature/ati-theme (Centre-for-Open-Societal-Systems/oan_da_app_ui@18e5ba63126b)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.167 (develop)
 
 - Merge pull request #587 from Centre-for-Open-Societal-Systems/ci/rc-charts-main-channel (Centre-for-Open-Societal-Systems/cropsown-regsitry@3c79f5c824ca)
