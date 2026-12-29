@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.75 (develop)
+
+- Merge main into develop (#389) (Centre-for-Open-Societal-Systems/livestock-registry@44cc2d951a70)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-da-registry 1.0.4-develop.46 (develop)
 
 - Merge staging into develop (#140) (Centre-for-Open-Societal-Systems/da-registry@9bbe2c2a0ede)
