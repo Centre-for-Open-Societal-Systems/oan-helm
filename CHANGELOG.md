@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### oan-a2c-gateway 0.0.1-staging.43 (staging)
+
+- Merge pull request #335 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@e3a976c50ba3)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.43 (staging)
+
+- Merge pull request #334 from arnavam/revert/332-331-webhook-conflict-refusal (Centre-for-Open-Societal-Systems/oan_a2c_service@0633b719143c)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-29
+
 ### oan-a2c-gateway 0.0.1-develop.176 (develop)
 
 - Merge pull request #334 from arnavam/revert/332-331-webhook-conflict-refusal (Centre-for-Open-Societal-Systems/oan_a2c_service@0633b719143c)
