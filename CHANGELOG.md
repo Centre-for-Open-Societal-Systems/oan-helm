@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.27-develop.172 (develop)
+
+- Verify celery worker and beat import the intake hook in Images workflow (#468) (Centre-for-Open-Societal-Systems/cropsown-regsitry@79cb578c943c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### openg2p-da-registry 1.0.4-develop.49 (develop)
 
 - Set staff UI keep alive timeout (#143) (Centre-for-Open-Societal-Systems/da-registry@d2b12537bc46)
