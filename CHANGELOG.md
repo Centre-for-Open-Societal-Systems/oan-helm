@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.27-develop.174 (develop)
+
+- Show the farmer's estimated age in the identity section (#599) (Centre-for-Open-Societal-Systems/cropsown-regsitry@e73097018e61)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.5-agristack.4 (agristack)
 
 - Run the sample load in its own job, with the Farmer Registry settings (#398) (Centre-for-Open-Societal-Systems/livestock-registry@d6b326c32266)
