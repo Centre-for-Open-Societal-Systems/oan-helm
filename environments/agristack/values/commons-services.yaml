@@ -4,7 +4,7 @@
 # The three addresses are set because IAM's defaults do not follow the base domain.
 # ODK: Commons Base makes the bucket odk-central, not the chart default odk-central-blobs. ODK sends
 # downloads to a signed link on this storage host, so it has to be the public address. Its sign-in uses the public Keycloak.
-# Master Data: the pack ETH-OAN (with kebeles and our lists) is only in our own data image. Replace IMAGE_HOST and DATA_TAG.
+# Master Data: the pack ETH-OAN (with kebeles and our lists) is only in our own data image. Replace IMAGE_HOST.
 # Without that image, install with --set masterData.geoSeed.enabled=false and load it with a later upgrade. Never load the
 # default pack ETH first: it has no kebeles, and the second geography then fails on the existing levels.
 global:
@@ -35,7 +35,7 @@ masterData:
     countryPack: ETH-OAN
     image:
       repository: IMAGE_HOST/eoan/openg2p-data/master-data-db-seed
-      tag: DATA_TAG
+      tag: 1.0.2-develop.12
     load:
       geo: true
       codelists: true

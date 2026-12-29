@@ -15,7 +15,7 @@ The order in the table is the install order. Farmer comes before the other two b
 ## Before the install
 
 - The server can pull from our image store, a wildcard certificate and DNS exist for `*.agristack.oanstaging.com`, and Istio has a gateway for these names.
-- Placeholders are replaced in a copy outside git: `ADMIN_EMAIL` in `commons-base.yaml`; `IMAGE_HOST` and `DATA_TAG` in `commons-services.yaml`.
+- Placeholders are replaced in a copy outside git: `ADMIN_EMAIL` in `commons-base.yaml`; `IMAGE_HOST` in `commons-services.yaml`.
 - These Secrets are made by hand and never kept in git:
 
 | Secret | Keys | Before |
@@ -29,6 +29,10 @@ The order in the table is the install order. Farmer comes before the other two b
 ## Master Data
 
 The geography with kebeles and our own lists are in the pack `ETH-OAN`, which only our image `eoan/openg2p-data/master-data-db-seed` has. Load it into an empty Master Data. After the first load set `masterData.geoSeed.load.geo` to `false`: loading a geography again fails on the levels that exist and stops the upgrade.
+
+## Upgrading Commons
+
+The charts keep the passwords they made: on an upgrade they read them from the Secrets in the namespace. The account that runs Helm must therefore be able to read those Secrets. If Helm still says that a password must not be empty, pass the present value from the Secret named in the message, and never a new one.
 
 ## Jenkins
 
