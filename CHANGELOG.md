@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-cropsown-registry 1.0.27-develop.178 (develop)
+
+- Answer the short farmer changed message with the reply template already seeded (#604) (Centre-for-Open-Societal-Systems/cropsown-regsitry@40c323809c77)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.5-agristack.8 (agristack)
 
 - Find the sample farmers by FAN instead of FIN (#404) (Centre-for-Open-Societal-Systems/livestock-registry@3626f5cc4d93)
