@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-staging.19 (staging)
+
+- Set staff UI keep alive timeout (#395) (Centre-for-Open-Societal-Systems/livestock-registry@29daa0476c5a)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.27-develop.177 (develop)
 
 - Show Start date and End date as columns in the crop tables (#603) (Centre-for-Open-Societal-Systems/cropsown-regsitry@46dfef8d9e0c)
