@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.6-develop.79 (develop)
+
+- No event dated before the animal's date of birth (#371) (Centre-for-Open-Societal-Systems/livestock-registry@1531ef9a09d9)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.6-develop.78 (develop)
 
 - Pin openg2p-data 228300d (#120): ARTI header logo 32 px (#370) (Centre-for-Open-Societal-Systems/livestock-registry@501dbaf9d9a2)

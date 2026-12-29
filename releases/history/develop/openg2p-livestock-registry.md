@@ -2,6 +2,32 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.6-develop.79
+
+<!-- source-commit: 1531ef9a09d9e5a5b1ee969b83754f1a4eb874da version: 1.0.6-develop.79 -->
+Published 2026-12-29. Archive SHA-256 `b673ef4287d67c57a00abc892c336f547407b0df0ee53f768e170c1aee985619`.
+
+- Change: No event dated before the animal's date of birth (#371)
+- Source: [Centre-for-Open-Societal-Systems/livestock-registry@1531ef9a09d9](https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/commit/1531ef9a09d9e5a5b1ee969b83754f1a4eb874da)
+- Changes since 1.0.6-develop.78: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/compare/501dbaf9d9a2eb9aade5c5480a0fba7318aaf3ce...1531ef9a09d9e5a5b1ee969b83754f1a4eb874da
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/staff-api-1.2.2-rc.625:1.0.6-develop.79@sha256:748157b41df884b318e8925c1ff695367205b41203a4b2fcd6704905d726316e` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/partner-api-1.2.2-rc.625:1.0.6-develop.79@sha256:ec39561bf5f5e9484acc5c409e16d0bdb4102766d8e8253cc343df8a91f74dd3` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/celery-1.2.2-rc.625:1.0.6-develop.79@sha256:e16efc8050bfcb054734720cf0a653a8df7a9881985948cf2108404b81b36e15` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/celery-1.2.2-rc.625:1.0.6-develop.79@sha256:e16efc8050bfcb054734720cf0a653a8df7a9881985948cf2108404b81b36e15` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/db-seed-1.2.2-rc.625:1.0.6-develop.79@sha256:3f9bd9c857a53924728da694bfc05eaf4d6b05f86a336267e7f684c727b45dcf` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/staff-ui-1.2.2-rc.625:1.0.6-develop.79@sha256:af187dc098011c6bf41098037ba439fd1f1baf26c8ebb6696ad7538197c78046` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/sanity-tests-1.2.2-rc.625:1.0.6-develop.79@sha256:431a5c8a12ae1f52375ce0486b249672b0eae42d823cd1c60805c3016be5d569` |
+| `dashboardApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/dashboard-api:1.0.6-develop.79@sha256:c98af30641a71ccb532004b2e68d19ad18faf9fce884e10e5122dd54523ff247` |
+
+Return to this version:
+
+```sh
+helm upgrade livestock-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/openg2p-livestock-registry-1.0.6-develop.79.tgz -n livestock --reset-values -f environments/dev/values/livestock.yaml --wait --timeout 15m
+```
+
 ## 1.0.6-develop.78
 
 <!-- source-commit: 501dbaf9d9a2eb9aade5c5480a0fba7318aaf3ce version: 1.0.6-develop.78 -->
