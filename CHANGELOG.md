@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-livestock-registry 1.0.5-agristack.4 (agristack)
+
+- Run the sample load in its own job, with the Farmer Registry settings (#398) (Centre-for-Open-Societal-Systems/livestock-registry@d6b326c32266)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
 ### openg2p-commons-services 1.0.0-dev.91
 
 Previous version: 1.0.0-dev.90.
