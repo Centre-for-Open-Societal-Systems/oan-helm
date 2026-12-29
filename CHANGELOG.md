@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-da-registry 1.0.4-develop.50 (develop)
+
+- Run the language test in the checks (#144) (Centre-for-Open-Societal-Systems/da-registry@2eb87b381983)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
 ### openg2p-livestock-registry 1.0.5-agristack.3 (agristack)
 
 - Run the language test in the checks (#396) (Centre-for-Open-Societal-Systems/livestock-registry@3aa1aa8bc630)
