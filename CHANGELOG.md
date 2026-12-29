@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-29
 
+### openg2p-farmer-registry 1.0.16-main.7 (main)
+
+- Merge pull request #550 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/farmer-registry@823644b6ecf4)
+- Images and rollback: [releases/history/main/openg2p-farmer-registry.md](releases/history/main/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
 ### openg2p-cropsown-registry 1.0.26-agristack.1 (agristack)
 
 - Keep the independent land fields when only Clustered is removed (#592) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f17394e76fc9)
