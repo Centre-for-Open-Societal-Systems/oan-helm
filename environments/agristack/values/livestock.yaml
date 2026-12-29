@@ -41,10 +41,10 @@ registry:
       REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY_FILE: /etc/farmer-reference/source-key/source-public-key.pem
       REGISTRY_FARMER_REFERENCE_SOURCE_KID: farmer-registry-dci-rsa
       REGISTRY_FARMER_REFERENCE_SOURCE_ALGORITHM: RS256
-      REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: farmer-registry
+      REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: Live_stock_partner_internal
       REGISTRY_FARMER_REFERENCE_CONSENT_CONTROLLER: farmer-registry
       REGISTRY_FARMER_REFERENCE_CONSENT_PURPOSE: registry_intake
-      REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer_personal_details,farmer_reference
+      REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer-registry.farmer_personal_details,farmer-registry.farmer_reference
       REGISTRY_FARMER_REFERENCE_RECORD_CONTRACT_FILE: /etc/farmer-reference/source/record-contract.json
   partnerApi:
     extraVolumes: *id001

@@ -9,8 +9,9 @@ Farmer, Crop Sown and Livestock Registry on Open Agri Stack 1.0.0 (branch `devel
 | `farmer-registry` | openg2p-farmer-registry, `-agristack` version | `values/farmer.yaml` | Jenkins |
 | `livestock-registry` | openg2p-livestock-registry, `-agristack` version | `values/livestock.yaml` | Jenkins |
 | `cropsown-registry` | openg2p-cropsown-registry, `-agristack` version | `values/cropsown.yaml` | Jenkins |
+| `commons-partners` | `addons/commons-partners` | `values/commons-partners.yaml` | administrator |
 
-The order in the table is the install order. Farmer comes before the other two because they need its public signing key. The registry charts already name the images of their build, so the values name none.
+The order in the table is the install order. Farmer comes before the other two because they need its public signing key. Install `commons-partners` after the three registries so Partner Management can read Farmer's data-scope catalogue. The registry charts already name the images of their build, so the values name none.
 
 ## Before the install
 
@@ -38,7 +39,16 @@ The charts keep the passwords they made: on an upgrade they read them from the S
 
 `rbac/registry-deployer-rbac.yaml` makes the identity Jenkins uses, with rights in this namespace only. The file says how to apply it and how to make the kubeconfig for the credential `agristack-kubeconfig`.
 
+## Install partners
+
+After Farmer, Livestock and Crop are installed, run:
+
+```sh
+helm upgrade --install commons-partners addons/commons-partners -n agristack --reset-values -f environments/agristack/values/commons-partners.yaml --atomic --wait
+```
+
+It registers the public keys of the senders and what Crop and Livestock may read from Farmer. It can run again: what is there stays, and a policy that somebody changed stops it.
+
 ## After the install
 
-- Register the public keys of the senders in Partner Management. Senders keep their private keys.
 - For the farmer look-up in the Crop web form, make a Farmer role with only `register:view` in IAM and give it to the Crop users who need it.

@@ -181,6 +181,29 @@ class PartnerManager:
         self.approve(partner_id, payload["id"])
         return "key " + ", ".join(key["kid"] for key in missing) + " added"
 
+    def ensure_policy(self, wanted):
+        """Add the declared policy unless the partner has one for that data controller. A policy that differs
+        from the declared one was changed by a person: the job stops and leaves it."""
+        partner_id, policy = wanted["partner_id"], wanted["policy"]
+        status, active = self.call("GET", "/partners/" + quote(partner_id, safe="") + "/policies")
+        if status != 200 or not isinstance(active, list):
+            raise Refused(f"policy lookup of {partner_id} answered HTTP {status}")
+        found = next((item for item in active if item.get("status") == "active"
+                      and item.get("data_controller") == policy["data_controller"]), None)
+        if found:
+            differing = sorted(field for field, value in policy.items() if (
+                sorted(found.get(field) or []) != sorted(value) if isinstance(value, list)
+                else found.get(field) != value))
+            if differing:
+                raise Refused(f"the policy of {partner_id} differs from the values file in {', '.join(differing)}")
+            return "policy already active"
+        status, payload = self.call("POST", "/partners/requests/policy", {
+            "partner_id": partner_id, "description": wanted["description"], "policies": [policy]})
+        if status >= 300 or not isinstance(payload, dict) or not payload.get("id"):
+            raise Refused(f"policy request for {partner_id} answered HTTP {status} {sorted(error_codes(payload))}")
+        self.approve(partner_id, payload["id"])
+        return "policy added"
+
     def ensure(self, wanted):
         partner_id = wanted["partner_id"]
         found = self.partner(partner_id)
@@ -188,7 +211,8 @@ class PartnerManager:
             keys = resolve_keys(wanted)
             status, payload = self.call("POST", "/partners/requests/onboarding", {
                 "partner_id": partner_id, "name": wanted["name"], "org_name": wanted["org_name"],
-                "description": wanted["description"], "keys": keys})
+                "description": wanted["description"], "keys": keys,
+                **({"policies": [wanted["policy"]]} if wanted.get("policy") else {})})
             if status < 300 and isinstance(payload, dict) and payload.get("id"):
                 self.approve(partner_id, payload["id"])
                 return "onboarded and approved"
@@ -199,7 +223,10 @@ class PartnerManager:
                 raise Retry(f"{partner_id} reported as existing but not found")
         state = found.get("status")
         if state == "active":
-            return self.ensure_key(wanted) if wanted.get("ensure_key") else "already active"
+            done = [self.ensure_key(wanted)] if wanted.get("ensure_key") else []
+            if wanted.get("policy"):
+                done.append(self.ensure_policy(wanted))
+            return "; ".join(done) or "already active"
         if state == "created":
             pending = self.open_onboarding(partner_id)
             if not pending:

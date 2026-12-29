@@ -40,10 +40,10 @@ registry:
       REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY_FILE: /etc/farmer-reference/source-key/source-public-key.pem
       REGISTRY_FARMER_REFERENCE_SOURCE_KID: farmer-registry-dci-rsa
       REGISTRY_FARMER_REFERENCE_SOURCE_ALGORITHM: RS256
-      REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: crop-registry
+      REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: Crop_sown_partner_internal
       REGISTRY_FARMER_REFERENCE_CONSENT_CONTROLLER: farmer-registry
       REGISTRY_FARMER_REFERENCE_CONSENT_PURPOSE: registry_intake
-      REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer_personal_details,farmer_reference
+      REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer-registry.farmer_personal_details,farmer-registry.farmer_reference
       REGISTRY_FARMER_REFERENCE_AWE_TOKEN_URL: https://keycloak.agristack.oanstaging.com/realms/staff/protocol/openid-connect/token
       REGISTRY_FARMER_REFERENCE_AWE_CLIENT_ID: cropsown-registry-staff-portal
       REGISTRY_FARMER_REFERENCE_AWE_CLIENT_SECRET_FILE: /etc/farmer-reference/awe-client/client_secret
