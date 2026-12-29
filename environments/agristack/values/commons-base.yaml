@@ -1,0 +1,18 @@
+# Commons Base 2.4.1, release "commons".
+# The first administrator gets no password here: the chart default is a public one.
+# Give a temporary one at install time from a file outside git:
+#   --set-file keycloak-init.realms.staff.users[0].password=<file>
+# Replace ADMIN_EMAIL.
+global:
+  baseDomain: agristack.oanstaging.com
+keycloak-init:
+  realms:
+    staff:
+      users:
+      - username: admin
+        firstName: Admin
+        lastName: User
+        email: ADMIN_EMAIL
+        clientRoleMappings:
+          openg2p-kafka:
+          - Admin

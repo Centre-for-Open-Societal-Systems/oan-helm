@@ -1,0 +1,44 @@
+# Agristack
+
+Farmer, Crop Sown and Livestock Registry on Open Agri Stack 1.0.0 (branch `develop_agristack` of the three registry repositories), on their own server. Everything is in the namespace `agristack`, with one Commons. All host names are directly under `agristack.oanstaging.com`.
+
+| Release | Chart | Values | Installed by |
+|---|---|---|---|
+| `commons` | openg2p-commons-base 2.4.1 | `values/commons-base.yaml` | administrator |
+| `commons-services` | openg2p-commons-services 2.4.1 | `values/commons-services.yaml` | administrator |
+| `farmer-registry` | openg2p-farmer-registry, `-agristack` version | `values/farmer.yaml` | Jenkins |
+| `livestock-registry` | openg2p-livestock-registry, `-agristack` version | `values/livestock.yaml` | Jenkins |
+| `cropsown-registry` | openg2p-cropsown-registry, `-agristack` version | `values/cropsown.yaml` | Jenkins |
+
+The order in the table is the install order. Farmer comes before the other two because they need its public signing key. The registry charts already name the images of their build, so the values name none.
+
+## Before the install
+
+- The server can pull from our image store, a wildcard certificate and DNS exist for `*.agristack.oanstaging.com`, and Istio has a gateway for these names.
+- Placeholders are replaced in a copy outside git: `ADMIN_EMAIL` in `commons-base.yaml`; `IMAGE_HOST` in `commons-services.yaml`.
+- These Secrets are made by hand and never kept in git:
+
+| Secret | Keys | Before |
+|---|---|---|
+| `consent-manager-signing` | `cm_signing.p12`, `password` | `commons-services` |
+| `livestock-farmer-lookup-signing-ed25519` | `private-key.pem` | `livestock-registry` |
+| `livestock-farmer-source-key` | `source-public-key.pem` | `livestock-registry` |
+| `crop-farmer-lookup-signing-ed25519` | `private-key.pem` | `cropsown-registry` |
+| `crop-farmer-source-key` | `source-public-key.pem` | `cropsown-registry` |
+
+## Master Data
+
+The geography with kebeles and our own lists are in the pack `ETH-OAN`, which only our image `eoan/openg2p-data/master-data-db-seed` has. Load it into an empty Master Data. After the first load set `masterData.geoSeed.load.geo` to `false`: loading a geography again fails on the levels that exist and stops the upgrade.
+
+## Upgrading Commons
+
+The charts keep the passwords they made: on an upgrade they read them from the Secrets in the namespace. The account that runs Helm must therefore be able to read those Secrets. If Helm still says that a password must not be empty, pass the present value from the Secret named in the message, and never a new one.
+
+## Jenkins
+
+`rbac/registry-deployer-rbac.yaml` makes the identity Jenkins uses, with rights in this namespace only. The file says how to apply it and how to make the kubeconfig for the credential `agristack-kubeconfig`.
+
+## After the install
+
+- Register the public keys of the senders in Partner Management. Senders keep their private keys.
+- For the farmer look-up in the Crop web form, make a Farmer role with only `register:view` in IAM and give it to the Crop users who need it.
