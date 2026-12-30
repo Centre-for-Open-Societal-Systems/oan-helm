@@ -1,0 +1,112 @@
+# UAT (ATI's oan-cluster): the deployer of the DA releases (da-services, da-services-gateway and da-app-ui, namespace da-app),
+# used only by ci/jenkins/uat-app.Jenkinsfile through the Jenkins credential uat-da-app-deployer-kubeconfig.
+#
+# It can write in namespace da-app only. There it reads every Secret (Helm keeps its releases in Secrets) and runs
+# commands in the pods (the database backup), so treat the kubeconfig as the DA services' administrator password, database
+# included. Outside da-app it can only read the few named objects install/da-app.sh and
+# scripts/ci/deliver_uat_app.sh check.
+#
+# Applied once by an oan-cluster administrator:   kubectl apply -f environments/ati/rbac/da-app-deployer-rbac.yaml
+# Check:
+#   kubectl auth can-i patch deployments -n da-app --as=system:serviceaccount:da-app:da-app-deployer   # yes
+#   kubectl auth can-i list secrets -n a2c --as=system:serviceaccount:da-app:da-app-deployer               # no
+#
+# The kubeconfig needs an address of the cluster that accepts this ServiceAccount's token: the Kubernetes API itself. The
+# Rancher address (https://rancher.ati.gov.et/k8s/clusters/...) normally accepts Rancher's own tokens only. If Jenkins can
+# reach only Rancher, make a Rancher user for Jenkins instead and put that user's id in the two bindings' subjects
+# (kind: User, apiGroup: rbac.authorization.k8s.io), leaving out the ServiceAccount and its token Secret.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: da-app-deployer
+  namespace: da-app
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: da-app-deployer-token
+  namespace: da-app
+  annotations:
+    kubernetes.io/service-account.name: da-app-deployer
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: da-app-deployer
+  namespace: da-app
+rules:
+  - apiGroups: [""]
+    resources: ["secrets", "configmaps", "services", "serviceaccounts", "persistentvolumeclaims", "pods"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["events", "pods/log"]
+    verbs: ["get", "list", "watch"]
+  # The database backup: bench in the gunicorn pod.
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["get", "create"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["apisix.apache.org"]
+    resources: ["apisixroutes", "apisixupstreams"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: da-app-deployer
+  namespace: da-app
+subjects:
+  - kind: ServiceAccount
+    name: da-app-deployer
+    namespace: da-app
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: da-app-deployer
+---
+# What the scripts check outside da-app: read only, by name.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: da-app-deployer-checks
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    resourceNames: ["kube-system", "da-app"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["services"]
+    resourceNames: ["service-db", "apisix-gateway"]
+    verbs: ["get"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    resourceNames: ["harvester-rwx"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: da-app-deployer-checks
+subjects:
+  - kind: ServiceAccount
+    name: da-app-deployer
+    namespace: da-app
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: da-app-deployer-checks

@@ -76,5 +76,15 @@ UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch o
 1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
    staging image and chart the `-rc` version, publishes the chart and opens a pull request here that moves the pins.
    Nothing is rebuilt.
-2. Review and merge it. Nothing is deployed yet. Release the API and the UI together when API routes changed.
-3. Run `DRY=1 environments/ati/install/da-app.sh`, then without `DRY`.
+2. Review and merge it. **Merging installs it on UAT** once the Jenkins job `Helm-and-Data/oan-helm-uat-da-app` exists
+   ([`scripts/ci/deliver_uat_app.sh da-app`](../../scripts/ci/deliver_uat_app.sh)): dry run, database backup when `da-services` changes,
+   `install/da-app.sh` for the releases whose pin moved, then checks. The API and the UI have a pull request each: merge both, one
+   after the other, when API routes changed. Until the job exists, or without Jenkins, by hand:
+   1. Back up the site database and the `sites` volume: a Helm rollback does not undo Frappe migrations.
+   2. Run `DRY=1 environments/ati/install/da-app.sh`, then without `DRY`.
+
+The job works as the farmer app's: what starts it, where the backups are
+(`sites/da-services-oan.ati.gov.et/private/release-backups/`), what to do when it fails and how it is set up are in
+[FARMER-APP.md](FARMER-APP.md#releasing-a-new-version), with [`rbac/da-app-deployer-rbac.yaml`](rbac/da-app-deployer-rbac.yaml), the
+credential `uat-da-app-deployer-kubeconfig` and the job `oan-helm-uat-da-app` instead. It never uninstalls a release or deletes
+the site, its volume or its Secrets.

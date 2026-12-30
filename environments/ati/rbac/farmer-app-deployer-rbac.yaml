@@ -1,10 +1,10 @@
 # UAT (ATI's oan-cluster): the deployer of the farmer app releases (farmer-app and farmer-app-gateway, namespace farmer-app),
-# used only by ci/jenkins/uat-farmer-app.Jenkinsfile through the Jenkins credential uat-farmer-app-deployer-kubeconfig.
+# used only by ci/jenkins/uat-app.Jenkinsfile through the Jenkins credential uat-farmer-app-deployer-kubeconfig.
 #
 # It can write in namespace farmer-app only. There it reads every Secret (Helm keeps its releases in Secrets) and runs
 # commands in the pods (the database backup), so treat the kubeconfig as the farmer app's administrator password, database
 # included. Outside farmer-app it can only read the few named objects install/farmer-app.sh and
-# scripts/ci/deliver_uat_farmer_app.sh check.
+# scripts/ci/deliver_uat_app.sh check.
 #
 # Applied once by an oan-cluster administrator:   kubectl apply -f environments/ati/rbac/farmer-app-deployer-rbac.yaml
 # Check:

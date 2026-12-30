@@ -102,12 +102,12 @@ first `-rc` release on, the web addresses of login options and backends included
    staging image and chart the `-rc` version, publishes both charts and opens a pull request here that moves both pins.
    Nothing is rebuilt.
 2. Review and merge it. **Merging installs it on UAT** once the Jenkins job below exists: `Helm-and-Data/oan-helm-uat-farmer-app`
-   runs [`scripts/ci/deliver_uat_farmer_app.sh`](../../scripts/ci/deliver_uat_farmer_app.sh): dry run, database backup,
+   runs [`scripts/ci/deliver_uat_app.sh`](../../scripts/ci/deliver_uat_app.sh): dry run, database backup,
    `install/farmer-app.sh`, then checks of the releases, images and public API. Until then, or without Jenkins, by hand:
    1. Back up the site database and the `sites` volume: a Helm rollback does not undo Frappe migrations.
    2. Run `DRY=1 environments/ati/install/farmer-app.sh`, then without `DRY`.
 
-**The Jenkins job** ([`ci/jenkins/uat-farmer-app.Jenkinsfile`](../../ci/jenkins/uat-farmer-app.Jenkinsfile)) installs only when a push to
+**The Jenkins job** ([`ci/jenkins/uat-app.Jenkinsfile`](../../ci/jenkins/uat-app.Jenkinsfile)) installs only when a push to
 `main` moved one of the two pins. Its first build, and one started by a person without `DELIVER`, is a dry run. Its database
 backups stay in the cluster, in `sites/farmer-app-service/private/release-backups/` on the `sites` volume; nothing deletes them.
 
