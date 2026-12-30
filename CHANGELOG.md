@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-ui 0.0.1-develop.100 (develop)
+
+- Merge pull request #251 from arnavam/feat/lead-duplicate-handling (Centre-for-Open-Societal-Systems/oan_a2c_ui@006abae51939)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-30
+
 ### openg2p-cropsown-registry 1.0.28-develop.186 (develop)
 
 - Read the masking rules from a JSON file and fix the upgrade test (Centre-for-Open-Societal-Systems/cropsown-regsitry@fd0158ee0be9)
