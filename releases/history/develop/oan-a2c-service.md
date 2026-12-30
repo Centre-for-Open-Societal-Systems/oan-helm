@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.189
+
+<!-- source-commit: 2cd0a9c259f6e6d678ac3d97198f88bf7e5f4e34 version: 0.0.1-develop.189 -->
+Published 2026-12-30. Archive SHA-256 `00835ce702ecd5d4431e9e6871fc957df09bd35ac370e1491b53c2f3d3eba16d`.
+
+- Change: refactor(rbac): remove remaining hardcoded role checks and preserve lead workflow roles (#350)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@2cd0a9c259f6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/2cd0a9c259f6e6d678ac3d97198f88bf7e5f4e34)
+- Changes since 0.0.1-develop.188: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd...2cd0a9c259f6e6d678ac3d97198f88bf7e5f4e34
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.189` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.189.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.188
 
 <!-- source-commit: ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd version: 0.0.1-develop.188 -->
