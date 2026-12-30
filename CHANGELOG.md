@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-services 0.0.11-develop.178 (develop)
+
+- Merge pull request #251 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@4ec31642cb5a)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.178 (develop)
+
+- Merge pull request #251 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@4ec31642cb5a)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+### openg2p-cropsown-registry 1.0.28-develop.184 (develop)
+
+- Dates: never save a mixture of a stored and an unfinished date (#612) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6389ad52daef)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.17-develop.222 (develop)
 
 - Dates: never save a mixture of a stored and an unfinished date (#605) (Centre-for-Open-Societal-Systems/farmer-registry@930a2d46180e)
