@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.187
+
+<!-- source-commit: 66e07cb3eac5c43e48053615c8fc9c8ce335994a version: 0.0.1-develop.187 -->
+Published 2026-12-30. Archive SHA-256 `240418b3fab65341d8ac41117aa21f8e3efafd1008f4556f2f56af6dd7bbd5c1`.
+
+- Change: fix(leads): mark second loan-free open lead Duplicate before active-loan warning (#347)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@66e07cb3eac5](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/66e07cb3eac5c43e48053615c8fc9c8ce335994a)
+- Changes since 0.0.1-develop.186: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/a70dd4183fbce1f60e943c51f61e82ba2fd3b33c...66e07cb3eac5c43e48053615c8fc9c8ce335994a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.187` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.187.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.186
 
 <!-- source-commit: a70dd4183fbce1f60e943c51f61e82ba2fd3b33c version: 0.0.1-develop.186 -->
