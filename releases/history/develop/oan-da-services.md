@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.182
+
+<!-- source-commit: 9c2912e3c91935e9c34b487e11efbce16905ae04 version: 0.0.11-develop.182 -->
+Published 2026-12-30. Archive SHA-256 `8f14f72e222246a8afb70734b302054072d07b6d20a77ab657ebb2f5eeb4c4f2`.
+
+- Change: Merge pull request #255 from arnavam/feat/charts-visits-iam-auth
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@9c2912e3c919](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/9c2912e3c91935e9c34b487e11efbce16905ae04)
+- Changes since 0.0.11-develop.181: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/bb4e3f9e9cdb3171f745ad4a31b2a6e4f5da30c8...9c2912e3c91935e9c34b487e11efbce16905ae04
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.182` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.182.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.181
 
 <!-- source-commit: bb4e3f9e9cdb3171f745ad4a31b2a6e4f5da30c8 version: 0.0.11-develop.181 -->

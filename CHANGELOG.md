@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-services 0.0.11-develop.182 (develop)
+
+- Merge pull request #255 from arnavam/feat/charts-visits-iam-auth (Centre-for-Open-Societal-Systems/oan_da_app_services@9c2912e3c919)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.182 (develop)
+
+- Merge pull request #255 from arnavam/feat/charts-visits-iam-auth (Centre-for-Open-Societal-Systems/oan_da_app_services@9c2912e3c919)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-30
+
 ### oan-farmer-app-gateway 0.0.1-rc.2 (main)
 
 - Merge pull request #37 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/oan_farmer_app_service@2963a63d9f65)
