@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-service 0.0.1-develop.185 (develop)
+
+- fix(webhook): refuse farmer and lead mismatches as Invalid (#345) (Centre-for-Open-Societal-Systems/oan_a2c_service@98eee62d3d8b)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### openg2p-livestock-registry 1.0.6-develop.87 (develop)
 
 - Livestock: remove the Audit tab (#361) (Centre-for-Open-Societal-Systems/livestock-registry@b4b8afdf95a0)
