@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.102
+
+<!-- source-commit: ecec20b4fe9223cec594a326cb8614afba45abeb version: 0.0.1-develop.102 -->
+Published 2026-12-30. Archive SHA-256 `e422c211b30031941b8dc20008ed17b91b07a76a6a47264b172536d94f3b1fe6`.
+
+- Change: Merge pull request #253 from arnavam/feat/lead-voice-note-card
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ecec20b4fe92](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ecec20b4fe9223cec594a326cb8614afba45abeb)
+- Changes since 0.0.1-develop.101: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/9af6e68c9523326235be91070934198fe7f0317c...ecec20b4fe9223cec594a326cb8614afba45abeb
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.102` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.102.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.101
 
 <!-- source-commit: 9af6e68c9523326235be91070934198fe7f0317c version: 0.0.1-develop.101 -->
