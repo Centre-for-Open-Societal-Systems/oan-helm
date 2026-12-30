@@ -666,6 +666,26 @@ keycloak-init:
   realms:
     partner:
       clients: []
+# Client roles for the dashboards' service accounts, on New Dev only (templates/dashboard-viewer-grant.yaml).
+# Helm replaces a list whole, so the first entry restates the chart default. The other two let OAN Reports
+# Central list the partners of Partner Management and the decisions and verifications of the Consent Manager.
+# Both are administrator roles (they also allow writes): do not copy them to another environment's values.
+dashboardViewerGrants:
+  grants:
+  - client: oan-client
+    role: DA Dashboard Viewer
+    description: Read the DA services visits chart
+    users:
+    - service-account-oan-reports-central
+    - service-account-oan-dashboards
+  - client: commons-services-staff-portal
+    role: partner_manager
+    users:
+    - service-account-oan-reports-central
+  - client: consent-manager
+    role: CONSENT_MANAGER_ADMIN
+    users:
+    - service-account-oan-reports-central
 # Roll the Staff Portal when its branding ConfigMap changes: files mounted by subPath are read only at pod start.
 # The first two restate the chart default, because Helm replaces a list whole.
 configMapChangePodRollout:
