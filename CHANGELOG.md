@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.17-develop.221 (develop)
+
+- Farmer file import: a column for every required answer and the kebele of the land (#603) (Centre-for-Open-Societal-Systems/farmer-registry@4e822603c9fb)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### oan-da-app-ui 0.0.1-develop.145 (develop)
 
 - Merge pull request #205 from VSV-Coders/fix/profile-edit-all-roles (Centre-for-Open-Societal-Systems/oan_da_app_ui@5faa06768bc8)
