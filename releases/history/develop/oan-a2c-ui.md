@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.97
+
+<!-- source-commit: 679ec48f419ca6e1f42bb714ac2681866df2d9f0 version: 0.0.1-develop.97 -->
+Published 2026-12-30. Archive SHA-256 `59c17b9b892437251bf65199f38f02e33f8102a12f6672f16794152390338549`.
+
+- Change: Merge pull request #248 from arnavam/feat/backend-allowed-loan-stages
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@679ec48f419c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/679ec48f419ca6e1f42bb714ac2681866df2d9f0)
+- Changes since 0.0.1-develop.96: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/e462f05f7d1e988debae3d179e3c6c8d729ecc55...679ec48f419ca6e1f42bb714ac2681866df2d9f0
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.97` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.97.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.96
 
 <!-- source-commit: e462f05f7d1e988debae3d179e3c6c8d729ecc55 version: 0.0.1-develop.96 -->

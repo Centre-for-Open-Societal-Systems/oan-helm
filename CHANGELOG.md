@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-ui 0.0.1-develop.97 (develop)
+
+- Merge pull request #248 from arnavam/feat/backend-allowed-loan-stages (Centre-for-Open-Societal-Systems/oan_a2c_ui@679ec48f419c)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-30
+
 ### oan-a2c-gateway 0.0.1-develop.182 (develop)
 
 - feat(loans): allow moves among Submitted, In Review, Approved and return allowed_stages (#338) (Centre-for-Open-Societal-Systems/oan_a2c_service@0edf999d0b3b)
