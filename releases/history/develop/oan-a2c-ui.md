@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.101
+
+<!-- source-commit: 9af6e68c9523326235be91070934198fe7f0317c version: 0.0.1-develop.101 -->
+Published 2026-12-30. Archive SHA-256 `69ca5f2b2cf247acb6e60a81515bd3c2edfb7915e6019dd0d32abd1e74758428`.
+
+- Change: Merge pull request #252 from arnavam/feat/mark-lead-duplicate-button
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@9af6e68c9523](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/9af6e68c9523326235be91070934198fe7f0317c)
+- Changes since 0.0.1-develop.100: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/006abae51939e3fb9a612475ec8392946566ba1d...9af6e68c9523326235be91070934198fe7f0317c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.101` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.101.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.100
 
 <!-- source-commit: 006abae51939e3fb9a612475ec8392946566ba1d version: 0.0.1-develop.100 -->
