@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.45
+
+<!-- source-commit: bc4210e09f33e3a3324f73100502819548134d8d version: 0.0.1-staging.45 -->
+Published 2026-12-30. Archive SHA-256 `83f51c0a176364d4332b443d427402817f88cdcf06dc288361c061177bdd627d`.
+
+- Change: release: verified-lead webhook rules and backward loan stage moves (#343)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@bc4210e09f33](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/bc4210e09f33e3a3324f73100502819548134d8d)
+- Changes since 0.0.1-staging.44: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/491bcf2bc455ce69f5bcfaa9e59f9950a2475858...bc4210e09f33e3a3324f73100502819548134d8d
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-gateway-0.0.1-staging.45.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.44
 
 <!-- source-commit: 491bcf2bc455ce69f5bcfaa9e59f9950a2475858 version: 0.0.1-staging.44 -->

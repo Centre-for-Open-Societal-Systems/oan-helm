@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-gateway 0.0.1-staging.45 (staging)
+
+- release: verified-lead webhook rules and backward loan stage moves (#343) (Centre-for-Open-Societal-Systems/oan_a2c_service@bc4210e09f33)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.45 (staging)
+
+- feat(loans): allow moves among Submitted, In Review, Approved and return allowed_stages (#338) (Centre-for-Open-Societal-Systems/oan_a2c_service@0edf999d0b3b)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.17-develop.219 (develop)
 
 - Dates: keep the typed year, and one message for a date outside the range (#602) (Centre-for-Open-Societal-Systems/farmer-registry@bfcbf1e39b00)

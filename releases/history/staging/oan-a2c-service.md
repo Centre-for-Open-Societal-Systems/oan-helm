@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.45
+
+<!-- source-commit: 0edf999d0b3b8c88519c503be3d3d951d81cc7d0 version: 0.0.1-staging.45 -->
+Published 2026-12-30. Archive SHA-256 `ac72d8cc92f45eafbdec55a89b88fc99e83c9961ed058bdbafa5dfe99afd4731`.
+
+- Change: feat(loans): allow moves among Submitted, In Review, Approved and return allowed_stages (#338)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0edf999d0b3b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0edf999d0b3b8c88519c503be3d3d951d81cc7d0)
+- Changes since 0.0.1-staging.44: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/ec71f86600f3cce7e5e5b42549701ca4fbb9150a...0edf999d0b3b8c88519c503be3d3d951d81cc7d0
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.45` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.45.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.44
 
 <!-- source-commit: ec71f86600f3cce7e5e5b42549701ca4fbb9150a version: 0.0.1-staging.44 -->
