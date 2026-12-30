@@ -2,6 +2,28 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.25
+
+<!-- source-commit: 135edcfc2fe21e41ffc0b2d6df6e7573941e6f06 version: 0.0.0-develop.25 -->
+Published 2026-12-30. Archive SHA-256 `adbdfc3e63d913638abee3174879f333c4b39d9f5c4756aa9d07c4503cee99e6`.
+
+- Change: feat(dev): read the DA visit charts through the DA gateway (#14)
+- Source: [Centre-for-Open-Societal-Systems/OAN_Reports_Central@135edcfc2fe2](https://github.com/Centre-for-Open-Societal-Systems/OAN_Reports_Central/commit/135edcfc2fe21e41ffc0b2d6df6e7573941e6f06)
+- Changes since 0.0.0-develop.24: https://github.com/Centre-for-Open-Societal-Systems/OAN_Reports_Central/compare/347806fd37816855a626471aeb1fe7f85eccbc75...135edcfc2fe21e41ffc0b2d6df6e7573941e6f06
+
+| Values path | Image |
+| --- | --- |
+| `ecr.image` | `alpine/k8s:1.31.4` |
+| `api.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/oan/oan_reports_central/oan-report-central-api:0.0.0.develop.2@sha256:97f541053bd12783b8892c97f7fca77fcbfacca1b75c7b32d6fc1ad2c151e710` |
+| `web.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/oan/oan_reports_central/oan-report-central-ui:0.0.0.develop.2@sha256:a206f930f3f13c80ad813dd510ad727c43fc8117e904830a8e0532a1294beead` |
+| `postgresql.image` | `postgres:16-alpine` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-reports-central https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-reports-central-0.0.0-develop.25.tgz -n reports --reset-values -f helm/oan-reports-central/values-dev-registries.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.24
 
 <!-- source-commit: 347806fd37816855a626471aeb1fe7f85eccbc75 version: 0.0.0-develop.24 -->

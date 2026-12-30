@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-reports-central 0.0.0-develop.25 (develop)
+
+- feat(dev): read the DA visit charts through the DA gateway (#14) (Centre-for-Open-Societal-Systems/OAN_Reports_Central@135edcfc2fe2)
+- Images and rollback: [releases/history/develop/oan-reports-central.md](releases/history/develop/oan-reports-central.md)
+
+### openg2p-da-registry 1.0.4-develop.55 (develop)
+
+- Hold Save while a date is outside its limits (#150) (Centre-for-Open-Societal-Systems/da-registry@ca268463d237)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### oan-da-services 0.0.11-develop.181 (develop)
 
 - Merge pull request #234 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_da_app_services@bb4e3f9e9cdb)
