@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-gateway 0.0.1-develop.181 (develop)
+
+- fix(webhook): verified-lead rules, canonical status codes and warnings (#337) (Centre-for-Open-Societal-Systems/oan_a2c_service@c06ff1586c90)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.181 (develop)
+
+- fix(webhook): verified-lead rules, canonical status codes and warnings (#337) (Centre-for-Open-Societal-Systems/oan_a2c_service@c06ff1586c90)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### openg2p-livestock-registry 1.0.6-develop.85 (develop)
 
 - Stop the endless redraw on a date outside its range (#408) (Centre-for-Open-Societal-Systems/livestock-registry@ce6f5c8d5c77)

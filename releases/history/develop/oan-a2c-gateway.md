@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.181
+
+<!-- source-commit: c06ff1586c90c3989b2fcd7ce494dc3fc57167de version: 0.0.1-develop.181 -->
+Published 2026-12-30. Archive SHA-256 `9326b77024163984070b4089d3d5b76ed5920670fe4de40667821c40462a9a5b`.
+
+- Change: fix(webhook): verified-lead rules, canonical status codes and warnings (#337)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@c06ff1586c90](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/c06ff1586c90c3989b2fcd7ce494dc3fc57167de)
+- Changes since 0.0.1-develop.176: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0633b719143c41b2838c035f51dd0609887e05be...c06ff1586c90c3989b2fcd7ce494dc3fc57167de
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.181.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.176
 
 <!-- source-commit: 0633b719143c41b2838c035f51dd0609887e05be version: 0.0.1-develop.176 -->

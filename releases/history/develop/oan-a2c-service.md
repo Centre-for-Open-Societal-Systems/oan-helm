@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.181
+
+<!-- source-commit: c06ff1586c90c3989b2fcd7ce494dc3fc57167de version: 0.0.1-develop.181 -->
+Published 2026-12-30. Archive SHA-256 `a667d86db007f8234ac4ef28e480c2b763fa804abf84afd88a46a00048619863`.
+
+- Change: fix(webhook): verified-lead rules, canonical status codes and warnings (#337)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@c06ff1586c90](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/c06ff1586c90c3989b2fcd7ce494dc3fc57167de)
+- Changes since 0.0.1-develop.180: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/ec71f86600f3cce7e5e5b42549701ca4fbb9150a...c06ff1586c90c3989b2fcd7ce494dc3fc57167de
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.181` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.181.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.180
 
 <!-- source-commit: ec71f86600f3cce7e5e5b42549701ca4fbb9150a version: 0.0.1-develop.180 -->
