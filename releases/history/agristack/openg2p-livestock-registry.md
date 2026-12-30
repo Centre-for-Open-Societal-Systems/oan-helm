@@ -2,6 +2,34 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.5-agristack.10
+
+<!-- source-commit: 35d8717f75e314d45d2a88fe3dc67eb74d1f3b25 version: 1.0.5-agristack.10 -->
+Published 2026-12-30. Archive SHA-256 `79bb68da8cae3b94b6fb0757083877bbc7aba88b0a3f407958d5645cbf72700d`.
+
+- Change: Look at the queues a new farmer passes every 15 seconds (#407)
+- Source: [Centre-for-Open-Societal-Systems/livestock-registry@35d8717f75e3](https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/commit/35d8717f75e314d45d2a88fe3dc67eb74d1f3b25)
+- Changes since 1.0.5-agristack.9: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/compare/2bd99dbfdd2241fd47ef10afdd99d8fec21ef549...35d8717f75e314d45d2a88fe3dc67eb74d1f3b25
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/staff-ui-1.3.2:1.0.5-agristack.10@sha256:94644c07877f6636e3123ad8a7367b387bcdea76e4450870249d2be38565d955` |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/staff-api-1.3.2:1.0.5-agristack.10@sha256:21629328b385210de919342cff27d6839ff15fc717a1a20ed6b0d773e75f27ce` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/partner-api-1.3.2:1.0.5-agristack.10@sha256:e8f0778bc243354f25c04aa9f1a777711ce05b9c7244fc6cc825a7667a6ca7f4` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/celery-1.3.2:1.0.5-agristack.10@sha256:dbd61d17010fa0e4bfd06fb403fe77249e2e6be92be09d6762747a7daef4c5e1` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/celery-1.3.2:1.0.5-agristack.10@sha256:dbd61d17010fa0e4bfd06fb403fe77249e2e6be92be09d6762747a7daef4c5e1` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/db-seed-1.3.2:1.0.5-agristack.10@sha256:73a5031b962daad2b76c3cd54de635d287865e0f710db1638e6b4191f582fb66` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/livestock-registry/sanity-tests-1.3.2:1.0.5-agristack.10@sha256:1b1bd7d0643f45d4726049cca7eda3e6b5e32c6b0c8988e72f1acdd7cf2702f9` |
+| `dashboardApi.image` | `eoan/livestock-registry/dashboard-api:0.0.0-develop` |
+
+This chart is not for New Dev, staging or ATI; use the values file from the Open Agri Stack server.
+
+Return to this version:
+
+```sh
+helm upgrade livestock-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/agristack/openg2p-livestock-registry-1.0.5-agristack.10.tgz -n agristack --reset-values -f <values file of the Open Agri Stack server> --wait --timeout 15m
+```
+
 ## 1.0.5-agristack.9
 
 <!-- source-commit: 2bd99dbfdd2241fd47ef10afdd99d8fec21ef549 version: 1.0.5-agristack.9 -->

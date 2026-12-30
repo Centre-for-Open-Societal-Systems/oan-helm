@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-livestock-registry 1.0.5-agristack.10 (agristack)
+
+- Look at the queues a new farmer passes every 15 seconds (#407) (Centre-for-Open-Societal-Systems/livestock-registry@35d8717f75e3)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
 ### openg2p-livestock-registry 1.0.5-agristack.9 (agristack)
 
 - Give approved Livestock records their ID (#406) (Centre-for-Open-Societal-Systems/livestock-registry@2bd99dbfdd22)
