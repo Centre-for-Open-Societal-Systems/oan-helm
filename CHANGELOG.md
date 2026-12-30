@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.18-staging.40 (staging)
+
+- Keep every key of a date typed after the date message (#612) (Centre-for-Open-Societal-Systems/farmer-registry@bac293306edd)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-gateway 0.0.1-staging.47 (staging)
 
 - Merge pull request #351 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@24fede005c75)
