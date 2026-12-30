@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-farmer-app-service 0.0.1-develop.24 (develop)
+
+- Merge pull request #35 from pavanns/fix/frappe-clear-cache-pull-secret (Centre-for-Open-Societal-Systems/oan_farmer_app_service@786eff1cde0c)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-30
+
 ### frappe-service 0.0.0-develop.61 (develop)
 
 - No description recorded. (unknown source@unknown)
