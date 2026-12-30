@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.179
+
+<!-- source-commit: 4c4dac27a265e2466706b5b70e51a019251b64bf version: 0.0.11-develop.179 -->
+Published 2026-12-30. Archive SHA-256 `8e17b3c6b64b07ddcb159f4fccfb55a07098f1a88b5f988e840872bc587fa5be`.
+
+- Change: Merge pull request #252 from VSV-Coders/feat/da-clients-and-visit-fixes
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@4c4dac27a265](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/4c4dac27a265e2466706b5b70e51a019251b64bf)
+- Changes since 0.0.11-develop.178: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/4ec31642cb5a75463871148ad8de4c23ca53e47b...4c4dac27a265e2466706b5b70e51a019251b64bf
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.179.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.178
 
 <!-- source-commit: 4ec31642cb5a75463871148ad8de4c23ca53e47b version: 0.0.11-develop.178 -->
