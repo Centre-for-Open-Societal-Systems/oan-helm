@@ -7,6 +7,8 @@
 // compares what staging runs (ConfigMap commons-services-delivery: pinned chart, sha256 of the staging values and of
 // the secret values) with this commit and delivers only when they differ (helm upgrade --reset-values --atomic). A
 // failed delivery is therefore retried by the next build of main. No parameters; pull requests never deliver.
+// Last, 'Release candidate for prod' publishes 1.0.0-rc.N (the delivered 1.0.0-dev.N, re-versioned) to repository/main/
+// and opens the pull request that moves prod (environments/ati/commons-services.chart; ci/jenkins/prod-commons.Jenkinsfile).
 //
 // One-time: the first delivery that includes chart 1.0.0-dev.69 also migrates the Partner Management database
 // (scripts/migrate-partner-management-db.sql, run by deliver_staging_commons.sh just before the helm upgrade, after a
@@ -134,6 +136,38 @@ pipeline {
                     steps {
                         withCredentials([file(credentialsId: 'staging-commons-deployer-kubeconfig', variable: 'KUBECONFIG')]) {
                             sh 'bash scripts/ci/deliver_staging_oan_messaging.sh'
+                        }
+                    }
+                }
+                // Staging runs this Commons services version: its release candidate 1.0.0-rc.N is the same archive
+                // re-versioned (scripts/ci/commons_promotion.py cut-rc), published to repository/main/
+                // (publish_chart.py --release-candidate), then proposed for prod: the pull request that moves
+                // environments/ati/commons-services.chart. A person merges it; ci/jenkins/prod-commons.Jenkinsfile then
+                // runs a dry run and waits for an admin. Exit 4 from either script: already published or proposed (a rerun).
+                // A failure here leaves staging delivered: the build is UNSTABLE.
+                stage('Release candidate for prod') {
+                    when { allOf { branch 'main'; not { changeRequest() } } }
+                    steps {
+                        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                            withCredentials([usernamePassword(credentialsId: 'oan-helm-fork-token', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+                                sh '''
+                                  set -eu
+                                  dev=$(tr -d '[:space:]' < environments/staging/commons-services.chart)
+                                  # The commit that released the dev archive: the same on every rerun, so a rerun of the
+                                  # publish is recognised (exit 4). Needs the full history of the checkout.
+                                  source=$(git log --diff-filter=A -1 --format=%H -- "repository/openg2p-commons-services-$dev.tgz")
+                                  [ -n "$source" ] || { echo "no commit added repository/openg2p-commons-services-$dev.tgz (shallow checkout?)" >&2; exit 1; }
+                                  rm -rf rc-chart
+                                  archive=$(python3 scripts/ci/commons_promotion.py cut-rc "$dev" rc-chart --source-commit "$source")
+                                  status=0
+                                  python3 scripts/ci/publish_chart.py "$archive" --release-candidate || status=$?
+                                  case $status in 0|4) ;; *) exit "$status" ;; esac
+                                  rc=$(basename "$archive" .tgz); rc=${rc#openg2p-commons-services-}
+                                  status=0
+                                  python3 scripts/ci/commons_promotion.py propose-pin ati "$rc" || status=$?
+                                  case $status in 0|4) ;; *) exit "$status" ;; esac
+                                '''
+                            }
                         }
                     }
                 }

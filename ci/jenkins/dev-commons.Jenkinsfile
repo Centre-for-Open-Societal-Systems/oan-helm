@@ -6,6 +6,8 @@
 // scripts/ci/deliver_dev_oan_messaging.sh (addons/oan-messaging, record oan-messaging-delivery; its image tags are moved by the
 // oan-messaging-service and oan-messaging-ui jobs through pull requests). A failed delivery is
 // therefore retried by the next build of main. No parameters, no click; pull requests never deliver.
+// Last, 'Propose staging pin' opens the pull request that moves staging to the version New Dev now runs
+// (scripts/ci/commons_promotion.py propose-pin); a person merges it.
 //
 // New Dev's Commons base release (commons) and oan-dashboards are not delivered here: they have no New Dev values in
 // git, and their saved values (passwords) cannot be rebuilt from git.
@@ -58,6 +60,24 @@ pipeline {
             steps {
                 withCredentials([file(credentialsId: 'dev-commons-deployer-kubeconfig', variable: 'KUBECONFIG')]) {
                     sh 'bash scripts/ci/deliver_dev_oan_messaging.sh'
+                }
+            }
+        }
+        // New Dev runs this Commons services version: propose it for staging (scripts/ci/commons_promotion.py). A person
+        // merges the pull request; merging it starts ci/jenkins/staging-commons.Jenkinsfile. Exit 4: staging already pins
+        // it (or a newer one), or it is already proposed. A failure here leaves New Dev delivered: the build is UNSTABLE.
+        stage('Propose staging pin') {
+            when { allOf { branch 'main'; not { changeRequest() } } }
+            steps {
+                catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                    withCredentials([usernamePassword(credentialsId: 'oan-helm-fork-token', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+                        sh '''
+                          set -eu
+                          status=0
+                          python3 scripts/ci/commons_promotion.py propose-pin staging "$(tr -d '[:space:]' < environments/dev/commons-services.chart)" || status=$?
+                          case $status in 0|4) ;; *) exit "$status" ;; esac
+                        '''
+                    }
                 }
             }
         }

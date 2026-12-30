@@ -76,9 +76,19 @@ class DeliverDevCommons(unittest.TestCase):
         body = PIPELINE.read_text(encoding='utf-8').split('pipeline {', 1)[1]
         self.assertNotIn('parameters', body)
         self.assertNotIn('changeset', body)
-        self.assertNotIn('staging', body)
+        # The one stage that names staging only opens a pull request (commons_promotion.py): no kubeconfig, no delivery.
+        start = body.index("        // New Dev runs this Commons services version: propose it for staging")
+        end = body.index("    post {")
+        proposal, rest = body[start:end], body[:start] + body[end:]
+        self.assertNotIn('staging', rest)
+        self.assertIn('commons_promotion.py propose-pin staging', proposal)
+        self.assertNotIn('kubeconfig', proposal)
+        self.assertNotIn('deliver_', proposal)
+        self.assertEqual(proposal.count('credentialsId:'), 1)
+        self.assertIn("credentialsId: 'oan-helm-fork-token'", proposal)
         self.assertEqual(body.count("credentialsId: 'dev-commons-deployer-kubeconfig'"), 3)
-        self.assertEqual(body.count("allOf { branch 'main'; not { changeRequest() } }"), 4)  # the gate and three deliveries
+        # the gate, three deliveries and the staging proposal
+        self.assertEqual(body.count("allOf { branch 'main'; not { changeRequest() } }"), 5)
         job = read('ci/jenkins/jobs/oan-helm-dev-commons.xml')
         self.assertIn('<scriptPath>ci/jenkins/dev-commons.Jenkinsfile</scriptPath>', job)
         self.assertIn('<includes>main</includes>', job)

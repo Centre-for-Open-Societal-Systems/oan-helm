@@ -4,6 +4,49 @@ OpenG2P Commons for ATI: release **`commons`** (`openg2p-commons-base` 2.3.4) an
 (`openg2p-commons-services` 1.0.0-dev.58), namespace `commons`, both plain pinned Helm releases from this repository.
 Adapted from `environments/staging`; every ATI difference is in the files below.
 
+## Delivery (CI/CD, since 2026-12-31)
+
+Commons services (release `commons-services`) reach prod the way they reach staging: the same archive, promoted, never
+rebuilt (`scripts/ci/commons_promotion.py`). The base release `commons` stays manual (`install/commons.sh base`).
+
+| Step | What happens | Who |
+|---|---|---|
+| Merge to oan-helm `main` under `charts/openg2p-commons-services/` | the release workflow publishes `1.0.0-dev.N` and moves New Dev's pin; `oan-helm-dev-commons` delivers it | automatic |
+| New Dev delivered | `oan-helm-dev-commons` opens a pull request moving `environments/staging/commons-services.chart` to `1.0.0-dev.N` | automatic |
+| Merge the staging pull request | `oan-helm-staging-commons` delivers to staging | **a person merges** |
+| Staging delivered | the same job publishes `1.0.0-rc.N` (that `dev.N` archive, re-versioned; `oan.org/promoted-from` names it) to `repository/main/` and opens a pull request moving [`commons-services.chart`](commons-services.chart) | automatic |
+| Merge the prod pull request | `oan-helm-prod-commons` (`ci/jenkins/prod-commons.Jenkinsfile`): checks, server dry run and the list of objects added, removed and changed | **a person merges** |
+| Approve in Jenkins | an `admin` user enters `PROD_BACKUP_REF`; the job runs the Partner Management migration if needed, then `helm upgrade --reset-values --atomic`, and records ConfigMap `commons/commons-services-delivery` | **admin** |
+
+`1.0.0-rc.N` always comes from `1.0.0-dev.N`. Prod runs only release candidates (`scripts/ci/deliver_prod_commons.sh`
+refuses anything else); `install/commons.sh services` reads them from `repository/main/` too.
+
+**Backup before approving** (`PROD_BACKUP_REF`), on the commons-db VM (10.1.165.206), like the registries':
+
+```sh
+ref=prod-commons-$(date -u +%Y%m%dT%H%MZ); dir=/var/lib/postgresql/backups/$ref
+sudo -u postgres mkdir -p "$dir"
+for db in master_data awe iam audit_manager partner_management consent_manager; do
+  sudo -u postgres pg_dump -Fc -d "$db" -f "$dir/$db.dump"
+done
+sudo -u postgres sh -c "cd $dir && sha256sum *.dump > SHA256SUMS && sha256sum -c SHA256SUMS"
+echo "$ref"
+```
+
+The dumps stay on the VM. Helm's `--atomic` restores the previous revision's objects when the upgrade fails, but no
+database change: the Partner Management migration (`scripts/migrate-partner-management-db.sql`, once, for the move off
+Partner Management 1.0.2) and the services' own startup migrations are undone only by restoring these dumps.
+
+**Jenkins credentials** of `oan-helm-prod-commons`:
+- `prod-commons-kubeconfig`: an ATI kubeconfig through Rancher (`https://rancher.ati.gov.et/k8s/clusters/c-m-jxz2kvq4`,
+  exactly one cluster, as `prod-<registry>-kubeconfig`), for a user whose rights are limited to namespace `commons`
+  and match the Role in `environments/staging/rbac/commons-deployer-rbac.yaml` (the chart renders only namespaced
+  objects in `commons`, including Roles and RoleBindings).
+- `oan-helm-fork-token`: already in Jenkins (GitHub check status).
+
+The job is created with `ci/jenkins/apply-job.sh oan-helm-prod-commons prod-commons-kubeconfig oan-helm-fork-token`. Its
+first build only records the commit; a person can start a build to deliver the current pin.
+
 ## Install result (2026-12-01)
 
 | Step | Result |

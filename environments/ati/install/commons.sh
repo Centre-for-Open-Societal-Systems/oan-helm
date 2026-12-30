@@ -4,8 +4,9 @@
 #               ("<version> <sha256>"), downloaded from OpenG2P's Helm repository and checked against that sha256
 #               (OpenG2P can republish a version; the hash decides).
 #   services -> release commons-services  chart openg2p-commons-services: environments/ati/commons-services.chart
-#               ("<version>"), the archive repository/openg2p-commons-services-<version>.tgz in this repository,
-#               checked against repository/SHA256SUMS.
+#               ("<version>"), the archive repository/openg2p-commons-services-<version>.tgz in this repository
+#               (repository/main/ for a release candidate -rc.N), checked against that folder's SHA256SUMS.
+#               Normally delivered by ci/jenkins/prod-commons.Jenkinsfile; this script is for the first install and by hand.
 # Values: environments/ati/values/domain.yaml (the environment's one domain setting) first, then the release's web
 # addresses (values/hosts/commons-base.yaml / commons-services.yaml), then values/commons-base.yaml /
 # commons-services.yaml (passed on stdin). Before Helm changes anything, install/hosts-check.sh checks the rendered
@@ -47,9 +48,11 @@ case "$what" in
     release=commons-services chart=openg2p-commons-services values=values/commons-services.yaml
     hosts=values/hosts/commons-services.yaml allow=
     version=$(tr -d '[:space:]' < commons-services.chart)
-    archive="$root/repository/$chart-$version.tgz"
-    want=$(awk -v n="$chart-$version.tgz" '$2 == n {print $1}' "$root/repository/SHA256SUMS")
-    [ -n "$want" ] || die "$chart-$version.tgz is not in repository/SHA256SUMS"
+    # A release candidate (1.0.0-rc.N, what prod runs since ci/jenkins/prod-commons.Jenkinsfile) is in repository/main/.
+    case $version in *-rc.*) dir=repository/main ;; *) dir=repository ;; esac
+    archive="$root/$dir/$chart-$version.tgz"
+    want=$(awk -v n="$chart-$version.tgz" '$2 == n {print $1}' "$root/$dir/SHA256SUMS")
+    [ -n "$want" ] || die "$chart-$version.tgz is not in $dir/SHA256SUMS"
     ;;
   *) die "usage: commons.sh base|services" ;;
 esac
