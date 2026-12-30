@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-app-ui 0.0.1-develop.147 (develop)
+
+- Merge pull request #207 from VSV-Coders/feat/intake-surveyor-read-only (Centre-for-Open-Societal-Systems/oan_da_app_ui@6f8cfea92add)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-30
+
 ### oan-da-app-ui 0.0.1-staging.33 (staging)
 
 - Merge pull request #208 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@ac382dc6eeec)
