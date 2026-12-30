@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-livestock-registry 1.0.6-develop.86 (develop)
+
+- Livestock: tell the approver when the farmer is unknown, and fill an empty FAN (#409) (Centre-for-Open-Societal-Systems/livestock-registry@b8407f980235)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
 ### openg2p-cropsown-registry 1.0.28-develop.183 (develop)
 
 - Dates: a stored date can be removed again (#611) (Centre-for-Open-Societal-Systems/cropsown-regsitry@99f7651c9547)
