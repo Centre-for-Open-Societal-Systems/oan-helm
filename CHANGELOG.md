@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.6-develop.61 (develop)
+
+- Keep the date rules with the newer widget package (#157) (Centre-for-Open-Societal-Systems/da-registry@5b6f728ff954)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### openg2p-cropsown-registry 1.0.28-develop.188 (develop)
 
 - Take an approved iFarm production record as a harvest intake (#519) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f96184238c6d)
