@@ -11,6 +11,7 @@ service, its database, the staff console and the console's staff-portal integrat
 | 8028 | New Dev cannot reach 8028. `fake8028.enabled` runs the service repository's fake gateway (mTLS send endpoint, delivery callbacks) with a throwaway CA. Turn it off and supply the real Secrets where the real gateway is used |
 | Console | `oan_messaging_ui` image `eoan/oan_messaging_ui/oan-messaging-ui` at `https://messaging.development.oanstaging.com`. Its server holds the reader token; browsers never see it |
 | Reader token | Caller `staff-console`, created with `caller --messages-reader` (no channels, cannot send), token kept in Secret `oan-messaging-ui-reader` |
+| Reports token | With `callers.statsReader.enabled` (New Dev): caller `reports-central`, created with `caller --stats-reader`, token kept in Secret `oan-messaging-reports-reader`; see below |
 | Staff portal | Keycloak client `oan-messaging-ui`, client role `Messaging Viewer`, tile "OAN Messaging" registered with IAM, exactly as the registry dashboards do (`iam/keycloak-setup.mjs`, `iam/register.mjs`) |
 | Access | `ui.grantUsers`: `admin`, `alex.carter`, `nina.patel`. The setup Job adds the role to those users and removes nothing; nobody else is granted |
 
@@ -69,3 +70,16 @@ three users (they exist in the staging `staff` realm). The release still uses th
 route per host and answers any host without a route with `404` (`Server: APISIX`). The new host
 `messaging.qa.oanstaging.com` needs a route to the staging Istio gateway like the existing QA hosts have. APISIX is
 managed outside this repository.
+
+## Statistics token for OAN Reports Central
+
+The delivery writes the token to Secret `oan-messaging-reports-reader` in `commons`. Reports Central reads it from
+Secret `oan-reports-central-upstream-messaging` (key `token`) in namespace `reports`, which the Commons deployer
+cannot write. Copy it once, and again after a new token is issued, then restart the API (the token is never shown):
+
+```bash
+kubectl -n commons get secret oan-messaging-reports-reader -o jsonpath='{.data.token}' | base64 -d \
+  | kubectl -n reports create secret generic oan-reports-central-upstream-messaging --from-file=token=/dev/stdin \
+      --dry-run=client -o yaml | kubectl apply -f -
+kubectl -n reports rollout restart deployment/oan-reports-central-api
+```

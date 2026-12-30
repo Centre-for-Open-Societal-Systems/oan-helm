@@ -1,7 +1,7 @@
 """Register the release's callers and keep their tokens in Secrets, once. Never prints a token.
 
 Runs in the service image as a Helm hook after the migrations and grants. For each caller in
-CALLERS (JSON list of {caller, secret, kind: "messages-reader" | "sender", channels, purposes})
+CALLERS (JSON list of {caller, secret, kind: "messages-reader" | "stats-reader" | "sender", channels, purposes})
 it upserts the caller with the runtime CLI and, only when its token Secret does not exist yet,
 issues a credential and stores the token in that Secret (key: token). The token is shown once
 by the CLI, alone on stdout, and goes straight into the Secret.
@@ -47,8 +47,8 @@ def cli(*args: str) -> str:
 
 for c in json.loads(os.environ["CALLERS"]):
     args = ["caller", "--caller", c["caller"]]
-    if c["kind"] == "messages-reader":
-        args += ["--messages-reader"]
+    if c["kind"] in ("messages-reader", "stats-reader"):
+        args += [f"--{c['kind']}"]
     else:
         args += ["--channels", ",".join(c["channels"]), "--purposes", ",".join(c["purposes"])]
     cli(*args)

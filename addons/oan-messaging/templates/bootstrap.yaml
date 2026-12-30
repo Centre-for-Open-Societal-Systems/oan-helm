@@ -36,6 +36,9 @@ rules:
       - oan-messaging-fake8028
       - {{ .Values.callers.reader.secret }}
       - {{ .Values.callers.sender.secret }}
+      {{- if .Values.callers.statsReader.enabled }}
+      - {{ .Values.callers.statsReader.secret }}
+      {{- end }}
   - apiGroups: [""]
     resources: [secrets]
     verbs: [create]
@@ -206,8 +209,11 @@ spec:
           command: [python, /scripts/bootstrap_callers.py]
           env:
             {{- include "oanmsg.runtimeEnv" . | nindent 12 }}
+            {{- $callers := list (dict "caller" .Values.callers.reader.name "secret" .Values.callers.reader.secret "kind" "messages-reader") }}
+            {{- with .Values.callers.sender }}{{ if .enabled }}{{ $callers = append $callers (dict "caller" .name "secret" .secret "kind" "sender" "channels" (list "sms") "purposes" (list "transactional")) }}{{ end }}{{ end }}
+            {{- with .Values.callers.statsReader }}{{ if .enabled }}{{ $callers = append $callers (dict "caller" .name "secret" .secret "kind" "stats-reader") }}{{ end }}{{ end }}
             - name: CALLERS
-              value: {{ toJson (concat (list (dict "caller" .Values.callers.reader.name "secret" .Values.callers.reader.secret "kind" "messages-reader")) (ternary (list (dict "caller" .Values.callers.sender.name "secret" .Values.callers.sender.secret "kind" "sender" "channels" (list "sms") "purposes" (list "transactional"))) (list) .Values.callers.sender.enabled)) | quote }}
+              value: {{ toJson $callers | quote }}
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
           volumeMounts:
             - {name: scripts, mountPath: /scripts, readOnly: true}

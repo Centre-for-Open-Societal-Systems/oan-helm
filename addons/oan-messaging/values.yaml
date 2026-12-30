@@ -30,6 +30,9 @@ fake8028:
 callers:
   reader: {name: staff-console, secret: oan-messaging-ui-reader}
   sender: {enabled: true, name: console-smoke, secret: oan-messaging-smoke-sender}
+  # Read-only statistics caller (GET /api/v1/charts) for OAN Reports Central. It runs in namespace reports,
+  # so its token Secret is copied there by hand (docs/oan-messaging.md).
+  statsReader: {enabled: false, name: reports-central, secret: oan-messaging-reports-reader}
 
 # The staff console.
 ui:
