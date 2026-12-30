@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-cropsown-registry 1.0.28-develop.187 (develop)
+
+- Keep every key of a date typed after the date message (#615) (Centre-for-Open-Societal-Systems/cropsown-regsitry@14d674baed2a)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.18-develop.230 (develop)
 
 - Keep every key of a date typed after the date message (#612) (Centre-for-Open-Societal-Systems/farmer-registry@bac293306edd)
