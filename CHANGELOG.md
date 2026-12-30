@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.18-develop.229 (develop)
+
+- Align livestock Ethiopian date label (#613) (Centre-for-Open-Societal-Systems/farmer-registry@c1a733aaa3da)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### oan-da-app-ui 0.0.1-staging.34 (staging)
 
 - Merge pull request #211 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@fcfbf0dfd3b3)
