@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.4-develop.51 (develop)
+
+- Keep a stored date when a typed date is unfinished, and stop the redraw on a future date (#145) (Centre-for-Open-Societal-Systems/da-registry@d4c8156cb052)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-gateway 0.0.1-staging.44 (staging)
 
 - Merge pull request #339 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@491bcf2bc455)
