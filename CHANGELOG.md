@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-farmer-app-gateway 0.0.1-rc.2 (main)
+
+- Merge pull request #37 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/oan_farmer_app_service@2963a63d9f65)
+- Images and rollback: [releases/history/main/oan-farmer-app-gateway.md](releases/history/main/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-rc.2 (main)
+
+- Merge pull request #35 from pavanns/fix/frappe-clear-cache-pull-secret (Centre-for-Open-Societal-Systems/oan_farmer_app_service@786eff1cde0c)
+- Images and rollback: [releases/history/main/oan-farmer-app-service.md](releases/history/main/oan-farmer-app-service.md)
+
+## 2026-12-30
+
 ### oan-farmer-app-service 0.0.1-staging.11 (staging)
 
 - Merge pull request #35 from pavanns/fix/frappe-clear-cache-pull-secret (Centre-for-Open-Societal-Systems/oan_farmer_app_service@786eff1cde0c)
