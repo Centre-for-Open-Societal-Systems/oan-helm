@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-app-ui 0.0.1-staging.34 (staging)
+
+- Merge pull request #211 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@fcfbf0dfd3b3)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-30
+
 ### oan-da-services 0.0.11-staging.42 (staging)
 
 - Merge pull request #255 from arnavam/feat/charts-visits-iam-auth (Centre-for-Open-Societal-Systems/oan_da_app_services@9c2912e3c919)
