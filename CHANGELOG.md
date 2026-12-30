@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.18-develop.232 (develop)
+
+- Keep the date rules with the newer widget package (#616) (Centre-for-Open-Societal-Systems/farmer-registry@6ee10827c2a6)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### openg2p-livestock-registry 1.0.6-develop.89 (develop)
 
 - Promote a branch with one choice, without a pull request (#414) (Centre-for-Open-Societal-Systems/livestock-registry@3a6ab4337def)
