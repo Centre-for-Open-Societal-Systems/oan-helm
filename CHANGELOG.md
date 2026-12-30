@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.6-develop.59 (develop)
+
+- chore: bump release version to 1.0.6 (Centre-for-Open-Societal-Systems/da-registry@035e1d978da6)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### oan-reports-central 0.0.0-develop.26 (develop)
 
 - feat(dev): send the service account token to DA services (#15) (Centre-for-Open-Societal-Systems/OAN_Reports_Central@f9937ba4f159)
