@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.179
+
+<!-- source-commit: e2e9d5fbfe0016a89101bb8fa93dc2e2816103e5 version: 0.0.1-develop.179 -->
+Published 2026-12-30. Archive SHA-256 `c662a346380df456ffd113fe338c8b4b45d945c1584c7e0234df046c9e5ac419`.
+
+- Change: ci(uat): publish main as a release candidate and point UAT at it (#341)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@e2e9d5fbfe00](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/e2e9d5fbfe0016a89101bb8fa93dc2e2816103e5)
+- Changes since 0.0.1-develop.178: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/e4caf47c2a4ae5c93fdc08d800797b485691bcd3...e2e9d5fbfe0016a89101bb8fa93dc2e2816103e5
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.179` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.179.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.178
 
 <!-- source-commit: e4caf47c2a4ae5c93fdc08d800797b485691bcd3 version: 0.0.1-develop.178 -->

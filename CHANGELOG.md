@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-service 0.0.1-develop.179 (develop)
+
+- ci(uat): publish main as a release candidate and point UAT at it (#341) (Centre-for-Open-Societal-Systems/oan_a2c_service@e2e9d5fbfe00)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### openg2p-cropsown-registry 1.0.28-develop.180 (develop)
+
+- Estimated crop damage: accept the same numbers on the form as on the server (#607) (Centre-for-Open-Societal-Systems/cropsown-regsitry@49e8737d63e5)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### openg2p-cropsown-registry 1.0.28-staging.45 (staging)
 
 - chore: bump release version to 1.0.28 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1f9f0602e1ce)
