@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-service 0.0.1-develop.186 (develop)
+
+- feat(leads): expose duplicate_of, is_terminal, and duplicate warning on lead reads (#346) (Centre-for-Open-Societal-Systems/oan_a2c_service@a70dd4183fbc)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### oan-reports-central 0.0.0-develop.25 (develop)
 
 - feat(dev): read the DA visit charts through the DA gateway (#14) (Centre-for-Open-Societal-Systems/OAN_Reports_Central@135edcfc2fe2)
