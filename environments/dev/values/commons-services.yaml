@@ -87,7 +87,7 @@ master-data:
       virtualservice:
         gateway: istio-system/development
   masterDataAPI:
-    # OAN master-data-api from mds develop at 4c978426e8d1: upstream master-data-api 0.0.0-develop.130 plus the
+    # OAN master-data-api from mds develop at e5b1e8508e0c: upstream master-data-api 0.0.0-develop.130 plus the
     # COSS API hook (sitecustomize.py at /opt/mds-hooks, PYTHONPATH set in the image; mds docker/api.Dockerfile).
     # Since d1eb13ededad the hook refuses a new entry (create_only) whose code is already in the draft, with 409,
     # instead of updating that entry (G2R-814); CSV import still updates by code.
@@ -95,8 +95,8 @@ master-data:
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-api
-      tag: 4c978426e8d1
-      digest: sha256:1d97bf0d39b7284427fd3264e3623d5da140e7b86e39297f6e9efafe3477fa5b
+      tag: e5b1e8508e0c
+      digest: sha256:5333213f839e47f7970ecd939e3d50b745eb1a5c8c36a60b3976f907ce4d0be5
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
