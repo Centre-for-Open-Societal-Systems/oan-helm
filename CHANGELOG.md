@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-cropsown-registry 1.0.26-agristack.6 (agristack)
+
+- Answer partners with every crop stage on record (#617) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ee9296d2b795)
+- Images and rollback: [releases/history/agristack/openg2p-cropsown-registry.md](releases/history/agristack/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.18-develop.231 (develop)
 
 - Say in plain words why an imported row is refused (#614) (Centre-for-Open-Societal-Systems/farmer-registry@3ff8faa00f46)
