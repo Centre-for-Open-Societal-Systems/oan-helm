@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-livestock-registry 1.0.5-agristack.11 (agristack)
+
+- Let a partner search Livestock by the farmer's ID (#411) (Centre-for-Open-Societal-Systems/livestock-registry@24debbc14801)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.18-develop.228 (develop)
 
 - Show the date message when Save is clicked from the box (#610) (Centre-for-Open-Societal-Systems/farmer-registry@b945972ffcae)
