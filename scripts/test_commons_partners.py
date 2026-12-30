@@ -529,6 +529,19 @@ class OnboardingTests(unittest.TestCase):
         self.assertIn(("GET", "/partners/PARTNER_STAFF_PORTAL/policies?all_versions=true"), self.pm.calls)
         self.assertEqual(self.writes(), [])
 
+    def test_a_later_rejected_or_pending_version_does_not_hide_a_revoked_policy(self):
+        self.config["partners"][0]["policy"] = self.POLICY
+        self.config["partners"][0]["allow_policy_replacement"] = True
+        for never_in_force in ("rejected", "pending"):
+            with self.subTest(status=never_in_force):
+                self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
+                self.pm.policies["PARTNER_STAFF_PORTAL"] = [
+                    {**api_policy(self.POLICY), "version": 2, "status": never_in_force},
+                    {**api_policy(self.POLICY), "version": 1, "status": "revoked"}]
+                with self.assertRaisesRegex(onboard.Refused, "access to farmer-registry.*was withdrawn"):
+                    self.run_job()
+                self.assertEqual(self.writes(), [])
+
     def test_rejected_policy_can_be_proposed_as_a_new_version(self):
         self.pm.partners["PARTNER_STAFF_PORTAL"] = {"partner_id": "PARTNER_STAFF_PORTAL", "status": "active"}
         self.pm.policies["PARTNER_STAFF_PORTAL"] = [{**api_policy(self.POLICY), "version": 2, "status": "rejected"}]

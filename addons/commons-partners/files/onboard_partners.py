@@ -336,12 +336,14 @@ class PartnerManager:
             if status != 200 or not isinstance(versions, list):
                 raise Refused(f"policy history lookup of {partner_id} answered HTTP {status}")
             history = [item for item in versions if isinstance(item, dict)
-                       and item.get("data_controller") == policy["data_controller"]]
+                       and item.get("data_controller") == policy["data_controller"]
+                       # Never in force, so they say nothing about a withdrawal, whatever their number.
+                       and item.get("status") not in ("rejected", "pending")]
             latest = max(history, key=lambda item: item.get("version", -1), default=None)
             if latest and latest.get("status") == "revoked":
                 raise Refused(f"access to {policy['data_controller']} for {partner_id} was withdrawn; "
                               "a partner manager has to decide")
-            # A rejected version was never activated; a superseded version records an approved successor.
+            # A superseded version records an approved successor.
             if latest and latest.get("status") == "superseded":
                 raise Refused(f"policy history for {partner_id} and {policy['data_controller']} has no active "
                               "version after a superseded version; a partner manager has to decide")
