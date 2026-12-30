@@ -101,6 +101,28 @@ first `-rc` release on, the web addresses of login options and backends included
 1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
    staging image and chart the `-rc` version, publishes both charts and opens a pull request here that moves both pins.
    Nothing is rebuilt.
-2. Review and merge it. Nothing is deployed yet.
-3. Back up the site database and the `sites` volume: a Helm rollback does not undo Frappe migrations.
-4. Run `DRY=1 environments/ati/install/farmer-app.sh`, then without `DRY`.
+2. Review and merge it. **Merging installs it on UAT** once the Jenkins job below exists: `Helm-and-Data/oan-helm-uat-farmer-app`
+   runs [`scripts/ci/deliver_uat_app.sh`](../../scripts/ci/deliver_uat_app.sh): dry run, database backup,
+   `install/farmer-app.sh`, then checks of the releases, images and public API. Until then, or without Jenkins, by hand:
+   1. Back up the site database and the `sites` volume: a Helm rollback does not undo Frappe migrations.
+   2. Run `DRY=1 environments/ati/install/farmer-app.sh`, then without `DRY`.
+
+**The Jenkins job** ([`ci/jenkins/uat-app.Jenkinsfile`](../../ci/jenkins/uat-app.Jenkinsfile)) installs only when a push to
+`main` moved one of the two pins, and only the release whose pin moved. It refuses a version that it cannot tell is newer than what
+UAT runs: one older, or a candidate of the same `N.N.N` as a running `-staging` or `-develop` build, which number separately. Such a
+release is installed by hand, after checking that it is newer. Its first build, and one started by a person without `DELIVER`, is a dry run. Its database
+backups stay in the cluster, in `sites/farmer-app-service/private/release-backups/` on the `sites` volume; nothing deletes them.
+
+**When it fails**, no later merge retries it. Read the log, look at `helm history farmer-app -n farmer-app` and the
+`site-config` Job (it runs `bench migrate`), fix the cause, then start a build with `DELIVER` ticked. Do not roll back
+without restoring the database backup too.
+
+**Setting it up, once:**
+1. An oan-cluster administrator applies [`rbac/farmer-app-deployer-rbac.yaml`](rbac/farmer-app-deployer-rbac.yaml); its header says which
+   address the kubeconfig needs, and what to do when Jenkins reaches only Rancher.
+2. A Jenkins administrator uploads that kubeconfig as the secret file `uat-farmer-app-deployer-kubeconfig`, then runs
+   `ci/jenkins/apply-job.sh oan-helm-uat-farmer-app uat-farmer-app-deployer-kubeconfig oan-helm-fork-token`.
+3. The job's first build is a dry run on the agent `oan-ci-deploy`. It must be green before anybody relies on the job: only it
+   proves the Jenkinsfile, the credential and the access to oan-cluster, which the checks of a pull request cannot.
+4. A pin merged before the job existed is not installed by that first build. Its log then ends with `NOT ON UAT YET` and the
+   releases: start a build with `DELIVER` ticked to install them, and watch it, as it is the first real backup and install.
