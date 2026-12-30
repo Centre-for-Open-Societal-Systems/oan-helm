@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.47
+
+<!-- source-commit: 2cd0a9c259f6e6d678ac3d97198f88bf7e5f4e34 version: 0.0.1-staging.47 -->
+Published 2026-12-30. Archive SHA-256 `c0d8fce9e0217ad95c351e482fe27f67093f7a26e5d7e2ed1c51063506f249c2`.
+
+- Change: refactor(rbac): remove remaining hardcoded role checks and preserve lead workflow roles (#350)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@2cd0a9c259f6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/2cd0a9c259f6e6d678ac3d97198f88bf7e5f4e34)
+- Changes since 0.0.1-staging.46: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd...2cd0a9c259f6e6d678ac3d97198f88bf7e5f4e34
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.47` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.47.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.46
 
 <!-- source-commit: ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd version: 0.0.1-staging.46 -->

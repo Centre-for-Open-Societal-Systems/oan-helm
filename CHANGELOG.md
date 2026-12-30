@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-gateway 0.0.1-staging.47 (staging)
+
+- Merge pull request #351 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@24fede005c75)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.47 (staging)
+
+- refactor(rbac): remove remaining hardcoded role checks and preserve lead workflow roles (#350) (Centre-for-Open-Societal-Systems/oan_a2c_service@2cd0a9c259f6)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### oan-a2c-service 0.0.1-develop.189 (develop)
 
 - refactor(rbac): remove remaining hardcoded role checks and preserve lead workflow roles (#350) (Centre-for-Open-Societal-Systems/oan_a2c_service@2cd0a9c259f6)
