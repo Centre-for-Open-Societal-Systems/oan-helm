@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.4-develop.52 (develop)
+
+- Dates: a stored date can be removed again (#146) (Centre-for-Open-Societal-Systems/da-registry@a25dfacb06c2)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### openg2p-cropsown-registry 1.0.28-develop.182 (develop)
 
 - Keep a stored date when a typed date is unfinished (#610) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6bd21b1ec167)
