@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-identitygovernance-gateway 0.0.0-staging.25 (staging)
+
+- Merge pull request #64 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@9cd8890823f4)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.25 (staging)
+
+- Merge pull request #66 from pavanns/feat/uat-gateway (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@599482d132f3)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.17-develop.226 (develop)
 
 - Say that an empty land kebele is required (#608) (Centre-for-Open-Societal-Systems/farmer-registry@77f7cbaf1831)
