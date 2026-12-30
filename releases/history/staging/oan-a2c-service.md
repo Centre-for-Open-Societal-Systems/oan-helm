@@ -2,6 +2,177 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.44
+
+<!-- source-commit: ec71f86600f3cce7e5e5b42549701ca4fbb9150a version: 0.0.1-staging.44 -->
+Published 2026-12-30. Archive SHA-256 `adf090ca93c527546b333cf4e5740cd801c4f06265083a1879ccc9129c9674fc`.
+
+- Change: fix(consent): open a new OTP request when the selected fields, purpose or validity change (A2C-661) (#340)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@ec71f86600f3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/ec71f86600f3cce7e5e5b42549701ca4fbb9150a)
+- Changes since 0.0.1-staging.43: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0633b719143c41b2838c035f51dd0609887e05be...ec71f86600f3cce7e5e5b42549701ca4fbb9150a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.44` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.44.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.43
+
+<!-- source-commit: 0633b719143c41b2838c035f51dd0609887e05be version: 0.0.1-staging.43 -->
+Published 2026-12-29. Archive SHA-256 `2ee1053d339b21117e96fa2cd15ae9c55eff465c1e35d171e33bbe56e48d9282`.
+
+- Change: Merge pull request #334 from arnavam/revert/332-331-webhook-conflict-refusal
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0633b719143c](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0633b719143c41b2838c035f51dd0609887e05be)
+- Changes since 0.0.1-staging.42: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/ffe38fe0b86152ae0982f5744ad42e5b0c71ad3b...0633b719143c41b2838c035f51dd0609887e05be
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.43` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.43.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.42
+
+<!-- source-commit: ffe38fe0b86152ae0982f5744ad42e5b0c71ad3b version: 0.0.1-staging.42 -->
+Published 2026-12-29. Archive SHA-256 `4ef18c7018a3db3349edcd093e6ad4aa20d54db3ab2af1e23e7ceac84205c900`.
+
+- Change: Merge pull request #332 from arnavam/fix/webhook-conflict-review-followups
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@ffe38fe0b861](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/ffe38fe0b86152ae0982f5744ad42e5b0c71ad3b)
+- Changes since 0.0.1-staging.41: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/66daaf224bc3241e4a670c65dce9d97b54a45c88...ffe38fe0b86152ae0982f5744ad42e5b0c71ad3b
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.42` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.42.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.41
+
+<!-- source-commit: 66daaf224bc3241e4a670c65dce9d97b54a45c88 version: 0.0.1-staging.41 -->
+Published 2026-12-28. Archive SHA-256 `10abeb5dbac61059e2026fdc3892b2980be6986dcd5053fbc50cb3b06652a064`.
+
+- Change: Merge pull request #328 from arnavam/fix/otp-error-message
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@66daaf224bc3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/66daaf224bc3241e4a670c65dce9d97b54a45c88)
+- Changes since 0.0.1-staging.40: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/3dde3bf97d040ea2bbde1b1c6e989e3eb533de9d...66daaf224bc3241e4a670c65dce9d97b54a45c88
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.41` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.41.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.40
+
+<!-- source-commit: 3dde3bf97d040ea2bbde1b1c6e989e3eb533de9d version: 0.0.1-staging.40 -->
+Published 2026-12-28. Archive SHA-256 `57c189f4043b78d9337461ce19b56226db5beb56d70b7366dd3be831c4ee6629`.
+
+- Change: Merge pull request #326 from arnavam/fix/webhook-invalid-audit-in-lead-details
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@3dde3bf97d04](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/3dde3bf97d040ea2bbde1b1c6e989e3eb533de9d)
+- Changes since 0.0.1-staging.39: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/3101653ba8e6758a1001f78bd6795277771f7d6d...3dde3bf97d040ea2bbde1b1c6e989e3eb533de9d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.40` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.40.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.39
+
+<!-- source-commit: 3101653ba8e6758a1001f78bd6795277771f7d6d version: 0.0.1-staging.39 -->
+Published 2026-12-28. Archive SHA-256 `bfaefed03902c4307ce92f1e15f380904ecda60565a58838d284081561890f97`.
+
+- Change: Merge pull request #324 from arnavam/fix/a2c-661-otp-attempts
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@3101653ba8e6](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/3101653ba8e6758a1001f78bd6795277771f7d6d)
+- Changes since 0.0.1-staging.38: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/d5d83df47599a89de9cbd41907f1b4ee6249d305...3101653ba8e6758a1001f78bd6795277771f7d6d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.39` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.39.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.38
+
+<!-- source-commit: d5d83df47599a89de9cbd41907f1b4ee6249d305 version: 0.0.1-staging.38 -->
+Published 2026-12-28. Archive SHA-256 `362b791b289166d97bdad7aa3f3035f0d234abd034e7a0642f69a4f80d3d40fc`.
+
+- Change: Merge pull request #322 from arnavam/feat/loan-status-webhook-log
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@d5d83df47599](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/d5d83df47599a89de9cbd41907f1b4ee6249d305)
+- Changes since 0.0.1-staging.37: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/8b39d30f30f2a72e758c7e1413db78f3d235dcae...d5d83df47599a89de9cbd41907f1b4ee6249d305
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.38` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.38.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.37
+
+<!-- source-commit: 8b39d30f30f2a72e758c7e1413db78f3d235dcae version: 0.0.1-staging.37 -->
+Published 2026-12-28. Archive SHA-256 `f5339f4642bbc1419c021769904b0f42f81114064e43509c8ddc46556b6d5fd7`.
+
+- Change: Merge pull request #320 from arnavam/fix/a2c-654-lead-phone-and-webhook-routing
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@8b39d30f30f2](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/8b39d30f30f2a72e758c7e1413db78f3d235dcae)
+- Changes since 0.0.1-staging.36: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/6e84bde25a486cbeeb863bf90271add0cf59f985...8b39d30f30f2a72e758c7e1413db78f3d235dcae
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.37` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.37.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.36
+
+<!-- source-commit: 6e84bde25a486cbeeb863bf90271add0cf59f985 version: 0.0.1-staging.36 -->
+Published 2026-12-27. Archive SHA-256 `e2865a84b04801d2e1e01ba93dc59b88b6cc8d87a265b6e4b438e4352e8aa915`.
+
+- Change: Merge pull request #317 from arnavam/chore/rebuild-with-auth-69
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@6e84bde25a48](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/6e84bde25a486cbeeb863bf90271add0cf59f985)
+- Changes since 0.0.1-staging.35: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/917f9f2766b9116db2a2a986b323b781a692ac6f...6e84bde25a486cbeeb863bf90271add0cf59f985
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.36` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.36.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.35
 
 <!-- source-commit: 917f9f2766b9116db2a2a986b323b781a692ac6f version: 0.0.1-staging.35 -->

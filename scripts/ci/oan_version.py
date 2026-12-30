@@ -6,8 +6,10 @@
 The registry-platform version is not here: as in OpenG2P it is the ARG default of the registry's Dockerfiles
 (docs/release/naming-standard.md, section 6). rpVersion and rpCommit are still accepted as optional fields.
 
-A build is <version>-<branch>.<BUILD_NUMBER>: develop builds 1.0.0-develop.57; a staging promotion gives the same
-digests 1.0.0-staging.12 (promote_chart.py); a release is 1.0.0. That string is the image tag of every image the build
+A build is <version>-<branch>.<BUILD_NUMBER>: develop builds 1.0.0-develop.57; the Open Agri Stack line builds
+1.0.0-agristack.37; a staging promotion gives the same
+digests 1.0.0-staging.12 (promote_chart.py); a main build, which a registry may use to build prod's images from
+main, gives 1.0.0-main.3; a release is 1.0.0. That string is the image tag of every image the build
 pushes and the version of the chart it packages (docs/release/naming-standard.md). Any other branch gives
 <version>-<slug>.<BUILD_NUMBER>, which publish_chart.py refuses, so a feature branch never reaches a channel.
 
@@ -32,7 +34,7 @@ VERSION = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
 # The SemVer pre-release grammar, so rpVersion may be any OpenG2P version (1.2.2-rc.625).
 PRERELEASE = r"(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*"
 RP_VERSION = re.compile(VERSION.pattern + r"(?:-" + PRERELEASE + r")?")
-PUBLISHED_BRANCHES = ("develop", "staging")
+PUBLISHED_BRANCHES = {"develop": "develop", "develop_agristack": "agristack", "staging": "staging", "main": "main"}
 LINE = re.compile(r"""^(?P<key>[A-Za-z][A-Za-z0-9_]*)\s*:\s*(?P<value>"[^"]*"|'[^']*'|[^#\s]+)?\s*(?:#.*)?$""")
 
 
@@ -96,7 +98,7 @@ def build_version(version, branch, build):
         raise ValueError("version %r is not N.N.N" % version)
     if not re.fullmatch(r"[1-9]\d*", str(build)):
         raise ValueError("build number %r is not a positive integer" % build)
-    word = branch if branch in PUBLISHED_BRANCHES else slug(branch)
+    word = PUBLISHED_BRANCHES.get(branch, slug(branch))
     return "%s-%s.%s" % (version, word, build)
 
 

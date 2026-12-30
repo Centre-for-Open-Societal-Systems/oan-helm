@@ -2,11 +2,13 @@
 # Install or upgrade the farmer app (mobile BFF, oan_farmer_app_service) on oan-cluster with plain Helm: two releases in
 # namespace farmer-app (FARMER-APP.md), each from this repository's pin ("<version> <sha256>"), checked against that
 # sha256:
-#   farmer-app          chart oan-farmer-app-service (oan-farmer-app-service.chart), oan-helm's staging channel
-#   farmer-app-gateway  chart oan-farmer-app-gateway (oan-farmer-app-gateway.chart), oan-helm's develop channel (the
-#                       only one it is published to; its routes are the same as the app's staging branch)
+#   farmer-app          chart oan-farmer-app-service (oan-farmer-app-service.chart)
+#   farmer-app-gateway  chart oan-farmer-app-gateway (oan-farmer-app-gateway.chart)
+# The version names the oan-helm channel: -rc.N (built from the app's main branch) is in repository/main/
+# (0.0.1-rc.1: repository/staging/), -staging.N in repository/staging/, -develop.N in repository/develop/.
 # Values: values/domain.yaml first, then (app) values/hosts/farmer-app.yaml + values/oan-farmer-app-service.yaml, or
-# (gateway) values/oan-farmer-app-gateway.yaml, then the public API address built here from values/domain.yaml:
+# (gateway) values/oan-farmer-app-gateway.yaml; for an -rc version, instead of the last file of each,
+# helm/environments/uat/<chart>.yaml of the application repository at the commit the chart was built from. Then the public API address built here from values/domain.yaml:
 # farmer-app-service<hostSuffix>.<baseDomain> (Frappe's host_name; the gateway's `hosts`). Before Helm changes anything,
 # install/hosts-check.sh checks both renders: every web address <name>-oan.<domain>.
 #
@@ -34,15 +36,38 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
 die() { echo "$*" >&2; exit 1; }
 
-fetch() {   # fetch <chart> <channel>: downloads the pinned archive to $tmp, checks its sha256, prints its path
+fetch() {   # fetch <chart>: downloads the pinned archive to $tmp, checks its sha256, prints its path
   read -r v w < "$1.chart" || true
   [ -n "${v:-}" ] && [ -n "${w:-}" ] || die "$1.chart must be '<version> <sha256>'"
-  curl -fsSL --retry 3 -o "$tmp/$1-$v.tgz" "$base/$2/$1-$v.tgz"
+  case $v in
+    *-rc.*|*-staging.*) channel=staging ;;
+    *-develop.*) channel=develop ;;
+    *) die "$1.chart: version $v is not N.N.N-rc.N, -staging.N or -develop.N" ;;
+  esac
+  case $v in *-rc.*)
+    curl -fsSL --retry 3 -o "$tmp/$1-$v.tgz" "$base/main/$1-$v.tgz" 2>/dev/null || rm -f "$tmp/$1-$v.tgz" ;;
+  esac
+  [ -f "$tmp/$1-$v.tgz" ] || curl -fsSL --retry 3 -o "$tmp/$1-$v.tgz" "$base/$channel/$1-$v.tgz"
   [ "$(sha256 "$tmp/$1-$v.tgz")" = "$w" ] || die "$1-$v.tgz does not match its pinned sha256"
   echo "$tmp/$1-$v.tgz"
 }
-app_archive=$(fetch $app_chart staging)
-gw_archive=$(fetch $gw_chart develop)
+app_archive=$(fetch $app_chart)
+gw_archive=$(fetch $gw_chart)
+
+release_values() {   # release_values <chart> <archive> <values file of an older pin>: prints the values file to use
+  case ${2##*/} in *-rc.*) ;; *) echo "$3"; return ;; esac
+  # The chart names its repository and commit; its sha256 is checked, so they are the released ones.
+  tar -xzOf "$2" "$1/Chart.yaml" > "$tmp/$1.meta"
+  source=$(sed -n 's/^  oan\.org\/source-repository: *//p' "$tmp/$1.meta" | tr -d "\"'\r")
+  commit=$(sed -n 's/^  oan\.org\/source-commit: *//p' "$tmp/$1.meta" | tr -d "\"'\r")
+  [ -n "$source" ] && [ -n "$commit" ] || die "${2##*/} does not name its source repository and commit"
+  curl -fsSL --retry 3 -o "$tmp/values-$1.yaml" "${OAN_APP_SOURCE:-https://raw.githubusercontent.com}/$source/$commit/helm/environments/uat/$1.yaml" \
+    || die "no helm/environments/uat/$1.yaml in $source at $commit"
+  echo "   $1: values helm/environments/uat/$1.yaml of $source at $commit" >&2
+  echo "$tmp/values-$1.yaml"
+}
+app_values=$(release_values $app_chart "$app_archive" $app_values)
+gw_values=$(release_values $gw_chart "$gw_archive" $gw_values)
 
 domain_name=$(awk '/^[[:space:]]*baseDomain:/{gsub(/["'\'']/, "", $2); print $2}' values/domain.yaml)
 suffix=$(awk '/^[[:space:]]*hostSuffix:/{gsub(/["'\'']/, "", $2); print $2}' values/domain.yaml)

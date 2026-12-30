@@ -17,6 +17,12 @@
 {{- if .ensureKey }}
 {{- $_ := set $entry "ensure_key" true }}
 {{- end }}
+{{- if .policy }}
+{{- $_ := set $entry "policy" .policy }}
+{{- end }}
+{{- if .allowPolicyReplacement }}
+{{- $_ := set $entry "allow_policy_replacement" true }}
+{{- end }}
 {{- $partners = append $partners $entry }}
 {{- end }}
 {{- $pm := .Values.partnerManager }}

@@ -194,18 +194,15 @@ registrantAuth:
   esignetBaseUrl: https://esignet.qa.oanstaging.com
   callbackUrl: https://staff-farmer.qa.oanstaging.com/registrant-auth/callback
   # Logo on the eSignet login page; the hook rewrites client_detail.logo_uri on every upgrade (served by the eSignet UI pod, see esignetUiBranding).
-  logoUri: https://esignet.qa.oanstaging.com/images/oan-logo.png
+  logoUri: https://esignet.qa.oanstaging.com/images/arti-logo.svg
   # Sign-in methods eSignet offers on "Verify with Fayda": a one-time code sent
   # to the person's registered phone or email first, the PIN second. The mock
   # identity system accepts the code 111111 and sends nothing; a real Fayda
   # eSignet sends it.
   acrValues: ['mosip:idp:acr:generated-code', 'mosip:idp:acr:static-code']
-# Farmer dashboard API: the eoan/ image New Dev runs (verified there first, non-root, enforces charts:read). The dashboard UI and oan-dashboards read it inside the cluster.
+# Farmer dashboard API uses the image from the promoted registry chart.
 dashboardApi:
   enabled: true
-  image:
-    repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/dashboard-api
-    digest: sha256:ca6c1238b2291b983a5fa024b0e8b9136d7a00d412d5d81c1718c8a4d2d745ad
   env:
     AUTH_ENABLED: 'true'
     AUTH_AUDIENCE: farmer-registry-dashboard-api

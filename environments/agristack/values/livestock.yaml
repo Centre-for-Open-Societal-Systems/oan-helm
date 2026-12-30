@@ -1,0 +1,70 @@
+# Livestock Registry, release "livestock-registry", namespace agristack.
+# The images come with the chart that the build packages.
+# Farmer is reached only by its public address.
+# Before the install: Secret livestock-farmer-lookup-signing-ed25519 with private-key.pem,
+# and Secret livestock-farmer-source-key with source-public-key.pem (Farmer's public signing key).
+# The chart insists on a text in farmerReference.sourcePublicKey. The key that is used is the one in the Secret.
+global:
+  baseDomain: agristack.oanstaging.com
+registry:
+  dashboards:
+    enabled: true
+  staffApi:
+    extraVolumes: &id001
+    - name: farmer-reference
+      configMap:
+        name: livestock-registry-farmer-reference
+    - name: farmer-source-key
+      secret:
+        secretName: livestock-farmer-source-key
+    - name: farmer-reference-key
+      secret:
+        secretName: livestock-farmer-lookup-signing-ed25519
+    extraVolumeMounts: &id002
+    - name: farmer-reference
+      mountPath: /etc/farmer-reference/source
+      readOnly: true
+    - name: farmer-source-key
+      mountPath: /etc/farmer-reference/source-key
+      readOnly: true
+    - name: farmer-reference-key
+      mountPath: /etc/farmer-reference/lookup-signing-key
+      readOnly: true
+    envVars: &id003
+      REGISTRY_FARMER_REFERENCE_DCI_URL: https://partner-farmer.agristack.oanstaging.com/dci/registry/sync/search
+      REGISTRY_FARMER_REFERENCE_ASYNC_SEARCH_URL: https://partner-farmer.agristack.oanstaging.com/dci/registry/async/search
+      REGISTRY_FARMER_REFERENCE_SENDER_ID: Live_stock_partner_internal
+      REGISTRY_FARMER_REFERENCE_SOURCE_ID: farmer-registry
+      REGISTRY_FARMER_REFERENCE_SIGNING_KEY_FILE: /etc/farmer-reference/lookup-signing-key/private-key.pem
+      REGISTRY_FARMER_REFERENCE_SIGNING_KID: livestock-lookup-1
+      REGISTRY_FARMER_REFERENCE_SIGNING_ALGORITHM: EdDSA
+      REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY_FILE: /etc/farmer-reference/source-key/source-public-key.pem
+      REGISTRY_FARMER_REFERENCE_SOURCE_KID: farmer-registry-dci-rsa
+      REGISTRY_FARMER_REFERENCE_SOURCE_ALGORITHM: RS256
+      REGISTRY_FARMER_REFERENCE_CONSENT_AUDIENCE: Live_stock_partner_internal
+      REGISTRY_FARMER_REFERENCE_CONSENT_CONTROLLER: farmer-registry
+      REGISTRY_FARMER_REFERENCE_CONSENT_PURPOSE: registry_intake
+      REGISTRY_FARMER_REFERENCE_CONSENT_SCOPES: farmer-registry.farmer_personal_details,farmer-registry.farmer_reference
+      REGISTRY_FARMER_REFERENCE_RECORD_CONTRACT_FILE: /etc/farmer-reference/source/record-contract.json
+  partnerApi:
+    extraVolumes: *id001
+    extraVolumeMounts: *id002
+    envVars: *id003
+  celeryWorker:
+    extraVolumes: *id001
+    extraVolumeMounts: *id002
+    envVars: *id003
+  celeryBeat:
+    extraVolumes: *id001
+    extraVolumeMounts: *id002
+    envVars: *id003
+farmerReference:
+  enabled: true
+  sourcePublicKey: see Secret livestock-farmer-source-key
+# The views take place, species and breed names from Master Data. Commons Services keeps the
+# password of that database in the Secret master-data-db.
+reporting:
+  views:
+    enabled: true
+  masterData:
+    secret: master-data-db

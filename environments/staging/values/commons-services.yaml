@@ -82,25 +82,26 @@ master-data:
     # which has no image with this digest.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
-      # The build New Dev runs (charts/openg2p-commons-services/values.yaml, oan-seed-pinner 9353e54).
-      tag: 1.0.2-develop.18@sha256:9266c06d44b515c5143186a8c1fff43bd1510b6ae51802f550793a0dc0192f37
-    # One-time first load into the empty master_data (see above): geography, code lists and
-    # samples. Afterwards geo and codelists go back to false: the COSS mds extensions and client
-    # data edit the pack lists in place, and a re-load on upgrade would re-publish the pack over them.
+      # openg2p-data develop build 1.0.3-develop.14 from commit 418f117248af (releases/1.0.0-dev.90.yaml).
+      tag: 1.0.3-develop.14@sha256:6617086d4c29e55a33f8ceb3971ff4bec506fcc90fe7d7ea2d348308ffe85a86
+    # Geography and code lists stay off after the first load: the COSS mds extensions and client data edit
+    # the pack lists in place, and a re-load on upgrade would re-publish the pack over them. Samples stay on.
     load:
       geo: false
       codelists: false
       samples: true
   masterDataUi:
     # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides,
-    # built from mds develop at 95b9236c6268, the image New Dev runs. Since d1eb13ededad: the New entry
+    # built from mds develop at 3934080cda4a, the image New Dev runs. Since d1eb13ededad: the New entry
     # dialog refuses a code another entry already has (G2R-814), and entry errors name the field (G2R-810, G2R-812).
     # Since 4c978426e8d1: OAN logo, tab icon, footer and Country Pack label (G2R-931).
+    # Since 95b9236c6268: ATI theme, ARTI logo and tab icon, Pending Work menu and OpenAgriNet Ethiopia wording (G2R-982);
+    # empty Label and Code named next to Save, New catalogue needs a label, geography level names (G2R-812, G2R-889).
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
-      tag: 95b9236c6268
-      digest: sha256:ac3a9ba0b8b75ab2241ab89c79ea692e0df198bc83902cdb783e04f3aba9b343
+      tag: 3934080cda4a
+      digest: sha256:17e799ac6e2e6529e36e3c0aa1c38b8ae1ad9c1d33fb50777df50c657c75ba4f
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
@@ -194,7 +195,7 @@ esignet:
     istio:
       virtualservice:
         gateway: istio-system/staging
-    # Login page: English and Amharic only, and the OAN logo for relying parties (see esignetUiBranding).
+    # Login page: English and Amharic only, and the ARTI logo for relying parties (see esignetUiBranding).
     extraVolumes:
       - name: ui-branding
         configMap:
@@ -212,7 +213,8 @@ esignet:
             - >-
               until curl -sf -o /dev/null http://localhost:3000/; do sleep 1; done;
               cp /branding/default.json /branding/am.json /usr/share/nginx/html/locales/ &&
-              cp /branding/oan-logo.png /usr/share/nginx/html/images/
+              cp /branding/oan-logo.png /usr/share/nginx/html/images/ &&
+              if [ -f /branding/arti-logo.svg ]; then cp /branding/arti-logo.svg /usr/share/nginx/html/images/; fi
 mock-identity-system:
   hostname: esignet.qa.oanstaging.com
   istio:
@@ -338,7 +340,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.14
+        tag: 0.0.0-develop.15
       istio:
         enabled: true
         virtualservice:
@@ -368,7 +370,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.14
+        tag: 0.0.0-develop.15
       istio:
         enabled: true
         virtualservice:
@@ -392,8 +394,12 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.14
+      tag: 0.0.0-develop.15
     envVars:
+      # A2C-661: each code allows 3 tries and a request sends up to 3 codes, so the total is 9, and
+      # the cap does not cancel the request before the sends run out. At 9 wrong codes the request
+      # is cancelled and A2C rejects the lead. The consent-management code default (config.py) is 6.
+      CONSENT_MANAGER_OTP_MAX_FAILURES_PER_REQUEST: '9'
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1), as on dev. An empty
       # endpoint URL means AWS. Keys: Secret consent-manager-otp-dev (minio-access-key and
       # minio-secret-key hold the AWS IAM user's keys).
@@ -814,7 +820,7 @@ esignetUiBranding:
 iamBenePortalApi:
   enabled: true
   esignetClient:
-    logoUri: https://esignet.qa.oanstaging.com/images/oan-logo.png
+    logoUri: https://esignet.qa.oanstaging.com/images/arti-logo.svg
   virtualService:
     enabled: true
     host: bene-iam.qa.oanstaging.com

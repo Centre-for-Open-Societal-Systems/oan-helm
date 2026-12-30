@@ -1,0 +1,18 @@
+chartVersion: 1.0.0-dev.93
+status: commons-services release record
+versionPolicy: Immutable after publication; component images retain independent versions.
+note: Only the Master Data seed image changed since the previous record; opened by the openg2p-data develop build. The other entries of earlier manifests still apply.
+charts:
+- name: openg2p-commons-services
+  release: commons-services
+  namespace: commons
+  masterDataImageVersion: 0.0.0-develop.118
+  masterDataSeedImage:
+    repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
+    tag: 1.0.3-develop.17
+    digest: sha256:7f53adf94457b82f84594f365173e47d27ab3b01cdbc95eb102406538f061f45
+    base: openg2p/master-data-db-seed:0.0.0-develop.118@sha256:cfa91c1bcc1798a8a82454073ac5454c8099041511bf6d0c7380b492232d809f
+    dataRepository: https://github.com/Centre-for-Open-Societal-Systems/openg2p-data
+    dataCommit: 87a8f579e3eb
+    countryPack: ETH-OAN
+    note: Built and pushed to ECR by the openg2p-data Jenkins pipeline (https://jenkins.oanstaging.com/job/Helm-and-Data/job/OAN-Helm-and-Data/job/openg2p-data/job/develop/17/) from openg2p-data develop 87a8f579e3eb on Master Data service e569a59b

@@ -1,0 +1,100 @@
+# Partners of the agristack server. The registries (platform 1.3.2) and the Consent Manager (1.1.0) both look a sender
+# up as PARTNER_<ID in capitals>: that partner holds the key for the search and for the consent, and the sharing policy.
+# Purposes and ID types are the ones Crop and Livestock write in their consents.
+partners:
+  - partnerId: PARTNER_STAFF_PORTAL
+    name: Staff Portal (file import)
+    orgName: OpenAgriNet
+    description: Sender of staff portal file imports
+    keyId: staff-portal-2026-11
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoMVtt9bD0AYZ+cbIwPZ0
+      PpxUgEGlUXO0RKpuR2TQhgTSicSYEdoOwucvnNzZukPXtxzizXzWvoS97V/EifZx
+      rAwDUh8uoxDaVhPAX3lmNkMojq/Qqo+Z5C8MkCR00SUfibf/+Y9wo8iqwUC3iq/+
+      685CNnjweFNUh6K7tnTg6pfPFwJxCgII4uhzDa0ckD637l+kImHiY5B9jg8ZywPs
+      9grxpoW0F6YSwKnIPi+hObeZzr0fKKDoQWBU5jSP3SG8jgpx+TLScY7UNHGA0d9V
+      czgV7I15xTeR0H2GtNbbxb55UUe4ZZTKA4QAKGOyke/2gcOumz38IMb2OL/+NXOR
+      /wIDAQAB
+      -----END PUBLIC KEY-----
+  - partnerId: PARTNER_FARMER_REGISTRY
+    name: Farmer Registry (search answers)
+    orgName: OpenAgriNet
+    description: Signs asynchronous search answers from Farmer
+    keyId: farmer-registry-dci-rsa
+    algorithm: RS256
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt75hbgpQd8ynBrv8urXz
+      oRQJUcNGWy6E39rVa1CR4hwBRb7fFmA3ybpRFviKqDsQdcjS9F+0gyGRCtc6Q8GK
+      BeflQpExNKVjgwZmVdziOMtnwVjMFp75Sow+d0EsjBt0XZrbg0H7TzODctVtD7TX
+      rLnASfq2Mdz4tBEojrmsGyoqDKeyKczh+hxilTv9VfXAd94HTGQbcE/Rau5He3SO
+      qCcXF9bs9ffm84tLWPzJdNYIaFERvNcOMKNHcFq7ZVlJbZnbOi4vZxZKZxDE7T03
+      Ayc12raKox1WcR2R9WT6EqFXJbWDfwynMqH/ZweUoTZajx3o4knBDEkO+IqmSqZf
+      ywIDAQAB
+      -----END PUBLIC KEY-----
+  # The two partners without a policy are the same senders under their plain ID, as on staging.
+  - partnerId: Crop_sown_partner_internal
+    name: Crop Sown Registry (consent sender)
+    orgName: OpenAgriNet
+    description: Crop Sown Registry signs Farmer lookup consents
+    ensureKey: true
+    keyId: crop-lookup-1
+    algorithm: EdDSA
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MCowBQYDK2VwAyEAK9zMKp363h26VnOQOmGxFU2lkFzo4U1Y+pGUKDAg5xg=
+      -----END PUBLIC KEY-----
+  - partnerId: PARTNER_CROP_SOWN_PARTNER_INTERNAL
+    ensureKey: true
+    name: Crop Sown Registry (DCI sender)
+    orgName: OpenAgriNet
+    description: Partner API lookup identity for Crop Sown Registry
+    keyId: crop-lookup-1
+    algorithm: EdDSA
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MCowBQYDK2VwAyEAK9zMKp363h26VnOQOmGxFU2lkFzo4U1Y+pGUKDAg5xg=
+      -----END PUBLIC KEY-----
+    policy:
+      data_controller: farmer-registry
+      allowed_data_scopes: [farmer-registry.farmer_personal_details, farmer-registry.farmer_reference]
+      allowed_purposes: [registry_intake]
+      allowed_subject_id_types: [farmer_id, fayda_fan_id]
+      allowed_signing_algs: [EdDSA]
+      allow_partner_consents: true
+      allow_assisted_confirmation: false
+  - partnerId: Live_stock_partner_internal
+    name: Livestock Registry (consent sender)
+    orgName: OpenAgriNet
+    description: Livestock Registry signs Farmer lookup consents
+    ensureKey: true
+    keyId: livestock-lookup-1
+    algorithm: EdDSA
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MCowBQYDK2VwAyEAqPqzLLO5TVRtZvh5S8YPewp6Osv+XSY5Vqa2KZsqZ7M=
+      -----END PUBLIC KEY-----
+  - partnerId: PARTNER_LIVE_STOCK_PARTNER_INTERNAL
+    ensureKey: true
+    name: Livestock Registry (DCI sender)
+    orgName: OpenAgriNet
+    description: Partner API lookup identity for Livestock Registry
+    keyId: livestock-lookup-1
+    algorithm: EdDSA
+    publicKey: |
+      -----BEGIN PUBLIC KEY-----
+      MCowBQYDK2VwAyEAqPqzLLO5TVRtZvh5S8YPewp6Osv+XSY5Vqa2KZsqZ7M=
+      -----END PUBLIC KEY-----
+    policy:
+      data_controller: farmer-registry
+      allowed_data_scopes: [farmer-registry.farmer_personal_details, farmer-registry.farmer_reference]
+      allowed_purposes: [registry_intake]
+      allowed_subject_id_types: [farmer_id, fayda_fan_id]
+      allowed_signing_algs: [EdDSA]
+      allow_partner_consents: true
+      allow_assisted_confirmation: false
+
+partnerManager:
+  url: http://commons-services-pm-staff-portal-api.agristack.svc.cluster.local
+  tokenUrl: https://keycloak.agristack.oanstaging.com/realms/staff/protocol/openid-connect/token

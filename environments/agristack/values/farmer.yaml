@@ -1,0 +1,10 @@
+# Farmer Registry, release "farmer-registry", namespace agristack.
+# The images come with the chart that the build packages.
+global:
+  baseDomain: agristack.oanstaging.com
+# Both need Master Data with its geography. Before the first load the upgrade stops at the reporting views.
+analytics:
+  reportingViews:
+    enabled: true
+  dashboards:
+    enabled: true

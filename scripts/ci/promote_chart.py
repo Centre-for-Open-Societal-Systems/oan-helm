@@ -20,6 +20,9 @@ ECR repositories have immutable tags, so a tag cannot later name another image; 
 is added and must name the digest the develop tag (or the block's digest key) named.
 Dependencies stay as they were vendored. publish_chart.py then adds the archive to repository/staging/.
 
+A release candidate is promoted the same way one step later (app_chart.py on main, --channel staging): the staging chart
+of this source tree, with the version the caller gives, <version>-rc.<BUILD_NUMBER>.
+
 Needs the aws CLI with credentials for ECR. DRY_RUN=1 tags nothing. Standard library only: it runs on the stock
 Python 3.7 of the Jenkins agents. Exit codes: 0 promoted, 1 failure.
 """
@@ -72,31 +75,37 @@ def index_entries(text, chart):
     return sorted(entries, key=lambda item: semver_key(item["version"]), reverse=True)
 
 
-def channel():
-    """repository/develop/ at the newest commit of main. A branch URL is served from a cache for minutes after a publish."""
-    return CHANNEL % run(["git", "ls-remote", CHART_SOURCE, "refs/heads/main"]).split()[0]
+def newest_main():
+    """The newest commit of oan-helm's main."""
+    return run(["git", "ls-remote", CHART_SOURCE, "refs/heads/main"]).split()[0]
 
 
-def built_from_tree(entries, tree, tree_of):
-    """The newest entry whose commit has source tree `tree`, or an error: staging runs nothing develop did not build."""
+def channel(name="develop"):
+    """repository/<name>/ at the newest commit of main. A branch URL is served from a cache for minutes after a publish."""
+    return (CHANNEL % newest_main()).replace("/repository/develop/", "/repository/%s/" % name)
+
+
+def built_from_tree(entries, tree, tree_of, name="develop"):
+    """The newest entry whose commit has source tree `tree`, or an error: staging runs nothing develop did not build, and
+    a release candidate is nothing staging did not run."""
     for entry in entries:
         if tree_of(entry["commit"]) == tree:
             return entry
-    raise ValueError("no develop chart was built from this source tree: run the develop build first, nothing is rebuilt here")
+    raise ValueError("no %s chart was built from this source tree: run the %s build first, nothing is rebuilt here" % (name, name))
 
 
-def _tree_on_develop(tree, root="."):
-    """True if `tree` appears in recent commits of origin/develop (fetching it if absent)."""
+def _tree_on_branch(tree, root=".", name="develop"):
+    """True if `tree` appears in recent commits of origin/<name> (fetching it if absent)."""
     for fetch in (False, True):
         if fetch:
             fetched = subprocess.run(
-                ["git", "fetch", "--quiet", "--no-tags", "origin", "+refs/heads/develop:refs/remotes/origin/develop"],
+                ["git", "fetch", "--quiet", "--no-tags", "origin", "+refs/heads/%s:refs/remotes/origin/%s" % (name, name)],
                 cwd=str(root), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             if fetched.returncode:
                 return False
         listed = subprocess.run(
-            ["git", "log", "-n", "20", "--format=%T", "origin/develop"],
+            ["git", "log", "-n", "20", "--format=%T", "origin/" + name],
             cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, universal_newlines=True,
         )
         if listed.returncode == 0:
@@ -104,30 +113,33 @@ def _tree_on_develop(tree, root="."):
     return False
 
 
-def wait_for_tree(chart, tree, tree_of, root=".", wait_seconds=None, poll_seconds=None):
-    """Return (channel_url, entry) for `tree`, polling index.yaml if `tree` is on origin/develop."""
+def wait_for_tree(chart, tree, tree_of, root=".", wait_seconds=None, poll_seconds=None, name="develop"):
+    """Return (channel_url, entry) for `tree` in repository/<name>/, polling index.yaml if `tree` is on origin/<name>."""
     def lookup():
-        source = channel()
+        source = channel(name)
         index = urllib.request.urlopen(source + "index.yaml", timeout=60).read().decode("utf-8")
-        return source, built_from_tree(index_entries(index, chart), tree, tree_of)
+        entries = index_entries(index, chart)
+        if name == "staging":  # repository/staging/ also holds older release candidates
+            entries = [entry for entry in entries if "-staging." in entry["version"]]
+        return source, built_from_tree(entries, tree, tree_of, name)
 
     try:
         return lookup()
     except ValueError as initial_error:
-        if not _tree_on_develop(tree, root=root):
+        if not _tree_on_branch(tree, root=root, name=name):
             raise initial_error
 
     wait = int(os.environ.get("WAIT_DEVELOP_SECONDS", "900")) if wait_seconds is None else wait_seconds
     poll = int(os.environ.get("POLL_DEVELOP_SECONDS", "30")) if poll_seconds is None else poll_seconds
     deadline = time.monotonic() + wait
     while time.monotonic() < deadline:
-        print("waiting %ds for develop chart of tree %s to be published..." % (poll, tree[:12]), flush=True)
+        print("waiting %ds for %s chart of tree %s to be published..." % (poll, name, tree[:12]), flush=True)
         time.sleep(poll)
         try:
             return lookup()
         except ValueError:
             pass
-    raise ValueError("timed out after %ds waiting for develop chart of tree %s" % (wait, tree[:12]))
+    raise ValueError("timed out after %ds waiting for %s chart of tree %s" % (wait, name, tree[:12]))
 
 
 def source_tree(commit):
@@ -293,7 +305,10 @@ def _staging_version_from_develop(develop_version, build=None):
 
 def promote(args):
     tree = run(["git", "rev-parse", "HEAD^{tree}"]).strip()
-    source, entry = wait_for_tree(args.chart, tree, source_tree)
+    name = getattr(args, "channel", None) or "develop"
+    if name != "develop" and not getattr(args, "version", None):
+        raise ValueError("promoting from %s needs the version to publish" % name)
+    source, entry = wait_for_tree(args.chart, tree, source_tree, name=name)
     version = getattr(args, "version", None) or (
         _staging_version_from_develop(entry["version"])
         if "-develop." in entry["version"]
@@ -302,7 +317,7 @@ def promote(args):
     work = Path(tempfile.mkdtemp(prefix="promote-"))
     output = Path(args.output)
     try:
-        archive = work / "develop.tgz"
+        archive = work / "source.tgz"
         download("%s%s-%s.tgz" % (source, args.chart, entry["version"]), archive, entry["digest"])
         with tarfile.open(str(archive)) as bundle:
             bundle.extractall(str(work))
@@ -327,7 +342,7 @@ def promote(args):
             (chart / "values.yaml").write_text(with_plain_version_tag(values, version), encoding="utf-8")
         metadata = chart / "Chart.yaml"
         text = metadata.read_text(encoding="utf-8")
-        for key in ("release-name", "release-namespace", "values-overlay"):
+        for key in ("promoted-from", "release-name", "release-namespace", "values-overlay"):
             text = re.sub(r"(?m)^\s*oan\.org/%s:.*\n" % key, "", text)
         metadata.write_text(annotate(text, {
             "oan.org/promoted-from": entry["version"],

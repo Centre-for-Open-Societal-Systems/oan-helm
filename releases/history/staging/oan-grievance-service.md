@@ -2,6 +2,86 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.42
+
+<!-- source-commit: 1764613f477adcbcb0aa38f20ece1f223cf4546d version: 0.0.1-staging.42 -->
+Published 2026-12-28. Archive SHA-256 `7f2a8ff098805409375752f32e3260d40a671140587b0fa170a72151b6f7d4cf`.
+
+- Change: Merge pull request #242 from arnavam/feat/duplicate-reference-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/1764613f477adcbcb0aa38f20ece1f223cf4546d)
+- Changes since 0.0.1-staging.41: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/1b18e0c7ea6e022850c434ea9fccebb688099a59...1764613f477adcbcb0aa38f20ece1f223cf4546d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-staging.42` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-service-0.0.1-staging.42.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.41
+
+<!-- source-commit: 1b18e0c7ea6e022850c434ea9fccebb688099a59 version: 0.0.1-staging.41 -->
+Published 2026-12-27. Archive SHA-256 `8594f33a0c806d0f3ad77fad40444b9725259542c0260fce54f3775e5d326ba8`.
+
+- Change: Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/1b18e0c7ea6e022850c434ea9fccebb688099a59)
+- Changes since 0.0.1-staging.40: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/7932a31fa0a92d614dd1d10e9aea5b842fa4050c...1b18e0c7ea6e022850c434ea9fccebb688099a59
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-staging.41` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-service-0.0.1-staging.41.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.40
+
+<!-- source-commit: 7932a31fa0a92d614dd1d10e9aea5b842fa4050c version: 0.0.1-staging.40 -->
+Published 2026-12-27. Archive SHA-256 `44b6589452ea0ea2343d5343ad5a65453f25aa60a37fb38dbe2d18ae83dfe030`.
+
+- Change: Merge pull request #238 from arnavam/refactor/remove-delete-attachment-api
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@7932a31fa0a9](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/7932a31fa0a92d614dd1d10e9aea5b842fa4050c)
+- Changes since 0.0.1-staging.39: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ca7160dc51dca645769724602ffc2504edf40619...7932a31fa0a92d614dd1d10e9aea5b842fa4050c
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-staging.40` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-service-0.0.1-staging.40.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-service.yaml --wait --timeout 15m
+```
+
+## 0.0.1-staging.39
+
+<!-- source-commit: ca7160dc51dca645769724602ffc2504edf40619 version: 0.0.1-staging.39 -->
+Published 2026-12-27. Archive SHA-256 `c811ac5e5f828e7e2099c8dd0bf7101e3c550fc1f6b43aa006019c24dae3270e`.
+
+- Change: Merge pull request #236 from arnavam/fix/hide-internal-files-by-id
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/ca7160dc51dca645769724602ffc2504edf40619)
+- Changes since 0.0.1-staging.38: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/ca7160dc51dca645769724602ffc2504edf40619...ca7160dc51dca645769724602ffc2504edf40619
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-service/grievance-service:0.0.1-staging.39` |
+| `clamav.image` | `clamav/clamav:stable` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-service-0.0.1-staging.39.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.38
 
 <!-- source-commit: ca7160dc51dca645769724602ffc2504edf40619 version: 0.0.1-staging.38 -->

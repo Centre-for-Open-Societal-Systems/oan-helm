@@ -28,7 +28,7 @@ PROTECTED = (
 )
 RELEASE_BOT = "github-actions[bot]"
 CHANNEL_PUBLISHER = "oan-chart-publisher"
-CHANNEL_ARCHIVE = re.compile(r"repository/(develop|staging|release)/[^/]+\.tgz")
+CHANNEL_ARCHIVE = re.compile(r"repository/(develop|agristack|staging|main|release)/[^/]+\.tgz")
 # The openg2p-data develop build moves the Master Data seed image pin: two lines of the chart values
 # and one new release record. Any commit under this name that does anything else is an error, so the
 # credential it pushes with can do no more than this without the push check failing.

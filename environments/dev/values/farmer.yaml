@@ -134,6 +134,11 @@ registry:
       KEYCLOAK_BASE_URL: https://keycloak.development.oanstaging.com
       REGISTRY_PARTNER_API_MASTER_DATA_DB_HOSTNAME: commons-postgresql.commons.svc.cluster.local
       REGISTRY_CORE_VALIDATE_ATTRIBUTE_VALUES: 'true'
+      REGISTRY_PARTNER_API_AWE_ENABLED: '{{ .Values.global.aweEnabled }}'
+      REGISTRY_PARTNER_API_AWE_BASE_URL: http://commons-services-awe.commons.svc.cluster.local
+      REGISTRY_PARTNER_API_AWE_DEFAULT_CALLBACK_URL: http://{{ .Release.Name }}-staff-portal-api.{{ .Release.Namespace }}.svc.cluster.local/awe/webhooks/decision
+      REGISTRY_PARTNER_API_AWE_CALLBACK_SECRET_ID: '{{ tpl .Values.global.aweCallbackSecretId $ }}'
+      REGISTRY_PARTNER_API_AWE_HTTP_TIMEOUT_SECONDS: '{{ .Values.global.aweHttpTimeoutSeconds }}'
     hostname: partner-farmer.development.oanstaging.com
     istio:
       virtualservice:
@@ -188,7 +193,7 @@ registrantAuth:
   esignetBaseUrl: https://esignet.development.oanstaging.com
   callbackUrl: https://staff-farmer.development.oanstaging.com/registrant-auth/callback
   # Logo on the eSignet login page; the hook rewrites client_detail.logo_uri on every upgrade (served by the eSignet UI pod, see esignetUiBranding).
-  logoUri: https://esignet.development.oanstaging.com/images/oan-logo.png
+  logoUri: https://esignet.development.oanstaging.com/images/arti-logo.svg
   # Sign-in methods eSignet offers on "Verify with Fayda": a one-time code sent
   # to the person's registered phone or email first, the PIN second. The mock
   # identity system accepts the code 111111 and sends nothing; a real Fayda

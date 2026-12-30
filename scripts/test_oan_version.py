@@ -42,6 +42,13 @@ class OanVersionTest(unittest.TestCase):
         self.assertEqual(self.run_main("--branch", "develop", "--build", "57"), (0, "1.0.0-develop.57", ""))
         self.assertEqual(self.run_main("--branch", "staging", "--build", "12")[1], "1.0.0-staging.12")
 
+    def test_main_builds(self):
+        self.init(INIT)
+        self.assertEqual(self.run_main("--branch", "main", "--build", "3")[1], "1.0.0-main.3")
+        self.assertIn("main", oan_version.PUBLISHED_BRANCHES)
+        self.assertEqual(oan_version.build_version("1.0.15", "develop_agristack", "37"),
+                         "1.0.15-agristack.37")
+
     def test_jenkins_environment_is_the_default(self):
         self.init(INIT)
         env = {"BRANCH_NAME": "develop", "BUILD_NUMBER": "212"}

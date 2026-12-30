@@ -61,7 +61,7 @@ The chart generates and keeps (Helm `keep`) Secret `oan-farmer-app-service-admin
 | | Chart default (rows written by its site-settings Job, ATI names from `values/hosts/farmer-app.yaml`) | On ATI |
 |---|---|---|
 | Farmer login | one option: National ID through eSignet (`bene-iam-oan`, issuer `esignet-oan`) | eSignet and the IAM beneficiary portal are OFF in Commons (decided 2026-11-30): no farmer login until one is decided |
-| Backend `a2c` | `https://a2c-service-oan.ati.gov.et` | A2C has no public route and its site is named `a2c-service.oan.ati.gov.et` |
+| Backend `a2c` | `https://a2c-service-oan.ati.gov.et` | the route is in `values/ati-platform.yaml`; it answers once ati-platform is upgraded and release `a2c-gateway` is installed. The Frappe site is named `a2c-service.oan.ati.gov.et` |
 | Backend `grievance` (+ attachment routes) | `https://grievance-service-oan.ati.gov.et`; Service `grievance-backend` for the file routes | grievance is installed (2026-12-07), but `grievance-service-oan` has no DNS record yet: grievance calls through the farmer app answer 503 (2026-12-08). The file routes need a Service `grievance-backend` in `farmer-app` that reaches grievance over TLS: not made yet |
 | Backend `consent` | `https://consent-manager-bene-oan.ati.gov.et/api/consent-manager-bene` | the consent manager's beneficiary API is OFF on ATI |
 | Backend `marketplace` | `https://api.nmis.click/api` (outside ATI) | needs internet access from the cluster |
@@ -86,5 +86,21 @@ The backend rows are written only when missing; edits in the desk (OAN Farmer Ap
   (2026-12-07, "The hot-plug volume ... is not ready", `ati-setup` note for ATI). A Redis restart drops queued background
   jobs; the scheduler queues its jobs again. Turning a volume back on for an installed release: delete the two Redis
   StatefulSets first (their volumeClaimTemplates cannot change), then `install/farmer-app.sh`.
-- **New chart version**: change the pin, re-run `ruby tools/hosts-values.rb <archive> farmer-app farmer-app
-  values/oan-farmer-app-service.yaml > values/hosts/farmer-app.yaml`, then `install/farmer-app.sh`.
+
+## Releasing a new version
+
+UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch of `oan_farmer_app_service`. They are in
+`repository/main/`, except the first, `0.0.1-rc.1`, which stays in `repository/staging/` with the QA builds. The pins in the table above
+predate them.
+
+For an `-rc` version the installer uses `helm/environments/uat/<chart>.yaml` of the application repository, at the commit the
+chart was built from, instead of `values/oan-farmer-app-*.yaml` here, as dev and staging do. Change UAT values there from the
+first `-rc` release on, the web addresses of login options and backends included (`iamServices`, `upstreams`).
+`values/domain.yaml` and `values/hosts/` are still read first.
+
+1. In the application repository, merge `staging` into `main` (merge commit, no other changes). Jenkins gives the tested
+   staging image and chart the `-rc` version, publishes both charts and opens a pull request here that moves both pins.
+   Nothing is rebuilt.
+2. Review and merge it. Nothing is deployed yet.
+3. Back up the site database and the `sites` volume: a Helm rollback does not undo Frappe migrations.
+4. Run `DRY=1 environments/ati/install/farmer-app.sh`, then without `DRY`.

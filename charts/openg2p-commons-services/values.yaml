@@ -123,7 +123,7 @@ master-data:
     - agriculture
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/openg2p-data/master-data-db-seed
-      tag: 1.0.2-develop.18@sha256:9266c06d44b515c5143186a8c1fff43bd1510b6ae51802f550793a0dc0192f37
+      tag: 1.0.3-develop.17@sha256:7f53adf94457b82f84594f365173e47d27ab3b01cdbc95eb102406538f061f45
     enabled: false
     autoPublish: false
     publishInitial: false
@@ -1153,6 +1153,8 @@ keycloak-init:
     # staff-portal is in realm staff: the client the IAM signs people in with. The Participant Registry's partnerRealm
     # job puts partner_id in its token. New Dev has a hand-made one and turns this off.
     partner:
+      themes:
+        loginTheme: partner-portal
       clients:
       - clientId: partner-portal
         name: Partner Portal

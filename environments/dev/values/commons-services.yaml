@@ -62,14 +62,16 @@ master-data:
       codelists: false
       samples: false
   masterDataUi:
-    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at 95b9236c6268.
+    # COSS mds UI (github.com/Centre-for-Open-Societal-Systems/mds, develop): upstream master-data-ui 0.0.0-develop.130 source plus the repo's ui/overrides, built from mds develop at 3934080cda4a.
     # Since d1eb13ededad: the New entry dialog refuses a code another entry already has (G2R-814), and entry
     # errors name the field (G2R-810, G2R-812). Since 4c978426e8d1: OAN logo, tab icon, footer and Country Pack label (G2R-931).
+    # Since 95b9236c6268: ATI theme, ARTI logo and tab icon, Pending Work menu and OpenAgriNet Ethiopia wording (G2R-982);
+    # empty Label and Code named next to Save, New catalogue needs a label, geography level names (G2R-812, G2R-889).
     # The chart pins an upstream digest; digest wins over tag, so both are set here.
     image:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/openg2p/mds/master-data-ui
-      tag: 95b9236c6268
-      digest: sha256:ac3a9ba0b8b75ab2241ab89c79ea692e0df198bc83902cdb783e04f3aba9b343
+      tag: 3934080cda4a
+      digest: sha256:17e799ac6e2e6529e36e3c0aa1c38b8ae1ad9c1d33fb50777df50c657c75ba4f
       pullSecrets:
       - ecr-pull-secret
     # With a pull secret set, the chart's affinity-preset branch renders 'affinity:' onto the
@@ -169,7 +171,7 @@ esignet:
     istio:
       virtualservice:
         gateway: istio-system/development
-    # Login page: English and Amharic only, and the OAN logo for relying parties (see esignetUiBranding).
+    # Login page: English and Amharic only, and the ARTI logo for relying parties (see esignetUiBranding).
     extraVolumes:
       - name: ui-branding
         configMap:
@@ -187,7 +189,8 @@ esignet:
             - >-
               until curl -sf -o /dev/null http://localhost:3000/; do sleep 1; done;
               cp /branding/default.json /branding/am.json /usr/share/nginx/html/locales/ &&
-              cp /branding/oan-logo.png /usr/share/nginx/html/images/
+              cp /branding/oan-logo.png /usr/share/nginx/html/images/ &&
+              if [ -f /branding/arti-logo.svg ]; then cp /branding/arti-logo.svg /usr/share/nginx/html/images/; fi
 mock-identity-system:
   hostname: esignet.development.oanstaging.com
   istio:
@@ -313,6 +316,10 @@ openg2p-consent-manager:
     consentManagerBeneHostname: consent-manager-bene.development.oanstaging.com
   consentManagerApi:
     envVars:
+      # A2C-661: each code allows 3 tries and a request sends up to 3 codes, so the total is 9, and
+      # the cap does not cancel the request before the sends run out. At 9 wrong codes the request
+      # is cancelled and A2C rejects the lead. The consent-management code default (config.py) is 6.
+      CONSENT_MANAGER_OTP_MAX_FAILURES_PER_REQUEST: '9'
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1). An empty endpoint URL
       # means AWS.
       # Keys: Secret consent-manager-otp-dev (minio-access-key and minio-secret-key hold the
@@ -352,7 +359,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.14
+      tag: 0.0.0-develop.15
   # The registry OTP lookup signs in as the consent-manager client's service account, which needs
   # the registry's Data Validator role (register:view, no export). keycloak-init only looks the
   # registry client up: if it does not exist yet (registry installed later) it logs a warning and
@@ -405,7 +412,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.14
+        tag: 0.0.0-develop.15
       istio:
         enabled: true
         gateway:
@@ -469,13 +476,27 @@ esignetUiBranding:
 iamBenePortalApi:
   enabled: true
   esignetClient:
-    logoUri: https://esignet.development.oanstaging.com/images/oan-logo.png
+    logoUri: https://esignet.development.oanstaging.com/images/arti-logo.svg
   virtualService:
     enabled: true
     host: bene-iam.development.oanstaging.com
     gateway: istio-system/development
   loginProvider:
-    seed: false
+    seed: true
+    id: 11
+    providerName: e-Signet
+    description: Sign in with e-Signet
+    clientId: oan-iam-bene
+    privateKeySecret:
+      name: iam-bene-esignet-key
+      key: private_key
+    issuer: https://esignet.development.oanstaging.com
+    serverMetadataUrl: https://esignet.development.oanstaging.com/v1/esignet/oidc/.well-known/openid-configuration
+    adapterName: esignet
+    jwtAssertionAud: https://esignet.development.oanstaging.com/v1/esignet/oauth/v2/token
+    scope: openid profile
+    enablePkce: true
+    extraAuthorizeParams: '{"claims":{"userinfo":{"individual_id":{"essential":true},"name":{"essential":false},"address":{"essential":false},"picture":{"essential":false}},"id_token":{}},"acr_values":"mosip:idp:acr:generated-code"}'
     defaultRedirectUri: https://bene-portal.development.oanstaging.com
 
 # The Agri Stack composite (openg2p-agri-composite below) stays on; the Aggregation API runs beside it so A2C can fall back

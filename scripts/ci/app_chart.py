@@ -11,9 +11,15 @@ file at a pinned commit of oan-helm and calls main(config, root):
     package_chart.py publish           adds that archive to repository/develop/ of oan-helm
     package_chart.py promote           staging only, needs a "promote" entry in config: the develop chart built from this source
                                        tree, its images also tagged <init.yaml version>-staging.<BUILD_NUMBER> (promote_chart.py);
-                                       writes built-chart/<chart>-<version>.tgz
+                                       writes built-chart/<chart>-<version>.tgz. On main: the staging chart instead, as the
+                                       release candidate
     package_chart.py gateway-package   writes built-gateway-chart/<gateway chart>-<version>.tgz, the routes chart
     package_chart.py gateway-publish   adds that archive to repository/develop/ of oan-helm
+    package_chart.py release-uat       main only: opens the pull request here that points UAT at the release candidate charts this
+                                       build published (release_uat.py)
+
+main needs a "release_candidate" entry in config. Its version is <version of the app>-rc.<BUILD_NUMBER>, which
+publish_chart.py puts in repository/main/; nothing is rebuilt and nothing is deployed.
 
 The gateway actions exist only for a repository whose config has a "gateway" entry.
 
@@ -30,10 +36,13 @@ config, a dict:
     promote (optional)  {"release_name", "release_namespace", "values_overlay"} of the staging release; adds the promote
                         action
     gateway (optional)  {"chart", "source" (directory of the routes chart), "release_name", "values_overlay"}
+    release_candidate (optional)  {"values_overlay", "gateway_values_overlay" (with a gateway), "install"}: the UAT values of
+                        the release, used on main instead of the ones above, and the sentence that tells the operator what
+                        to run once the UAT pull request is merged. Needs the "promote" entry
 
-version needs BRANCH_NAME (develop) and BUILD_NUMBER. package needs IMAGE_REPOSITORY (registry/repository, no tag),
+version needs BRANCH_NAME and BUILD_NUMBER. package needs IMAGE_REPOSITORY (registry/repository, no tag),
 IMAGE_TAG, SOURCE_COMMIT, BRANCH_NAME and COMMIT_SUBJECT. The chart names the image by tag only; the ECR repositories
-have immutable tags. publish needs GH_TOKEN with push access to oan-helm.
+have immutable tags. publish and release-uat need GH_TOKEN with push access to oan-helm.
 DRY_RUN=1 publishes nothing. Standard library only; helm must be on the PATH for package.
 
 Exit codes: 0 done (or already published by an earlier run of this commit), 1 failure, 3 no credential.
@@ -74,6 +83,14 @@ def load_promote():
     return module
 
 
+def load_release_uat():
+    """release_uat.py next to this file, loaded by path for the same reason as load_generic."""
+    spec = importlib.util.spec_from_file_location("oan_release_uat", HERE / "release_uat.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def run(command, cwd):
     return subprocess.run(
         [str(part) for part in command], cwd=str(cwd), check=True, stdout=subprocess.PIPE, universal_newlines=True
@@ -91,8 +108,15 @@ def app_version(config, root):
 
 
 def chart_version(config, root, env):
-    """<version of the app>-<BRANCH_NAME>.<BUILD_NUMBER>, a version publish_chart.py routes by branch."""
-    return "%s-%s.%s" % (app_version(config, root), env["BRANCH_NAME"], env["BUILD_NUMBER"])
+    """<version of the app>-<BRANCH_NAME>.<BUILD_NUMBER>, -rc.<BUILD_NUMBER> on main."""
+    if on_main(env) and "release_candidate" not in config:
+        raise ValueError('main needs a "release_candidate" entry in the config of ci/package_chart.py')
+    suffix = "rc" if on_main(env) else env["BRANCH_NAME"]
+    return "%s-%s.%s" % (app_version(config, root), suffix, env["BUILD_NUMBER"])
+
+
+def on_main(env):
+    return env["BRANCH_NAME"] == "main"
 
 
 def annotations(config, env, release_name, overlay):
@@ -157,9 +181,10 @@ def promote_build(config, root, env, work):
                     chart=config["chart"],
                     release=promotion["release_name"],
                     namespace=promotion["release_namespace"],
-                    overlay=promotion["values_overlay"],
+                    overlay=(config["release_candidate"] if on_main(env) else promotion)["values_overlay"],
                     output=str(root / "built-chart"),
                     version=version,
+                    channel="staging" if on_main(env) else "develop",
                 )
             )
         )
@@ -171,13 +196,15 @@ def promote_build(config, root, env, work):
 def gateway_package_build(config, root, env, work):
     """The routes of the service as a chart of its own, versioned like the app chart and annotated with this commit."""
     gateway = config["gateway"]
+    version = chart_version(config, root, env)
+    overlay = config["release_candidate"]["gateway_values_overlay"] if on_main(env) else gateway["values_overlay"]
     package_directory(
         root,
         work,
         gateway["chart"],
         root / gateway["source"],
-        chart_version(config, root, env),
-        annotations(config, env, gateway["release_name"], gateway["values_overlay"]),
+        version,
+        annotations(config, env, gateway["release_name"], overlay),
         root / "built-gateway-chart",
     )
     return 0
@@ -212,7 +239,10 @@ def publish_directory(env, output, chart):
     archives = sorted(output.glob("*.tgz"))
     if len(archives) != 1:
         raise ValueError("expected the one archive of this build in %s" % output)
-    result = subprocess.run([sys.executable, str(HERE / "publish_chart.py"), str(archives[0])], env=env)
+    command = [sys.executable, str(HERE / "publish_chart.py"), str(archives[0])]
+    if env.get("BRANCH_NAME") == "main":
+        command.append("--release-candidate")  # to repository/main/; -rc charts of a registry stay in staging
+    result = subprocess.run(command, env=env)
     if result.returncode == ALREADY_PUBLISHED:
         # Build numbers can repeat (job recreated), so a taken version is only fine if it holds this commit.
         outcome = published_commit(env, archives[0].name, chart)
@@ -241,6 +271,28 @@ def gateway_publish_build(config, root, env, work):
     return publish_directory(env, root / "built-gateway-chart", config["gateway"]["chart"])
 
 
+def release_uat_build(config, root, env, work):
+    if not on_main(env):
+        raise ValueError("release-uat runs on main only, not on %s" % env["BRANCH_NAME"])
+    version = chart_version(config, root, env)
+    promote = load_promote()
+    prev = os.getcwd()
+    os.chdir(str(root))  # promote_chart.py reads the git trees of the current directory
+    try:
+        return load_release_uat().release(
+            charts=[config["chart"]] + ([config["gateway"]["chart"]] if "gateway" in config else []),
+            version=version,
+            source="%s main %s" % (config["source_repository"].split("/")[-1], run(["git", "rev-parse", "HEAD"], root).strip()),
+            install=config["release_candidate"]["install"],
+            env=env,
+            main=promote.newest_main(),
+            tree=run(["git", "rev-parse", "HEAD^{tree}"], root).strip(),
+            tree_of=promote.source_tree,
+        )
+    finally:
+        os.chdir(prev)
+
+
 def main(config, root, argv=None, env=None):
     argv = sys.argv[1:] if argv is None else argv
     env = dict(os.environ if env is None else env)
@@ -250,6 +302,8 @@ def main(config, root, argv=None, env=None):
         actions["promote"] = promote_build
     if "gateway" in config:
         actions.update({"gateway-package": gateway_package_build, "gateway-publish": gateway_publish_build})
+    if "release_candidate" in config:
+        actions["release-uat"] = release_uat_build
     if len(argv) != 1 or argv[0] not in actions:
         print("usage: package_chart.py " + "|".join(actions))
         return 1

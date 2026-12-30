@@ -1,7 +1,8 @@
 {{- /*
   eSignet login UI branding: the language dropdown (default.json lists only the languages offered; an
   <lang>.json holds each translation, keys it lacks fall back to English) and the logo shown for the
-  relying party (served at /images/oan-logo.png on the eSignet host, same origin, so it needs no CORS).
+  relying party (served at /images/arti-logo.svg on the eSignet host, same origin, so it needs no CORS;
+  oan-logo.png is kept alongside it for environments still pinned to the older logo URL).
   The ConfigMap is mounted by esignet.oidcUi.extraVolumes/extraVolumeMounts in the environment values.
 */ -}}
 {{- if .Values.esignetUiBranding.enabled }}
@@ -19,5 +20,6 @@ data:
   am.json: |-
     {{- .Files.Get "files/esignet-ui/am.json" | nindent 4 }}
 binaryData:
+  arti-logo.svg: {{ .Files.Get "files/esignet-ui/arti-logo.svg" | b64enc }}
   oan-logo.png: {{ .Files.Get "files/esignet-ui/oan-logo.png" | b64enc }}
 {{- end }}

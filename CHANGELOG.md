@@ -8,6 +8,1774 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-30
+
+### oan-a2c-gateway 0.0.1-staging.44 (staging)
+
+- Merge pull request #339 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@491bcf2bc455)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.44 (staging)
+
+- fix(consent): open a new OTP request when the selected fields, purpose or validity change (A2C-661) (#340) (Centre-for-Open-Societal-Systems/oan_a2c_service@ec71f86600f3)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-30
+
+### oan-a2c-ui 0.0.1-develop.95 (develop)
+
+- Merge pull request #249 from pavanns/feat/uat-release-candidate (Centre-for-Open-Societal-Systems/oan_a2c_ui@ab7a094acc08)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-30
+
+### openg2p-cropsown-registry 1.0.26-agristack.5 (agristack)
+
+- Enter sample farmers who are not in the Farmer register yet by FAN (#605) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b8e656493ada)
+- Images and rollback: [releases/history/agristack/openg2p-cropsown-registry.md](releases/history/agristack/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
+### oan-a2c-service 0.0.1-develop.180 (develop)
+
+- fix(consent): open a new OTP request when the selected fields, purpose or validity change (A2C-661) (#340) (Centre-for-Open-Societal-Systems/oan_a2c_service@ec71f86600f3)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
+### oan-a2c-service 0.0.1-develop.179 (develop)
+
+- ci(uat): publish main as a release candidate and point UAT at it (#341) (Centre-for-Open-Societal-Systems/oan_a2c_service@e2e9d5fbfe00)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### openg2p-cropsown-registry 1.0.28-develop.180 (develop)
+
+- Estimated crop damage: accept the same numbers on the form as on the server (#607) (Centre-for-Open-Societal-Systems/cropsown-regsitry@49e8737d63e5)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
+### openg2p-cropsown-registry 1.0.28-staging.45 (staging)
+
+- chore: bump release version to 1.0.28 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1f9f0602e1ce)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
+### openg2p-cropsown-registry 1.0.28-develop.179 (develop)
+
+- chore: bump release version to 1.0.28 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1f9f0602e1ce)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
+### openg2p-livestock-registry 1.0.5-agristack.10 (agristack)
+
+- Look at the queues a new farmer passes every 15 seconds (#407) (Centre-for-Open-Societal-Systems/livestock-registry@35d8717f75e3)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
+### openg2p-livestock-registry 1.0.5-agristack.9 (agristack)
+
+- Give approved Livestock records their ID (#406) (Centre-for-Open-Societal-Systems/livestock-registry@2bd99dbfdd22)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
+### openg2p-farmer-registry 1.0.17-develop.216 (develop)
+
+- Merge pull request #601 from simretyibeltal-commits/develop (Centre-for-Open-Societal-Systems/farmer-registry@d8e616b41b42)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
+### openg2p-farmer-registry 1.0.17-develop.215 (develop)
+
+- File import: name the section by its label in the missing information message (#600) (Centre-for-Open-Societal-Systems/farmer-registry@8ad54f708bb6)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
+### openg2p-livestock-registry 1.0.6-develop.84 (develop)
+
+- Find the sample farmers by FAN instead of FIN (#405) (Centre-for-Open-Societal-Systems/livestock-registry@3de9ca855661)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
+### openg2p-farmer-registry 1.0.17-staging.38 (staging)
+
+- chore: bump release version to 1.0.17 (Centre-for-Open-Societal-Systems/farmer-registry@f750bd953d89)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
+### openg2p-farmer-registry 1.0.17-staging.37 (staging)
+
+- chore: bump release version to 1.0.17 (Centre-for-Open-Societal-Systems/farmer-registry@f750bd953d89)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.17-develop.214 (develop)
+
+- chore: bump release version to 1.0.17 (Centre-for-Open-Societal-Systems/farmer-registry@f750bd953d89)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.83 (develop)
+
+- Answer the farmer messages with the reply template already seeded (#403) (Centre-for-Open-Societal-Systems/livestock-registry@fa8dc3ce5be6)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.178 (develop)
+
+- Answer the short farmer changed message with the reply template already seeded (#604) (Centre-for-Open-Societal-Systems/cropsown-regsitry@40c323809c77)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-agristack.8 (agristack)
+
+- Find the sample farmers by FAN instead of FIN (#404) (Centre-for-Open-Societal-Systems/livestock-registry@3626f5cc4d93)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.82 (develop)
+
+- Remove reminder emails and outbreak alerts (#362) (Centre-for-Open-Societal-Systems/livestock-registry@30e93a494119)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.81 (develop)
+
+- Remove the unused approver resolver secret from the chart (#397) (Centre-for-Open-Societal-Systems/livestock-registry@585715bc6ecc)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-agristack.7 (agristack)
+
+- Ask Master Data for one place instead of the whole geography (#402) (Centre-for-Open-Societal-Systems/livestock-registry@20d2f80f4759)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-staging.19 (staging)
+
+- Set staff UI keep alive timeout (#395) (Centre-for-Open-Societal-Systems/livestock-registry@29daa0476c5a)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.177 (develop)
+
+- Show Start date and End date as columns in the crop tables (#603) (Centre-for-Open-Societal-Systems/cropsown-regsitry@46dfef8d9e0c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-agristack.7 (agristack)
+
+- Ask Master Data only for the farmer's own location at Submit (#597) (Centre-for-Open-Societal-Systems/farmer-registry@c73b57172c5c)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-develop.213 (develop)
+
+- Send only sections the farmer form has from the file import (#595) (Centre-for-Open-Societal-Systems/farmer-registry@5ee0e4b42548)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-agristack.6 (agristack)
+
+- Check certificates in the sample load job (#400) (Centre-for-Open-Societal-Systems/livestock-registry@59de09974bf7)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+### openg2p-farmer-registry 1.0.16-agristack.6 (agristack)
+
+- Send only sections the farmer form has from the file import (#596) (Centre-for-Open-Societal-Systems/farmer-registry@b8b20df1e8fa)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-develop.212 (develop)
+
+- Put PSUT back into the Identity section, editable by staff (#593) (Centre-for-Open-Societal-Systems/farmer-registry@6e5e0b199cb3)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.176 (develop)
+
+- Refuse negative quantities and losses above 100 percent in the row form (#602) (Centre-for-Open-Societal-Systems/cropsown-regsitry@29c80fa1a2f2)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.26-agristack.4 (agristack)
+
+- Pin openg2p-data to the corrected sample crop records (#601) (Centre-for-Open-Societal-Systems/cropsown-regsitry@870c96c07960)
+- Images and rollback: [releases/history/agristack/openg2p-cropsown-registry.md](releases/history/agristack/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.175 (develop)
+
+- Say in the heading that a Farmer ID or a FAN is required (#600) (Centre-for-Open-Societal-Systems/cropsown-regsitry@83495d727270)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-agristack.5 (agristack)
+
+- Pin openg2p-data to the corrected sample pack (#399) (Centre-for-Open-Societal-Systems/livestock-registry@97280ae12acb)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-agristack.5 (agristack)
+
+- Pin openg2p-data to the corrected sample farmers (#594) (Centre-for-Open-Societal-Systems/farmer-registry@b23d69b5ead8)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.174 (develop)
+
+- Show the farmer's estimated age in the identity section (#599) (Centre-for-Open-Societal-Systems/cropsown-regsitry@e73097018e61)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-agristack.4 (agristack)
+
+- Run the sample load in its own job, with the Farmer Registry settings (#398) (Centre-for-Open-Societal-Systems/livestock-registry@d6b326c32266)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-commons-services 1.0.0-dev.91
+
+Previous version: 1.0.0-dev.90.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.3-develop.16 (680deea1)
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.3-develop.15 (a25e3038)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.173 (develop)
+
+- Run the language test in the checks (#597) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d514ab3fc321)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-develop.210 (develop)
+
+- Run the language test in the checks (#591) (Centre-for-Open-Societal-Systems/farmer-registry@084fcf799a1f)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.26-agristack.3 (agristack)
+
+- Run the language test in the checks (#596) (Centre-for-Open-Societal-Systems/cropsown-regsitry@04e6fae4e20b)
+- Images and rollback: [releases/history/agristack/openg2p-cropsown-registry.md](releases/history/agristack/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-agristack.4 (agristack)
+
+- Run the language test in the checks (#592) (Centre-for-Open-Societal-Systems/farmer-registry@307b9c6864cb)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-da-registry 1.0.4-develop.50 (develop)
+
+- Run the language test in the checks (#144) (Centre-for-Open-Societal-Systems/da-registry@2eb87b381983)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-agristack.3 (agristack)
+
+- Run the language test in the checks (#396) (Centre-for-Open-Societal-Systems/livestock-registry@3aa1aa8bc630)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.80 (develop)
+
+- Set staff UI keep alive timeout (#395) (Centre-for-Open-Societal-Systems/livestock-registry@29daa0476c5a)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+### openg2p-cropsown-registry 1.0.27-staging.44 (staging)
+
+- Verify celery worker and beat import the intake hook in Images workflow (#468) (Centre-for-Open-Societal-Systems/cropsown-regsitry@79cb578c943c)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### oan-da-services 0.0.11-develop.177 (develop)
+
+- Merge pull request #250 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@849df8ff62f8)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.172 (develop)
+
+- Verify celery worker and beat import the intake hook in Images workflow (#468) (Centre-for-Open-Societal-Systems/cropsown-regsitry@79cb578c943c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-da-registry 1.0.4-develop.49 (develop)
+
+- Set staff UI keep alive timeout (#143) (Centre-for-Open-Societal-Systems/da-registry@d2b12537bc46)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-agristack.3 (agristack)
+
+- Add the missing common words to the language file (#589) (Centre-for-Open-Societal-Systems/farmer-registry@6d9c4baf8969)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.26-agristack.2 (agristack)
+
+- Add the missing common words to the language file (#595) (Centre-for-Open-Societal-Systems/cropsown-regsitry@abad072593ba)
+- Images and rollback: [releases/history/agristack/openg2p-cropsown-registry.md](releases/history/agristack/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-agristack.2 (agristack)
+
+- Add the missing common words to the language file (#394) (Centre-for-Open-Societal-Systems/livestock-registry@db29a4d5a561)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.79 (develop)
+
+- No event dated before the animal's date of birth (#371) (Centre-for-Open-Societal-Systems/livestock-registry@1531ef9a09d9)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.78 (develop)
+
+- Pin openg2p-data 228300d (#120): ARTI header logo 32 px (#370) (Centre-for-Open-Societal-Systems/livestock-registry@501dbaf9d9a2)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.171 (develop)
+
+- Add the missing common words to the language file (#594) (Centre-for-Open-Societal-Systems/cropsown-regsitry@5d5767c7ba36)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-develop.208 (develop)
+
+- Add the missing common words to the language file (#588) (Centre-for-Open-Societal-Systems/farmer-registry@fc5fb57a70f3)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-da-registry 1.0.4-develop.48 (develop)
+
+- Add the missing common words to the language file (#142) (Centre-for-Open-Societal-Systems/da-registry@9e4b85a6c9ea)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-agristack.2 (agristack)
+
+- Move the location save test to platform 1.3.2 (#586) (Centre-for-Open-Societal-Systems/farmer-registry@417f75672b88)
+- Images and rollback: [releases/history/agristack/openg2p-farmer-registry.md](releases/history/agristack/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.77 (develop)
+
+- Health events: missing words and Yes/No in tables (#393) (Centre-for-Open-Societal-Systems/livestock-registry@e0088b133632)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.170 (develop)
+
+- Farmer lookup: no required marks on the empty form, FAN help text, clearer import column (#591) (Centre-for-Open-Societal-Systems/cropsown-regsitry@40c4ebec9e5b)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-main.7 (main)
+
+- Merge pull request #550 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/farmer-registry@823644b6ecf4)
+- Images and rollback: [releases/history/main/openg2p-farmer-registry.md](releases/history/main/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.26-agristack.1 (agristack)
+
+- Keep the independent land fields when only Clustered is removed (#592) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f17394e76fc9)
+- Images and rollback: [releases/history/agristack/openg2p-cropsown-registry.md](releases/history/agristack/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-agristack.1 (agristack)
+
+- Test that a refused livestock table leaves nothing saved (#392) (Centre-for-Open-Societal-Systems/livestock-registry@bfe5c6193276)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.76 (develop)
+
+- Add a manual promotion workflow for develop, staging and main (#391) (Centre-for-Open-Societal-Systems/livestock-registry@2d484d7ca6ba)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.169 (develop)
+
+- Add a manual promotion workflow for develop, staging and main (#593) (Centre-for-Open-Societal-Systems/cropsown-regsitry@927331368a66)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-develop.207 (develop)
+
+- Add a manual promotion workflow for develop, staging and main (#585) (Centre-for-Open-Societal-Systems/farmer-registry@f965a68111d1)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-da-registry 1.0.4-develop.47 (develop)
+
+- Add a button that promotes a reviewed pull request (#141) (Centre-for-Open-Societal-Systems/da-registry@b75b6845cf28)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
+### openg2p-commons-services 1.0.0-dev.90
+
+Previous version: 1.0.0-dev.89.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.3-develop.14 (c8fd0ae8)
+
+## 2026-12-29
+
+### oan-da-app-ui 0.0.1-staging.32 (staging)
+
+- Merge pull request #204 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@13c29910b099)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+### oan-da-services 0.0.11-staging.40 (staging)
+
+- Merge pull request #248 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@8643f2af4d61)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.40 (staging)
+
+- Merge pull request #248 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@8643f2af4d61)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-29
+
+### oan-da-services 0.0.11-develop.176 (develop)
+
+- Merge pull request #247 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@6db4ee6a1d85)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.176 (develop)
+
+- Merge pull request #247 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@6db4ee6a1d85)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.168 (develop)
+
+- Merge main into develop (#588) (Centre-for-Open-Societal-Systems/cropsown-regsitry@93e381fb8512)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### oan-da-app-ui 0.0.1-develop.144 (develop)
+
+- Merge pull request #203 from VSV-Coders/fix/plan-visit-plot-optional (Centre-for-Open-Societal-Systems/oan_da_app_ui@9aa11a3fa8d5)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.75 (develop)
+
+- Merge main into develop (#389) (Centre-for-Open-Societal-Systems/livestock-registry@44cc2d951a70)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-da-registry 1.0.4-develop.46 (develop)
+
+- Merge staging into develop (#140) (Centre-for-Open-Societal-Systems/da-registry@9bbe2c2a0ede)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
+### openg2p-participant-registry 0.1.1-develop.14 (develop)
+
+- Merge pull request #19 from nirmalnr/organisation-staff-tab (Centre-for-Open-Societal-Systems/participant-registry@c07104060bec)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-29
+
+### oan-da-app-ui 0.0.1-develop.143 (develop)
+
+- Merge pull request #202 from meghamishra0708/feature/grievance-duplicate-of (Centre-for-Open-Societal-Systems/oan_da_app_ui@da6bab5ed0d4)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-develop.206 (develop)
+
+- Merge main into develop (#581) (Centre-for-Open-Societal-Systems/farmer-registry@439ad42c82b1)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-develop.205 (develop)
+
+- Pin openg2p-data 228300d: ARTI header logo 32 px (#569) (Centre-for-Open-Societal-Systems/farmer-registry@58e92600a346)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-da-registry 1.0.4-develop.45 (develop)
+
+- Pin openg2p-data 228300d: ARTI header logo 32 px (#138) (Centre-for-Open-Societal-Systems/da-registry@1832b6712bf5)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-29
+
+### oan-da-app-ui 0.0.1-develop.142 (develop)
+
+- Merge pull request #201 from meghamishra0708/feature/ati-theme (Centre-for-Open-Societal-Systems/oan_da_app_ui@18e5ba63126b)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.167 (develop)
+
+- Merge pull request #587 from Centre-for-Open-Societal-Systems/ci/rc-charts-main-channel (Centre-for-Open-Societal-Systems/cropsown-regsitry@3c79f5c824ca)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.74 (develop)
+
+- Merge pull request #387 from Centre-for-Open-Societal-Systems/ci/rc-charts-main-channel (Centre-for-Open-Societal-Systems/livestock-registry@fcc90fc61736)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### oan-grievance-ui 0.0.1-develop.109 (develop)
+
+- Merge pull request #150 from apoorvanengineer-cpu/feature/central-theme-inline-colours (Centre-for-Open-Societal-Systems/oan_grievance_ui@c4ee1c06a5ee)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-29
+
+### oan-a2c-ui 0.0.1-develop.94 (develop)
+
+- Merge pull request #245 from apoorvanengineer-cpu/feature/central-theme-ati-palette-v2 (Centre-for-Open-Societal-Systems/oan_a2c_ui@eb328cafb202)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-29
+
+### oan-a2c-service 0.0.1-develop.178 (develop)
+
+- fix(leads): match bank agents by registry staff ID before email fallback (#336) (Centre-for-Open-Societal-Systems/oan_a2c_service@e4caf47c2a4a)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-29
+
+### oan-a2c-service 0.0.1-develop.177 (develop)
+
+- Merge pull request #330 from arnavam/fix/a2c-661-otp-carry-over (Centre-for-Open-Societal-Systems/oan_a2c_service@fd9d89fae0f7)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-29
+
+### oan-identitygovernance-ui 0.0.0-develop.22 (develop)
+
+- Merge pull request #23 from arnavam/fix/ui-unused-auth-api-base-url (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@4f65e0d6a453)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+### oan-identitygovernance-ui 0.0.0-staging.18 (staging)
+
+- Merge pull request #23 from arnavam/fix/ui-unused-auth-api-base-url (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@4f65e0d6a453)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2026-12-29
+
+### oan-a2c-gateway 0.0.1-staging.43 (staging)
+
+- Merge pull request #335 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@e3a976c50ba3)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.43 (staging)
+
+- Merge pull request #334 from arnavam/revert/332-331-webhook-conflict-refusal (Centre-for-Open-Societal-Systems/oan_a2c_service@0633b719143c)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-29
+
+### oan-a2c-gateway 0.0.1-develop.176 (develop)
+
+- Merge pull request #334 from arnavam/revert/332-331-webhook-conflict-refusal (Centre-for-Open-Societal-Systems/oan_a2c_service@0633b719143c)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.176 (develop)
+
+- Merge pull request #334 from arnavam/revert/332-331-webhook-conflict-refusal (Centre-for-Open-Societal-Systems/oan_a2c_service@0633b719143c)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-29
+
+### oan-a2c-gateway 0.0.1-staging.42 (staging)
+
+- Merge pull request #333 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@386aa3ef4db0)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.42 (staging)
+
+- Merge pull request #332 from arnavam/fix/webhook-conflict-review-followups (Centre-for-Open-Societal-Systems/oan_a2c_service@ffe38fe0b861)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-29
+
+### oan-a2c-gateway 0.0.1-develop.175 (develop)
+
+- Merge pull request #332 from arnavam/fix/webhook-conflict-review-followups (Centre-for-Open-Societal-Systems/oan_a2c_service@ffe38fe0b861)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.175 (develop)
+
+- Merge pull request #332 from arnavam/fix/webhook-conflict-review-followups (Centre-for-Open-Societal-Systems/oan_a2c_service@ffe38fe0b861)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-29
+
+### oan-a2c-service 0.0.1-develop.174 (develop)
+
+- Merge pull request #331 from arnavam/fix/webhook-refuse-farmer-lead-conflicts (Centre-for-Open-Societal-Systems/oan_a2c_service@1d6b6982360e)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-29
+
+### oan-a2c-ui 0.0.1-staging.26 (staging)
+
+- Merge pull request #242 from arnavam/fix/a2c-661-otp-attempts (Centre-for-Open-Societal-Systems/oan_a2c_ui@f182acf94575)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-29
+
+### oan-identitygovernance-ui 0.0.0-staging.17 (staging)
+
+- Merge pull request #23 from arnavam/fix/ui-unused-auth-api-base-url (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@4f65e0d6a453)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2026-12-29
+
+### oan-identitygovernance-ui 0.0.0-develop.21 (develop)
+
+- Merge pull request #23 from arnavam/fix/ui-unused-auth-api-base-url (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@4f65e0d6a453)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+## 2026-12-29
+
+### oan-identitygovernance-ui 0.0.0-staging.16 (staging)
+
+- Merge pull request #25 from pavanns/feat/uat-release-candidates (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@389c325694d8)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2026-12-29
+
+### oan-identitygovernance-gateway 0.0.0-staging.24 (staging)
+
+- Merge pull request #64 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@9cd8890823f4)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.24 (staging)
+
+- Merge pull request #66 from pavanns/feat/uat-gateway (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@599482d132f3)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
+## 2026-12-29
+
+### oan-identitygovernance-gateway 0.0.0-develop.36 (develop)
+
+- Merge pull request #66 from pavanns/feat/uat-gateway (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@599482d132f3)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.36 (develop)
+
+- Merge pull request #66 from pavanns/feat/uat-gateway (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@599482d132f3)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-29
+
+### oan-identitygovernance-ui 0.0.0-develop.20 (develop)
+
+- Merge pull request #25 from pavanns/feat/uat-release-candidates (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@389c325694d8)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+### oan-identitygovernance-gateway 0.0.0-develop.35 (develop)
+
+- Merge pull request #66 from pavanns/feat/uat-gateway (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@599482d132f3)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.35 (develop)
+
+- Merge pull request #66 from pavanns/feat/uat-gateway (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@599482d132f3)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+## 2026-12-29
+
+### oan-farmer-app-gateway 0.0.1-rc.1 (staging)
+
+- Merge pull request #32 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/oan_farmer_app_service@c44b5c1b0fa3)
+- Images and rollback: [releases/history/staging/oan-farmer-app-gateway.md](releases/history/staging/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-rc.1 (staging)
+
+- Merge pull request #33 from arnavam/fix/frappe-linter-findings (Centre-for-Open-Societal-Systems/oan_farmer_app_service@bfab2a11031d)
+- Images and rollback: [releases/history/staging/oan-farmer-app-service.md](releases/history/staging/oan-farmer-app-service.md)
+
+## 2026-12-29
+
+### oan-farmer-app-service 0.0.1-staging.10 (staging)
+
+- Merge pull request #33 from arnavam/fix/frappe-linter-findings (Centre-for-Open-Societal-Systems/oan_farmer_app_service@bfab2a11031d)
+- Images and rollback: [releases/history/staging/oan-farmer-app-service.md](releases/history/staging/oan-farmer-app-service.md)
+
+## 2026-12-29
+
+### oan-farmer-app-gateway 0.0.1-develop.23 (develop)
+
+- Merge pull request #33 from arnavam/fix/frappe-linter-findings (Centre-for-Open-Societal-Systems/oan_farmer_app_service@bfab2a11031d)
+- Images and rollback: [releases/history/develop/oan-farmer-app-gateway.md](releases/history/develop/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-develop.23 (develop)
+
+- Merge pull request #33 from arnavam/fix/frappe-linter-findings (Centre-for-Open-Societal-Systems/oan_farmer_app_service@bfab2a11031d)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.166 (develop)
+
+- Merge pull request #582 from Centre-for-Open-Societal-Systems/ci/operator-groovy-quote (Centre-for-Open-Societal-Systems/cropsown-regsitry@d8e4f6f8faba)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.73 (develop)
+
+- Merge pull request #383 from Centre-for-Open-Societal-Systems/ci/operator-groovy-quote (Centre-for-Open-Societal-Systems/livestock-registry@c36384cb7ae2)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.6-develop.72 (develop)
+
+- chore: bump release version to 1.0.6 (Centre-for-Open-Societal-Systems/livestock-registry@a25c463cb6d1)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.165 (develop)
+
+- Merge pull request #580 from Centre-for-Open-Societal-Systems/ci/prod-pin-1.0.26-rc.4 (Centre-for-Open-Societal-Systems/cropsown-regsitry@27d3df1902c2)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-livestock-registry 1.0.5-develop.71 (develop)
+
+- Merge pull request #380 from Centre-for-Open-Societal-Systems/ci/prod-pin-1.0.5-rc.1 (Centre-for-Open-Societal-Systems/livestock-registry@e766539b15dd)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.27-develop.164 (develop)
+
+- chore: bump release version to 1.0.27 (Centre-for-Open-Societal-Systems/cropsown-regsitry@2b8c587348e0)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-29
+
+### openg2p-farmer-registry 1.0.16-develop.204 (develop)
+
+- Keep the personal phone answer read-only in Personal information (#579) (Centre-for-Open-Societal-Systems/farmer-registry@b1fd43252801)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-29
+
+### openg2p-cropsown-registry 1.0.26-develop.163 (develop)
+
+- Correct the note under the FAN and check current incident rows on Submit (#578) (Centre-for-Open-Societal-Systems/cropsown-regsitry@535765d76ee8)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-farmer-registry 1.0.16-staging.36 (staging)
+
+- chore: bump release version to 1.0.16 (Centre-for-Open-Societal-Systems/farmer-registry@bf5bcf4f3586)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### openg2p-farmer-registry 1.0.16-develop.203 (develop)
+
+- chore: bump release version to 1.0.16 (Centre-for-Open-Societal-Systems/farmer-registry@bf5bcf4f3586)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### openg2p-farmer-registry 1.0.15-develop.202 (develop)
+
+- Add jenkinsfile for new pipeline (Centre-for-Open-Societal-Systems/farmer-registry@c3f31f3899d1)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### oan-campaigns-gateway 0.0.0-develop.46 (develop)
+
+- Merge pull request #53 from pavanns/fix/uat-installer-in-oan-helm (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b992c1a03da0)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.46 (develop)
+
+- Merge pull request #53 from pavanns/fix/uat-installer-in-oan-helm (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@b992c1a03da0)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-28
+
+### openg2p-farmer-registry 1.0.15-develop.201 (develop)
+
+- Move the New Dev Farmer values pin (#575) (Centre-for-Open-Societal-Systems/farmer-registry@92bc2c6a3aac)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### oan-campaigns-ui 0.0.0-develop.14 (develop)
+
+- ci(uat): publish main as a release candidate and point UAT at it (#16) (Centre-for-Open-Societal-Systems/oan_campaign_manager_ui@7e31847edccb)
+- Images and rollback: [releases/history/develop/oan-campaigns-ui.md](releases/history/develop/oan-campaigns-ui.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.26-develop.162 (develop)
+
+- Send farmer changes from other registries through review (#576) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6e3dca39fde0)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.26-rc.4 (staging)
+
+- chore: bump release version to 1.0.26 (Centre-for-Open-Societal-Systems/cropsown-regsitry@84b6ae2af3a3)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-farmer-registry 1.0.15-develop.200 (develop)
+
+- Ask the personal phone question only in the phone row (#573) (Centre-for-Open-Societal-Systems/farmer-registry@39181db0dd1a)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.26-staging.43 (staging)
+
+- chore: bump release version to 1.0.26 (Centre-for-Open-Societal-Systems/cropsown-regsitry@84b6ae2af3a3)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.26-develop.161 (develop)
+
+- chore: bump release version to 1.0.26 (Centre-for-Open-Societal-Systems/cropsown-regsitry@84b6ae2af3a3)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.25-develop.160 (develop)
+
+- Merge pull request #572 from Centre-for-Open-Societal-Systems/ci/main-release-candidate (Centre-for-Open-Societal-Systems/cropsown-regsitry@fc2720dcd4b5)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-da-registry 1.0.4-staging.9 (staging)
+
+- chore: bump release version to 1.0.4 (Centre-for-Open-Societal-Systems/da-registry@318879b92b87)
+- Images and rollback: [releases/history/staging/openg2p-da-registry.md](releases/history/staging/openg2p-da-registry.md)
+
+## 2026-12-28
+
+### openg2p-livestock-registry 1.0.5-rc.1 (staging)
+
+- Merge pull request #376 from Centre-for-Open-Societal-Systems/fix/green-checks-latest-run (Centre-for-Open-Societal-Systems/livestock-registry@f2c79c18d3d5)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2026-12-28
+
+### openg2p-farmer-registry 1.0.15-develop.199 (develop)
+
+- Store the farmer's location as an object from ODK and file import (#572) (Centre-for-Open-Societal-Systems/farmer-registry@9d7b1ee9416f)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### oan-da-services 0.0.11-staging.39 (staging)
+
+- Merge pull request #246 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@62283b743a78)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.39 (staging)
+
+- Merge pull request #246 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@62283b743a78)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-staging.31 (staging)
+
+- Merge pull request #200 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@cc41439d59c6)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-develop.141 (develop)
+
+- Merge pull request #199 from VSV-Coders/fix/crop-intake-hide-location (Centre-for-Open-Societal-Systems/oan_da_app_ui@5d5d55ff0325)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+### oan-da-services 0.0.11-develop.175 (develop)
+
+- Merge pull request #244 from pushkar-srivastava-oan/feature/voice-grievance-skip-duplicate-check (Centre-for-Open-Societal-Systems/oan_da_app_services@9fb5b8f7f252)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.175 (develop)
+
+- Merge pull request #244 from pushkar-srivastava-oan/feature/voice-grievance-skip-duplicate-check (Centre-for-Open-Societal-Systems/oan_da_app_services@9fb5b8f7f252)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-28
+
+### oan-farmer-app-service 0.0.1-staging.9 (staging)
+
+- Merge pull request #25 from arnavam/feat/consent-request-deny (Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528)
+- Images and rollback: [releases/history/staging/oan-farmer-app-service.md](releases/history/staging/oan-farmer-app-service.md)
+
+## 2026-12-28
+
+### oan-farmer-app-gateway 0.0.1-develop.22 (develop)
+
+- Merge pull request #25 from arnavam/feat/consent-request-deny (Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528)
+- Images and rollback: [releases/history/develop/oan-farmer-app-gateway.md](releases/history/develop/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-develop.22 (develop)
+
+- Merge pull request #25 from arnavam/feat/consent-request-deny (Centre-for-Open-Societal-Systems/oan_farmer_app_service@83a27fd31528)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-28
+
+### oan-farmer-app-service 0.0.1-develop.21 (develop)
+
+- Merge pull request #26 from arnavam/ci/use-current-oan-helm-main (Centre-for-Open-Societal-Systems/oan_farmer_app_service@4a32342d9963)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.25-develop.159 (develop)
+
+- Wait for the edit window in the date of birth screen test (#571) (Centre-for-Open-Societal-Systems/cropsown-regsitry@0480370a6153)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-livestock-registry 1.0.5-staging.18 (staging)
+
+- Merge pull request #376 from Centre-for-Open-Societal-Systems/fix/green-checks-latest-run (Centre-for-Open-Societal-Systems/livestock-registry@f2c79c18d3d5)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2026-12-28
+
+### openg2p-da-registry 1.0.4-develop.44 (develop)
+
+- chore: bump release version to 1.0.4 (Centre-for-Open-Societal-Systems/da-registry@318879b92b87)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-28
+
+### openg2p-livestock-registry 1.0.5-develop.70 (develop)
+
+- Merge pull request #376 from Centre-for-Open-Societal-Systems/fix/green-checks-latest-run (Centre-for-Open-Societal-Systems/livestock-registry@f2c79c18d3d5)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.25-staging.42 (staging)
+
+- chore: bump release version to 1.0.25 (Centre-for-Open-Societal-Systems/cropsown-regsitry@161fb95b7a43)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-commons-services 1.0.0-dev.89
+
+Previous version: 1.0.0-dev.88.
+
+- feat(commons-services): set partner-portal login theme on the partner realm (5e2b404f)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-develop.140 (develop)
+
+- Merge pull request #192 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_da_app_ui@d7c8c11327bb)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-staging.30 (staging)
+
+- Merge pull request #198 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@b444bbbd663e)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+### oan-da-services 0.0.11-staging.38 (staging)
+
+- Merge pull request #245 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@b69c6e5a8edd)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.38 (staging)
+
+- Merge pull request #245 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@b69c6e5a8edd)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-28
+
+### openg2p-livestock-registry 1.0.5-develop.68 (develop)
+
+- chore: bump release version to 1.0.5 (Centre-for-Open-Societal-Systems/livestock-registry@533381e7bd10)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-28
+
+### oan-da-services 0.0.11-develop.174 (develop)
+
+- Merge pull request #242 from Nikky-05/feat/amharic-translations (Centre-for-Open-Societal-Systems/oan_da_app_services@9a8c78163a28)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.174 (develop)
+
+- Merge pull request #242 from Nikky-05/feat/amharic-translations (Centre-for-Open-Societal-Systems/oan_da_app_services@9a8c78163a28)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-28
+
+### oan-da-services 0.0.11-develop.173 (develop)
+
+- Merge pull request #243 from VSV-Coders/fix/survey-declined-farmers (Centre-for-Open-Societal-Systems/oan_da_app_services@ddc27e7b0a5f)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-develop.139 (develop)
+
+- Merge pull request #196 from Nikky-05/feat/language-en-am (Centre-for-Open-Societal-Systems/oan_da_app_ui@931b7b5193c3)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### openg2p-participant-registry 0.1.1-staging.2 (staging)
+
+- Merge pull request #17 from nirmalnr/docs-staging-values (Centre-for-Open-Societal-Systems/participant-registry@50beb9a62d11)
+- Images and rollback: [releases/history/staging/openg2p-participant-registry.md](releases/history/staging/openg2p-participant-registry.md)
+
+## 2026-12-28
+
+### oan-a2c-gateway 0.0.1-staging.41 (staging)
+
+- Merge pull request #329 from arnavam/promote/develop-to-staging-328 (Centre-for-Open-Societal-Systems/oan_a2c_service@17dcd3fa4e15)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.41 (staging)
+
+- Merge pull request #328 from arnavam/fix/otp-error-message (Centre-for-Open-Societal-Systems/oan_a2c_service@66daaf224bc3)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-28
+
+### oan-farmer-app-service 0.0.1-develop.20 (develop)
+
+- Merge pull request #27 from pavanns/feat/uat-release-from-main (Centre-for-Open-Societal-Systems/oan_farmer_app_service@73c63c79b4f2)
+- Images and rollback: [releases/history/develop/oan-farmer-app-service.md](releases/history/develop/oan-farmer-app-service.md)
+
+### oan-a2c-ui 0.0.1-develop.93 (develop)
+
+- Merge pull request #242 from arnavam/fix/a2c-661-otp-attempts (Centre-for-Open-Societal-Systems/oan_a2c_ui@f182acf94575)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+### oan-da-app-ui 0.0.1-develop.137 (develop)
+
+- Merge pull request #194 from meghamishra0708/fix/da-665-da-676-visits-dashboard (Centre-for-Open-Societal-Systems/oan_da_app_ui@bd377312e43c)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+### oan-da-app-ui 0.0.1-develop.138 (develop)
+
+- Merge pull request #197 from VSV-Coders/fix/survey-declined-farmers (Centre-for-Open-Societal-Systems/oan_da_app_ui@c7cfdc6a8b85)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+### oan-a2c-service 0.0.1-develop.173 (develop)
+
+- Merge pull request #328 from arnavam/fix/otp-error-message (Centre-for-Open-Societal-Systems/oan_a2c_service@66daaf224bc3)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+### oan-da-services 0.0.11-develop.172 (develop)
+
+- Merge pull request #241 from VSV-Coders/feat/registry-intake-error-messages (Centre-for-Open-Societal-Systems/oan_da_app_services@c0c24564e586)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.172 (develop)
+
+- Merge pull request #241 from VSV-Coders/feat/registry-intake-error-messages (Centre-for-Open-Societal-Systems/oan_da_app_services@c0c24564e586)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+### openg2p-participant-registry 0.1.1-develop.13 (develop)
+
+- Merge pull request #17 from nirmalnr/docs-staging-values (Centre-for-Open-Societal-Systems/participant-registry@50beb9a62d11)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+### openg2p-farmer-registry 1.0.15-develop.198 (develop)
+
+- Require phone ownership and omit head relationship choices (#568) (Centre-for-Open-Societal-Systems/farmer-registry@09a52494ff3d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+### openg2p-farmer-registry 1.0.15-staging.34 (staging)
+
+- chore: bump release version to 1.0.15 (Centre-for-Open-Societal-Systems/farmer-registry@48d92a958fad)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.25-develop.158 (develop)
+
+- chore: bump release version to 1.0.25 (Centre-for-Open-Societal-Systems/cropsown-regsitry@161fb95b7a43)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-commons-services 1.0.0-dev.88
+
+Previous version: 1.0.0-dev.87.
+
+- feat(esignet): use ARTI logo for eSignet login UI on dev (49e82682)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-develop.136 (develop)
+
+- Merge pull request #195 from VSV-Coders/feat/registry-intake-error-messages (Centre-for-Open-Societal-Systems/oan_da_app_ui@753c5daefb50)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-develop.135 (develop)
+
+- Merge pull request #191 from meghamishra0708/fix/sonar-accessibility (Centre-for-Open-Societal-Systems/oan_da_app_ui@04709babe918)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-develop.134 (develop)
+
+- Merge pull request #190 from meghamishra0708/fix/sonar-bugs-vulnerabilities (Centre-for-Open-Societal-Systems/oan_da_app_ui@e66374c7fabc)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### oan-grievance-gateway 0.0.1-staging.42 (staging)
+
+- Merge pull request #243 from arnavam/promote/develop-to-staging-20261228-242 (Centre-for-Open-Societal-Systems/oan_grievance_service@2996a7e51db3)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.42 (staging)
+
+- Merge pull request #242 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.24-develop.156 (develop)
+
+- Check Farmer ID and FAN during crop intake (#564) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6b063d452833)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### oan-grievance-gateway 0.0.1-develop.181 (develop)
+
+- Merge pull request #242 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.181 (develop)
+
+- Merge pull request #242 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_service@1764613f477a)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-28
+
+### oan-a2c-gateway 0.0.1-staging.40 (staging)
+
+- Merge pull request #327 from arnavam/promote/develop-to-staging-326 (Centre-for-Open-Societal-Systems/oan_a2c_service@2627bdebb169)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.40 (staging)
+
+- Merge pull request #326 from arnavam/fix/webhook-invalid-audit-in-lead-details (Centre-for-Open-Societal-Systems/oan_a2c_service@3dde3bf97d04)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-28
+
+### oan-da-services 0.0.11-develop.171 (develop)
+
+- Merge pull request #240 from VSV-Coders/fix/pcr-approve-error-message (Centre-for-Open-Societal-Systems/oan_da_app_services@99b4ffb63600)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.171 (develop)
+
+- Merge pull request #240 from VSV-Coders/fix/pcr-approve-error-message (Centre-for-Open-Societal-Systems/oan_da_app_services@99b4ffb63600)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-28
+
+### oan-grievance-ui 0.0.1-staging.23 (staging)
+
+- Merge pull request #148 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_ui@c24b323074ec)
+- Images and rollback: [releases/history/staging/oan-grievance-ui.md](releases/history/staging/oan-grievance-ui.md)
+
+## 2026-12-28
+
+### oan-a2c-service 0.0.1-develop.172 (develop)
+
+- Merge pull request #326 from arnavam/fix/webhook-invalid-audit-in-lead-details (Centre-for-Open-Societal-Systems/oan_a2c_service@3dde3bf97d04)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
+### oan-grievance-ui 0.0.1-develop.108 (develop)
+
+- Merge pull request #148 from arnavam/feat/duplicate-reference-id (Centre-for-Open-Societal-Systems/oan_grievance_ui@c24b323074ec)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.24-staging.41 (staging)
+
+- chore: bump release version to 1.0.24 (Centre-for-Open-Societal-Systems/cropsown-regsitry@8670b3279dde)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-participant-registry 0.1.0-develop.10 (develop)
+
+- Merge pull request #14 from nirmalnr/carry-staff-email-to-keycloak (Centre-for-Open-Societal-Systems/participant-registry@9bfc85f12f79)
+- Images and rollback: [releases/history/develop/openg2p-participant-registry.md](releases/history/develop/openg2p-participant-registry.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-develop.133 (develop)
+
+- Merge pull request #193 from VSV-Coders/feat/farmer-status-land-id-geo-filters (Centre-for-Open-Societal-Systems/oan_da_app_ui@0622857d0e58)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### oan-a2c-gateway 0.0.1-staging.39 (staging)
+
+- Merge pull request #325 from arnavam/promote/develop-to-staging-324-319-300 (Centre-for-Open-Societal-Systems/oan_a2c_service@d3a5ad24836e)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.39 (staging)
+
+- Merge pull request #324 from arnavam/fix/a2c-661-otp-attempts (Centre-for-Open-Societal-Systems/oan_a2c_service@3101653ba8e6)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-28
+
+### oan-da-services 0.0.11-develop.170 (develop)
+
+- Merge pull request #239 from VSV-Coders/feat/farmers-record-status (Centre-for-Open-Societal-Systems/oan_da_app_services@13d0d3acdf30)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.170 (develop)
+
+- Merge pull request #239 from VSV-Coders/feat/farmers-record-status (Centre-for-Open-Societal-Systems/oan_da_app_services@13d0d3acdf30)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+### openg2p-farmer-registry 1.0.15-develop.197 (develop)
+
+- Require phone ownership and omit head relationship choices (#568) (Centre-for-Open-Societal-Systems/farmer-registry@09a52494ff3d)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### oan-a2c-service 0.0.1-develop.171 (develop)
+
+- Merge pull request #324 from arnavam/fix/a2c-661-otp-attempts (Centre-for-Open-Societal-Systems/oan_a2c_service@3101653ba8e6)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
+### oan-a2c-service 0.0.1-develop.170 (develop)
+
+- Merge pull request #300 from arnavam/feat/login-user-type (Centre-for-Open-Societal-Systems/oan_a2c_service@eb471acd75d7)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
+### oan-a2c-gateway 0.0.1-staging.38 (staging)
+
+- Merge pull request #323 from arnavam/promote/develop-to-staging-322 (Centre-for-Open-Societal-Systems/oan_a2c_service@99607312e0a1)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.38 (staging)
+
+- Merge pull request #322 from arnavam/feat/loan-status-webhook-log (Centre-for-Open-Societal-Systems/oan_a2c_service@d5d83df47599)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-28
+
+### oan-a2c-service 0.0.1-develop.169 (develop)
+
+- Merge pull request #322 from arnavam/feat/loan-status-webhook-log (Centre-for-Open-Societal-Systems/oan_a2c_service@d5d83df47599)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.24-develop.154 (develop)
+
+- chore: bump release version to 1.0.24 (Centre-for-Open-Societal-Systems/cropsown-regsitry@8670b3279dde)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### oan-a2c-gateway 0.0.1-staging.37 (staging)
+
+- Merge pull request #321 from arnavam/promote/develop-to-staging-a2c-654 (Centre-for-Open-Societal-Systems/oan_a2c_service@8b8024147690)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.37 (staging)
+
+- Merge pull request #320 from arnavam/fix/a2c-654-lead-phone-and-webhook-routing (Centre-for-Open-Societal-Systems/oan_a2c_service@8b39d30f30f2)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-28
+
+### oan-a2c-service 0.0.1-develop.168 (develop)
+
+- Merge pull request #320 from arnavam/fix/a2c-654-lead-phone-and-webhook-routing (Centre-for-Open-Societal-Systems/oan_a2c_service@8b39d30f30f2)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-28
+
+### openg2p-farmer-registry 1.0.15-staging.33 (staging)
+
+- chore: bump release version to 1.0.15 (Centre-for-Open-Societal-Systems/farmer-registry@48d92a958fad)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-28
+
+### oan-a2c-ui 0.0.1-staging.24 (staging)
+
+- Merge pull request #224 from arnavam/feat/login-user-type (Centre-for-Open-Societal-Systems/oan_a2c_ui@34daf9229af9)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-28
+
+### oan-a2c-ui 0.0.1-develop.92 (develop)
+
+- Merge pull request #224 from arnavam/feat/login-user-type (Centre-for-Open-Societal-Systems/oan_a2c_ui@34daf9229af9)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-28
+
+### oan-a2c-ui 0.0.1-develop.91 (develop)
+
+- Merge pull request #221 from arnavam/feat/permission-map (Centre-for-Open-Societal-Systems/oan_a2c_ui@e6a8b7c8a0ce)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-28
+
+### oan-a2c-ui 0.0.1-staging.23 (staging)
+
+- Merge pull request #239 from arnavam/ci/use-current-oan-helm-main (Centre-for-Open-Societal-Systems/oan_a2c_ui@0b8ccddb2ea0)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-28
+
+### oan-a2c-ui 0.0.1-develop.90 (develop)
+
+- Merge pull request #239 from arnavam/ci/use-current-oan-helm-main (Centre-for-Open-Societal-Systems/oan_a2c_ui@0b8ccddb2ea0)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-28
+
+### oan-a2c-ui 0.0.1-develop.89 (develop)
+
+- Merge pull request #238 from arnavam/fix/a2c-657-schedule-visit-after-fetch (Centre-for-Open-Societal-Systems/oan_a2c_ui@9d18ae39f469)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-28
+
+### oan-a2c-ui 0.0.1-develop.88 (develop)
+
+- Merge pull request #237 from arnavam/fix/no-consent-auto-select (Centre-for-Open-Societal-Systems/oan_a2c_ui@6bc6666c4219)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-28
+
+### oan-da-services 0.0.11-staging.37 (staging)
+
+- Merge pull request #237 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@29f199d4a09b)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.37 (staging)
+
+- Merge pull request #237 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@29f199d4a09b)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-staging.29 (staging)
+
+- Merge pull request #189 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@02249fcccbef)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### oan-da-services 0.0.11-develop.169 (develop)
+
+- Merge pull request #236 from VSV-Coders/feat/registry-intake-plans (Centre-for-Open-Societal-Systems/oan_da_app_services@160e8cc7b7bc)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-develop.169 (develop)
+
+- Merge pull request #236 from VSV-Coders/feat/registry-intake-plans (Centre-for-Open-Societal-Systems/oan_da_app_services@160e8cc7b7bc)
+- Images and rollback: [releases/history/develop/oan-da-services-gateway.md](releases/history/develop/oan-da-services-gateway.md)
+
+## 2026-12-28
+
+### oan-da-app-ui 0.0.1-develop.132 (develop)
+
+- Merge pull request #188 from VSV-Coders/feat/registry-intake-earlier-records (Centre-for-Open-Societal-Systems/oan_da_app_ui@5123ece52b0c)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.23-develop.152 (develop)
+
+- Repeat image build downloads that fail for a moment (#562) (Centre-for-Open-Societal-Systems/cropsown-regsitry@f5ce938908bc)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-28
+
+### openg2p-cropsown-registry 1.0.23-staging.40 (staging)
+
+- chore: bump release version to 1.0.23 (Centre-for-Open-Societal-Systems/cropsown-regsitry@2618486f5130)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.23-develop.151 (develop)
+
+- chore: bump release version to 1.0.23 (Centre-for-Open-Societal-Systems/cropsown-regsitry@2618486f5130)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.22-develop.148 (develop)
+
+- Keep idle staff portal connections open longer (#559) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1128dcc36a7c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### oan-campaigns-gateway 0.0.0-develop.45 (develop)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.45 (develop)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-27
+
+### oan-campaigns-gateway 0.0.0-staging.20 (staging)
+
+- Merge pull request #50 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@f5f844ee070f)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.20 (staging)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.22-develop.147 (develop)
+
+- Keep idle staff portal connections open longer (#559) (Centre-for-Open-Societal-Systems/cropsown-regsitry@1128dcc36a7c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.22-staging.39 (staging)
+
+- chore: bump release version to 1.0.22 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1fb606115fe6)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.22-develop.146 (develop)
+
+- chore: bump release version to 1.0.22 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1fb606115fe6)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### oan-campaigns-gateway 0.0.0-staging.19 (staging)
+
+- Merge pull request #50 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@f5f844ee070f)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.19 (staging)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-27
+
+### oan-campaigns-gateway 0.0.0-develop.44 (develop)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.44 (develop)
+
+- Merge pull request #49 from arnavam/fix/bot-link-failure-reason (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@908cc955b0c0)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.21-develop.144 (develop)
+
+- Pin openg2p-data 7c216d4 (#119): ARTI logo and tab icon (#527) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d308417e15f6)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.21-staging.38 (staging)
+
+- Take the place of a crop record from the kebele name of its land (#551) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d0b6693f6067)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### oan-grievance-ui 0.0.1-staging.22 (staging)
+
+- ci: follow current oan-helm main (#146) (Centre-for-Open-Societal-Systems/oan_grievance_ui@ceee4c83a999)
+- Images and rollback: [releases/history/staging/oan-grievance-ui.md](releases/history/staging/oan-grievance-ui.md)
+
+## 2026-12-27
+
+### oan-grievance-ui 0.0.1-develop.107 (develop)
+
+- ci: follow current oan-helm main (#146) (Centre-for-Open-Societal-Systems/oan_grievance_ui@ceee4c83a999)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-27
+
+### oan-grievance-gateway 0.0.1-staging.41 (staging)
+
+- Merge pull request #241 from arnavam/promote/develop-to-staging-20261227-submit-on-reassignment (Centre-for-Open-Societal-Systems/oan_grievance_service@3128dc54d9fe)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.41 (staging)
+
+- Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications (Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-27
+
+### oan-grievance-gateway 0.0.1-develop.180 (develop)
+
+- Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications (Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.180 (develop)
+
+- Merge pull request #239 from arnavam/fix/submitter-reassignment-notifications (Centre-for-Open-Societal-Systems/oan_grievance_service@1b18e0c7ea6e)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.21-develop.143 (develop)
+
+- Take the place of a crop record from the kebele name of its land (#551) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d0b6693f6067)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### oan-grievance-gateway 0.0.1-staging.40 (staging)
+
+- Merge pull request #240 from arnavam/promote/develop-to-staging-20261227-remove-delete-api (Centre-for-Open-Societal-Systems/oan_grievance_service@4ccc5f19d0c9)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.40 (staging)
+
+- Merge pull request #238 from arnavam/refactor/remove-delete-attachment-api (Centre-for-Open-Societal-Systems/oan_grievance_service@7932a31fa0a9)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-27
+
+### oan-grievance-gateway 0.0.1-develop.179 (develop)
+
+- Merge pull request #238 from arnavam/refactor/remove-delete-attachment-api (Centre-for-Open-Societal-Systems/oan_grievance_service@7932a31fa0a9)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.179 (develop)
+
+- Merge pull request #238 from arnavam/refactor/remove-delete-attachment-api (Centre-for-Open-Societal-Systems/oan_grievance_service@7932a31fa0a9)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
+### oan-grievance-ui 0.0.1-develop.106 (develop)
+
+- Merge pull request #144 from arnavam/refactor/remove-delete-attachment (Centre-for-Open-Societal-Systems/oan_grievance_ui@ae99fb88db22)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+## 2026-12-27
+
+### oan-campaigns-gateway 0.0.0-staging.18 (staging)
+
+- Merge pull request #48 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@9b12d9aad2fb)
+- Images and rollback: [releases/history/staging/oan-campaigns-gateway.md](releases/history/staging/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-staging.18 (staging)
+
+- Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad)
+- Images and rollback: [releases/history/staging/oan-campaigns-service.md](releases/history/staging/oan-campaigns-service.md)
+
+## 2026-12-27
+
+### oan-a2c-gateway 0.0.1-staging.36 (staging)
+
+- Merge pull request #318 from arnavam/promote/develop-to-staging-auth-69 (Centre-for-Open-Societal-Systems/oan_a2c_service@ae9b698c86be)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.36 (staging)
+
+- Merge pull request #317 from arnavam/chore/rebuild-with-auth-69 (Centre-for-Open-Societal-Systems/oan_a2c_service@6e84bde25a48)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-27
+
+### oan-grievance-gateway 0.0.1-staging.39 (staging)
+
+- Merge pull request #237 from arnavam/promote/develop-to-staging-20261227-internal-files (Centre-for-Open-Societal-Systems/oan_grievance_service@a3f0449fd23c)
+- Images and rollback: [releases/history/staging/oan-grievance-gateway.md](releases/history/staging/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-staging.39 (staging)
+
+- Merge pull request #236 from arnavam/fix/hide-internal-files-by-id (Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc)
+- Images and rollback: [releases/history/staging/oan-grievance-service.md](releases/history/staging/oan-grievance-service.md)
+
+## 2026-12-27
+
+### oan-a2c-service 0.0.1-develop.167 (develop)
+
+- Merge pull request #317 from arnavam/chore/rebuild-with-auth-69 (Centre-for-Open-Societal-Systems/oan_a2c_service@6e84bde25a48)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-27
+
+### oan-campaigns-gateway 0.0.0-develop.43 (develop)
+
+- Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad)
+- Images and rollback: [releases/history/develop/oan-campaigns-gateway.md](releases/history/develop/oan-campaigns-gateway.md)
+
+### oan-campaigns-service 0.0.0-develop.43 (develop)
+
+- Merge pull request #47 from arnavam/fix/registry-area-level-mnemonic (Centre-for-Open-Societal-Systems/oan_campaign_manager_service@609d069ad8ad)
+- Images and rollback: [releases/history/develop/oan-campaigns-service.md](releases/history/develop/oan-campaigns-service.md)
+
+## 2026-12-27
+
+### oan-grievance-gateway 0.0.1-develop.178 (develop)
+
+- Merge pull request #236 from arnavam/fix/hide-internal-files-by-id (Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.178 (develop)
+
+- Merge pull request #236 from arnavam/fix/hide-internal-files-by-id (Centre-for-Open-Societal-Systems/oan_grievance_service@ca7160dc51dc)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2026-12-27
+
+### openg2p-da-registry 1.0.3-develop.43 (develop)
+
+- Show Ethiopian dates beside Gregorian DA dates (#137) (Centre-for-Open-Societal-Systems/da-registry@a8bee008775a)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-27
+
+### openg2p-cropsown-registry 1.0.21-develop.142 (develop)
+
+- chore: bump release version to 1.0.21 (Centre-for-Open-Societal-Systems/cropsown-regsitry@7a234b34d775)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-27
+
+### openg2p-farmer-registry 1.0.15-develop.196 (develop)
+
+- chore: bump release version to 1.0.15 (Centre-for-Open-Societal-Systems/farmer-registry@48d92a958fad)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
 ## 2026-12-27
 
 ### openg2p-cropsown-registry 1.0.20-develop.138 (develop)

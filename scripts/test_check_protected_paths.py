@@ -70,6 +70,16 @@ class ProtectedPathsTest(unittest.TestCase):
         after = self.commit('oan-chart-publisher', {'repository/develop/x-0.0.0-develop.5.tgz': 'archive'})
         self.assertEqual(self.run_check('--range', f'{before}..{after}'), 0)
 
+    def test_channel_publisher_may_add_a_main_archive(self):
+        before = self.git('rev-parse', 'HEAD')
+        after = self.commit('oan-chart-publisher', {'repository/main/x-1.0.15-main.3.tgz': 'archive'})
+        self.assertEqual(self.run_check('--range', f'{before}..{after}'), 0)
+
+    def test_channel_publisher_may_add_an_open_agri_stack_archive(self):
+        before = self.git('rev-parse', 'HEAD')
+        after = self.commit('oan-chart-publisher', {'repository/agristack/x-1.0.15-agristack.37.tgz': 'archive'})
+        self.assertEqual(self.run_check('--range', f'{before}..{after}'), 0)
+
     def test_channel_publisher_may_not_replace_an_archive(self):
         self.commit('oan-chart-publisher', {'repository/release/x-1.0.0.tgz': 'archive'})
         before = self.git('rev-parse', 'HEAD')
