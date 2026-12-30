@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-app-ui 0.0.1-develop.148 (develop)
+
+- Merge pull request #209 from VSV-Coders/feat/intake-surveyor-read-only (Centre-for-Open-Societal-Systems/oan_da_app_ui@27b306571eb5)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-30
+
 ### oan-a2c-ui 0.0.1-staging.28 (staging)
 
 - Merge pull request #255 from arnavam/fix/rename-dev-agent-login-role (Centre-for-Open-Societal-Systems/oan_a2c_ui@7fb416acca5a)

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.148
+
+<!-- source-commit: 27b306571eb5e008ad38fafa5a0c2d3d71961367 version: 0.0.1-develop.148 -->
+Published 2026-12-30. Archive SHA-256 `84a3451fa8aa0078fdcc251eca49530c2bf7a0a9d0ce6e12eeb123dd41083fe5`.
+
+- Change: Merge pull request #209 from VSV-Coders/feat/intake-surveyor-read-only
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@27b306571eb5](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/27b306571eb5e008ad38fafa5a0c2d3d71961367)
+- Changes since 0.0.1-develop.147: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/6f8cfea92add1d4bd2180add5695a02266baba62...27b306571eb5e008ad38fafa5a0c2d3d71961367
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.148` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.148.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.147
 
 <!-- source-commit: 6f8cfea92add1d4bd2180add5695a02266baba62 version: 0.0.1-develop.147 -->
