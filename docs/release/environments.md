@@ -124,7 +124,7 @@ the branches `dev`, `main`, `develop` and `staging`. Deploy stages run on the ag
 | Registry dashboards | inside the registry jobs on New Dev (`ci/dashboard/deploy-ui.sh`) | New Dev | staging script `scripts/ci/deliver_staging_dashboards.sh` | - |
 | Farmer connector on staging | script `scripts/ci/deliver_staging_farmer_connector.sh` | - | staging | - |
 | Commons services | `ci/jenkins/staging-commons.Jenkinsfile` on `main` (Jenkins job `Helm-and-Data/oan-helm-staging-commons`, defined in `ci/jenkins/jobs/oan-helm-staging-commons.xml` and created by `ci/jenkins/apply-job.sh`; until it exists, Commons upgrades are by hand: the last were services revision 20 = 1.0.0-dev.41 and base revision 9 on 12 Nov 2026) | - | staging, release `commons-services`, namespace `commons`, through `scripts/ci/deliver_staging_commons.sh` | `staging-commons-deployer-kubeconfig` (ServiceAccount `commons/commons-deployer`, `environments/staging/rbac/commons-deployer-rbac.yaml`); `staging-commons-secret-values` |
-| Commons services, ODK bootstrap and OAN Messaging on New Dev | `ci/jenkins/dev-commons.Jenkinsfile` on `main` (Jenkins job `Helm-and-Data/oan-helm-dev-commons`, defined in `ci/jenkins/jobs/oan-helm-dev-commons.xml` and created by `ci/jenkins/apply-job.sh`; until it exists, New Dev Commons upgrades are by hand: the last was services revision 45 = 1.0.0-dev.41 on 16 Nov 2026) | New Dev, releases `commons-services`, `odk-bootstrap` and `oan-messaging`, namespace `commons`, through `scripts/ci/deliver_dev_commons.sh`, `scripts/ci/deliver_dev_odk_bootstrap.sh` and `scripts/ci/deliver_dev_oan_messaging.sh` | - | `dev-commons-deployer-kubeconfig` (ServiceAccount `commons/commons-deployer` on New Dev, `environments/dev/rbac/commons-deployer-rbac.yaml`); `dev-commons-secret-values` |
+| Commons services, ODK bootstrap, oan-dashboards and OAN Messaging on New Dev | `ci/jenkins/dev-commons.Jenkinsfile` on `main` (Jenkins job `Helm-and-Data/oan-helm-dev-commons`, defined in `ci/jenkins/jobs/oan-helm-dev-commons.xml` and created by `ci/jenkins/apply-job.sh`; until it exists, New Dev Commons upgrades are by hand: the last was services revision 45 = 1.0.0-dev.41 on 16 Nov 2026) | New Dev, releases `commons-services`, `odk-bootstrap`, `oan-dashboards` and `oan-messaging`, namespace `commons`, through `scripts/ci/deliver_dev_commons.sh`, `scripts/ci/deliver_dev_odk_bootstrap.sh`, `scripts/ci/deliver_dev_oan_dashboards.sh` and `scripts/ci/deliver_dev_oan_messaging.sh` | - | `dev-commons-deployer-kubeconfig` (ServiceAccount `commons/commons-deployer` on New Dev, `environments/dev/rbac/commons-deployer-rbac.yaml`); `dev-commons-secret-values` |
 | Leads API and telephony on oan_dev (10.0.1.131) | `Jenkinsfile` of Centre-for-Open-Societal-Systems/leads-api (multibranch job `oan-package/leads-api`, branch `dev`: every build, leads namespace only), stage `Deploy (Helm → leads namespace)`; other branches opt in with the build parameter `DEPLOY_LEADS_NS`; Helm runs on `oan-ci-deploy` through `ci/deploy-leads-helm.sh` | oan_dev, release `leads-api` (leads-api + telephony subchart), namespace `leads` | - (staging leads-api is ArgoCD, oan-kustomize overlay `staging`, namespace `platform`) | `oan-dev-kubeconfig` (ServiceAccount `a2c/jenkins-a2c-deployer`, `admin` in `leads` through `deployNamespaces` in `environments/dev/values/oan-cluster-access.yaml`); `dev-leads-secret-values` |
 
 ### Commons base on staging
@@ -214,9 +214,12 @@ Every build of `main` runs, in job `oan-helm-dev-commons`:
    `environments/dev/commons-services.retired-keys` and the New Dev record `commons-services-delivery`.
 2. `scripts/ci/deliver_dev_odk_bootstrap.sh`: `addons/odk-bootstrap` with `environments/dev/values/odk-bootstrap.yaml`,
    record `odk-bootstrap-delivery`. Its hook Job keeps each registry's ODK test-submitter token in a Secret in `commons`.
+3. `scripts/ci/deliver_dev_oan_dashboards.sh`: `addons/oan-dashboards` with `environments/dev/values/oan-dashboards.yaml`,
+   record `oan-dashboards-delivery`.
+4. `scripts/ci/deliver_dev_oan_messaging.sh`: `addons/oan-messaging` with `environments/dev/values/oan-messaging.yaml`,
+   record `oan-messaging-delivery`.
 
-New Dev's Commons base release (`commons`) and `oan-dashboards` stay out of the job: they have no New Dev values in
-git.
+New Dev's Commons base release (`commons`) stays out of the job: it has no New Dev values in git.
 
 **New Dev follows the newest commons-services release by itself.** The release workflow's step
 `scripts/ci/pin_dev_chart.py` writes the released chart into `environments/dev/commons-services.chart` in the same
