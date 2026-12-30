@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.18-develop.228 (develop)
+
+- Show the date message when Save is clicked from the box (#610) (Centre-for-Open-Societal-Systems/farmer-registry@b945972ffcae)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### oan-da-app-ui 0.0.1-develop.149 (develop)
 
 - Merge pull request #210 from VSV-Coders/fix/ati-theme-alignment (Centre-for-Open-Societal-Systems/oan_da_app_ui@348962ef2f58)
