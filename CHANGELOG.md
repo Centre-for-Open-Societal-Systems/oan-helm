@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.5-develop.57 (develop)
+
+- Show the date message when Save is clicked from the box (#152) (Centre-for-Open-Societal-Systems/da-registry@ca146443eab2)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### oan-da-app-ui 0.0.1-develop.148 (develop)
 
 - Merge pull request #209 from VSV-Coders/feat/intake-surveyor-read-only (Centre-for-Open-Societal-Systems/oan_da_app_ui@27b306571eb5)
