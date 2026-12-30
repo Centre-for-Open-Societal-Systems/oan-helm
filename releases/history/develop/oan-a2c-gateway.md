@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.188
+
+<!-- source-commit: ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd version: 0.0.1-develop.188 -->
+Published 2026-12-30. Archive SHA-256 `117061dc63c4ff5a04e1575d8f5b691b46a682cfa04ffc863d0316d99413c66a`.
+
+- Change: feat(leads): allow helpdesk to mark warned leads as Duplicate (#348)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@ee7e7fe1bf4d](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd)
+- Changes since 0.0.1-develop.182: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0edf999d0b3b8c88519c503be3d3d951d81cc7d0...ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.188.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.182
 
 <!-- source-commit: 0edf999d0b3b8c88519c503be3d3d951d81cc7d0 version: 0.0.1-develop.182 -->

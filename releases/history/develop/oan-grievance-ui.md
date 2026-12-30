@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.110
+
+<!-- source-commit: 67a433eefc7e890818de36d817d254e7ab43c597 version: 0.0.1-develop.110 -->
+Published 2026-12-30. Archive SHA-256 `1a355aa49ce70dd5e3539c611c13f5f861c4963927f3639650ad83062d5ce4eb`.
+
+- Change: Merge pull request #151 from apoorvanengineer-cpu/feature/responsive-ui
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@67a433eefc7e](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/67a433eefc7e890818de36d817d254e7ab43c597)
+- Changes since 0.0.1-develop.109: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/c4ee1c06a5ee8b6a4750cb0461a007691ad0fdbc...67a433eefc7e890818de36d817d254e7ab43c597
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-develop.110` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-ui-0.0.1-develop.110.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.109
 
 <!-- source-commit: c4ee1c06a5ee8b6a4750cb0461a007691ad0fdbc version: 0.0.1-develop.109 -->

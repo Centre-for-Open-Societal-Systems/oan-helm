@@ -10,6 +10,23 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-grievance-ui 0.0.1-develop.110 (develop)
+
+- Merge pull request #151 from apoorvanengineer-cpu/feature/responsive-ui (Centre-for-Open-Societal-Systems/oan_grievance_ui@67a433eefc7e)
+- Images and rollback: [releases/history/develop/oan-grievance-ui.md](releases/history/develop/oan-grievance-ui.md)
+
+### oan-a2c-gateway 0.0.1-develop.188 (develop)
+
+- feat(leads): allow helpdesk to mark warned leads as Duplicate (#348) (Centre-for-Open-Societal-Systems/oan_a2c_service@ee7e7fe1bf4d)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.188 (develop)
+
+- feat(leads): allow helpdesk to mark warned leads as Duplicate (#348) (Centre-for-Open-Societal-Systems/oan_a2c_service@ee7e7fe1bf4d)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### oan-da-services 0.0.11-develop.182 (develop)
 
 - Merge pull request #255 from arnavam/feat/charts-visits-iam-auth (Centre-for-Open-Societal-Systems/oan_da_app_services@9c2912e3c919)
