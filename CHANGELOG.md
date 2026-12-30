@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-livestock-registry 1.0.6-develop.87 (develop)
+
+- Livestock: remove the Audit tab (#361) (Centre-for-Open-Societal-Systems/livestock-registry@b4b8afdf95a0)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-service 0.0.1-develop.184 (develop)
 
 - fix(leads): handle duplicate leads during consent verification (#344) (Centre-for-Open-Societal-Systems/oan_a2c_service@ba00e845daa8)
