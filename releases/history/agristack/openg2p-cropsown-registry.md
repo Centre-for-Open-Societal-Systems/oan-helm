@@ -2,6 +2,34 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 1.0.26-agristack.5
+
+<!-- source-commit: b8e656493ada78caa61194452f972363a9b8eac5 version: 1.0.26-agristack.5 -->
+Published 2026-12-30. Archive SHA-256 `cf5dc6ca8d203bb2ddc349fc6a4967c4950cc660248c30b58cf3ec05cb619738`.
+
+- Change: Enter sample farmers who are not in the Farmer register yet by FAN (#605)
+- Source: [Centre-for-Open-Societal-Systems/cropsown-regsitry@b8e656493ada](https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/commit/b8e656493ada78caa61194452f972363a9b8eac5)
+- Changes since 1.0.26-agristack.4: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry/compare/870c96c07960482c48bc9f497eef13c15f971678...b8e656493ada78caa61194452f972363a9b8eac5
+
+| Values path | Image |
+| --- | --- |
+| `registry.staffApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/staff-api-1.3.2:1.0.26-agristack.5@sha256:5be2da95e07d68da6a7142010428742e73fc03a4dbdb6e4743e8a1a36bcb24f7` |
+| `registry.partnerApi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/partner-api-1.3.2:1.0.26-agristack.5@sha256:73b5d6ed120ddf9e49647d7de352f53a5c74345dd5a39a21dfb576bdfaaf4baa` |
+| `registry.celeryWorker.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/celery-1.3.2:1.0.26-agristack.5@sha256:3809b10fb6a92791673ea05017f4a5f01d2ef2dbb6bc912f6bb1f2f4c39f85ad` |
+| `registry.celeryBeat.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/celery-1.3.2:1.0.26-agristack.5@sha256:3809b10fb6a92791673ea05017f4a5f01d2ef2dbb6bc912f6bb1f2f4c39f85ad` |
+| `registry.dbSeed.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/db-seed-1.3.2:1.0.26-agristack.5@sha256:179f36fa724ecfbf8addbc82f703466a99d332a89b01fb41f1cdd4ee3cc36bb6` |
+| `registry.staffUi.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/staff-ui-1.3.2:1.0.26-agristack.5@sha256:59b716f4bcb280fb3311ca35c0edb6e4612d0d1d4a9924284ff45fe9cf770684` |
+| `registry.sanity.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/cropsown-registry/sanity-tests-1.3.2:1.0.26-agristack.5@sha256:dc3657742b7629d1511697759d3dce7f04da3e43d269ebf6ba95c5c442c733b1` |
+| `dashboardApi.image` | `eoan/cropsown-registry/dashboard-api:0.0.0-develop` |
+
+This chart is not for New Dev, staging or ATI; use the values file from the Open Agri Stack server.
+
+Return to this version:
+
+```sh
+helm upgrade cropsown-registry https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/agristack/openg2p-cropsown-registry-1.0.26-agristack.5.tgz -n agristack --reset-values -f <values file of the Open Agri Stack server> --wait --timeout 15m
+```
+
 ## 1.0.26-agristack.4
 
 <!-- source-commit: 870c96c07960482c48bc9f497eef13c15f971678 version: 1.0.26-agristack.4 -->

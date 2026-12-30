@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-cropsown-registry 1.0.26-agristack.5 (agristack)
+
+- Enter sample farmers who are not in the Farmer register yet by FAN (#605) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b8e656493ada)
+- Images and rollback: [releases/history/agristack/openg2p-cropsown-registry.md](releases/history/agristack/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-service 0.0.1-develop.180 (develop)
 
 - fix(consent): open a new OTP request when the selected fields, purpose or validity change (A2C-661) (#340) (Centre-for-Open-Societal-Systems/oan_a2c_service@ec71f86600f3)
