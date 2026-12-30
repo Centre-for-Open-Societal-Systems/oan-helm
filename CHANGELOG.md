@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.18-develop.231 (develop)
+
+- Say in plain words why an imported row is refused (#614) (Centre-for-Open-Societal-Systems/farmer-registry@3ff8faa00f46)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.18-staging.40 (staging)
 
 - Keep every key of a date typed after the date message (#612) (Centre-for-Open-Societal-Systems/farmer-registry@bac293306edd)
