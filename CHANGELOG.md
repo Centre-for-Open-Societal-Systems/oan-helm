@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-30
+
+### openg2p-farmer-registry 1.0.17-staging.37 (staging)
+
+- chore: bump release version to 1.0.17 (Centre-for-Open-Societal-Systems/farmer-registry@f750bd953d89)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
 ## 2026-12-29
 
 ### openg2p-farmer-registry 1.0.17-develop.214 (develop)
