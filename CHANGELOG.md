@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.17-develop.226 (develop)
+
+- Say that an empty land kebele is required (#608) (Centre-for-Open-Societal-Systems/farmer-registry@77f7cbaf1831)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### oan-da-services 0.0.11-develop.179 (develop)
 
 - Merge pull request #252 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@4c4dac27a265)
