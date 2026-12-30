@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-gateway 0.0.1-develop.182 (develop)
+
+- feat(loans): allow moves among Submitted, In Review, Approved and return allowed_stages (#338) (Centre-for-Open-Societal-Systems/oan_a2c_service@0edf999d0b3b)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.182 (develop)
+
+- feat(loans): allow moves among Submitted, In Review, Approved and return allowed_stages (#338) (Centre-for-Open-Societal-Systems/oan_a2c_service@0edf999d0b3b)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### oan-a2c-ui 0.0.1-develop.96 (develop)
 
 - Merge pull request #246 from arnavam/fix/a2c-661-hide-resend (Centre-for-Open-Societal-Systems/oan_a2c_ui@e462f05f7d1e)

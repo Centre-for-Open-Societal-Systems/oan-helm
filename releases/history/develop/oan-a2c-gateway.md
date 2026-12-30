@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.182
+
+<!-- source-commit: 0edf999d0b3b8c88519c503be3d3d951d81cc7d0 version: 0.0.1-develop.182 -->
+Published 2026-12-30. Archive SHA-256 `c5cbf2090c3aaf2660bb4be91581dd54947f458a24e39b1a3fc49ccdb00233e6`.
+
+- Change: feat(loans): allow moves among Submitted, In Review, Approved and return allowed_stages (#338)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@0edf999d0b3b](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/0edf999d0b3b8c88519c503be3d3d951d81cc7d0)
+- Changes since 0.0.1-develop.181: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/c06ff1586c90c3989b2fcd7ce494dc3fc57167de...0edf999d0b3b8c88519c503be3d3d951d81cc7d0
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.182.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.181
 
 <!-- source-commit: c06ff1586c90c3989b2fcd7ce494dc3fc57167de version: 0.0.1-develop.181 -->
