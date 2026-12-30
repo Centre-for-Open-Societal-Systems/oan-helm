@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-reports-central 0.0.0-develop.26 (develop)
+
+- feat(dev): send the service account token to DA services (#15) (Centre-for-Open-Societal-Systems/OAN_Reports_Central@f9937ba4f159)
+- Images and rollback: [releases/history/develop/oan-reports-central.md](releases/history/develop/oan-reports-central.md)
+
+## 2026-12-30
+
 ### openg2p-livestock-registry 1.0.6-develop.88 (develop)
 
 - Say in plain words why an imported row is refused (#413) (Centre-for-Open-Societal-Systems/livestock-registry@ffd6a75d5acb)
