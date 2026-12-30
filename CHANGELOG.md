@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.17-develop.219 (develop)
+
+- Dates: keep the typed year, and one message for a date outside the range (#602) (Centre-for-Open-Societal-Systems/farmer-registry@bfcbf1e39b00)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-ui 0.0.1-develop.97 (develop)
 
 - Merge pull request #248 from arnavam/feat/backend-allowed-loan-stages (Centre-for-Open-Societal-Systems/oan_a2c_ui@679ec48f419c)
