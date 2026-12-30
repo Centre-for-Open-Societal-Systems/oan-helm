@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-ui 0.0.1-develop.98 (develop)
+
+- Merge pull request #247 from arnavam/fix/lead-assignment-403-message (Centre-for-Open-Societal-Systems/oan_a2c_ui@a20747a83e64)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-30
+
 ### oan-a2c-gateway 0.0.1-staging.45 (staging)
 
 - release: verified-lead webhook rules and backward loan stage moves (#343) (Centre-for-Open-Societal-Systems/oan_a2c_service@bc4210e09f33)
