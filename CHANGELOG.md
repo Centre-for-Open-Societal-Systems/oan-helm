@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.5-develop.58 (develop)
+
+- Keep every key of a date typed after the date message (#154) (Centre-for-Open-Societal-Systems/da-registry@1b71edbc352c)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.18-develop.229 (develop)
 
 - Align livestock Ethiopian date label (#613) (Centre-for-Open-Societal-Systems/farmer-registry@c1a733aaa3da)
