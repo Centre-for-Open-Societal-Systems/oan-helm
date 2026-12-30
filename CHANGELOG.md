@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-cropsown-registry 1.0.28-develop.185 (develop)
+
+- Keep the second click after a half typed date in an empty field (#613) (Centre-for-Open-Societal-Systems/cropsown-regsitry@e038203b88ac)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-service 0.0.1-develop.185 (develop)
 
 - fix(webhook): refuse farmer and lead mismatches as Invalid (#345) (Centre-for-Open-Societal-Systems/oan_a2c_service@98eee62d3d8b)
