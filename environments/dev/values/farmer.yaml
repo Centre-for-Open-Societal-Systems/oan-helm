@@ -37,11 +37,13 @@ global:
   staffPortalBaseUrl: https://farmer-registry.development.oanstaging.com
   idGeneratorHostname: idgenerator-farmer.development.oanstaging.com
 registry:
+  # The deployment waits up to 20 minutes for the setup jobs, so finished jobs stay for 30 minutes.
   keycloak-init:
+    job:
+      ttlSecondsAfterFinished: 1800
     keycloak:
       url: http://commons-keycloak.commons.svc.cluster.local:80
   postgres-init:
-    # Keep completed database init jobs visible through the deployment wait.
     job:
       ttlSecondsAfterFinished: 1800
     postgresql:
