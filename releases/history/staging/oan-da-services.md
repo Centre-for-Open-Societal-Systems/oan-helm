@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-staging.42
+
+<!-- source-commit: 9c2912e3c91935e9c34b487e11efbce16905ae04 version: 0.0.11-staging.42 -->
+Published 2026-12-30. Archive SHA-256 `883166cf2a65019bc5e1e5d5137a7d93f208ea2583490d89d7eae83d953dfdb9`.
+
+- Change: Merge pull request #255 from arnavam/feat/charts-visits-iam-auth
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@9c2912e3c919](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/9c2912e3c91935e9c34b487e11efbce16905ae04)
+- Changes since 0.0.11-staging.41: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/ad5c4c12cc2f97f59305a822726100e6d30ff3b2...9c2912e3c91935e9c34b487e11efbce16905ae04
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-staging.42` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-0.0.11-staging.42.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-staging.41
 
 <!-- source-commit: ad5c4c12cc2f97f59305a822726100e6d30ff3b2 version: 0.0.11-staging.41 -->

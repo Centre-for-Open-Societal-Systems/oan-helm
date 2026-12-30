@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-services 0.0.11-staging.42 (staging)
+
+- Merge pull request #255 from arnavam/feat/charts-visits-iam-auth (Centre-for-Open-Societal-Systems/oan_da_app_services@9c2912e3c919)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.42 (staging)
+
+- Merge pull request #256 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@b564ad411009)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-30
+
 ### openg2p-livestock-registry 1.0.5-agristack.11 (agristack)
 
 - Let a partner search Livestock by the farmer's ID (#411) (Centre-for-Open-Societal-Systems/livestock-registry@24debbc14801)
