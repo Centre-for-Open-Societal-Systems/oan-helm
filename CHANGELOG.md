@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.4-develop.54 (develop)
+
+- Keep the second click after a half typed date in an empty field (#149) (Centre-for-Open-Societal-Systems/da-registry@045a01ccc96d)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### oan-da-services 0.0.11-develop.178 (develop)
 
 - Merge pull request #251 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@4ec31642cb5a)
