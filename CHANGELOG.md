@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-services 0.0.11-develop.181 (develop)
+
+- Merge pull request #234 from arnavam/fix/frappe-service-no-xtrace (Centre-for-Open-Societal-Systems/oan_da_app_services@bb4e3f9e9cdb)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-30
+
 ### oan-da-services 0.0.11-develop.180 (develop)
 
 - Merge pull request #214 from arnavam/ci/migrate-to-app-chart (Centre-for-Open-Societal-Systems/oan_da_app_services@75247a5faa5f)

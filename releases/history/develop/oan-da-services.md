@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.181
+
+<!-- source-commit: bb4e3f9e9cdb3171f745ad4a31b2a6e4f5da30c8 version: 0.0.11-develop.181 -->
+Published 2026-12-30. Archive SHA-256 `b6fe19dd400d7d81059c56479ec44bf12b98cbb0d5285c8d0df37df447b9aea8`.
+
+- Change: Merge pull request #234 from arnavam/fix/frappe-service-no-xtrace
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@bb4e3f9e9cdb](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/bb4e3f9e9cdb3171f745ad4a31b2a6e4f5da30c8)
+- Changes since 0.0.11-develop.180: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/75247a5faa5f7b4d844911e3757dee45abe7c2be...bb4e3f9e9cdb3171f745ad4a31b2a6e4f5da30c8
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.181` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.181.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.180
 
 <!-- source-commit: 75247a5faa5f7b4d844911e3757dee45abe7c2be version: 0.0.11-develop.180 -->
