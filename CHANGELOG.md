@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.17-develop.225 (develop)
+
+- Keep the second click after a half typed date in an empty field (#606) (Centre-for-Open-Societal-Systems/farmer-registry@b717868f302c)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### oan-da-app-ui 0.0.1-develop.147 (develop)
 
 - Merge pull request #207 from VSV-Coders/feat/intake-surveyor-read-only (Centre-for-Open-Societal-Systems/oan_da_app_ui@6f8cfea92add)
