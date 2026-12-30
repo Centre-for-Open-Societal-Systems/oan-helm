@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-app-ui 0.0.1-develop.149 (develop)
+
+- Merge pull request #210 from VSV-Coders/fix/ati-theme-alignment (Centre-for-Open-Societal-Systems/oan_da_app_ui@348962ef2f58)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-30
+
 ### openg2p-da-registry 1.0.5-develop.57 (develop)
 
 - Show the date message when Save is clicked from the box (#152) (Centre-for-Open-Societal-Systems/da-registry@ca146443eab2)
