@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.103
+
+<!-- source-commit: 7fb416acca5aded18807414aedc199e5c206b01a version: 0.0.1-develop.103 -->
+Published 2026-12-30. Archive SHA-256 `0b826b7a202d4875b7a842a51c05089439f42f7a7a9afd96abf3462e2a2d355a`.
+
+- Change: Merge pull request #255 from arnavam/fix/rename-dev-agent-login-role
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@7fb416acca5a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/7fb416acca5aded18807414aedc199e5c206b01a)
+- Changes since 0.0.1-develop.102: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ecec20b4fe9223cec594a326cb8614afba45abeb...7fb416acca5aded18807414aedc199e5c206b01a
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.103` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.103.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.102
 
 <!-- source-commit: ecec20b4fe9223cec594a326cb8614afba45abeb version: 0.0.1-develop.102 -->
