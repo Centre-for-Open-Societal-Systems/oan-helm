@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.6-develop.62 (develop)
+
+- Show the month and year of birth when there is no full date (#159) (Centre-for-Open-Societal-Systems/da-registry@d79577225be9)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### openg2p-da-registry 1.0.6-develop.61 (develop)
 
 - Keep the date rules with the newer widget package (#157) (Centre-for-Open-Societal-Systems/da-registry@5b6f728ff954)
