@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### frappe-service 0.0.0-develop.61 (develop)
+
+- No description recorded. (unknown source@unknown)
+- Images and rollback: [releases/history/develop/frappe-service.md](releases/history/develop/frappe-service.md)
+
+## 2026-12-30
+
 ### oan-a2c-service 0.0.1-develop.186 (develop)
 
 - feat(leads): expose duplicate_of, is_terminal, and duplicate warning on lead reads (#346) (Centre-for-Open-Societal-Systems/oan_a2c_service@a70dd4183fbc)
