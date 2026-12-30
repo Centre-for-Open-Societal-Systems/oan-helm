@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-service 0.0.1-develop.184 (develop)
+
+- fix(leads): handle duplicate leads during consent verification (#344) (Centre-for-Open-Societal-Systems/oan_a2c_service@ba00e845daa8)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### openg2p-da-registry 1.0.4-develop.54 (develop)
 
 - Keep the second click after a half typed date in an empty field (#149) (Centre-for-Open-Societal-Systems/da-registry@045a01ccc96d)

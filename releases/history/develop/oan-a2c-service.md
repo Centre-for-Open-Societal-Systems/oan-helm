@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.184
+
+<!-- source-commit: ba00e845daa80f2f41725cb0a56393c296f7b685 version: 0.0.1-develop.184 -->
+Published 2026-12-30. Archive SHA-256 `065e28c65addb4960407894270680efa0cb4440b03b34bd0336364cac9d7479e`.
+
+- Change: fix(leads): handle duplicate leads during consent verification (#344)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@ba00e845daa8](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/ba00e845daa80f2f41725cb0a56393c296f7b685)
+- Changes since 0.0.1-develop.183: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/517330fa9612073f520cdab8f5f3663f6785d19d...ba00e845daa80f2f41725cb0a56393c296f7b685
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.184` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.184.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.183
 
 <!-- source-commit: 517330fa9612073f520cdab8f5f3663f6785d19d version: 0.0.1-develop.183 -->
