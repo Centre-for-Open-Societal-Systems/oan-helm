@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-gateway 0.0.1-staging.44 (staging)
+
+- Merge pull request #339 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@491bcf2bc455)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.44 (staging)
+
+- fix(consent): open a new OTP request when the selected fields, purpose or validity change (A2C-661) (#340) (Centre-for-Open-Societal-Systems/oan_a2c_service@ec71f86600f3)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### oan-a2c-ui 0.0.1-develop.95 (develop)
 
 - Merge pull request #249 from pavanns/feat/uat-release-candidate (Centre-for-Open-Societal-Systems/oan_a2c_ui@ab7a094acc08)

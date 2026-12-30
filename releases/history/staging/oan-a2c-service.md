@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.44
+
+<!-- source-commit: ec71f86600f3cce7e5e5b42549701ca4fbb9150a version: 0.0.1-staging.44 -->
+Published 2026-12-30. Archive SHA-256 `adf090ca93c527546b333cf4e5740cd801c4f06265083a1879ccc9129c9674fc`.
+
+- Change: fix(consent): open a new OTP request when the selected fields, purpose or validity change (A2C-661) (#340)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@ec71f86600f3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/ec71f86600f3cce7e5e5b42549701ca4fbb9150a)
+- Changes since 0.0.1-staging.43: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0633b719143c41b2838c035f51dd0609887e05be...ec71f86600f3cce7e5e5b42549701ca4fbb9150a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.44` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.44.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.43
 
 <!-- source-commit: 0633b719143c41b2838c035f51dd0609887e05be version: 0.0.1-staging.43 -->
