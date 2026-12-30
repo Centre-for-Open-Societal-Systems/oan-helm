@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.28
+
+<!-- source-commit: 7fb416acca5aded18807414aedc199e5c206b01a version: 0.0.1-staging.28 -->
+Published 2026-12-30. Archive SHA-256 `841264c2dd4d764c335f2ca6850e44c5497fbee94599d89d5c03beb8dd976d8e`.
+
+- Change: Merge pull request #255 from arnavam/fix/rename-dev-agent-login-role
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@7fb416acca5a](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/7fb416acca5aded18807414aedc199e5c206b01a)
+- Changes since 0.0.1-staging.27: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/ecec20b4fe9223cec594a326cb8614afba45abeb...7fb416acca5aded18807414aedc199e5c206b01a
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.28` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.28.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.27
 
 <!-- source-commit: ecec20b4fe9223cec594a326cb8614afba45abeb version: 0.0.1-staging.27 -->

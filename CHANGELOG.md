@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-ui 0.0.1-staging.28 (staging)
+
+- Merge pull request #255 from arnavam/fix/rename-dev-agent-login-role (Centre-for-Open-Societal-Systems/oan_a2c_ui@7fb416acca5a)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+### openg2p-farmer-registry 1.0.18-staging.39 (staging)
+
+- chore: bump release version to 1.0.18 (Centre-for-Open-Societal-Systems/farmer-registry@4430a57c786e)
+- Images and rollback: [releases/history/staging/openg2p-farmer-registry.md](releases/history/staging/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-ui 0.0.1-develop.103 (develop)
 
 - Merge pull request #255 from arnavam/fix/rename-dev-agent-login-role (Centre-for-Open-Societal-Systems/oan_a2c_ui@7fb416acca5a)
