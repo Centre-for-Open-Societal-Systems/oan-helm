@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-farmer-registry 1.0.17-develop.222 (develop)
+
+- Dates: never save a mixture of a stored and an unfinished date (#605) (Centre-for-Open-Societal-Systems/farmer-registry@930a2d46180e)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-30
+
 ### openg2p-da-registry 1.0.4-develop.53 (develop)
 
 - Dates: never save a mixture of a stored and an unfinished date (#147) (Centre-for-Open-Societal-Systems/da-registry@c821c07407ff)
