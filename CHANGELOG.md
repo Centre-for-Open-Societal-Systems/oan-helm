@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-service 0.0.1-develop.180 (develop)
+
+- fix(consent): open a new OTP request when the selected fields, purpose or validity change (A2C-661) (#340) (Centre-for-Open-Societal-Systems/oan_a2c_service@ec71f86600f3)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### oan-a2c-service 0.0.1-develop.179 (develop)
 
 - ci(uat): publish main as a release candidate and point UAT at it (#341) (Centre-for-Open-Societal-Systems/oan_a2c_service@e2e9d5fbfe00)

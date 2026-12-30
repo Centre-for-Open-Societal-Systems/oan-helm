@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.180
+
+<!-- source-commit: ec71f86600f3cce7e5e5b42549701ca4fbb9150a version: 0.0.1-develop.180 -->
+Published 2026-12-30. Archive SHA-256 `62e8c7dd71d2a031cf055144d54816333c87bfaf650b939600a4f08e70c2995b`.
+
+- Change: fix(consent): open a new OTP request when the selected fields, purpose or validity change (A2C-661) (#340)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@ec71f86600f3](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/ec71f86600f3cce7e5e5b42549701ca4fbb9150a)
+- Changes since 0.0.1-develop.179: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/e2e9d5fbfe0016a89101bb8fa93dc2e2816103e5...ec71f86600f3cce7e5e5b42549701ca4fbb9150a
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.180` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.180.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.179
 
 <!-- source-commit: e2e9d5fbfe0016a89101bb8fa93dc2e2816103e5 version: 0.0.1-develop.179 -->
