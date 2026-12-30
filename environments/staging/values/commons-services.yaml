@@ -340,7 +340,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.14
+        tag: 0.0.0-develop.15
       istio:
         enabled: true
         virtualservice:
@@ -370,7 +370,7 @@ openg2p-consent-manager:
         pullPolicy: Always
         registry: ''
         repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-        tag: 0.0.0-develop.14
+        tag: 0.0.0-develop.15
       istio:
         enabled: true
         virtualservice:
@@ -394,7 +394,7 @@ openg2p-consent-manager:
     image:
       pullPolicy: Always
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
-      tag: 0.0.0-develop.14
+      tag: 0.0.0-develop.15
     envVars:
       # A2C-661: three wrong codes per consent request in total, resends included; the request is
       # then cancelled and A2C rejects the lead. The consent-management code default (config.py) is 6.
