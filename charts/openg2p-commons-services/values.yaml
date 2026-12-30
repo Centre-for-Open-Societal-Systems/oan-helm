@@ -1054,6 +1054,14 @@ keycloak-init:
       - clientId: aggregation-layer-staff
         name: Aggregation API staff reader
         redirectUris: []
+      # DA Services' chart feeders (/api/v1/da-services/charts/*) accept a token carrying this
+      # client's charts:read role (DA Services Settings, Charts Auth Audience). No one signs in
+      # with it: it only holds the role. Created once, as above.
+      - clientId: da-services-dashboard-api
+        name: DA Services dashboard API
+        redirectUris: []
+        clientRoles:
+        - charts:read
       users:
       - username: admin
         email: admin@your.domain.com
@@ -1101,6 +1109,8 @@ keycloak-init:
       # it does not exist yet this is skipped with a message.
       - username: service-account-oan-reports-central
         clientRoleMappings:
+          da-services-dashboard-api:
+          - charts:read
           farmer-registry-dashboard-api:
           - charts:read
           cropsown-registry-dashboard-api:
