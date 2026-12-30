@@ -20,7 +20,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.542569654Z"
+    created: "2026-12-30T00:48:49.70711818Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -70,7 +70,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.527534966Z"
+    created: "2026-12-30T00:48:49.688957921Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -120,7 +120,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.512823047Z"
+    created: "2026-12-30T00:48:49.669807411Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -171,7 +171,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/cropsown-regsitry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.497942714Z"
+    created: "2026-12-30T00:48:49.650674236Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -222,7 +222,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.644629728Z"
+    created: "2026-12-30T00:48:49.829763454Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -273,7 +273,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.628704944Z"
+    created: "2026-12-30T00:48:49.809643937Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -323,7 +323,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.612022629Z"
+    created: "2026-12-30T00:48:49.789934733Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -373,7 +373,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.593840523Z"
+    created: "2026-12-30T00:48:49.769630789Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -423,7 +423,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.577374645Z"
+    created: "2026-12-30T00:48:49.749209227Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -473,7 +473,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.559443447Z"
+    created: "2026-12-30T00:48:49.72812673Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -517,6 +517,56 @@ entries:
       oan.org/promotion-ready: "true"
       oan.org/release-name: livestock-registry
       oan.org/release-namespace: agristack
+      oan.org/source-commit: 2bd99dbfdd2241fd47ef10afdd99d8fec21ef549
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/source-subject: Give approved Livestock records their ID (#406)
+      oan.org/values-overlay: environments/agristack/values/livestock.yaml
+      openg2p.org/add-to-rancher: ""
+      org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    apiVersion: v2
+    appVersion: 1.3.2
+    created: "2026-12-30T00:48:49.99752444Z"
+    dependencies:
+    - alias: registry
+      name: openg2p-registry
+      repository: https://openg2p.github.io/openg2p-helm
+      version: 1.3.2
+    description: OAN Livestock Registry for OpenAgriNet (OAN), developed in OAN repositories;
+      reuses pinned OpenG2P platform templates. Component images have independent
+      versions.
+    digest: 0a3af3d33f7851bf9d944bc208f95c5da10b66dae7fd5422883517316120ac9e
+    home: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    icon: https://openg2p.github.io/openg2p-helm/openg2p-logo.png
+    keywords:
+    - oan
+    - openagrinet
+    - openg2p
+    - registry
+    - livestock-registry
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: openg2p-livestock-registry
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    - https://github.com/Centre-for-Open-Societal-Systems/livestock-registry-dashbaord-api
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_livestock_dashboard
+    - https://github.com/OpenG2P/livestock-registry
+    type: application
+    urls:
+    - openg2p-livestock-registry-1.0.5-agristack.9.tgz
+    version: 1.0.5-agristack.9
+  - annotations:
+      catalog.cattle.io/certified: partner
+      catalog.cattle.io/display-name: OAN Livestock Registry
+      catalog.cattle.io/kube-version: '>=1.23.0-0'
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry/tree/develop/helm/openg2p-livestock-registry
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promotion-ready: "true"
+      oan.org/release-name: livestock-registry
+      oan.org/release-namespace: agristack
       oan.org/source-commit: 3626f5cc4d93c86459de200b762d0fc4aa82bc7a
       oan.org/source-repository: Centre-for-Open-Societal-Systems/livestock-registry
       oan.org/source-subject: Find the sample farmers by FAN instead of FIN (#404)
@@ -525,7 +575,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.764031781Z"
+    created: "2026-12-30T00:48:49.979750244Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -576,7 +626,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.749295256Z"
+    created: "2026-12-30T00:48:49.960885768Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -626,7 +676,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.733705228Z"
+    created: "2026-12-30T00:48:49.94237716Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -676,7 +726,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.718372573Z"
+    created: "2026-12-30T00:48:49.922988864Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -727,7 +777,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.703620746Z"
+    created: "2026-12-30T00:48:49.904484778Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -777,7 +827,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.688709816Z"
+    created: "2026-12-30T00:48:49.885752858Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -827,7 +877,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.673547795Z"
+    created: "2026-12-30T00:48:49.866829826Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -878,7 +928,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/livestock-registry
     apiVersion: v2
     appVersion: 1.3.2
-    created: "2026-12-29T23:25:34.659053985Z"
+    created: "2026-12-30T00:48:49.848863208Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -910,4 +960,4 @@ entries:
     urls:
     - openg2p-livestock-registry-1.0.5-agristack.1.tgz
     version: 1.0.5-agristack.1
-generated: "2026-12-29T23:25:34.481346057Z"
+generated: "2026-12-30T00:48:49.630869475Z"

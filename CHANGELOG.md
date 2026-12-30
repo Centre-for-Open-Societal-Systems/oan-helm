@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-livestock-registry 1.0.5-agristack.9 (agristack)
+
+- Give approved Livestock records their ID (#406) (Centre-for-Open-Societal-Systems/livestock-registry@2bd99dbfdd22)
+- Images and rollback: [releases/history/agristack/openg2p-livestock-registry.md](releases/history/agristack/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.17-develop.216 (develop)
 
 - Merge pull request #601 from simretyibeltal-commits/develop (Centre-for-Open-Societal-Systems/farmer-registry@d8e616b41b42)
