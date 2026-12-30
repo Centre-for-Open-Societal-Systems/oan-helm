@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-ui 0.0.1-develop.99 (develop)
+
+- Merge pull request #250 from apoorvanengineer-cpu/feature/responsive-ui (Centre-for-Open-Societal-Systems/oan_a2c_ui@db44e04f6abf)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-30
+
 ### oan-a2c-ui 0.0.1-develop.98 (develop)
 
 - Merge pull request #247 from arnavam/fix/lead-assignment-403-message (Centre-for-Open-Societal-Systems/oan_a2c_ui@a20747a83e64)
