@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-ui 0.0.1-develop.96 (develop)
+
+- Merge pull request #246 from arnavam/fix/a2c-661-hide-resend (Centre-for-Open-Societal-Systems/oan_a2c_ui@e462f05f7d1e)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+### openg2p-cropsown-registry 1.0.28-develop.181 (develop)
+
+- Show an area sown or harvested above the land area at the field (#609) (Centre-for-Open-Societal-Systems/cropsown-regsitry@e840e22e5702)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-gateway 0.0.1-develop.181 (develop)
 
 - fix(webhook): verified-lead rules, canonical status codes and warnings (#337) (Centre-for-Open-Societal-Systems/oan_a2c_service@c06ff1586c90)
