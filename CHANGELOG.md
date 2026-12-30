@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-livestock-registry 1.0.6-develop.84 (develop)
+
+- Find the sample farmers by FAN instead of FIN (#405) (Centre-for-Open-Societal-Systems/livestock-registry@3de9ca855661)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.17-staging.38 (staging)
 
 - chore: bump release version to 1.0.17 (Centre-for-Open-Societal-Systems/farmer-registry@f750bd953d89)
