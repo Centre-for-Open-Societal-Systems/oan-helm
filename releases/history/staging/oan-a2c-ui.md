@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.27
+
+<!-- source-commit: ecec20b4fe9223cec594a326cb8614afba45abeb version: 0.0.1-staging.27 -->
+Published 2026-12-30. Archive SHA-256 `5d221b89fcc73f742d4b4052d14c9910f29b7aea1a6ec67205394fb2733cc41a`.
+
+- Change: Merge pull request #253 from arnavam/feat/lead-voice-note-card
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@ecec20b4fe92](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/ecec20b4fe9223cec594a326cb8614afba45abeb)
+- Changes since 0.0.1-staging.26: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/f182acf9457506fd7717a4a80e2fc28eaf9d7129...ecec20b4fe9223cec594a326cb8614afba45abeb
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.27` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.27.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.26
 
 <!-- source-commit: f182acf9457506fd7717a4a80e2fc28eaf9d7129 version: 0.0.1-staging.26 -->

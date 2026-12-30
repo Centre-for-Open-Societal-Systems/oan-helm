@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-ui 0.0.1-staging.27 (staging)
+
+- Merge pull request #253 from arnavam/feat/lead-voice-note-card (Centre-for-Open-Societal-Systems/oan_a2c_ui@ecec20b4fe92)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-30
+
 ### oan-a2c-ui 0.0.1-develop.102 (develop)
 
 - Merge pull request #253 from arnavam/feat/lead-voice-note-card (Centre-for-Open-Societal-Systems/oan_a2c_ui@ecec20b4fe92)
