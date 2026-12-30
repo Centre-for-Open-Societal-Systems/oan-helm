@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.183
+
+<!-- source-commit: 517330fa9612073f520cdab8f5f3663f6785d19d version: 0.0.1-develop.183 -->
+Published 2026-12-30. Archive SHA-256 `f6088e33cde5872b8811ca0bbd77fd0aa5cc279b5dd07448bcf64d237f3152c9`.
+
+- Change: fix(postman): handle Keycloak SSO redirects and add background token refresh (#342)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@517330fa9612](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/517330fa9612073f520cdab8f5f3663f6785d19d)
+- Changes since 0.0.1-develop.182: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0edf999d0b3b8c88519c503be3d3d951d81cc7d0...517330fa9612073f520cdab8f5f3663f6785d19d
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.183` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.183.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.182
 
 <!-- source-commit: 0edf999d0b3b8c88519c503be3d3d951d81cc7d0 version: 0.0.1-develop.182 -->

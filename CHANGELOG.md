@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-service 0.0.1-develop.183 (develop)
+
+- fix(postman): handle Keycloak SSO redirects and add background token refresh (#342) (Centre-for-Open-Societal-Systems/oan_a2c_service@517330fa9612)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.17-develop.221 (develop)
 
 - Farmer file import: a column for every required answer and the kebele of the land (#603) (Centre-for-Open-Societal-Systems/farmer-registry@4e822603c9fb)
