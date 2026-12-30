@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-app-ui 0.0.1-develop.145 (develop)
+
+- Merge pull request #205 from VSV-Coders/fix/profile-edit-all-roles (Centre-for-Open-Societal-Systems/oan_da_app_ui@5faa06768bc8)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-30
+
 ### openg2p-livestock-registry 1.0.6-develop.86 (develop)
 
 - Livestock: tell the approver when the farmer is unknown, and fill an empty FAN (#409) (Centre-for-Open-Societal-Systems/livestock-registry@b8407f980235)
