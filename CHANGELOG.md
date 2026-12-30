@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-cropsown-registry 1.0.28-develop.182 (develop)
+
+- Keep a stored date when a typed date is unfinished (#610) (Centre-for-Open-Societal-Systems/cropsown-regsitry@6bd21b1ec167)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-ui 0.0.1-develop.99 (develop)
 
 - Merge pull request #250 from apoorvanengineer-cpu/feature/responsive-ui (Centre-for-Open-Societal-Systems/oan_a2c_ui@db44e04f6abf)
