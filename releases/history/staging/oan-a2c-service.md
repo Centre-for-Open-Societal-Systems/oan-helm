@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.46
+
+<!-- source-commit: ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd version: 0.0.1-staging.46 -->
+Published 2026-12-30. Archive SHA-256 `a7b14ed3e28197200832858190b75370ebb4b43b0808dbad94a6f236953c7043`.
+
+- Change: feat(leads): allow helpdesk to mark warned leads as Duplicate (#348)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@ee7e7fe1bf4d](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd)
+- Changes since 0.0.1-staging.45: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/0edf999d0b3b8c88519c503be3d3d951d81cc7d0...ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-staging.46` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-service-0.0.1-staging.46.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.45
 
 <!-- source-commit: 0edf999d0b3b8c88519c503be3d3d951d81cc7d0 version: 0.0.1-staging.45 -->

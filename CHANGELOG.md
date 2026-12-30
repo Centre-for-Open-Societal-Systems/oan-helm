@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-gateway 0.0.1-staging.46 (staging)
+
+- Merge pull request #349 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_a2c_service@4b39fb6a043f)
+- Images and rollback: [releases/history/staging/oan-a2c-gateway.md](releases/history/staging/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-staging.46 (staging)
+
+- feat(leads): allow helpdesk to mark warned leads as Duplicate (#348) (Centre-for-Open-Societal-Systems/oan_a2c_service@ee7e7fe1bf4d)
+- Images and rollback: [releases/history/staging/oan-a2c-service.md](releases/history/staging/oan-a2c-service.md)
+
+## 2026-12-30
+
 ### openg2p-da-registry 1.0.5-staging.10 (staging)
 
 - chore: bump release version to 1.0.5 (Centre-for-Open-Societal-Systems/da-registry@5ef40956943b)
