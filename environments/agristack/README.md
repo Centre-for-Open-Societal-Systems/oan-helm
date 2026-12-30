@@ -47,7 +47,7 @@ After Farmer, Livestock and Crop are installed, run:
 helm upgrade --install commons-partners addons/commons-partners -n agristack --reset-values -f environments/agristack/values/commons-partners.yaml --atomic --wait
 ```
 
-It registers the public keys of the senders and what Crop and Livestock may read from Farmer. It can run again. A policy that this job wrote itself is replaced when the values change, and the log shows the difference. A policy that somebody else changed stops it, unless the partner has `allowPolicyReplacement: true`.
+It registers the public keys of the senders and what Crop and Livestock may read from Farmer. It can run again and finishes only its own exact pending onboarding or policy request. A policy that this job wrote itself is replaced when the values change, and the log shows declared changes and fields reset to defaults. A policy that somebody else changed stops it, unless the partner has `allowPolicyReplacement: true`; a revoked policy remains withdrawn for a partner manager to decide.
 
 ## After the install
 
