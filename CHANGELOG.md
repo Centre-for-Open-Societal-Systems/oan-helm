@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-a2c-ui 0.0.1-develop.95 (develop)
+
+- Merge pull request #249 from pavanns/feat/uat-release-candidate (Centre-for-Open-Societal-Systems/oan_a2c_ui@ab7a094acc08)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-30
+
 ### openg2p-cropsown-registry 1.0.26-agristack.5 (agristack)
 
 - Enter sample farmers who are not in the Farmer register yet by FAN (#605) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b8e656493ada)
