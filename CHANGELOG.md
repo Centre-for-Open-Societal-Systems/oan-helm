@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-livestock-registry 1.0.6-develop.89 (develop)
+
+- Promote a branch with one choice, without a pull request (#414) (Centre-for-Open-Societal-Systems/livestock-registry@3a6ab4337def)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
 ### openg2p-cropsown-registry 1.0.26-agristack.6 (agristack)
 
 - Answer partners with every crop stage on record (#617) (Centre-for-Open-Societal-Systems/cropsown-regsitry@ee9296d2b795)
