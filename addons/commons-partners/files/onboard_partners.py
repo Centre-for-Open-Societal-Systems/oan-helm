@@ -8,11 +8,15 @@ platform/platform-services/partner-management/api-reference.md):
   GET  /partners/{partner_id}/keys                 keys of an active partner (ensure_key only)
   POST /partners/requests/key-update               add a declared key it lacks (ensure_key only), then approve
   GET  /partners/{partner_id}/policies              check a declared data-controller policy
+  GET  /partners/{partner_id}/policies?all_versions=true
+                                                   check whether an inactive policy was withdrawn
   POST /partners/requests/policy                    add or version a declared policy, then approve
   GET  /partners/requests?status=created&request_type=onboarding&partner_id=...
                                                    finish an onboarding a previous run left unapproved
   GET  /partners/requests?status=created&request_type=policy&partner_id=...
                                                    finish this service account's exact pending policy request
+  GET  /partners/requests?status=created&request_type=onboarding&partner_id=...
+                                                   finish this service account's exact pending onboarding request
 
 A partner that is already active is left alone. A disabled partner, or one whose onboarding was rejected, stops the
 Job: turning it back on is a partner manager's decision. Partner Management onboards no partner without a public key
@@ -22,9 +26,12 @@ sign as the partner. Declared policies are added or versioned through Partner Ma
 last created and approved by this service account is replaced; a person's policy requires allowPolicyReplacement.
 An exact pending policy request submitted by this service account is continued. An existing partner's keys are not
 changed unless its entry sets ensure_key: then a declared kid the partner does not hold is added, and one that is
-held but not active stops the Job.
+held but not active stops the Job. When onboarding is interrupted before approval, the Job finishes only its own
+request if its proposed keys and policies exactly match its values. A withdrawn policy remains withdrawn for a
+partner manager to decide.
 """
 import base64
+import hashlib
 import json
 import os
 import sys
@@ -137,21 +144,87 @@ def policy_differences(actual, declared, *, require_defaults=False):
     differing = {}
     for field, value in declared.items():
         current = actual.get(field)
-        equal = sorted(current or []) == sorted(value) if isinstance(value, list) else current == value
-        if not equal:
+        if not policy_value_equal(current, value):
             differing[field] = (current, value)
     if require_defaults:
         for field, default in POLICY_DEFAULTS.items():
             if field not in declared:
                 current = actual.get(field)
-                equal = sorted(current or []) == sorted(default) if isinstance(default, list) else current == default
-                if not equal:
+                if not policy_value_equal(current, default):
                     return None
     return differing
 
 
+def policy_value_equal(left, right):
+    return sorted(left or []) == sorted(right) if isinstance(right, list) else left == right
+
+
 def format_policy_differences(differing):
     return "; ".join(f"{field}: {old!r} -> {new!r}" for field, (old, new) in sorted(differing.items()))
+
+
+def _key_fingerprint(key):
+    pem = key.get("public_key")
+    if not isinstance(pem, str) or "-----BEGIN PUBLIC KEY-----" not in pem:
+        raise ValueError("key is not a SubjectPublicKeyInfo PEM")
+    encoded = "".join(line.strip() for line in pem.splitlines()
+                      if line.strip() and not line.startswith("-----"))
+    return hashlib.sha256(base64.b64decode(encoded, validate=True)).hexdigest()
+
+
+def expected_proposed_keys(keys):
+    expected = []
+    for key in keys:
+        fingerprint = _key_fingerprint(key)
+        kid = (key.get("kid") or "").strip()
+        algorithm = (key.get("algorithm") or "").strip()
+        expected.append({
+            "kid": kid or f"pm-{fingerprint[:16]}",
+            "algorithm": algorithm or None,
+            "key_fingerprint": fingerprint,
+            "not_before": key.get("not_before"),
+            "not_after": key.get("not_after"),
+        })
+    return expected
+
+
+def proposed_keys_match(actual, wanted):
+    try:
+        expected = expected_proposed_keys(wanted)
+    except (KeyError, TypeError, ValueError):
+        return False
+    if not isinstance(actual, list) or len(actual) != len(expected):
+        return False
+    fields = ("kid", "algorithm", "key_fingerprint", "not_before", "not_after")
+    if any(not isinstance(item, dict) or not isinstance(item.get("kid"), str)
+           or not isinstance(item.get("algorithm"), str) or not isinstance(item.get("key_fingerprint"), str)
+           for item in actual):
+        return False
+    normalized = [{field: item.get(field) for field in fields} for item in actual if isinstance(item, dict)]
+    if len(normalized) != len(actual):
+        return False
+    return sorted(normalized, key=lambda item: (item["kid"], item["key_fingerprint"] or "")) == sorted(
+        expected, key=lambda item: (item["kid"], item["key_fingerprint"] or ""))
+
+
+def onboarding_matches(request, wanted, keys, identity):
+    proposed = request.get("proposed_policies")
+    policy = wanted.get("policy")
+    if policy is None:
+        policy_match = isinstance(proposed, list) and proposed == []
+    else:
+        policy_match = (isinstance(proposed, list) and len(proposed) == 1 and isinstance(proposed[0], dict)
+                        and policy_differences(proposed[0], policy, require_defaults=True) == {})
+    return (identity is not None and request.get("submitted_by") == identity
+            and proposed_keys_match(request.get("proposed_keys"), keys)
+            and request.get("revoke_kids", []) == [] and policy_match
+            and request.get("revoke", []) == [])
+
+
+def policy_reset_differences(actual, declared):
+    """Fields omitted from values that approval returns to PolicyInput defaults."""
+    return {field: (actual.get(field), default) for field, default in POLICY_DEFAULTS.items()
+            if field not in declared and not policy_value_equal(actual.get(field), default)}
 
 
 def resolve_keys(wanted):
@@ -257,6 +330,23 @@ class PartnerManager:
             raise Refused(f"policy lookup of {partner_id} answered HTTP {status}")
         found = next((item for item in active if item.get("status") == "active"
                       and item.get("data_controller") == policy["data_controller"]), None)
+        if found is None:
+            status, versions = self.call(
+                "GET", "/partners/" + quote(partner_id, safe="") + "/policies?all_versions=true")
+            if status != 200 or not isinstance(versions, list):
+                raise Refused(f"policy history lookup of {partner_id} answered HTTP {status}")
+            history = [item for item in versions if isinstance(item, dict)
+                       and item.get("data_controller") == policy["data_controller"]
+                       # Never in force, so they say nothing about a withdrawal, whatever their number.
+                       and item.get("status") not in ("rejected", "pending")]
+            latest = max(history, key=lambda item: item.get("version", -1), default=None)
+            if latest and latest.get("status") == "revoked":
+                raise Refused(f"access to {policy['data_controller']} for {partner_id} was withdrawn; "
+                              "a partner manager has to decide")
+            # A superseded version records an approved successor.
+            if latest and latest.get("status") == "superseded":
+                raise Refused(f"policy history for {partner_id} and {policy['data_controller']} has no active "
+                              "version after a superseded version; a partner manager has to decide")
         differing = policy_differences(found, policy) if found else None
         if found and differing == {}:
             return "policy already active"
@@ -287,7 +377,8 @@ class PartnerManager:
                 raise Refused(f"the policy of {partner_id} differs from the values file in "
                               f"{', '.join(sorted(differing))}; a partner manager has to decide")
             if found is not None and differing:
-                out(f"{partner_id}: policy differences: {format_policy_differences(differing)}")
+                full_differences = {**differing, **policy_reset_differences(found, policy)}
+                out(f"{partner_id}: policy differences: {format_policy_differences(full_differences)}")
             self.approve(partner_id, request["id"])
             return "pending policy approved"
         if differing:
@@ -296,7 +387,8 @@ class PartnerManager:
             if not own and not wanted.get("allow_policy_replacement", False):
                 raise Refused(f"the policy of {partner_id} differs from the values file in "
                               f"{', '.join(sorted(differing))}: {format_policy_differences(differing)}")
-            out(f"{partner_id}: policy differences: {format_policy_differences(differing)}")
+            full_differences = {**differing, **policy_reset_differences(found, policy)}
+            out(f"{partner_id}: policy differences: {format_policy_differences(full_differences)}")
             self.request_policy(wanted)
             return "policy replaced"
         self.request_policy(wanted)
@@ -335,9 +427,15 @@ class PartnerManager:
             return "; ".join(done) or "already active"
         if state == "created":
             pending = self.open_onboarding(partner_id)
-            if not pending:
-                raise Refused(f"{partner_id} is not active and has no open onboarding request (rejected?)")
-            self.approve(partner_id, pending[0]["id"])
+            if len(pending) != 1:
+                raise Refused(f"{partner_id} has {len(pending)} open onboarding requests; "
+                              "a partner manager has to decide")
+            keys = resolve_keys(wanted)
+            request = pending[0]
+            if not onboarding_matches(request, wanted, keys, self.identity):
+                raise Refused(f"open onboarding request for {partner_id} was not submitted by this service account "
+                              "with the exact values keys and policies; a partner manager has to decide")
+            self.approve(partner_id, request["id"])
             return "open onboarding approved"
         raise Refused(f"{partner_id} is {state}; a partner manager has to enable it")
 
