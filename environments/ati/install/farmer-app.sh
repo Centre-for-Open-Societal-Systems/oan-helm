@@ -19,6 +19,7 @@
 #   REMOTE="ssh <cp-node>" HELM="ssh <cp-node> sudo helm --kubeconfig /etc/rancher/rke2/rke2.yaml" \
 #   KUBECTL="ssh <cp-node> sudo /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml" \
 #     environments/ati/install/farmer-app.sh
+# ONLY=farmer-app or ONLY=farmer-app-gateway installs just that release; the other one is not touched.
 # DRY=1: server-side dry run only (Secret contents hidden); lists what would be created. Nothing is applied.
 #
 # No --atomic: a failed FIRST install keeps what it created (the site database, generated Secrets), so it can be
@@ -35,6 +36,8 @@ base=${OAN_HELM_BASE:-https://raw.githubusercontent.com/Centre-for-Open-Societal
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
 die() { echo "$*" >&2; exit 1; }
+case ${ONLY:-} in ''|$app_release|$gw_release) ;; *) die "ONLY must be $app_release or $gw_release" ;; esac
+wanted() { [ -z "${ONLY:-}" ] || [ "$ONLY" = "$1" ]; }
 
 fetch() {   # fetch <chart>: downloads the pinned archive to $tmp, checks its sha256, prints its path
   read -r v w < "$1.chart" || true
@@ -110,21 +113,25 @@ else
 fi
 
 # The app's values go on stdin; the gateway's values file is copied (one stdin per command).
-$HELM template "$app_release" "$app_target" -n "$ns" -f "$domain" -f "$hostsf" -f - -f "$app_pub" < "$app_values" | install/hosts-check.sh
-$HELM template "$gw_release" "$gw_target" -n "$ns" -f "$domain" -f "$gwv" -f "$gw_pub" < /dev/null | install/hosts-check.sh
+! wanted "$app_release" || $HELM template "$app_release" "$app_target" -n "$ns" -f "$domain" -f "$hostsf" -f - -f "$app_pub" < "$app_values" | install/hosts-check.sh
+! wanted "$gw_release" || $HELM template "$gw_release" "$gw_target" -n "$ns" -f "$domain" -f "$gwv" -f "$gw_pub" < /dev/null | install/hosts-check.sh
 
 if [ "${DRY:-0}" = 1 ]; then
   # Only kinds and names are printed (and --hide-secret keeps Secret data out of the output in any case).
-  $HELM upgrade --install "$app_release" "$app_target" -n "$ns" -f "$domain" -f "$hostsf" -f - -f "$app_pub" \
+  ! wanted "$app_release" || $HELM upgrade --install "$app_release" "$app_target" -n "$ns" -f "$domain" -f "$hostsf" -f - -f "$app_pub" \
     --dry-run=server --hide-secret < "$app_values" | awk '/^kind: /{k=$2} /^  name: /{if(k){print k, $2; k=""}}' | sort | uniq -c | sort -k2
-  $HELM upgrade --install "$gw_release" "$gw_target" -n "$ns" -f "$domain" -f "$gwv" -f "$gw_pub" \
+  ! wanted "$gw_release" || $HELM upgrade --install "$gw_release" "$gw_target" -n "$ns" -f "$domain" -f "$gwv" -f "$gw_pub" \
     --dry-run=server < /dev/null | awk '/^kind: /{k=$2} /^  name: /{if(k){print k, $2; k=""}}' | sort | uniq -c | sort -k2
 else
-  $HELM upgrade --install "$app_release" "$app_target" -n "$ns" -f "$domain" -f "$hostsf" -f - -f "$app_pub" \
-    --wait --timeout "${HELM_TIMEOUT:-30m}" < "$app_values"
-  $HELM status "$app_release" -n "$ns" | head -6
-  $HELM upgrade --install "$gw_release" "$gw_target" -n "$ns" -f "$domain" -f "$gwv" -f "$gw_pub" \
-    --wait --timeout 5m < /dev/null
-  $HELM status "$gw_release" -n "$ns" | head -6
+  if wanted "$app_release"; then
+    $HELM upgrade --install "$app_release" "$app_target" -n "$ns" -f "$domain" -f "$hostsf" -f - -f "$app_pub" \
+      --wait --timeout "${HELM_TIMEOUT:-30m}" < "$app_values"
+    $HELM status "$app_release" -n "$ns" | head -6
+  fi
+  if wanted "$gw_release"; then
+    $HELM upgrade --install "$gw_release" "$gw_target" -n "$ns" -f "$domain" -f "$gwv" -f "$gw_pub" \
+      --wait --timeout 5m < /dev/null
+    $HELM status "$gw_release" -n "$ns" | head -6
+  fi
 fi
 [ -n "${REMOTE:-}" ] && $REMOTE "rm -rf $r" || true

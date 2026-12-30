@@ -86,5 +86,6 @@ UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch o
 The job works as the farmer app's: what starts it, where the backups are
 (`sites/da-services-oan.ati.gov.et/private/release-backups/`), what to do when it fails and how it is set up are in
 [FARMER-APP.md](FARMER-APP.md#releasing-a-new-version), with [`rbac/da-app-deployer-rbac.yaml`](rbac/da-app-deployer-rbac.yaml), the
-credential `uat-da-app-deployer-kubeconfig` and the job `oan-helm-uat-da-app` instead. It never uninstalls a release or deletes
+credential `uat-da-app-deployer-kubeconfig` and the job `oan-helm-uat-da-app` instead. The first release candidate after a `-staging`
+version with the same `N.N.N` is installed by hand (step 1 and 2 above): the job cannot tell which of the two is newer. It never uninstalls a release or deletes
 the site, its volume or its Secrets.

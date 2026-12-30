@@ -108,7 +108,9 @@ first `-rc` release on, the web addresses of login options and backends included
    2. Run `DRY=1 environments/ati/install/farmer-app.sh`, then without `DRY`.
 
 **The Jenkins job** ([`ci/jenkins/uat-app.Jenkinsfile`](../../ci/jenkins/uat-app.Jenkinsfile)) installs only when a push to
-`main` moved one of the two pins. Its first build, and one started by a person without `DELIVER`, is a dry run. Its database
+`main` moved one of the two pins, and only the release whose pin moved. It refuses a version that it cannot tell is newer than what
+UAT runs: one older, or a candidate of the same `N.N.N` as a running `-staging` or `-develop` build, which number separately. Such a
+release is installed by hand, after checking that it is newer. Its first build, and one started by a person without `DELIVER`, is a dry run. Its database
 backups stay in the cluster, in `sites/farmer-app-service/private/release-backups/` on the `sites` volume; nothing deletes them.
 
 **When it fails**, no later merge retries it. Read the log, look at `helm history farmer-app -n farmer-app` and the
@@ -120,4 +122,7 @@ without restoring the database backup too.
    address the kubeconfig needs, and what to do when Jenkins reaches only Rancher.
 2. A Jenkins administrator uploads that kubeconfig as the secret file `uat-farmer-app-deployer-kubeconfig`, then runs
    `ci/jenkins/apply-job.sh oan-helm-uat-farmer-app uat-farmer-app-deployer-kubeconfig oan-helm-fork-token`.
-3. The job's first build is a dry run on the agent `oan-ci-deploy`: it proves that Jenkins reaches oan-cluster.
+3. The job's first build is a dry run on the agent `oan-ci-deploy`. It must be green before anybody relies on the job: only it
+   proves the Jenkinsfile, the credential and the access to oan-cluster, which the checks of a pull request cannot.
+4. A pin merged before the job existed is not installed by that first build. Its log then ends with `NOT ON UAT YET` and the
+   releases: start a build with `DELIVER` ticked to install them, and watch it, as it is the first real backup and install.

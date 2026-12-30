@@ -10,7 +10,8 @@
 // What a build does (stage 'Decide'):
 //   push to main that moved a pin since the previous build   -> deliver
 //   any other push or branch scan                            -> nothing
-//   first build of the job (nothing to compare with)         -> dry run only
+//   first build of the job (nothing to compare with)         -> dry run only; a pin merged before the job existed is
+//                                                               reported, and installed by a person with DELIVER
 //   started by a person                                      -> dry run, or deliver when DELIVER is ticked
 // The comparison is with the previous build, not the last successful one: a failed delivery is never retried by an
 // unrelated merge, because a half-finished database migration needs a person. Retry it with DELIVER.

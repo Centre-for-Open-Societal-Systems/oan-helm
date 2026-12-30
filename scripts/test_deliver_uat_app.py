@@ -1,6 +1,8 @@
 """scripts/ci/deliver_uat_app.sh with stand-ins for helm, kubectl, curl and the installers (no cluster): nothing is
 installed on the wrong cluster, without a verified backup, over a pending or failed release or backwards, and only the
 releases whose pin moved are touched. Also: the jobs, credentials and access files the Jenkinsfile names exist."""
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -8,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 
@@ -21,6 +24,7 @@ CHARTS = {
                "da-app-ui": "oan-da-app-ui"},
 }
 OLD, NEW = "0.0.1-rc.9", "0.0.1-rc.10"
+FARMER_STEPS = ["dry farmer-app", "dry farmer-app-gateway", "kubectl exec", "install farmer-app", "install farmer-app-gateway"]
 STUBS = {
     # The state after the install once an installer has run.
     "helm": 'if [ -e "$T/installed" ]; then cat "$T/after.json"; else cat "$T/before.json"; fi',
@@ -35,14 +39,15 @@ esac''',
     "curl": 'printf "%s" "$API"',
     "python3": 'exec "$REAL_PYTHON" "$@"',
 }
-# Lists what the real installers list; $ONLY as da-app.sh.
+# Lists what the real installers list for $ONLY.
 INSTALLER = r'''#!/bin/sh
 [ -z "${HELM:-}${REMOTE:-}" ] || { echo "stray HELM/REMOTE" >&2; exit 9; }
 if [ "${DRY:-0}" = 1 ]; then
   echo "dry ${ONLY:-all}" >> "$T/calls"
   [ "$PLAN" = ok ] || exit 0
-  case ${ONLY:-all} in da-services|all) echo "      1 Deployment da-services-frappe-gunicorn"; echo "      1 Deployment farmer-app-frappe-gunicorn" ;; esac
-  case ${ONLY:-all} in da-services-gateway|all) echo "      1 ApisixRoute service-v1" ;; esac
+  case ${ONLY:-all} in da-services|all) echo "      1 Deployment da-services-frappe-gunicorn" ;; esac
+  case ${ONLY:-all} in farmer-app|all) echo "      1 Deployment farmer-app-frappe-gunicorn" ;; esac
+  case ${ONLY:-all} in *-gateway|all) echo "      1 ApisixRoute service-v1" ;; esac
   case ${ONLY:-all} in da-app-ui|all) echo "      1 Deployment da-app-ui" ;; esac
 else
   echo "install ${ONLY:-all}" >> "$T/calls"
@@ -106,7 +111,7 @@ class DeliverUatApp(unittest.TestCase):
         self.assertEqual(any(s.startswith("install") for s in self.steps), installed)
 
     def test_farmer_app_is_dry_run_backed_up_then_installed(self):
-        out = self.delivered(["dry all", "kubectl exec", "install all"])
+        out = self.delivered(FARMER_STEPS)
         self.assertIn("https://farmer-app-service-oan.ati.gov.et/v1/auth/me -> 401", out)
 
     def test_da_releases_are_installed_one_by_one_in_order(self):
@@ -114,21 +119,28 @@ class DeliverUatApp(unittest.TestCase):
         self.delivered(["dry " + n for n in names] + ["kubectl exec"] + ["install " + n for n in names], app="da-app")
 
     def test_a_da_ui_release_leaves_the_services_and_their_older_pin_alone(self):
-        running = {"da-services": "0.0.11-staging.19", "da-services-gateway": "0.0.11-staging.19", "da-app-ui": "0.0.1-staging.11"}
+        running = {"da-services": "0.0.11-staging.19", "da-services-gateway": "0.0.11-staging.19", "da-app-ui": OLD}
         self.delivered(["dry da-app-ui", "install da-app-ui"], app="da-app", running=running, pins=dict(running, **{"da-app-ui": NEW}))
+
+    def test_a_farmer_gateway_release_does_not_reinstall_the_service(self):
+        self.delivered(["dry farmer-app-gateway", "install farmer-app-gateway"], pins={"farmer-app": OLD, "farmer-app-gateway": NEW})
+
+    def test_a_farmer_service_release_is_backed_up_and_leaves_the_gateway(self):
+        self.delivered(["dry farmer-app", "kubectl exec", "install farmer-app"], pins={"farmer-app": NEW, "farmer-app-gateway": OLD})
 
     def test_nothing_is_done_when_uat_already_runs_the_pins(self):
         self.assertIn("nothing to deliver", self.delivered([], running=NEW))
 
     def test_a_dry_run_neither_backs_up_nor_installs(self):
-        self.delivered(["dry all"], DRY="1")
+        out = self.delivered(["dry farmer-app", "dry farmer-app-gateway"], DRY="1")
+        self.assertIn("NOT ON UAT YET: farmer-app oan-farmer-app-service 0.0.1-rc.10", out)
 
     def test_a_dry_run_works_before_the_first_release_candidate(self):
         self.delivered(["dry all"], app="da-app", running="0.0.11-staging.19", pins="0.0.11-staging.19", DRY="1")
 
     def test_a_failed_release_is_retried_only_by_a_person(self):
         self.refused("is failed", status="failed")
-        self.delivered(["dry all", "kubectl exec", "install all"], status="failed", RETRY_FAILED="1")
+        self.delivered(FARMER_STEPS, status="failed", RETRY_FAILED="1")
 
     def test_wrong_cluster_or_state(self):
         self.refused("not for oan-cluster", CLUSTER="another")
@@ -138,6 +150,19 @@ class DeliverUatApp(unittest.TestCase):
     def test_wrong_pin(self):
         self.refused("installs release candidates", pins="0.0.1-staging.6")
         self.refused("do not run backwards", pins="0.0.1-rc.8")
+        self.refused("do not run backwards", running="0.0.1", pins=NEW)
+
+    def test_a_candidate_is_installed_only_when_it_is_known_not_to_be_older(self):
+        function = re.search(r"(?ms)^not_older\(\) \{.*?^\}", (ROOT / SCRIPT).read_text(encoding="utf-8")).group(0)
+        allowed = [("0.0.1-rc.9", "0.0.1-rc.10"), ("0.0.1-rc.9", "0.0.1-rc.9"), ("0.0.9-rc.50", "0.0.10-rc.1"), ("1.9.9", "2.0.0-rc.1"),
+                   ("0.0.11-staging.19", "0.0.12-rc.1"), ("0.0.1-develop.40", "0.1.0-rc.1"), ("0.0.08-rc.08", "0.0.8-rc.9")]
+        refused = [("0.0.1-rc.10", "0.0.1-rc.9"), ("0.0.1", "0.0.1-rc.10"), ("0.0.2", "0.0.1-rc.10"), ("0.0.2-staging.1", "0.0.1-rc.10"),
+                   ("0.0.11-staging.19", "0.0.11-rc.20"), ("0.0.1-develop.1", "0.0.1-rc.2"), ("0.0.10-rc.1", "0.0.9-rc.50"),
+                   ("1.0.0-main.7", "1.0.0-rc.8"), ("unknown", "0.0.1-rc.1"), ("", "0.0.1-rc.1"), ("0.0.1-rc.1+x", "0.0.1-rc.2")]
+        lines = ["not_older '%s' '%s' && echo yes || echo no" % pair for pair in allowed + refused]
+        done = subprocess.run([shutil.which("bash"), "-c", "set -u\n" + function + "\n" + "\n".join(lines)], capture_output=True, text=True)
+        self.assertEqual(done.stderr, "")
+        self.assertEqual(done.stdout.split(), ["yes"] * len(allowed) + ["no"] * len(refused))
 
     def test_no_install_without_a_dry_run_and_a_backup(self):
         self.refused("did not render", PLAN="no")
@@ -150,6 +175,56 @@ class DeliverUatApp(unittest.TestCase):
     def test_a_bad_result_fails_the_build(self):
         self.refused("runs image tag", installed=True, IMAGE=OLD)
         self.refused("does not answer", installed=True, API="503")
+
+
+@unittest.skipUnless(shutil.which("bash"), "needs bash")
+class FarmerInstallerOnly(unittest.TestCase):
+    """The real environments/ati/install/farmer-app.sh with stand-ins for helm, kubectl and curl."""
+    STUBS = {
+        "helm": 'echo "$1 $2 $3" >> "$T/helm"; [ "$1" != template ] || echo "host: farmer-app-service-oan.ati.gov.et"',
+        "kubectl": ":",
+        # curl ... -o <file> <url>: serves <url>'s last part from $T/web.
+        "curl": 'while [ "$1" != -o ]; do shift; done; cp "$T/web/${3##*/}" "$2"',
+    }
+
+    def upgraded(self, only):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "web").mkdir()
+            (tmp / "bin").mkdir()
+            shutil.copytree(ROOT / "environments/ati/install", tmp / "ati/install")
+            shutil.copytree(ROOT / "environments/ati/values", tmp / "ati/values")
+            for name, body in self.STUBS.items():
+                DeliverUatApp.write(tmp / "bin" / name, "#!/usr/bin/env bash\n" + body + "\n")
+            for chart in CHARTS["farmer-app"].values():
+                meta = ("annotations:\n  oan.org/source-repository: o/r\n  oan.org/source-commit: %s\n" % ("c" * 40)).encode()
+                archive = tmp / "web" / ("%s-%s.tgz" % (chart, NEW))
+                with tarfile.open(archive, "w:gz") as bundle:
+                    member = tarfile.TarInfo(chart + "/Chart.yaml")
+                    member.size = len(meta)
+                    bundle.addfile(member, io.BytesIO(meta))
+                DeliverUatApp.write(tmp / "ati" / (chart + ".chart"), "%s %s\n" % (NEW, hashlib.sha256(archive.read_bytes()).hexdigest()))
+                DeliverUatApp.write(tmp / "web" / (chart + ".yaml"), "storageClass: harvester-rwx\n")
+            env = dict(os.environ, PATH=str(tmp / "bin") + os.pathsep + os.environ["PATH"], T=tmp.as_posix(), ONLY=only)
+            for name in ("DRY", "HELM", "KUBECTL", "REMOTE"):
+                env.pop(name, None)
+            done = subprocess.run([shutil.which("bash"), "ati/install/farmer-app.sh"], cwd=str(tmp), env=env, capture_output=True, text=True)
+            calls = (tmp / "helm").read_text().splitlines() if (tmp / "helm").exists() else []
+            return done, [c.split()[-1] for c in calls if c.startswith("upgrade ")], calls
+
+    def test_only_touches_one_release(self):
+        done, upgraded, calls = self.upgraded("farmer-app-gateway")
+        self.assertEqual((done.returncode, upgraded), (0, ["farmer-app-gateway"]), done.stderr)
+        self.assertFalse([c for c in calls if c.split()[1:] in (["farmer-app", "-n"], ["--install", "farmer-app"])], calls)
+        done, upgraded, _ = self.upgraded("farmer-app")
+        self.assertEqual((done.returncode, upgraded), (0, ["farmer-app"]), done.stderr)
+
+    def test_without_only_both_are_upgraded_and_a_wrong_name_is_refused(self):
+        done, upgraded, _ = self.upgraded("")
+        self.assertEqual((done.returncode, upgraded), (0, ["farmer-app", "farmer-app-gateway"]), done.stderr)
+        done, upgraded, _ = self.upgraded("farmer")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertEqual(upgraded, [])
 
 
 class JenkinsJobs(unittest.TestCase):

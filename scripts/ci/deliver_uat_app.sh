@@ -6,11 +6,13 @@
 #   DRY=1 deliver_uat_app.sh farmer-app|da-app    checks and server-side dry run only; nothing is written
 #
 # 1. The cluster must be oan-cluster (UID of its kube-system namespace), whatever address the kubeconfig uses.
-# 2. Only releases that do not run their pin yet are installed; when all do, nothing is done. A pin to install must be a
-#    release candidate (N.N.N-rc.N) and not older than the running one: migrations do not run backwards. A pending
-#    release (another install is running, or one was killed) is refused, and so is a failed one unless RETRY_FAILED=1.
+# 2. Only releases that do not run their pin yet are installed, each on its own (ONLY=<release> of the installer); when all
+#    do, nothing is done. A pin to install must be a release candidate (N.N.N-rc.N) that is known to be no older than what
+#    runs, since migrations do not run backwards (not_older below); when that cannot be told, a person installs it by
+#    hand. A pending release (another install is running, or one was killed) is refused, and so is a failed one unless
+#    RETRY_FAILED=1.
 # 3. The application's installer in environments/ati/install/ with DRY=1.
-# 4. When the Frappe release changes, its site database is backed up inside the cluster, to private/release-backups/ on the
+# 4. Whenever the Frappe release is installed, its site database is backed up inside the cluster, to private/release-backups/ on the
 #    `sites` volume, and tested with gzip -t. Not private/backups/: Frappe deletes its own backups there after about a
 #    day. The dump and the site config hold credentials, so neither is copied to Jenkins. Nothing is installed when the
 #    backup fails. Old ones are kept.
@@ -29,12 +31,12 @@ domain="$(value hostSuffix).$(value baseDomain)"
 # releases: "<release> <chart> <a line its dry run must list>", in install order. The first one is the Frappe release.
 case ${1:-} in
   farmer-app)
-    namespace=farmer-app site=farmer-app-service one_by_one=0
+    namespace=farmer-app site=farmer-app-service
     releases=("farmer-app oan-farmer-app-service Deployment farmer-app-frappe-gunicorn"
               "farmer-app-gateway oan-farmer-app-gateway ApisixRoute service-v1")
     urls=("https://farmer-app-service$domain/v1/auth/me") ;;
   da-app)
-    namespace=da-app site="da-services$domain" one_by_one=1
+    namespace=da-app site="da-services$domain"
     releases=("da-services oan-da-services Deployment da-services-frappe-gunicorn"
               "da-services-gateway oan-da-services-gateway ApisixRoute service-v1"
               "da-app-ui oan-da-app-ui Deployment da-app-ui")
@@ -55,6 +57,22 @@ uid=$(kubectl get namespace kube-system -o jsonpath='{.metadata.uid}') || die "c
 state() {  # one line per release of the namespace: <release> <status> <chart>-<version>
   helm list --deployed --failed --pending -n "$namespace" -o json \
     | python3 -c 'import json,sys; [print(r["name"], r["status"], r["chart"]) for r in json.load(sys.stdin)]'
+}
+not_older() {  # not_older <running version> <N.N.N-rc.N>: true only when the candidate is known to be the same or newer
+  # N.N.N decides first. With the same N.N.N: a release N.N.N is newer than its candidates, and candidates go by number.
+  # Builds of other kinds (-staging.N, -develop.N) number separately, so against the same N.N.N they cannot be ordered.
+  local pattern='^([0-9]+)\.([0-9]+)\.([0-9]+)(-([a-z]+)\.([0-9]+))?$' i kind number
+  local -a run
+  [[ "$1" =~ $pattern ]] || return 1
+  run=("${BASH_REMATCH[@]:1:3}") kind=${BASH_REMATCH[5]} number=${BASH_REMATCH[6]}
+  [[ "$2" =~ $pattern ]] || return 1
+  for i in 0 1 2; do
+    if ((10#${BASH_REMATCH[i + 1]} != 10#${run[i]})); then
+      ((10#${BASH_REMATCH[i + 1]} > 10#${run[i]}))
+      return
+    fi
+  done
+  [ "$kind" = rc ] && ((10#${BASH_REMATCH[6]} >= 10#$number))
 }
 before=$(state)
 echo "UAT runs in $namespace:"; sed 's/^/  /' <<< "${before:-nothing}"
@@ -77,20 +95,15 @@ for entry in "${releases[@]}"; do
   fi
   [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]] || die "$chart: UAT installs release candidates N.N.N-rc.N, the pin is $version"
   current=${running#"$chart-"}
-  if [[ "$current" == *-rc.* && "$(printf '%s\n%s\n' "$current" "$version" | sort -V | tail -n 1)" != "$version" ]]; then
-    die "$chart $version is older than $current on UAT: database migrations do not run backwards"
-  fi
+  not_older "$current" "$version" \
+    || die "$chart $version is older than $current on UAT, or cannot be compared with it: database migrations do not run backwards. If it is newer, install it by hand"
   echo "$release: $current -> $version"
   todo+=("$release $chart $version")
 done
 
-install() {  # the installer for the releases of todo; all releases in a dry run with nothing to do
+install() {  # the installer once per release of todo, never for another one
   local item
-  if [ "$one_by_one" = 1 ] && [ "${#todo[@]}" -gt 0 ]; then
-    for item in "${todo[@]}"; do ONLY=${item%% *} sh "$installer" || return 1; done
-  else
-    sh "$installer"
-  fi
+  for item in "${todo[@]}"; do ONLY=${item%% *} sh "$installer" || return 1; done
 }
 
 if [ "${#todo[@]}" -eq 0 ] && [ "${DRY:-0}" != 1 ]; then
@@ -98,16 +111,17 @@ if [ "${#todo[@]}" -eq 0 ] && [ "${DRY:-0}" != 1 ]; then
   exit 0
 fi
 echo "== dry run"
-planned=$(DRY=1 install) || die "the dry run failed; nothing was installed"
+if [ "${#todo[@]}" -gt 0 ]; then planned=$(DRY=1 install); else planned=$(DRY=1 sh "$installer"); fi || die "the dry run failed; nothing was installed"
 echo "$planned"
 # The installers pipe Helm's dry run into a listing, so a Helm error there does not reach their exit status.
 for entry in "${releases[@]}"; do
   read -r release _ expected <<< "$entry"
-  if [ "$one_by_one" = 1 ] && [ "${#todo[@]}" -gt 0 ] && ! printf '%s\n' "${todo[@]}" | grep -q "^$release "; then continue; fi
+  if [ "${#todo[@]}" -gt 0 ] && ! printf '%s\n' "${todo[@]}" | grep -q "^$release "; then continue; fi
   grep -qE "[0-9] $expected\$" <<< "$planned" || die "the dry run did not render $release ($expected); nothing was installed"
 done
 if [ "${DRY:-0}" = 1 ]; then
   echo "dry run only: nothing was changed"
+  [ "${#todo[@]}" -eq 0 ] || echo "NOT ON UAT YET: $(printf '%s; ' "${todo[@]}")start the job by hand with DELIVER to install"
   exit 0
 fi
 
