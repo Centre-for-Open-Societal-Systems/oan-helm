@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-cropsown-registry 1.0.28-develop.179 (develop)
+
+- chore: bump release version to 1.0.28 (Centre-for-Open-Societal-Systems/cropsown-regsitry@1f9f0602e1ce)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### openg2p-livestock-registry 1.0.5-agristack.10 (agristack)
 
 - Look at the queues a new farmer passes every 15 seconds (#407) (Centre-for-Open-Societal-Systems/livestock-registry@35d8717f75e3)
