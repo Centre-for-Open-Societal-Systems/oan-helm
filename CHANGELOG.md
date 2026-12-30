@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-app-ui 0.0.1-staging.33 (staging)
+
+- Merge pull request #208 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@ac382dc6eeec)
+- Images and rollback: [releases/history/staging/oan-da-app-ui.md](releases/history/staging/oan-da-app-ui.md)
+
+## 2026-12-30
+
 ### oan-da-app-ui 0.0.1-develop.146 (develop)
 
 - Merge pull request #206 from meghamishra0708/feature/header-service-title (Centre-for-Open-Societal-Systems/oan_da_app_ui@ad5323e40150)
