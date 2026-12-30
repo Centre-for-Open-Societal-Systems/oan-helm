@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-da-services 0.0.11-staging.41 (staging)
+
+- Merge pull request #253 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@ad5c4c12cc2f)
+- Images and rollback: [releases/history/staging/oan-da-services.md](releases/history/staging/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-staging.41 (staging)
+
+- Merge pull request #253 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_services@ad5c4c12cc2f)
+- Images and rollback: [releases/history/staging/oan-da-services-gateway.md](releases/history/staging/oan-da-services-gateway.md)
+
+## 2026-12-30
+
 ### openg2p-farmer-registry 1.0.17-develop.225 (develop)
 
 - Keep the second click after a half typed date in an empty field (#606) (Centre-for-Open-Societal-Systems/farmer-registry@b717868f302c)

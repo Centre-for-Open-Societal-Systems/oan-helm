@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-staging.41
+
+<!-- source-commit: ad5c4c12cc2f97f59305a822726100e6d30ff3b2 version: 0.0.11-staging.41 -->
+Published 2026-12-30. Archive SHA-256 `1db3b178f31e99b3fd4c4887ee70777a8e33af18f47854d5a65abfc6907410ff`.
+
+- Change: Merge pull request #253 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@ad5c4c12cc2f](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/ad5c4c12cc2f97f59305a822726100e6d30ff3b2)
+- Changes since 0.0.11-staging.40: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/8643f2af4d61594b152bdd0d1e66457f2d736007...ad5c4c12cc2f97f59305a822726100e6d30ff3b2
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-da-services-gateway-0.0.11-staging.41.tgz -n da-app --reset-values -f helm/environments/staging/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-staging.40
 
 <!-- source-commit: 8643f2af4d61594b152bdd0d1e66457f2d736007 version: 0.0.11-staging.40 -->
