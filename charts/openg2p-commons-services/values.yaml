@@ -1699,6 +1699,29 @@ aggregationStaffGrant:
     existingSecret: '{{ tpl .Values.global.keycloakAdminSecret $ }}'
     existingSecretKey: admin-password
 
+# Client roles that open a service's chart APIs to the dashboards' service accounts
+# (templates/dashboard-viewer-grant.yaml), for a service whose client keycloak-init does not manage.
+# DA services: its staff login option's client (oan-client); the role is also a Frappe role with read on
+# DA Visit Chart. A client or account that does not exist yet is skipped: force the hook once it does
+# (hookStamps.force).
+dashboardViewerGrants:
+  enabled: true
+  realm: staff
+  grants:
+  - client: oan-client
+    role: DA Dashboard Viewer
+    description: Read the DA services visits chart
+    users:
+    - service-account-oan-reports-central
+    - service-account-oan-dashboards
+  image: python:3.11.14-slim
+  imagePullSecrets: []
+  keycloak:
+    url: '{{ tpl .Values.global.keycloakInternalUrl $ }}'
+    user: admin
+    existingSecret: '{{ tpl .Values.global.keycloakAdminSecret $ }}'
+    existingSecretKey: admin-password
+
 # Application catalog only: keeps the existing Consent UI/client/roles and grants no users.
 # Enable after the selected IAM trusts the Consent client's staff issuer.
 consentStaffPortalTile:

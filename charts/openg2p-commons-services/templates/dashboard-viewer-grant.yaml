@@ -1,0 +1,82 @@
+{{- define "oan.hookFile.dashboard-viewer-grant" -}}
+{{- /*
+  Give a service's dashboard viewer client role to the dashboards' service accounts, after every
+  install and upgrade (files/dashboard-viewer-grant.py). keycloak-init cannot add a role to a client
+  that already exists, so this Job creates the role on it if it is missing and adds it to each
+  account. It never creates or changes a client or a user, and never takes a role away. Nothing is
+  rendered while grants is empty.
+*/ -}}
+{{- $c := .Values.dashboardViewerGrants -}}
+{{- if and $c.enabled $c.grants }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-dashboard-viewer-grant
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: dashboard-viewer-grant
+data:
+  grant.py: |
+{{ .Files.Get "files/dashboard-viewer-grant.py" | indent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-dashboard-viewer-grant
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: dashboard-viewer-grant
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "35"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 900
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      {{- with $c.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: grant
+          image: {{ $c.image | quote }}
+          command: [python, -B, /job/grant.py]
+          env:
+            - { name: KEYCLOAK_URL, value: {{ tpl $c.keycloak.url $ | quote }} }
+            - { name: KEYCLOAK_USER, value: {{ $c.keycloak.user | quote }} }
+            - name: KEYCLOAK_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ tpl $c.keycloak.existingSecret $ | quote }}, key: {{ $c.keycloak.existingSecretKey | quote }} } }
+            - { name: REALM, value: {{ $c.realm | quote }} }
+            - { name: GRANTS, value: {{ toJson $c.grants | quote }} }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - { name: job, mountPath: /job, readOnly: true }
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 128Mi}
+      volumes:
+        - name: job
+          configMap:
+            name: {{ .Release.Name }}-dashboard-viewer-grant
+            items:
+              - { key: grant.py, path: grant.py }
+{{- end }}
+{{- end -}}
+{{- /* Hook documents render only when their inputs changed (templates/_hook_stamps.tpl). */ -}}
+{{ include "oan.hook.file" (list . "dashboard-viewer-grant") }}

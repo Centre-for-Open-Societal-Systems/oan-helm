@@ -1233,6 +1233,18 @@
     "scope": "original 1.0.0-dev.1 resource names/selectors/Secret references; Commons Superset and Certify disabled to match inspected dev configuration",
     "resourceIdentities": [
       [
+        "batch/v1",
+        "Job",
+        "verify-a",
+        "verify-dashboard-viewer-grant"
+      ],
+      [
+        "v1",
+        "ConfigMap",
+        "verify-a",
+        "verify-dashboard-viewer-grant"
+      ],
+      [
         "apps/v1",
         "Deployment",
         "verify-a",
