@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-cropsown-registry 1.0.28-develop.186 (develop)
+
+- Read the masking rules from a JSON file and fix the upgrade test (Centre-for-Open-Societal-Systems/cropsown-regsitry@fd0158ee0be9)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-30
+
 ### oan-grievance-ui 0.0.1-staging.24 (staging)
 
 - Merge pull request #152 from apoorvanengineer-cpu/fix/responsive-review-comments (Centre-for-Open-Societal-Systems/oan_grievance_ui@de6f30b12822)
