@@ -316,9 +316,10 @@ openg2p-consent-manager:
     consentManagerBeneHostname: consent-manager-bene.development.oanstaging.com
   consentManagerApi:
     envVars:
-      # A2C-661: three wrong codes per consent request in total, resends included; the request is
-      # then cancelled and A2C rejects the lead. The consent-management code default (config.py) is 6.
-      CONSENT_MANAGER_OTP_MAX_FAILURES_PER_REQUEST: '3'
+      # A2C-661: each code allows 3 tries and a request sends up to 3 codes, so the total is 9, and
+      # the cap does not cancel the request before the sends run out. At 9 wrong codes the request
+      # is cancelled and A2C rejects the lead. The consent-management code default (config.py) is 6.
+      CONSENT_MANAGER_OTP_MAX_FAILURES_PER_REQUEST: '9'
       # OTP test copy goes to bucket a2c-webhook on AWS S3 (ap-south-1). An empty endpoint URL
       # means AWS.
       # Keys: Secret consent-manager-otp-dev (minio-access-key and minio-secret-key hold the
