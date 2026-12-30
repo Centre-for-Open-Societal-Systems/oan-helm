@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### oan-farmer-app-service 0.0.1-staging.11 (staging)
+
+- Merge pull request #35 from pavanns/fix/frappe-clear-cache-pull-secret (Centre-for-Open-Societal-Systems/oan_farmer_app_service@786eff1cde0c)
+- Images and rollback: [releases/history/staging/oan-farmer-app-service.md](releases/history/staging/oan-farmer-app-service.md)
+
+## 2026-12-30
+
 ### oan-a2c-service 0.0.1-develop.187 (develop)
 
 - fix(leads): mark second loan-free open lead Duplicate before active-loan warning (#347) (Centre-for-Open-Societal-Systems/oan_a2c_service@66e07cb3eac5)
