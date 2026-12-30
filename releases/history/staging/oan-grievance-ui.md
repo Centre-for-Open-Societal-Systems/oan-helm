@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.24
+
+<!-- source-commit: de6f30b12822b6b017ba47a0e843ba1519f38a3d version: 0.0.1-staging.24 -->
+Published 2026-12-30. Archive SHA-256 `a0ac853a283122c8fcba2a65929b769e43c05d2b66a13d4f4db3688c94bbf69f`.
+
+- Change: Merge pull request #152 from apoorvanengineer-cpu/fix/responsive-review-comments
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_ui@de6f30b12822](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/commit/de6f30b12822b6b017ba47a0e843ba1519f38a3d)
+- Changes since 0.0.1-staging.23: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_ui/compare/c24b323074ecc2406522fd85488c56ad8a27c2e8...de6f30b12822b6b017ba47a0e843ba1519f38a3d
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-grievance-ui/grievance-ui:0.0.1-staging.24` |
+
+Return to this version:
+
+```sh
+helm upgrade grievance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-grievance-ui-0.0.1-staging.24.tgz -n grievance --reset-values -f helm/environments/staging/oan-grievance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.23
 
 <!-- source-commit: c24b323074ecc2406522fd85488c56ad8a27c2e8 version: 0.0.1-staging.23 -->
