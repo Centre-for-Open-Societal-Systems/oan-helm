@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-livestock-registry 1.0.6-develop.88 (develop)
+
+- Say in plain words why an imported row is refused (#413) (Centre-for-Open-Societal-Systems/livestock-registry@ffd6a75d5acb)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-30
+
 ### openg2p-cropsown-registry 1.0.28-develop.187 (develop)
 
 - Keep every key of a date typed after the date message (#615) (Centre-for-Open-Societal-Systems/cropsown-regsitry@14d674baed2a)
