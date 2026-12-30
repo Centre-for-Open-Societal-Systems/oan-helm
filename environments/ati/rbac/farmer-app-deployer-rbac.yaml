@@ -1,0 +1,113 @@
+# UAT (ATI's oan-cluster): the deployer of the farmer app releases (farmer-app and farmer-app-gateway, namespace farmer-app),
+# used only by ci/jenkins/uat-farmer-app.Jenkinsfile through the Jenkins credential uat-farmer-app-deployer-kubeconfig.
+#
+# It can write in namespace farmer-app only. There it reads every Secret (Helm keeps its releases in Secrets) and runs
+# commands in the pods (the database backup), so treat the kubeconfig as the farmer app's administrator password, database
+# included. Outside farmer-app it can only read the few named objects install/farmer-app.sh and
+# scripts/ci/deliver_uat_farmer_app.sh check.
+#
+# Applied once by an oan-cluster administrator:   kubectl apply -f environments/ati/rbac/farmer-app-deployer-rbac.yaml
+# Check:
+#   kubectl auth can-i patch deployments -n farmer-app --as=system:serviceaccount:farmer-app:farmer-app-deployer   # yes
+#   kubectl auth can-i list secrets -n a2c --as=system:serviceaccount:farmer-app:farmer-app-deployer               # no
+#
+# The kubeconfig needs an address of the cluster that accepts this ServiceAccount's token: the Kubernetes API itself. The
+# Rancher address (https://rancher.ati.gov.et/k8s/clusters/...) normally accepts Rancher's own tokens only. If Jenkins can
+# reach only Rancher, make a Rancher user for Jenkins instead and put that user's id in the two bindings' subjects
+# (kind: User, apiGroup: rbac.authorization.k8s.io), leaving out the ServiceAccount and its token Secret.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: farmer-app-deployer
+  namespace: farmer-app
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: farmer-app-deployer-token
+  namespace: farmer-app
+  annotations:
+    kubernetes.io/service-account.name: farmer-app-deployer
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: farmer-app-deployer
+  namespace: farmer-app
+rules:
+  - apiGroups: [""]
+    resources: ["secrets", "configmaps", "services", "serviceaccounts", "persistentvolumeclaims", "pods"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["events", "pods/log"]
+    verbs: ["get", "list", "watch"]
+  # The database backup: bench in the gunicorn pod.
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["get", "create"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["apisix.apache.org"]
+    resources: ["apisixroutes", "apisixupstreams"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: farmer-app-deployer
+  namespace: farmer-app
+subjects:
+  - kind: ServiceAccount
+    name: farmer-app-deployer
+    namespace: farmer-app
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: farmer-app-deployer
+---
+# What the scripts check outside farmer-app: read only, by name.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: farmer-app-deployer-checks
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    resourceNames: ["kube-system", "farmer-app"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["services"]
+    resourceNames: ["service-db", "apisix-gateway", "apisix-redis-master"]
+    verbs: ["get"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    resourceNames: ["harvester-rwx"]
+    verbs: ["get"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingressclasses"]
+    resourceNames: ["apisix"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: farmer-app-deployer-checks
+subjects:
+  - kind: ServiceAccount
+    name: farmer-app-deployer
+    namespace: farmer-app
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: farmer-app-deployer-checks
