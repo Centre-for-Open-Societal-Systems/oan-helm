@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-30
 
+### openg2p-da-registry 1.0.4-develop.53 (develop)
+
+- Dates: never save a mixture of a stored and an unfinished date (#147) (Centre-for-Open-Societal-Systems/da-registry@c821c07407ff)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-30
+
 ### oan-a2c-service 0.0.1-develop.183 (develop)
 
 - fix(postman): handle Keycloak SSO redirects and add background token refresh (#342) (Centre-for-Open-Societal-Systems/oan_a2c_service@517330fa9612)
