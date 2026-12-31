@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### oan-a2c-ui 0.0.1-develop.104 (develop)
+
+- Merge pull request #259 from pavanns/fix/js-yaml-advisory (Centre-for-Open-Societal-Systems/oan_a2c_ui@fa5c29287937)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2026-12-31
+
 ### openg2p-livestock-registry 1.0.7-develop.96 (develop)
 
 - Keep idle connections to the staff and partner APIs open (#420) (Centre-for-Open-Societal-Systems/livestock-registry@148975ec5e28)
