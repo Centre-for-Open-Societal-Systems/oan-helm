@@ -179,6 +179,34 @@ Before the registry upgrade:
    approve it. The farmer partner API refuses lookups from an unregistered sender.
 3. `install/crop.sh`, `install/livestock.sh`: the pods fail to start while the lookup key Secret is missing.
 
+## Connector (ODK Central ingestion)
+
+Release `farmer-registry-connector` (`addons/farmer-connector`, [values/farmer-connector.yaml](values/farmer-connector.yaml))
+with its Secrets from release `farmer-connector-credentials` ([values/farmer-connector-credentials.yaml](values/farmer-connector-credentials.yaml):
+`farmer-connector-v2-prod-db`, `farmer-connector-v2-prod-signing`, generated once and kept), both in `farmer`, installed
+by [install/farmer-connector.sh](install/farmer-connector.sh). The Farmer main pipeline runs that script after every
+registry deploy (farmer-registry `ci/deploy/connector-prod.sh`), then applies the connector definitions from
+farmer-registry `helm/environments/prod/farmer-connector-definitions.yaml`: ATI's ODK Central
+`https://odk-dashboard-fp.ati.gov.et`, project 1, form `farmer_profile`. Submissions go to the farmer partner API as
+partner `farmer-partner`; the chart's partner-key hook registers the signing key in Partner Management. Database
+`farmer_connector_v2` on the registry server (session pooling, PGBOUNCER.md). Images are pinned in the values file
+(the main build does not build connector images).
+
+Once, before the first run (cluster admin, never in Git):
+
+1. Secret `farmer/farmer-odk-central-credentials`, keys `email` and `password` (the ODK Central account):
+   `kubectl -n farmer create secret generic farmer-odk-central-credentials --from-literal=email=<email> --from-file=password=<file>`
+   (or in Rancher), so the password is not left in shell history.
+2. farmer-registry `scripts/operations/connector/definitions-rbac.yaml` (`kubectl apply -f`): the definitions Job reads
+   `commons/registry-connector`.
+3. Keycloak realm `staff` has clients `registry-connector` (Secret `commons/registry-connector`, key `client_secret`)
+   and `registry-connector-ui` (commons-services keycloak-init creates them once). Add
+   `https://connector-farmer-registry-oan.ati.gov.et/*` to the UI client's redirect URIs and web origins: keycloak-init
+   wrote `connector-farmer-registry.<domain>` and does not change an existing client.
+4. DNS for `connector-farmer-registry-oan` (HOSTS.md), only for the connector's admin UI; ingestion does not need it.
+
+`DRY=1 environments/ati/install/farmer-connector.sh` shows what an install would create.
+
 ## Before the install
 
 1. **ATI's DNS + public certificate** (as for Commons; since 2026-12-04 the names are `<name>-oan.ati.gov.et`, which
