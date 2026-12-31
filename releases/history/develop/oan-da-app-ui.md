@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.150
+
+<!-- source-commit: d0a26d82e0bdd14d18c255c8bcff7c50bbea3a51 version: 0.0.1-develop.150 -->
+Published 2026-12-31. Archive SHA-256 `c62b39a8c26a7e71ef011dfb23dae12ff3c8e978bc9f2ccc2df09a5a2b78aa1c`.
+
+- Change: Merge pull request #213 from VSV-Coders/chore/remove-direct-keycloak
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@d0a26d82e0bd](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/d0a26d82e0bdd14d18c255c8bcff7c50bbea3a51)
+- Changes since 0.0.1-develop.149: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/348962ef2f58c81cfec1987046c99f3af78ca043...d0a26d82e0bdd14d18c255c8bcff7c50bbea3a51
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.150` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.150.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.149
 
 <!-- source-commit: 348962ef2f58c81cfec1987046c99f3af78ca043 version: 0.0.1-develop.149 -->

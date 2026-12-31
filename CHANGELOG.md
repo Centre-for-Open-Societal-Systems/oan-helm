@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### oan-da-app-ui 0.0.1-develop.150 (develop)
+
+- Merge pull request #213 from VSV-Coders/chore/remove-direct-keycloak (Centre-for-Open-Societal-Systems/oan_da_app_ui@d0a26d82e0bd)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-31
+
 ### openg2p-livestock-registry 1.0.6-develop.93 (develop)
 
 - Keep a cleared date empty instead of filling in today again (#417) (Centre-for-Open-Societal-Systems/livestock-registry@5d56bc8e2dab)
