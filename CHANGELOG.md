@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-cropsown-registry 1.0.29-develop.193 (develop)
+
+- Promote a branch with one choice, without a pull request (#618) (Centre-for-Open-Societal-Systems/cropsown-regsitry@da457bdb76d0)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-31
+
 ### oan-da-app-ui 0.0.1-develop.151 (develop)
 
 - Merge pull request #214 from VSV-Coders/fix/hide-agent-request-update (Centre-for-Open-Societal-Systems/oan_da_app_ui@f40a622b4175)
