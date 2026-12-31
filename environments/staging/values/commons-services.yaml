@@ -844,11 +844,11 @@ iamBenePortalApi:
     extraAuthorizeParams: '{"claims":{"userinfo":{"individual_id":{"essential":true},"name":{"essential":false},"address":{"essential":false},"picture":{"essential":false}},"id_token":{}},"acr_values":"mosip:idp:acr:generated-code"}'
     defaultRedirectUri: https://bene-portal.qa.oanstaging.com
 
-# Staff-realm public clients answer only on the qa hosts. prune: true replaces each listed
+# Public clients answer only on the qa hosts. prune: true replaces each listed
 # client's redirect URIs and web origins with exactly the declared ones, so the old
 # *.oanstaging.com, *.commons.staging.openg2p.test and *.commons.openg2p.org entries go.
 # registry-connector-ui comes from keycloak-init (connector-*.{{ baseDomain }}); the rest are
-# created by subcharts and are declared here.
+# created by subcharts (or manually in realm partner for consent-partner-portal) and are declared here.
 keycloakPublicClientUrls:
   prune: true
   extraClients:
@@ -870,6 +870,12 @@ keycloakPublicClientUrls:
     - 'https://iam-staff-ui.{{ .Values.global.baseDomain }}/*'
     webOrigins:
     - 'https://iam-staff-ui.{{ .Values.global.baseDomain }}'
+  - realm: partner
+    clientId: consent-partner-portal
+    redirectUris:
+    - 'https://consent-partner-portal.{{ .Values.global.baseDomain }}/*'
+    webOrigins:
+    - 'https://consent-partner-portal.{{ .Values.global.baseDomain }}'
 
 # Object store (Garage), MinIO to Garage cutover. Translated from the Dev equivalent with staging's own host and
 # gateway (istio-system/staging); Dev's literal hostnames are not used. MinIO stays installed and serving as the
