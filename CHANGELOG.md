@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-livestock-registry 1.0.7-develop.95 (develop)
+
+- Suggest the expected calving date, and keep it when somebody changes it (#419) (Centre-for-Open-Societal-Systems/livestock-registry@e69e78cf6da1)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-31
+
 ### openg2p-da-registry 1.0.7-develop.64 (develop)
 
 - Raise the version on develop after a promotion to staging (#161) (Centre-for-Open-Societal-Systems/da-registry@3ae409d84286)
