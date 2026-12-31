@@ -1,0 +1,88 @@
+# Farmer connector on ATI's oan-cluster: release farmer-registry-connector, namespace farmer (install/farmer-connector.sh,
+# run by the Farmer main pipeline after the registry deploy). It polls ATI's ODK Central for the farmer profile form and
+# posts each submission, signed as farmer-partner, to the farmer partner API. Which ODK server, project and form: the
+# connector definitions in the farmer-registry repository (helm/environments/prod/farmer-connector-definitions.yaml).
+# Same as staging (environments/staging/values/farmer-connector.yaml) except the addresses, database, Gateway, pull
+# secret and the images, which are pinned here: the Farmer main build does not build connector images.
+#
+# Needed in namespace farmer (install/farmer-connector.sh checks them): registry-db-admin, commons-services-staff-portal
+# (install/farmer-secrets.sh), ecr-creds (ati-platform) and farmer-odk-central-credentials (by hand, FARMER.md).
+# The connector Secrets come from the farmer-connector-credentials release. postgres-init creates the database on the
+# first install.
+fullnameOverride: farmer-registry-connector
+oanQueue: farmer-registry-connector-v2
+oanSigning:
+  enabled: true
+  partnerId: farmer-partner
+  keyId: farmer-connector-v2-prod
+  secret: farmer-connector-v2-prod-signing
+# Keycloak clients registry-connector and registry-connector-ui come from commons-services (keycloak-init).
+adminAuth:
+  issuer: https://keycloak-oan.ati.gov.et/realms/staff
+  jwksUrl: http://commons-keycloak.commons.svc.cluster.local:80/realms/staff/protocol/openid-connect/certs
+  clientId: registry-connector
+  role: REGISTRY_CONNECTOR_ADMIN
+  uiClientId: registry-connector-ui
+# DATABASE (FARMER.md, "Database"): farmer_connector_v2 on the registry server, like the registry's own services (session
+# pooling: PGBOUNCER.md); the database-creation job signs in as the server's admin (registry-db-admin).
+global:
+  hostname: connector-farmer-registry-oan.ati.gov.et
+  postgresqlHost: registry-db.db-proxy.svc.cluster.local
+  postgresqlPort: 5432
+  connectorDB: farmer_connector_v2
+  connectorDBUser: farmer_connector_v2_user
+  connectorDBSecret: farmer-connector-v2-prod-db
+  connectorDBUserPasswordKey: password
+  redisHost: commons-redis-master.commons.svc.cluster.local
+  partnerApiService: farmer-registry-partner-api
+postgres-init:
+  enabled: true
+  postgresql:
+    host: registry-db.db-proxy.svc.cluster.local
+    existingSecret: registry-db-admin
+imagePullSecrets:
+  - name: ecr-creds
+commonEnv:
+  CONNECTOR_STORE_RUN_PAYLOADS: 'false'
+  CONNECTOR_STRICT_INCREMENTAL: 'true'
+  CONNECTOR_FULL_SCAN_ON_INCREMENTAL_UNSUPPORTED: 'false'
+  CONNECTOR_CORS_ORIGINS: https://connector-farmer-registry-oan.ati.gov.et
+# The images staging ran on 2026-12-31 (farmer-registry develop build 1.0.18-develop.230). Move them by editing this pin.
+api:
+  replicaCount: 1
+  autoscaling:
+    enabled: false
+  image: &api
+    repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/registry-connector-api
+    tag: 1.0.18-develop.230@sha256:4d579090491f8e2dda1a34b83bed0188e4f8751f7814f9414fcd1b3ff6224594
+worker:
+  replicaCount: 1
+  image: *api
+beat:
+  enabled: true
+  replicaCount: 1
+  image: *api
+consumer:
+  enabled: false
+  image: *api
+ui:
+  replicaCount: 1
+  image:
+    repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/farmer-registry/registry-connector-ui
+    tag: 1.0.18-develop.230@sha256:99d9374830b08c29b205c795f1375b69cd33816408374a5546cfd8803c1032cf
+postgresCheckerInit:
+  enabled: false
+istio:
+  enabled: true
+  gateway:
+    create: false
+    name: internal
+  virtualservice:
+    enabled: true
+    gateway: istio-system/oan
+partnerRegistration:
+  enabled: true
+  partnerManagerUrl: http://commons-services-pm-staff-portal-api.commons.svc.cluster.local
+  tokenUrl: https://keycloak-oan.ati.gov.et/realms/staff/protocol/openid-connect/token
+  clientId: commons-services-staff-portal
+  clientSecretName: commons-services-staff-portal
