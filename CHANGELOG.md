@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### oan-da-services 0.0.11-rc.1 (main)
+
+- Merge pull request #255 from arnavam/feat/charts-visits-iam-auth (Centre-for-Open-Societal-Systems/oan_da_app_services@9c2912e3c919)
+- Images and rollback: [releases/history/main/oan-da-services.md](releases/history/main/oan-da-services.md)
+
+### oan-da-services-gateway 0.0.11-rc.1 (main)
+
+- Merge pull request #257 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/oan_da_app_services@219a8681d3cf)
+- Images and rollback: [releases/history/main/oan-da-services-gateway.md](releases/history/main/oan-da-services-gateway.md)
+
+## 2026-12-31
+
 ### openg2p-livestock-registry 1.0.6-develop.91 (develop)
 
 - Pick Gregorian dates and show the Ethiopian date beside them (#410) (Centre-for-Open-Societal-Systems/livestock-registry@0d55e30e4a9b)
