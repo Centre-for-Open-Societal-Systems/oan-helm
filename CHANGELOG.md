@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-da-registry 1.0.7-staging.12 (staging)
+
+- Raise the version on develop after a promotion to staging (#161) (Centre-for-Open-Societal-Systems/da-registry@3ae409d84286)
+- Images and rollback: [releases/history/staging/openg2p-da-registry.md](releases/history/staging/openg2p-da-registry.md)
+
+## 2026-12-31
+
 ### oan-da-services 0.0.11-develop.184 (develop)
 
 - Merge pull request #259 from VSV-Coders/feat/visit-assigned-notification (Centre-for-Open-Societal-Systems/oan_da_app_services@d83a8db4e83c)
