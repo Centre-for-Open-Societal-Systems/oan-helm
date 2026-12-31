@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### oan-a2c-ui 0.0.1-staging.29 (staging)
+
+- Merge pull request #259 from pavanns/fix/js-yaml-advisory (Centre-for-Open-Societal-Systems/oan_a2c_ui@fa5c29287937)
+- Images and rollback: [releases/history/staging/oan-a2c-ui.md](releases/history/staging/oan-a2c-ui.md)
+
+## 2026-12-31
+
 ### oan-a2c-ui 0.0.1-develop.105 (develop)
 
 - Merge pull request #257 from pavanns/fix/main-history-for-release (Centre-for-Open-Societal-Systems/oan_a2c_ui@1257087eb4fd)

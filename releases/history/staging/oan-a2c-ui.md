@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-staging.29
+
+<!-- source-commit: fa5c292879379b5ed98ef4fe97f2c3c6f5574689 version: 0.0.1-staging.29 -->
+Published 2026-12-31. Archive SHA-256 `7c04d8e61898b7232ab6bd507fd61b8af256cb2612e699bfda0ff7a4f29419c8`.
+
+- Change: Merge pull request #259 from pavanns/fix/js-yaml-advisory
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@fa5c29287937](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/fa5c292879379b5ed98ef4fe97f2c3c6f5574689)
+- Changes since 0.0.1-staging.28: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/7fb416acca5aded18807414aedc199e5c206b01a...fa5c292879379b5ed98ef4fe97f2c3c6f5574689
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-staging.29` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-a2c-ui-0.0.1-staging.29.tgz -n a2c --reset-values -f helm/environments/staging/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-staging.28
 
 <!-- source-commit: 7fb416acca5aded18807414aedc199e5c206b01a version: 0.0.1-staging.28 -->
