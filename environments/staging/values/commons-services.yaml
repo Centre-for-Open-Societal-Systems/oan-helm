@@ -274,6 +274,10 @@ openg2p-staff-portal-ui:
         gateway: istio-system/staging
 openg2p-audit-manager:
   auditManager:
+    envVars:
+      # Seconds. uvicorn closes an idle connection after 5 seconds by default, just when the registries stop using theirs.
+      # A request sent at that moment fails. 3660 is also longer than the 1 hour the ingress keeps idle connections.
+      UVICORN_TIMEOUT_KEEP_ALIVE: '3660'
     istio:
       virtualservice:
         # No public route: Audit Manager has no authentication, and OpenG2P does not support exposing it. The
@@ -474,6 +478,10 @@ keymanager:
     virtualservice:
       gateway: istio-system/staging
 openg2p-awe:
+  awe:
+    envVars:
+      # As for the audit manager above: the registries keep their connections for 5 seconds too.
+      UVICORN_TIMEOUT_KEEP_ALIVE: '3660'
   istio:
     virtualservice:
       gateway: istio-system/staging
