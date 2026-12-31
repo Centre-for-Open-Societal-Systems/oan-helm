@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-livestock-registry 1.0.6-develop.92 (develop)
+
+- Hold Save while a date is outside its limits, also in a row window (#416) (Centre-for-Open-Societal-Systems/livestock-registry@bcf5a2536e91)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-31
+
 ### openg2p-cropsown-registry 1.0.28-develop.189 (develop)
 
 - Stop an area larger than the land in the row window (#619) (Centre-for-Open-Societal-Systems/cropsown-regsitry@21d80e4f2439)
