@@ -5,7 +5,10 @@
 # ODK: Commons Base makes the bucket odk-central, not the chart default odk-central-blobs. ODK sends
 # downloads to a signed link on this storage host, so it has to be the public address. Its sign-in uses the public Keycloak.
 # Master Data: the pack ETH-OAN (with kebeles and our lists) is only in our own data image. Replace IMAGE_HOST.
-# Without that image, install with --set masterData.geoSeed.enabled=false and load it with a later upgrade. Never load the
+# The first load is done, so geography and code lists are off: a load would compare the pack with what has been changed in
+# Master Data since. New data is loaded on purpose. The job itself stays on, because it also sets up the approval rules.
+# The Master Data screens and API are our own images, OpenG2P 1.2.0 with our additions (repository mds, develop_agristack).
+# Without the data image, install with --set masterData.geoSeed.enabled=false and load it with a later upgrade. Never load the
 # default pack ETH first: it has no kebeles, and the second geography then fails on the existing levels.
 # Partner Management reads the names of Farmer's data scopes from Farmer. Purposes and ID types are free text: the
 # Master Data lists do not have the ones our registries use, and a policy with an unlisted one is refused.
@@ -49,7 +52,17 @@ masterData:
       repository: IMAGE_HOST/eoan/openg2p-data/master-data-db-seed
       tag: 1.0.3-develop.14@sha256:6617086d4c29e55a33f8ceb3971ff4bec506fcc90fe7d7ea2d348308ffe85a86
     load:
-      geo: true
-      codelists: true
+      geo: false
+      codelists: false
       samples: false
     backoffLimit: 10
+  masterDataUi:
+    image:
+      repository: IMAGE_HOST/openg2p/mds/master-data-ui
+      tag: 1084f11323aa
+      digest: sha256:72cfcbac77ee0d51af768d8702560ba5bac64b4b491baa9d5e08c6f32a160919
+  masterDataAPI:
+    image:
+      repository: IMAGE_HOST/openg2p/mds/master-data-api
+      tag: 1084f11323aa
+      digest: sha256:89aa046228e93b75a837112393aa66e7a4f31ee7c937fbb7cbd5878aebc9df00
