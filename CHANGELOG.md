@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-livestock-registry 1.0.6-develop.91 (develop)
+
+- Pick Gregorian dates and show the Ethiopian date beside them (#410) (Centre-for-Open-Societal-Systems/livestock-registry@0d55e30e4a9b)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2026-12-31
+
 ### openg2p-farmer-registry 1.0.18-develop.235 (develop)
 
 - Let the deployment change the worker's connection setting to 0 (#619) (Centre-for-Open-Societal-Systems/farmer-registry@a8ee8bdb0315)
