@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### oan-da-services 0.0.11-develop.184 (develop)
+
+- Merge pull request #259 from VSV-Coders/feat/visit-assigned-notification (Centre-for-Open-Societal-Systems/oan_da_app_services@d83a8db4e83c)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-31
+
 ### openg2p-cropsown-registry 1.0.29-develop.193 (develop)
 
 - Promote a branch with one choice, without a pull request (#618) (Centre-for-Open-Societal-Systems/cropsown-regsitry@da457bdb76d0)
