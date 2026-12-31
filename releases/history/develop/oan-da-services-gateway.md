@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.185
+
+<!-- source-commit: 6bb1a34f8043b3a683e8c41e7ae81a79b6748aa3 version: 0.0.11-develop.185 -->
+Published 2026-12-31. Archive SHA-256 `3ff6e2638cce4d06dba72a28c132458830930737cedd205de7c90a67f06fe6f1`.
+
+- Change: Merge pull request #261 from VSV-Coders/feat/visit-assigned-notification
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6bb1a34f8043](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6bb1a34f8043b3a683e8c41e7ae81a79b6748aa3)
+- Changes since 0.0.11-develop.182: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/9c2912e3c91935e9c34b487e11efbce16905ae04...6bb1a34f8043b3a683e8c41e7ae81a79b6748aa3
+
+Return to this version:
+
+```sh
+helm upgrade da-services-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-gateway-0.0.11-develop.185.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.182
 
 <!-- source-commit: 9c2912e3c91935e9c34b487e11efbce16905ae04 version: 0.0.11-develop.182 -->

@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.185
+
+<!-- source-commit: 6bb1a34f8043b3a683e8c41e7ae81a79b6748aa3 version: 0.0.11-develop.185 -->
+Published 2026-12-31. Archive SHA-256 `582ae6c664cd87609e7a5f6d47d5f19ec27bc176924788dfd6f268502b77e69e`.
+
+- Change: Merge pull request #261 from VSV-Coders/feat/visit-assigned-notification
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6bb1a34f8043](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6bb1a34f8043b3a683e8c41e7ae81a79b6748aa3)
+- Changes since 0.0.11-develop.184: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/d83a8db4e83ce64f58f77485f018189dd5189d0a...6bb1a34f8043b3a683e8c41e7ae81a79b6748aa3
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.185` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.185.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.184
 
 <!-- source-commit: d83a8db4e83ce64f58f77485f018189dd5189d0a version: 0.0.11-develop.184 -->
