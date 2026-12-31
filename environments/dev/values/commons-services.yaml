@@ -220,6 +220,9 @@ openg2p-iam-service:
       virtualservice:
         gateway: istio-system/development
   iamStaffPortalApi:
+    envVars:
+      # Longer than the ingress keeps an idle connection, as for the Master Data API above.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
     istio:
       virtualservice:
         gateway: istio-system/development
@@ -296,6 +299,9 @@ partner-management:
       virtualservice:
         gateway: istio-system/development
   staffPortalApi:
+    envVars:
+      # Longer than the ingress keeps an idle connection, as for the Master Data API above.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
     image:
       tag: "1.0.2"
     # The Agri Stack composite's use cases (the openg2p-agri-composite subchart below).
@@ -307,6 +313,9 @@ partner-management:
       virtualservice:
         gateway: istio-system/development
   partnerApi:
+    envVars:
+      # Longer than the ingress keeps an idle connection, as for the Master Data API above.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
     image:
       tag: "1.0.2"
     istio:
@@ -319,6 +328,9 @@ openg2p-consent-manager:
     consentManagerBeneHostname: consent-manager-bene.development.oanstaging.com
   consentManagerApi:
     envVars:
+      # Longer than the ingress keeps an idle connection, as for the Master Data API above.
+      # The partner and beneficiary APIs (extraApis) take it over from here.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
       # A2C-661: each code allows 3 tries and a request sends up to 3 codes, so the total is 9, and
       # the cap does not cancel the request before the sends run out. At 9 wrong codes the request
       # is cancelled and A2C rejects the lead. The consent-management code default (config.py) is 6.
