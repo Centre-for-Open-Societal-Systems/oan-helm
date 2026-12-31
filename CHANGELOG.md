@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-da-registry 1.0.7-develop.64 (develop)
+
+- Raise the version on develop after a promotion to staging (#161) (Centre-for-Open-Societal-Systems/da-registry@3ae409d84286)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-31
+
 ### openg2p-cropsown-registry 1.0.28-develop.191 (develop)
 
 - Keep six decimals in areas, as the Farmer Registry does (#621) (Centre-for-Open-Societal-Systems/cropsown-regsitry@12bc5e5f5509)
