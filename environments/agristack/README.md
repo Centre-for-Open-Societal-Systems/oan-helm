@@ -29,7 +29,9 @@ The order in the table is the install order. Farmer comes before the other two b
 
 ## Master Data
 
-The geography with kebeles and our own lists are in the pack `ETH-OAN`, which only our image `eoan/openg2p-data/master-data-db-seed` has. Load it into an empty Master Data. After the first load set `masterData.geoSeed.load.geo` to `false`: loading a geography again fails on the levels that exist and stops the upgrade.
+The geography with kebeles and our own lists are in the pack `ETH-OAN`, which only our image `eoan/openg2p-data/master-data-db-seed` has. It is loaded into an empty Master Data once, with `masterData.geoSeed.load.geo` and `load.codelists` set to `true` for that install. This is done, so both are `false`: loading a geography again fails on the levels that exist and stops the upgrade, and loading the lists again opens drafts wherever a list was changed in Master Data. Load new data on purpose, with the setting for that one upgrade. Keep `masterData.geoSeed.enabled` on; the job also sets up the approval rules.
+
+The screens and the API are our own images, built from the branch `develop_agristack` of the repository `mds`: OpenG2P 1.2.0 with our additions. To go back to the plain images, stop the Master Data API, run `deploy/sql/remove-coss-extension.sql` from that repository on the database `master_data`, and install without the two image entries.
 
 ## Upgrading Commons
 
