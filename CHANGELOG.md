@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### oan-da-services 0.0.11-develop.183 (develop)
+
+- Merge pull request #258 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@ef45e5e1f5ab)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2026-12-31
+
 ### oan-da-app-ui 0.0.1-develop.150 (develop)
 
 - Merge pull request #213 from VSV-Coders/chore/remove-direct-keycloak (Centre-for-Open-Societal-Systems/oan_da_app_ui@d0a26d82e0bd)
