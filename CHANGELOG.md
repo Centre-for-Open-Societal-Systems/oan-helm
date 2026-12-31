@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-cropsown-registry 1.0.28-develop.189 (develop)
+
+- Stop an area larger than the land in the row window (#619) (Centre-for-Open-Societal-Systems/cropsown-regsitry@21d80e4f2439)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-31
+
 ### oan-da-app-ui 0.0.1-rc.14 (main)
 
 - Merge pull request #211 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_da_app_ui@fcfbf0dfd3b3)
