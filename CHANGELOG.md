@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-cropsown-registry 1.0.28-develop.191 (develop)
+
+- Keep six decimals in areas, as the Farmer Registry does (#621) (Centre-for-Open-Societal-Systems/cropsown-regsitry@12bc5e5f5509)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-31
+
 ### oan-da-services 0.0.11-develop.183 (develop)
 
 - Merge pull request #258 from VSV-Coders/feat/da-clients-and-visit-fixes (Centre-for-Open-Societal-Systems/oan_da_app_services@ef45e5e1f5ab)
