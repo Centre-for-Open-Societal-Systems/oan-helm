@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-farmer-registry 1.0.18-develop.235 (develop)
+
+- Let the deployment change the worker's connection setting to 0 (#619) (Centre-for-Open-Societal-Systems/farmer-registry@a8ee8bdb0315)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+### openg2p-cropsown-registry 1.0.28-staging.46 (staging)
+
+- Keep every key of a date typed after the date message (#615) (Centre-for-Open-Societal-Systems/cropsown-regsitry@14d674baed2a)
+- Images and rollback: [releases/history/staging/openg2p-cropsown-registry.md](releases/history/staging/openg2p-cropsown-registry.md)
+
+## 2026-12-31
+
 ### openg2p-livestock-registry 1.0.6-develop.90 (develop)
 
 - Take the worker's connection setting from the chart on New Dev (#415) (Centre-for-Open-Societal-Systems/livestock-registry@73998894dc48)
