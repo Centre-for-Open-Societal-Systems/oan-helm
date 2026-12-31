@@ -197,6 +197,12 @@ class ProdPipelineTest(unittest.TestCase):
         self.assertLess(script.index("PROD_BACKUP_REF to the backup"), upgrade)
         self.assertLess(script.index('kubectl create configmap pm-db-migration-done'), upgrade)
         self.assertLess(upgrade, script.index('kubectl create configmap "$record"'))
+        # helm template has no --reset-values flag (found by the ATI dry run): it gets only the value files.
+        for line in script.splitlines():
+            if line.lstrip().startswith("helm template"):
+                self.assertNotIn("${flags[@]}", line)
+        # A LOCAL_TOOLS wrapper must not call itself (HELM_BIN="helm ..." recursed until bash crashed).
+        self.assertIn('helm() { command ${HELM_BIN:-helm} "$@"; }', script)
         job = (ROOT / "ci/jenkins/jobs/oan-helm-prod-commons.xml").read_text(encoding="utf-8")
         self.assertIn("<scriptPath>ci/jenkins/prod-commons.Jenkinsfile</scriptPath>", job)
         self.assertIn("<includes>main</includes>", job)

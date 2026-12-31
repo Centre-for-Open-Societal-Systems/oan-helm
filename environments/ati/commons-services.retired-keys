@@ -1,3 +1,6 @@
 # Saved keys of ATI's commons-services release that were renamed or removed on purpose. scripts/ci/commons_values_guard.py
 # lets --reset-values drop a listed key and every key under it; any other unset saved key stops the prod delivery
 # (scripts/ci/deliver_prod_commons.sh). One key per line, with the change that retired it.
+
+# Audit Manager VirtualService removed in PR #429 (as on staging); no public route.
+openg2p-audit-manager.auditManager.istio.virtualservice.gateway

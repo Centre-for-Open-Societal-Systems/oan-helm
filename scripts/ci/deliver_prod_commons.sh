@@ -48,8 +48,8 @@ kubectl() {
 }
 # LOCAL_TOOLS=1: helm and kubectl of the host (HELM_BIN, KUBECTL_BIN), e.g. a dry run from a control-plane node.
 if [ "${LOCAL_TOOLS:-0}" = 1 ]; then
-  helm() { ${HELM_BIN:-helm} "$@"; }
-  kubectl() { ${KUBECTL_BIN:-kubectl} "$@"; }
+  helm() { command ${HELM_BIN:-helm} "$@"; }
+  kubectl() { command ${KUBECTL_BIN:-kubectl} "$@"; }
 fi
 stop() { echo "STOP: $*" >&2; exit 1; }
 
@@ -70,8 +70,9 @@ helm show chart "$archive" > "$work/chart.yaml"
 echo "   $version, promoted from $(awk '/oan.org\/promoted-from:/{gsub(/'"'"'/, "", $2); print $2}' "$work/chart.yaml")"
 
 values=("$env_dir/values/domain.yaml" "$env_dir/values/hosts/commons-services.yaml" "$env_dir/values/commons-services.yaml")
-flags=(-n "$ns" --reset-values)
-for file in "${values[@]}"; do flags+=(-f "$file"); done
+value_flags=()
+for file in "${values[@]}"; do value_flags+=(-f "$file"); done
+flags=(-n "$ns" --reset-values "${value_flags[@]}")   # helm template takes no --reset-values: it gets value_flags
 values_sha=$(cat "${values[@]}" | sha256sum | cut -d' ' -f1)
 wanted="chart=$version values=$values_sha"
 running=$(kubectl get configmap "$record" -n "$ns" -o jsonpath='{.data.delivered}' 2>/dev/null || true)
@@ -86,7 +87,7 @@ echo "== values guard"
 mkdir -p "$work/merged/templates"
 printf 'apiVersion: v2\nname: merged-values\nversion: 0.0.0\n' > "$work/merged/Chart.yaml"
 printf '{{ toJson .Values }}\n' > "$work/merged/templates/values.json"
-helm template merged "$work/merged" "${flags[@]:3}" --show-only templates/values.json \
+helm template merged "$work/merged" "${value_flags[@]}" --show-only templates/values.json \
   | grep -v -e '^---' -e '^# Source:' > "$work/given.json"
 python3 "$root/scripts/ci/commons_values_guard.py" "$work/saved.json" "$work/given.json" \
   "$env_dir/commons-services.retired-keys"
@@ -100,7 +101,7 @@ done
 echo "   Secrets present"
 
 echo "== hosts"
-helm template "$release" "$archive" "${flags[@]}" > "$work/render.yaml"
+helm template "$release" "$archive" -n "$ns" "${value_flags[@]}" > "$work/render.yaml"
 sh "$env_dir/install/hosts-check.sh" < "$work/render.yaml"
 
 pm=$(awk '/^- /{n=""} /name: partner-management$/{n=1} n && /version:/{print $2; exit}' "$work/chart.yaml")
@@ -111,19 +112,23 @@ if [ "${DRY_RUN:-0}" = 1 ]; then
   echo "== server dry run (nothing applied)"
   helm upgrade "$release" "$archive" "${flags[@]}" --dry-run=server --hide-secret > "$work/dry-run.txt"
   sed -n '/^MANIFEST:/,$p' "$work/dry-run.txt" | tail -n +2 > "$work/new.yaml"
-  echo "== changes (object names only; generated Secrets always differ)"
-  python3 - "$work/current.yaml" "$work/new.yaml" <<'PY'
+  echo "== changes (object names only; Secrets by name, their content is never compared)"
+  python3 - "$work/current.yaml" "$work/new.yaml" "$work/render.yaml" <<'PY'
 import hashlib, re, sys
 def objects(path):
     found = {}
     for doc in re.split(r"(?m)^---\s*$", open(path, encoding="utf-8").read()):
         kind = re.search(r"(?m)^kind:\s*(\S+)", doc)
         name = re.search(r"(?m)^metadata:\s*\n(?:\s+.*\n)*?\s{2}name:\s*['\"]?([^'\"\s]+)", doc)
-        if kind and name:
+        if kind and name and not re.search(r"(?m)^\s+['\"]?helm\.sh/hook['\"]?:", doc):
             body = re.sub(r"(?m)^# Source:.*\n", "", doc).strip()
             found["%s/%s" % (kind.group(1), name.group(1))] = hashlib.sha256(body.encode()).hexdigest()
     return found
 old, new = objects(sys.argv[1]), objects(sys.argv[2])
+# --hide-secret leaves Secrets out of the dry run, so they come from helm template, by name only. Hooks are skipped
+# everywhere: helm get manifest has none, and Helm does not own them.
+new = {n: h for n, h in new.items() if not n.startswith("Secret/")}
+new.update({n: old.get(n, "") for n in objects(sys.argv[3]) if n.startswith("Secret/")})
 for label, names in (("added", sorted(set(new) - set(old))), ("removed", sorted(set(old) - set(new))),
                      ("changed", sorted(n for n in set(old) & set(new) if old[n] != new[n]))):
     print("   %s (%d)" % (label, len(names)))
