@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.151
+
+<!-- source-commit: f40a622b41759cd70a001bcfe4f9d9423ca67dd9 version: 0.0.1-develop.151 -->
+Published 2026-12-31. Archive SHA-256 `24bc6d981a7bf4588435ec4453cb45d8b4881d056fe7551974406e53be97bcbc`.
+
+- Change: Merge pull request #214 from VSV-Coders/fix/hide-agent-request-update
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_ui@f40a622b4175](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/commit/f40a622b41759cd70a001bcfe4f9d9423ca67dd9)
+- Changes since 0.0.1-develop.150: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_ui/compare/d0a26d82e0bdd14d18c255c8bcff7c50bbea3a51...f40a622b41759cd70a001bcfe4f9d9423ca67dd9
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-app-ui/da-app-ui:0.0.1-develop.151` |
+
+Return to this version:
+
+```sh
+helm upgrade da-app-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-app-ui-0.0.1-develop.151.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-app-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.150
 
 <!-- source-commit: d0a26d82e0bdd14d18c255c8bcff7c50bbea3a51 version: 0.0.1-develop.150 -->

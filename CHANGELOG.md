@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### oan-da-app-ui 0.0.1-develop.151 (develop)
+
+- Merge pull request #214 from VSV-Coders/fix/hide-agent-request-update (Centre-for-Open-Societal-Systems/oan_da_app_ui@f40a622b4175)
+- Images and rollback: [releases/history/develop/oan-da-app-ui.md](releases/history/develop/oan-da-app-ui.md)
+
+## 2026-12-31
+
 ### openg2p-farmer-registry 1.0.19-develop.237 (develop)
 
 - Raise the version on develop after a promotion to staging (#621) (Centre-for-Open-Societal-Systems/farmer-registry@bbcc547a1654)
