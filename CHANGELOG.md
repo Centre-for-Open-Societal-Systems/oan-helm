@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-cropsown-registry 1.0.28-develop.190 (develop)
+
+- Name the sowing dates when a land has the same crop in several rows (#622) (Centre-for-Open-Societal-Systems/cropsown-regsitry@08373c943fee)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2026-12-31
+
 ### openg2p-livestock-registry 1.0.6-develop.92 (develop)
 
 - Hold Save while a date is outside its limits, also in a row window (#416) (Centre-for-Open-Societal-Systems/livestock-registry@bcf5a2536e91)
