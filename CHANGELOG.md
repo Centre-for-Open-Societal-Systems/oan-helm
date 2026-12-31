@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-farmer-registry 1.0.19-develop.238 (develop)
+
+- Keep idle connections to the staff and partner APIs open (#622) (Centre-for-Open-Societal-Systems/farmer-registry@d49727e37f9e)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2026-12-31
+
 ### openg2p-cropsown-registry 1.0.29-develop.194 (develop)
 
 - Keep idle connections to the staff and partner APIs open (#623) (Centre-for-Open-Societal-Systems/cropsown-regsitry@317fbd82a6a1)
