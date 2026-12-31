@@ -8,6 +8,13 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2026-12-31
+
+### openg2p-livestock-registry 1.0.6-develop.90 (develop)
+
+- Take the worker's connection setting from the chart on New Dev (#415) (Centre-for-Open-Societal-Systems/livestock-registry@73998894dc48)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
 ## 2026-12-30
 
 ### openg2p-da-registry 1.0.6-develop.63 (develop)
