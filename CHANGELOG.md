@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2026-12-31
 
+### openg2p-da-registry 1.0.8-develop.66 (develop)
+
+- Keep idle connections to the staff and partner APIs open (#162) (Centre-for-Open-Societal-Systems/da-registry@c3385dc1bdd4)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2026-12-31
+
 ### oan-a2c-ui 0.0.1-staging.29 (staging)
 
 - Merge pull request #259 from pavanns/fix/js-yaml-advisory (Centre-for-Open-Societal-Systems/oan_a2c_ui@fa5c29287937)
