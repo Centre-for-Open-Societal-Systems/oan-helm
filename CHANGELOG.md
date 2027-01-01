@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-cropsown-registry 1.0.29-develop.198 (develop)
+
+- Run the chart's own helper containers as a non-root user (#632) (Centre-for-Open-Societal-Systems/cropsown-regsitry@b24bbc76ca1c)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2027-01-01
+
 ### openg2p-da-registry 1.0.8-develop.69 (develop)
 
 - Run the chart's own helper containers as a non-root user (#167) (Centre-for-Open-Societal-Systems/da-registry@fe98858f8c46)
