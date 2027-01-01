@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.11-develop.186
+
+<!-- source-commit: 6d48ea19ec0be42641df408ed2af214bedd52a47 version: 0.0.11-develop.186 -->
+Published 2027-01-01. Archive SHA-256 `cd58d674678ffdd3cbff0b14663337c69e9744e12759443dd25c0fbb8e2c5fcb`.
+
+- Change: Add a promote button (#260)
+- Source: [Centre-for-Open-Societal-Systems/oan_da_app_services@6d48ea19ec0b](https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/commit/6d48ea19ec0be42641df408ed2af214bedd52a47)
+- Changes since 0.0.11-develop.185: https://github.com/Centre-for-Open-Societal-Systems/oan_da_app_services/compare/6bb1a34f8043b3a683e8c41e7ae81a79b6748aa3...6d48ea19ec0be42641df408ed2af214bedd52a47
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-da-services/da-services:0.0.11-develop.186` |
+
+Return to this version:
+
+```sh
+helm upgrade da-services https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-da-services-0.0.11-develop.186.tgz -n da-app --reset-values -f helm/environments/dev/oan-da-services.yaml --wait --timeout 15m
+```
+
 ## 0.0.11-develop.185
 
 <!-- source-commit: 6bb1a34f8043b3a683e8c41e7ae81a79b6748aa3 version: 0.0.11-develop.185 -->

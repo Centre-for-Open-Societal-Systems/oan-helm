@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-da-services 0.0.11-develop.186 (develop)
+
+- Add a promote button (#260) (Centre-for-Open-Societal-Systems/oan_da_app_services@6d48ea19ec0b)
+- Images and rollback: [releases/history/develop/oan-da-services.md](releases/history/develop/oan-da-services.md)
+
+## 2027-01-01
+
 ### oan-a2c-service 0.0.1-develop.193 (develop)
 
 - Add a promote button (#354) (Centre-for-Open-Societal-Systems/oan_a2c_service@d3ed72f089f1)
