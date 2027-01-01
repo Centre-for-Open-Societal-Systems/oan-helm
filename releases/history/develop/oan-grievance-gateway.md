@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.182
+
+<!-- source-commit: 68c4782f84952d2312ca27e7b18a671361d49271 version: 0.0.1-develop.182 -->
+Published 2027-01-01. Archive SHA-256 `0ffb5cc344f7988663ca643f7dc4685788dc030cee848112d04a1c53cbe64f63`.
+
+- Change: Add the Promote button (#246)
+- Source: [Centre-for-Open-Societal-Systems/oan_grievance_service@68c4782f8495](https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/commit/68c4782f84952d2312ca27e7b18a671361d49271)
+- Changes since 0.0.1-develop.181: https://github.com/Centre-for-Open-Societal-Systems/oan_grievance_service/compare/1764613f477adcbcb0aa38f20ece1f223cf4546d...68c4782f84952d2312ca27e7b18a671361d49271
+
+Return to this version:
+
+```sh
+helm upgrade grievance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-grievance-gateway-0.0.1-develop.182.tgz -n grievance --reset-values -f helm/environments/dev/oan-grievance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.181
 
 <!-- source-commit: 1764613f477adcbcb0aa38f20ece1f223cf4546d version: 0.0.1-develop.181 -->

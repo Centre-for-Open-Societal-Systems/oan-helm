@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-grievance-gateway 0.0.1-develop.182 (develop)
+
+- Add the Promote button (#246) (Centre-for-Open-Societal-Systems/oan_grievance_service@68c4782f8495)
+- Images and rollback: [releases/history/develop/oan-grievance-gateway.md](releases/history/develop/oan-grievance-gateway.md)
+
+### oan-grievance-service 0.0.1-develop.182 (develop)
+
+- Add the Promote button (#246) (Centre-for-Open-Societal-Systems/oan_grievance_service@68c4782f8495)
+- Images and rollback: [releases/history/develop/oan-grievance-service.md](releases/history/develop/oan-grievance-service.md)
+
+## 2027-01-01
+
 ### oan-dashboards 0.0.0-develop.91 (develop)
 
 - Add the Promote button (#37) (Centre-for-Open-Societal-Systems/oan_dashboards@9d5bbcae1408)
