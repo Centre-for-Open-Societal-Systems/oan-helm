@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.1.0-develop.14
+
+<!-- source-commit: 04f1fba1bbb3f1b88da31d94c2462cc839665b22 version: 0.1.0-develop.14 -->
+Published 2027-01-01. Archive SHA-256 `e11d0a1b7cadbf90eba63a5daac29317c16a88f44c8096b7e37e5de1fa0737fc`.
+
+- Change: Merge pull request #51 from arnavam/feat/mesay-secure-leads-routes
+- Source: [Centre-for-Open-Societal-Systems/leads-api@04f1fba1bbb3](https://github.com/Centre-for-Open-Societal-Systems/leads-api/commit/04f1fba1bbb3f1b88da31d94c2462cc839665b22)
+- Changes since 0.1.0-develop.13: https://github.com/Centre-for-Open-Societal-Systems/leads-api/compare/86a3cb7a96ba0a3f7fd567c348d7740a8bcf6db8...04f1fba1bbb3f1b88da31d94c2462cc839665b22
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/leads-api/leads-api:0.1.0-develop.14-04f1fba@sha256:fd5e3d7265de55eab85bb5c39cb008e8a03ead3ca81c352bafce20224fe4a708` |
+
+Return to this version:
+
+```sh
+helm upgrade leads-api https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/leads-api-0.1.0-develop.14.tgz -n leads --reset-values -f helm/environments/dev/leads-api.yaml --wait --timeout 15m
+```
+
 ## 0.1.0-develop.13
 
 <!-- source-commit: 86a3cb7a96ba0a3f7fd567c348d7740a8bcf6db8 version: 0.1.0-develop.13 -->

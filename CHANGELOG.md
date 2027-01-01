@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### leads-api 0.1.0-develop.14 (develop)
+
+- Merge pull request #51 from arnavam/feat/mesay-secure-leads-routes (Centre-for-Open-Societal-Systems/leads-api@04f1fba1bbb3)
+- Images and rollback: [releases/history/develop/leads-api.md](releases/history/develop/leads-api.md)
+
+### oan-leads-gateway 0.2.0-develop.14 (develop)
+
+- Merge pull request #51 from arnavam/feat/mesay-secure-leads-routes (Centre-for-Open-Societal-Systems/leads-api@04f1fba1bbb3)
+- Images and rollback: [releases/history/develop/oan-leads-gateway.md](releases/history/develop/oan-leads-gateway.md)
+
+## 2027-01-01
+
 ### oan-apisix-gateway 0.0.1-develop.5
 
 Previous version: 0.0.1-develop.4.
