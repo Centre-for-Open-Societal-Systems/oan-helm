@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.23
+
+<!-- source-commit: 6fcf5c3645c3b60cf9b979171982232691cd67d6 version: 0.0.0-develop.23 -->
+Published 2027-01-01. Archive SHA-256 `4b430d868259ae0dc1b623f6f84c8bb6842fcade95065eec0415930b6c6995d6`.
+
+- Change: Merge pull request #31 from pavanns/ci/deploy-uat-from-main
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@6fcf5c3645c3](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/6fcf5c3645c3b60cf9b979171982232691cd67d6)
+- Changes since 0.0.0-develop.22: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/4f65e0d6a4532c01370d574725bec53d1d88aaeb...6fcf5c3645c3b60cf9b979171982232691cd67d6
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-develop.23` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-identitygovernance-ui-0.0.0-develop.23.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.22
 
 <!-- source-commit: 4f65e0d6a4532c01370d574725bec53d1d88aaeb version: 0.0.0-develop.22 -->
