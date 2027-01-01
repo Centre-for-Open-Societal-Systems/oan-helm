@@ -136,8 +136,11 @@ master-data:
     affinity:
       nodeAffinity:
         preferredDuringSchedulingIgnoredDuringExecution: []
-    # Settings upstream added with develop.130 (token refresh through the staff-portal client).
     envVars:
+      # Seconds. The ingress keeps idle connections for 1 hour, the screens for a few seconds; this has to be longer.
+      # gunicorn's default is 2 seconds, and a request sent just when it closes the connection fails.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
+      # Settings upstream added with develop.130 (token refresh through the staff-portal client).
       MASTER_DATA_API_AUTH_OIDC_CLIENT_ID: staff-portal
       # Same idle window as the Keycloak staff realm ssoSessionIdleTimeout.
       MASTER_DATA_API_AUTH_REFRESH_TOKEN_TTL_SECONDS: "1800"
@@ -240,6 +243,9 @@ openg2p-iam-service:
       virtualservice:
         gateway: istio-system/staging
   iamStaffPortalApi:
+    envVars:
+      # Longer than the ingress keeps an idle connection, as for the Master Data API above.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
     istio:
       virtualservice:
         gateway: istio-system/staging
@@ -295,6 +301,9 @@ partner-management:
       virtualservice:
         gateway: istio-system/staging
   staffPortalApi:
+    envVars:
+      # Longer than the ingress keeps an idle connection, as for the Master Data API above.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
     image:
       tag: "1.0.2"
     # The Agri Stack composite's use cases (the openg2p-agri-composite subchart below).
@@ -306,6 +315,9 @@ partner-management:
       virtualservice:
         gateway: istio-system/staging
   partnerApi:
+    envVars:
+      # Longer than the ingress keeps an idle connection, as for the Master Data API above.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
     image:
       tag: "1.0.2"
     istio:
@@ -396,6 +408,9 @@ openg2p-consent-manager:
       repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/consent-management/consent-manager-api-1.0.2
       tag: 0.0.0-develop.19@sha256:16d91f87e69fb0b9dae02919204025d2089a4e4b501ef73437bc98e4b9501b8b
     envVars:
+      # Longer than the ingress keeps an idle connection, as for the Master Data API above.
+      # The partner and beneficiary APIs (extraApis) take it over from here.
+      GUNICORN_CMD_ARGS: '--keep-alive 3660'
       # A2C-661: each code allows 3 tries and a request sends up to 3 codes, so the total is 9, and
       # the cap does not cancel the request before the sends run out. At 9 wrong codes the request
       # is cancelled and A2C rejects the lead. The consent-management code default (config.py) is 6.
