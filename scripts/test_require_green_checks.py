@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/ci/require_green_checks.sh"
+SHELL = os.environ.get("BASH", "bash")
 BOT = "41898282+github-actions[bot]@users.noreply.github.com"
 # Answers in order from $ANSWERS/<n>.runs and <n>.status; the last pair repeats. Records each URL and header line.
 CURL = r"""#!/usr/bin/env bash
@@ -54,7 +55,15 @@ class RequireGreenChecks(unittest.TestCase):
                 (tmp / f"{n}.status").write_text(json.dumps({"statuses": statuses}))
             env = dict(os.environ, PATH=f"{tmp / 'bin'}{os.pathsep}{os.environ['PATH']}", ANSWERS=str(tmp),
                        GH_TOKEN=token, WAIT_MINUTES=wait, POLL_SECONDS="0")
-            done = subprocess.run(["bash", str(SCRIPT), "Centre-for-Open-Societal-Systems/oan-helm", "HEAD"],
+            standin = str(curl)
+            if os.name == "nt":
+                standin = subprocess.check_output([SHELL, "-c", 'cygpath -u "$1"', "test", standin],
+                                                  text=True).strip()
+            env["CURL_STANDIN"] = standin
+            env["BASH"] = SHELL
+            launcher = 'curl() { "$CURL_STANDIN" "$@"; }; export -f curl; exec "$BASH" "$@"'
+            done = subprocess.run([SHELL, "-c", launcher, "test", str(SCRIPT),
+                                   "Centre-for-Open-Societal-Systems/oan-helm", "HEAD"],
                                   cwd=str(repo), env=env, capture_output=True, text=True, timeout=60)
             calls = (tmp / "calls").read_text() if (tmp / "calls").exists() else ""
             self.commits = log  # newest first
@@ -70,6 +79,28 @@ class RequireGreenChecks(unittest.TestCase):
         code, out, _ = self.gate(([run("contracts", conclusion="failure"), run("chart", status="in_progress")], []))
         self.assertEqual(code, 1)
         self.assertIn("not green: contracts=failure; nothing is deployed", out)
+
+    def test_red_promote_button_check_is_ignored_with_other_green_checks(self):
+        code, out, _ = self.gate(([run("promote-branch (manual button)", conclusion="failure"), run("chart")], []))
+        self.assertEqual(code, 0, out)
+        self.assertIn("green 1 check run(s): chart", out)
+
+    def test_another_red_check_still_refuses(self):
+        code, out, _ = self.gate(([run("promote-branch (manual button)", conclusion="failure"),
+                                   run("chart", conclusion="failure")], []))
+        self.assertEqual(code, 1)
+        self.assertIn("not green: chart=failure; nothing is deployed", out)
+
+    def test_similar_check_name_is_not_ignored(self):
+        code, out, _ = self.gate(([run("promote-branch (manual button) extra", conclusion="failure"),
+                                   run("chart")], []))
+        self.assertEqual(code, 1)
+        self.assertIn("promote-branch (manual button) extra=failure", out)
+
+    def test_only_promote_button_check_is_still_no_checks(self):
+        code, out, _ = self.gate(([run("promote-branch (manual button)", conclusion="failure")], []), wait="0")
+        self.assertEqual(code, 1)
+        self.assertIn("still pending after 0 min (no check runs reported yet); nothing is deployed", out)
 
     def test_a_failed_status_stops(self):
         code, out, _ = self.gate(([run("contracts")], [{"context": "ci/other", "state": "error"}]))
