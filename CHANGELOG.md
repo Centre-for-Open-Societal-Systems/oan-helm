@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-farmer-registry 1.0.19-develop.242 (develop)
+
+- Clear the applied New Dev image changes (#629) (Centre-for-Open-Societal-Systems/farmer-registry@5f5c7446e472)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2027-01-01
+
 ### openg2p-cropsown-registry 1.0.29-develop.197 (develop)
 
 - Fix the helper images of the chart to an exact version (#628) (Centre-for-Open-Societal-Systems/cropsown-regsitry@d94fdae8ab06)
