@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-livestock-registry 1.0.8-develop.100 (develop)
+
+- Show the farmer's estimated age in the identity section (#427) (Centre-for-Open-Societal-Systems/livestock-registry@294582927551)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2027-01-01
+
 ### openg2p-farmer-registry 1.0.19-develop.244 (develop)
 
 - Repeat the staff screen build after a font download error (#632) (Centre-for-Open-Societal-Systems/farmer-registry@096c80617160)
