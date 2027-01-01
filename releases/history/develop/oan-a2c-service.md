@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.192
+
+<!-- source-commit: d176921dca6296e13a2c9c0ec7985c2a0fc0e7cf version: 0.0.1-develop.192 -->
+Published 2027-01-01. Archive SHA-256 `5e0da354d3f3704f4fa7c1294f12d3405fb3a2e07058f378faa9a004614397a8`.
+
+- Change: Merge pull request #352 from arnavam/feat/bank-user-consent-token-passthrough
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@d176921dca62](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/d176921dca6296e13a2c9c0ec7985c2a0fc0e7cf)
+- Changes since 0.0.1-develop.191: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/be48d193683f0d0060066a2a12f8e5a49dffd3c2...d176921dca6296e13a2c9c0ec7985c2a0fc0e7cf
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.192` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.192.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.191
 
 <!-- source-commit: be48d193683f0d0060066a2a12f8e5a49dffd3c2 version: 0.0.1-develop.191 -->

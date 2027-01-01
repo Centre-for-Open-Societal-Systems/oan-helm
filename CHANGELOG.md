@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-a2c-service 0.0.1-develop.192 (develop)
+
+- Merge pull request #352 from arnavam/feat/bank-user-consent-token-passthrough (Centre-for-Open-Societal-Systems/oan_a2c_service@d176921dca62)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2027-01-01
+
 ### oan-a2c-service 0.0.1-develop.191 (develop)
 
 - Merge pull request #355 from arnavam/fix/catalog-enrichment-permission-checks (Centre-for-Open-Societal-Systems/oan_a2c_service@be48d193683f)
