@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-cropsown-registry 1.0.29-develop.199 (develop)
+
+- Clear an old estimated age when a birth date arrives (#633) (Centre-for-Open-Societal-Systems/cropsown-regsitry@e1d110098af0)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2027-01-01
+
 ### openg2p-livestock-registry 1.0.8-develop.100 (develop)
 
 - Show the farmer's estimated age in the identity section (#427) (Centre-for-Open-Societal-Systems/livestock-registry@294582927551)
