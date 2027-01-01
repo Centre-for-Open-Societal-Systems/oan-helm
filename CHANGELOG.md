@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-livestock-registry 1.0.8-develop.97 (develop)
+
+- chore: raise the version to 1.0.8 (Centre-for-Open-Societal-Systems/livestock-registry@2df7389ae512)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2027-01-01
+
 ### openg2p-farmer-registry 1.0.19-develop.240 (develop)
 
 - Send the Docker Hub token only to Docker Hub in the platform version check (#625) (Centre-for-Open-Societal-Systems/farmer-registry@832a9704be13)
