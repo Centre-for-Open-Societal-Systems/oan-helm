@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-a2c-ui 0.0.1-develop.110 (develop)
+
+- Merge pull request #267 from arnavam/fix/helpdesk-landing-and-da-credit-info (Centre-for-Open-Societal-Systems/oan_a2c_ui@64d213202a00)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2027-01-01
+
 ### oan-a2c-ui 0.0.1-develop.109 (develop)
 
 - Merge pull request #263 from arnavam/chore/dev-show-bank-catalog (Centre-for-Open-Societal-Systems/oan_a2c_ui@233ec6298b11)

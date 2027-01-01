@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.110
+
+<!-- source-commit: 64d213202a0007762d843307eff880eb4a8e1f4c version: 0.0.1-develop.110 -->
+Published 2027-01-01. Archive SHA-256 `b8f112ec9638384778a871f23e9b0f98756915411011f9bc049a00e06beaa020`.
+
+- Change: Merge pull request #267 from arnavam/fix/helpdesk-landing-and-da-credit-info
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@64d213202a00](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/64d213202a0007762d843307eff880eb4a8e1f4c)
+- Changes since 0.0.1-develop.109: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/233ec6298b1156ee71537c2220f17eeaefcd960b...64d213202a0007762d843307eff880eb4a8e1f4c
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.110` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.110.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.109
 
 <!-- source-commit: 233ec6298b1156ee71537c2220f17eeaefcd960b version: 0.0.1-develop.109 -->
