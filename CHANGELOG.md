@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-farmer-app-gateway 0.0.1-rc.3 (main)
+
+- Merge pull request #40 from Centre-for-Open-Societal-Systems/staging (Centre-for-Open-Societal-Systems/oan_farmer_app_service@66dabfc05881)
+- Images and rollback: [releases/history/main/oan-farmer-app-gateway.md](releases/history/main/oan-farmer-app-gateway.md)
+
+### oan-farmer-app-service 0.0.1-rc.3 (main)
+
+- Merge pull request #38 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_farmer_app_service@f23114f2ed8f)
+- Images and rollback: [releases/history/main/oan-farmer-app-service.md](releases/history/main/oan-farmer-app-service.md)
+
+## 2027-01-01
+
 ### oan-a2c-gateway 0.0.1-develop.190 (develop)
 
 - Merge pull request #353 from arnavam/feat/visit-schedule-status-permissions (Centre-for-Open-Societal-Systems/oan_a2c_service@7332d3a9f2c2)

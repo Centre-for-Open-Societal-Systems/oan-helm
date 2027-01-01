@@ -12,7 +12,7 @@ entries:
       oan.org/values-overlay: helm/environments/uat/oan-da-app-ui.yaml
     apiVersion: v2
     appVersion: latest
-    created: "2026-12-31T06:32:36.617965244Z"
+    created: "2027-01-01T08:01:21.337180786Z"
     dependencies:
     - alias: ui
       name: ui-service
@@ -50,7 +50,7 @@ entries:
       oan.org/values-overlay: helm/environments/uat/oan-da-services.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-31T06:32:36.625484927Z"
+    created: "2027-01-01T08:01:21.343168457Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -88,7 +88,7 @@ entries:
       oan.org/source-subject: 'Merge pull request #257 from Centre-for-Open-Societal-Systems/staging'
       oan.org/values-overlay: helm/environments/uat/oan-da-services-gateway.yaml
     apiVersion: v2
-    created: "2026-12-31T06:32:36.625663137Z"
+    created: "2027-01-01T08:01:21.343305842Z"
     description: APISIX Ingress Controller routes for the OAN DA services API
     digest: 6e60ef7d162c468666d28359aab7e286d4ca0c8bcb595034a70ddee7324fc660
     name: oan-da-services-gateway
@@ -102,12 +102,30 @@ entries:
       oan.org/owner: OpenAgriNet (OAN)
       oan.org/release-name: farmer-app-gateway
       oan.org/release-namespace: farmer-app
+      oan.org/source-commit: 66dabfc05881c363a207cf1c89b4078d1303bf5f
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_farmer_app_service
+      oan.org/source-subject: 'Merge pull request #40 from Centre-for-Open-Societal-Systems/staging'
+      oan.org/values-overlay: helm/environments/uat/oan-farmer-app-gateway.yaml
+    apiVersion: v2
+    created: "2027-01-01T08:01:21.34353892Z"
+    description: APISIX Ingress Controller routes for the OAN farmer app
+    digest: 798a273727d807c07e01aa30da6a844078615579b6a9cc56da97ba258a3182a0
+    name: oan-farmer-app-gateway
+    type: application
+    urls:
+    - oan-farmer-app-gateway-0.0.1-rc.3.tgz
+    version: 0.0.1-rc.3
+  - annotations:
+      oan.org/chart-source: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service/tree/develop/apisix/k8s
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/release-name: farmer-app-gateway
+      oan.org/release-namespace: farmer-app
       oan.org/source-commit: 2963a63d9f657363dd2bb66c86509b434c346671
       oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_farmer_app_service
       oan.org/source-subject: 'Merge pull request #37 from Centre-for-Open-Societal-Systems/staging'
       oan.org/values-overlay: helm/environments/uat/oan-farmer-app-gateway.yaml
     apiVersion: v2
-    created: "2026-12-31T06:32:36.625812417Z"
+    created: "2027-01-01T08:01:21.343420904Z"
     description: APISIX Ingress Controller routes for the OAN farmer app
     digest: c935e0bbd145f1112dcedaf753d5cccce16b89a45e62d21748500fc784590426
     name: oan-farmer-app-gateway
@@ -116,6 +134,45 @@ entries:
     - oan-farmer-app-gateway-0.0.1-rc.2.tgz
     version: 0.0.1-rc.2
   oan-farmer-app-service:
+  - annotations:
+      oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service
+      oan.org/owner: OpenAgriNet (OAN)
+      oan.org/promoted-from: 0.0.1-staging.13
+      oan.org/release-name: farmer-app
+      oan.org/release-namespace: farmer-app
+      oan.org/source-commit: f23114f2ed8fcd4fec9d9436592b3862a25731d2
+      oan.org/source-repository: Centre-for-Open-Societal-Systems/oan_farmer_app_service
+      oan.org/source-subject: 'Merge pull request #38 from pavanns/ci/deploy-uat-from-main'
+      oan.org/values-overlay: helm/environments/uat/oan-farmer-app-service.yaml
+    apiVersion: v2
+    appVersion: version-16
+    created: "2027-01-01T08:01:21.355722306Z"
+    dependencies:
+    - alias: frappe
+      name: frappe-service
+      repository: ""
+      version: 8.0.91-oan.9
+    description: OAN farmer app (mobile BFF) Frappe app with oan_auth_service for
+      OpenAgriNet (OAN); deploys the OAN frappe chart with the farmer app defaults.
+    digest: d3f0f4c7181a56d3ccd19a31955c42f5dcc93b544283b961365eb79c79a98a59
+    home: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service
+    keywords:
+    - oan
+    - openagrinet
+    - frappe
+    - farmer-app
+    maintainers:
+    - name: OpenAgriNet (OAN)
+      url: https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    name: oan-farmer-app-service
+    sources:
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service
+    - https://github.com/Centre-for-Open-Societal-Systems/oan_auth_service
+    - https://github.com/Centre-for-Open-Societal-Systems/oan-helm
+    type: application
+    urls:
+    - oan-farmer-app-service-0.0.1-rc.3.tgz
+    version: 0.0.1-rc.3
   - annotations:
       oan.org/application-source: https://github.com/Centre-for-Open-Societal-Systems/oan_farmer_app_service
       oan.org/owner: OpenAgriNet (OAN)
@@ -128,7 +185,7 @@ entries:
       oan.org/values-overlay: helm/environments/uat/oan-farmer-app-service.yaml
     apiVersion: v2
     appVersion: version-16
-    created: "2026-12-31T06:32:36.633331144Z"
+    created: "2027-01-01T08:01:21.349608265Z"
     dependencies:
     - alias: frappe
       name: frappe-service
@@ -174,7 +231,7 @@ entries:
       org.opencontainers.image.source: https://github.com/Centre-for-Open-Societal-Systems/farmer-registry
     apiVersion: v2
     appVersion: 1.2.2-rc.625
-    created: "2026-12-31T06:32:36.64767505Z"
+    created: "2027-01-01T08:01:21.365783341Z"
     dependencies:
     - alias: registry
       name: openg2p-registry
@@ -207,4 +264,4 @@ entries:
     urls:
     - openg2p-farmer-registry-1.0.16-main.7.tgz
     version: 1.0.16-main.7
-generated: "2026-12-31T06:32:36.616432226Z"
+generated: "2027-01-01T08:01:21.336630113Z"
