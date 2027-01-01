@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-a2c-ui 0.0.1-develop.109 (develop)
+
+- Merge pull request #263 from arnavam/chore/dev-show-bank-catalog (Centre-for-Open-Societal-Systems/oan_a2c_ui@233ec6298b11)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2027-01-01
+
 ### oan-a2c-ui 0.0.1-develop.108 (develop)
 
 - Merge pull request #264 from arnavam/feat/hide-bare-dashboards-with-applications (Centre-for-Open-Societal-Systems/oan_a2c_ui@b89663c91b6a)

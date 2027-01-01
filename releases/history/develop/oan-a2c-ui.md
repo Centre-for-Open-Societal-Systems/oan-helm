@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.109
+
+<!-- source-commit: 233ec6298b1156ee71537c2220f17eeaefcd960b version: 0.0.1-develop.109 -->
+Published 2027-01-01. Archive SHA-256 `f203e7ddb3a37f3b8b4ff39bde609166db7d2a188d2cb53afef99ca67cfe05fb`.
+
+- Change: Merge pull request #263 from arnavam/chore/dev-show-bank-catalog
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_ui@233ec6298b11](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/commit/233ec6298b1156ee71537c2220f17eeaefcd960b)
+- Changes since 0.0.1-develop.108: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_ui/compare/b89663c91b6a581c1aebbf7327f18d81780f1ed5...233ec6298b1156ee71537c2220f17eeaefcd960b
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-ui/a2c-ui:0.0.1-develop.109` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-ui-0.0.1-develop.109.tgz -n a2c-develop --reset-values -f helm/environments/dev/oan-a2c-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.108
 
 <!-- source-commit: b89663c91b6a581c1aebbf7327f18d81780f1ed5 version: 0.0.1-develop.108 -->
