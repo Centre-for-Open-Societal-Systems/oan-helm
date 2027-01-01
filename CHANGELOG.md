@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-da-registry 1.0.8-develop.69 (develop)
+
+- Run the chart's own helper containers as a non-root user (#167) (Centre-for-Open-Societal-Systems/da-registry@fe98858f8c46)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2027-01-01
+
 ### openg2p-farmer-registry 1.0.19-develop.242 (develop)
 
 - Clear the applied New Dev image changes (#629) (Centre-for-Open-Societal-Systems/farmer-registry@5f5c7446e472)
