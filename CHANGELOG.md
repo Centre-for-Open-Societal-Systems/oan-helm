@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-farmer-registry 1.0.19-develop.241 (develop)
+
+- Fix the helper images of the chart to an exact version (#627) (Centre-for-Open-Societal-Systems/farmer-registry@71a9209a6e51)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2027-01-01
+
 ### openg2p-livestock-registry 1.0.8-develop.98 (develop)
 
 - Fix the helper images of the chart to an exact version (#423) (Centre-for-Open-Societal-Systems/livestock-registry@9a81968fc2ed)
