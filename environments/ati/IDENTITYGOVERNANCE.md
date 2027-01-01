@@ -28,7 +28,15 @@ Three releases in namespace `identitygovernance`, installed by
 
 ## Each release
 
-After the pull request with the new pins is merged, from an up-to-date `main`:
+Merging `staging` into `main` of an application repository (merge commit, not squash) installs it on UAT: its `main` build
+publishes the `-rc` charts, opens the pull request with the new pins and, once the GitHub checks are green, runs
+[`scripts/ci/deliver_uat_app.sh identitygovernance <its releases>`](../../scripts/ci/deliver_uat_app.sh) from that pull request's
+branch on the Jenkins agent `ati-prod-deploy`. Merge the pull request once the build is green. The access is
+[`rbac/identitygovernance-deployer-rbac.yaml`](rbac/identitygovernance-deployer-rbac.yaml), the Jenkins credential
+`uat-identitygovernance-kubeconfig`. There is nothing to back up: users and roles are in Keycloak.
+
+The first `-rc` version after a `-staging` version with the same `N.N.N` is installed by hand, because the script cannot tell which of
+the two is newer; the build stops there without changing anything. By hand, after the pull request is merged, from an up-to-date `main`:
 
 ```sh
 export KUBECONFIG=<oan-cluster kubeconfig>

@@ -23,6 +23,10 @@ CHARTS = {
     "da-app": {"da-services": "oan-da-services", "da-services-gateway": "oan-da-services-gateway",
                "da-app-ui": "oan-da-app-ui"},
 }
+# Installed by the main builds of their repositories only: no job of ci/jenkins/uat-app.Jenkinsfile.
+NO_JOB = {"identitygovernance": {"identitygovernance": "oan-identitygovernance-service",
+                                 "identitygovernance-gateway": "oan-identitygovernance-gateway",
+                                 "identitygovernance-ui": "oan-identitygovernance-ui"}}
 OLD, NEW = "0.0.1-rc.9", "0.0.1-rc.10"
 FARMER_STEPS = ["dry farmer-app", "dry farmer-app-gateway", "kubectl exec", "install farmer-app", "install farmer-app-gateway"]
 STUBS = {
@@ -49,6 +53,9 @@ if [ "${DRY:-0}" = 1 ]; then
   case ${ONLY:-all} in farmer-app|all) echo "      1 Deployment farmer-app-frappe-gunicorn" ;; esac
   case ${ONLY:-all} in *-gateway|all) echo "      1 ApisixRoute service-v1" ;; esac
   case ${ONLY:-all} in da-app-ui|all) echo "      1 Deployment da-app-ui" ;; esac
+  case ${ONLY:-all} in identitygovernance|all) echo "      1 Deployment identitygovernance-oan-identitygovernance-service" ;; esac
+  case ${ONLY:-all} in identitygovernance-gateway|all) echo "      1 ApisixRoute rbac" ;; esac
+  case ${ONLY:-all} in identitygovernance-ui|all) echo "      1 Deployment identitygovernance-ui" ;; esac
 else
   echo "install ${ONLY:-all}" >> "$T/calls"
   [ "$INSTALL" = ok ] || exit 1
@@ -62,7 +69,7 @@ class DeliverUatApp(unittest.TestCase):
     def deliver(self, app="farmer-app", running=OLD, pins=NEW, after=None, status="deployed", first=True, only=(), **env):
         """running, pins, after: one version for every release, or {release: version}. status: of the first release.
         A release without an entry in pins has no pin file. only: the releases named on the command line."""
-        charts = CHARTS[app]
+        charts = dict(CHARTS, **NO_JOB)[app]
         version = lambda versions, release: versions if isinstance(versions, str) else versions[release]
         after = pins if after is None else after
         with tempfile.TemporaryDirectory() as tmp:
@@ -145,6 +152,27 @@ class DeliverUatApp(unittest.TestCase):
 
     def test_a_dry_run_of_named_releases_leaves_the_others(self):
         self.delivered(["dry da-app-ui"], app="da-app", running=NEW, only=["da-app-ui"], DRY="1")
+
+    def test_identity_service_is_installed_without_a_backup_or_a_ui_pin(self):
+        names = ["identitygovernance", "identitygovernance-gateway"]
+        ui = {"identitygovernance-ui": "0.0.0-staging.6"}
+        pins = dict.fromkeys(names, NEW)
+        out = self.delivered(["dry " + n for n in names] + ["install " + n for n in names], app="identitygovernance", only=names,
+                             running=dict(dict.fromkeys(names, OLD), **ui), pins=pins, after=dict(pins, **ui), API="200")
+        self.assertIn("https://identitygovernance-service-oan.ati.gov.et/ping -> 200", out)
+        self.assertNotIn("https://identitygovernance-oan", out)
+
+    def test_identity_ui_is_installed_alone(self):
+        running = {"identitygovernance": OLD, "identitygovernance-gateway": OLD, "identitygovernance-ui": OLD}
+        out = self.delivered(["dry identitygovernance-ui", "install identitygovernance-ui"], app="identitygovernance",
+                             only=["identitygovernance-ui"], running=running, pins={"identitygovernance-ui": NEW},
+                             after=dict(running, **{"identitygovernance-ui": NEW}), API="307")
+        self.assertIn("https://identitygovernance-oan.ati.gov.et/ -> 307", out)
+
+    def test_identity_stops_at_a_missing_route_and_at_the_first_candidate(self):
+        ui = dict(app="identitygovernance", only=["identitygovernance-ui"])
+        self.refused("does not answer", installed=True, API="404", **ui)
+        self.refused("install it by hand", running="0.0.1-staging.6", **ui)
 
     def test_an_unknown_release_is_refused(self):
         self.refused("has no release da-app", app="da-app", only=["da-app"])

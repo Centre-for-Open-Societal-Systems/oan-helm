@@ -3,8 +3,8 @@
 # merge that moved a pin of that application (environments/ati/<chart>.chart), and by the main build of an application
 # repository from the branch of its release pull request.
 #
-#   deliver_uat_app.sh farmer-app|da-app [<release>...]          back up, install, verify
-#   DRY=1 deliver_uat_app.sh farmer-app|da-app [<release>...]    checks and server-side dry run only; nothing is written
+#   deliver_uat_app.sh farmer-app|da-app|identitygovernance [<release>...]          back up, install, verify
+#   DRY=1 deliver_uat_app.sh farmer-app|da-app|identitygovernance [<release>...]    checks and server-side dry run only; nothing is written
 #
 # With releases named, the others are neither read nor checked nor installed. An application built from two repositories
 # needs that: the release branch of one holds whatever pin main has for the other, which can be older than what UAT runs
@@ -34,7 +34,7 @@ value() { awk -v k="$1:" '$1 == k { gsub(/["\047]/, "", $2); print $2; exit }' "
 domain="$(value hostSuffix).$(value baseDomain)"
 
 # releases: "<release> <chart> <a line its dry run must list>", in install order. urls: "<release> <address that must answer>".
-# frappe: the release whose site database is backed up first.
+# frappe: the release whose site database is backed up first; empty for an application without one.
 case ${1:-} in
   farmer-app)
     namespace=farmer-app frappe=farmer-app site=farmer-app-service
@@ -50,7 +50,16 @@ case ${1:-} in
     urls=("da-services https://da-services$domain/v1/auth/me"
           "da-services-gateway https://da-services$domain/v1/auth/me"
           "da-app-ui https://da-app$domain/") ;;
-  *) die "usage: deliver_uat_app.sh farmer-app|da-app [<release>...]" ;;
+  identitygovernance)
+    # No Frappe and no database of its own (its users and roles are in Keycloak), so there is nothing to back up.
+    namespace=identitygovernance frappe='' site=''
+    releases=("identitygovernance oan-identitygovernance-service Deployment identitygovernance-oan-identitygovernance-service"
+              "identitygovernance-gateway oan-identitygovernance-gateway ApisixRoute rbac"
+              "identitygovernance-ui oan-identitygovernance-ui Deployment identitygovernance-ui")
+    urls=("identitygovernance https://identitygovernance-service$domain/ping"
+          "identitygovernance-gateway https://identitygovernance-service$domain/ping"
+          "identitygovernance-ui https://identitygovernance$domain/") ;;
+  *) die "usage: deliver_uat_app.sh farmer-app|da-app|identitygovernance [<release>...]" ;;
 esac
 app=$1
 shift
@@ -150,7 +159,8 @@ if [ "${DRY:-0}" = 1 ]; then
 fi
 
 backup=none
-frappe_version=$(printf '%s\n' "${todo[@]}" | sed -n "s/^$frappe [^ ]* //p")
+frappe_version=''
+[ -z "$frappe" ] || frappe_version=$(printf '%s\n' "${todo[@]}" | sed -n "s/^$frappe [^ ]* //p")
 if [ -n "$frappe_version" ]; then
   echo "== database backup"
   backup="private/release-backups/$(date -u +%Y%m%dT%H%M%SZ)-before-$frappe_version"

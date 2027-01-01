@@ -1,0 +1,99 @@
+# UAT (ATI's oan-cluster): the deployer of the identity governance releases (identitygovernance, identitygovernance-gateway and
+# identitygovernance-ui, namespace identitygovernance), used only by the main builds of oan_identitygovernance_service and
+# oan_identitygovernance_ui through the Jenkins credential uat-identitygovernance-kubeconfig.
+#
+# It can write in namespace identitygovernance only. There it reads every Secret (Helm keeps its releases in Secrets), so treat
+# the kubeconfig as the administrator password of identity governance. Outside it can only read the few named objects
+# install/identitygovernance.sh and scripts/ci/deliver_uat_app.sh check.
+#
+# Applied once by an oan-cluster administrator:   kubectl apply -f environments/ati/rbac/identitygovernance-deployer-rbac.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: identitygovernance-deployer
+  namespace: identitygovernance
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: identitygovernance-deployer-token
+  namespace: identitygovernance
+  annotations:
+    kubernetes.io/service-account.name: identitygovernance-deployer
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: identitygovernance-deployer
+  namespace: identitygovernance
+rules:
+- apiGroups: [""]
+  resources: [secrets, configmaps, services, serviceaccounts]
+  verbs: [get, list, watch, create, update, patch, delete]
+- apiGroups: [""]
+  resources: [pods, pods/log, events]
+  verbs: [get, list, watch]
+- apiGroups: [apps]
+  resources: [deployments]
+  verbs: [get, list, watch, create, update, patch, delete]
+- apiGroups: [apps]
+  resources: [replicasets]
+  verbs: [get, list, watch]
+- apiGroups: [batch]
+  resources: [jobs]
+  verbs: [get, list, watch, create, update, patch, delete]
+- apiGroups: [autoscaling]
+  resources: [horizontalpodautoscalers]
+  verbs: [get, list, watch, create, update, patch, delete]
+- apiGroups: [networking.k8s.io]
+  resources: [ingresses]
+  verbs: [get, list, watch, create, update, patch, delete]
+- apiGroups: [apisix.apache.org]
+  resources: [apisixroutes, apisixupstreams]
+  verbs: [get, list, watch, create, update, patch, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: identitygovernance-deployer
+  namespace: identitygovernance
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: identitygovernance-deployer
+subjects:
+- kind: ServiceAccount
+  name: identitygovernance-deployer
+  namespace: identitygovernance
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: identitygovernance-deployer-checks
+rules:
+- apiGroups: [""]
+  resources: [namespaces]
+  resourceNames: [kube-system, identitygovernance]
+  verbs: [get]
+- apiGroups: [""]
+  resources: [services]
+  resourceNames: [apisix-gateway]
+  verbs: [get]
+- apiGroups: [networking.k8s.io]
+  resources: [ingressclasses]
+  resourceNames: [apisix]
+  verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: identitygovernance-deployer-checks
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: identitygovernance-deployer-checks
+subjects:
+- kind: ServiceAccount
+  name: identitygovernance-deployer
+  namespace: identitygovernance
