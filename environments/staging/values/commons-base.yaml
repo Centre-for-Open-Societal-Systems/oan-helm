@@ -64,6 +64,13 @@ garage:
 novu:
   enabled: false
 keycloak:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 1Gi
+    limits:
+      # Without a limit Java sizes its heap to the memory of the whole machine.
+      memory: 4Gi
   image:
     registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
     repository: eoan/keycloak-themes/keycloak-24.0.5
