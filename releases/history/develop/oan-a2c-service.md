@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.193
+
+<!-- source-commit: d3ed72f089f1c510acf4de1844b88a9b15f8f473 version: 0.0.1-develop.193 -->
+Published 2027-01-01. Archive SHA-256 `1b32879162ce7563648bc0482543c3ce23601d50e77d0001e3516c3e6a506a08`.
+
+- Change: Add a promote button (#354)
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@d3ed72f089f1](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/d3ed72f089f1c510acf4de1844b88a9b15f8f473)
+- Changes since 0.0.1-develop.192: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/d176921dca6296e13a2c9c0ec7985c2a0fc0e7cf...d3ed72f089f1c510acf4de1844b88a9b15f8f473
+
+| Values path | Image |
+| --- | --- |
+| `frappe.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-a2c-service/a2c-service:0.0.1-develop.193` |
+
+Return to this version:
+
+```sh
+helm upgrade a2c https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-service-0.0.1-develop.193.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-service.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.192
 
 <!-- source-commit: d176921dca6296e13a2c9c0ec7985c2a0fc0e7cf version: 0.0.1-develop.192 -->

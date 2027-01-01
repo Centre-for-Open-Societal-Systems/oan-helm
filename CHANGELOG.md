@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-a2c-service 0.0.1-develop.193 (develop)
+
+- Add a promote button (#354) (Centre-for-Open-Societal-Systems/oan_a2c_service@d3ed72f089f1)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2027-01-01
+
 ### leads-api 0.1.0-staging.11 (staging)
 
 - Merge pull request #52 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/leads-api@1c6b8a28fb27)
