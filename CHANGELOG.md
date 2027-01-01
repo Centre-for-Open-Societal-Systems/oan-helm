@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-livestock-registry 1.0.8-develop.98 (develop)
+
+- Fix the helper images of the chart to an exact version (#423) (Centre-for-Open-Societal-Systems/livestock-registry@9a81968fc2ed)
+- Images and rollback: [releases/history/develop/openg2p-livestock-registry.md](releases/history/develop/openg2p-livestock-registry.md)
+
+## 2027-01-01
+
 ### oan-identitygovernance-ui 0.0.0-staging.20 (staging)
 
 - Merge pull request #31 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@6fcf5c3645c3)
