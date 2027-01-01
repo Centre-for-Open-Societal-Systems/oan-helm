@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-farmer-registry 1.0.19-develop.243 (develop)
+
+- Repeat the staff screen build after a font download error (#632) (Centre-for-Open-Societal-Systems/farmer-registry@096c80617160)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2027-01-01
+
 ### openg2p-livestock-registry 1.0.8-develop.99 (develop)
 
 - Repeat the staff screen build after a font download error (#426) (Centre-for-Open-Societal-Systems/livestock-registry@82b4b8cc18c4)
