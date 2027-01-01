@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-cropsown-registry 1.0.29-develop.196 (develop)
+
+- Restrict completed crop dates to today (#625) (Centre-for-Open-Societal-Systems/cropsown-regsitry@a8957c53fca2)
+- Images and rollback: [releases/history/develop/openg2p-cropsown-registry.md](releases/history/develop/openg2p-cropsown-registry.md)
+
+## 2027-01-01
+
 ### openg2p-da-registry 1.0.8-develop.67 (develop)
 
 - Fix the helper images of the chart to an exact version (#165) (Centre-for-Open-Societal-Systems/da-registry@962cc14936d9)
