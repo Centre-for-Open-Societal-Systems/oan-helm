@@ -83,6 +83,12 @@ UAT runs release candidates `N.N.N-rc.<build>`, published by the `main` branch o
    1. Back up the site database and the `sites` volume: a Helm rollback does not undo Frappe migrations.
    2. Run `DRY=1 environments/ati/install/da-app.sh`, then without `DRY`.
 
+Since the main builds of `oan_da_app_services` and `oan_da_app_ui` install on UAT themselves (as the farmer app's), this job
+finds nothing left to do after the merge. Each build installs only its own releases
+(`deliver_uat_app.sh da-app da-services da-services-gateway`, or `da-app da-app-ui`), from the branch of its release pull
+request. Merge that pull request once the build is green: while it is open, the pin here is older than what UAT runs, and this job
+stops without changing anything when the other application's pull request is merged.
+
 The job works as the farmer app's: what starts it, where the backups are
 (`sites/da-services-oan.ati.gov.et/private/release-backups/`), what to do when it fails and how it is set up are in
 [FARMER-APP.md](FARMER-APP.md#releasing-a-new-version), with [`rbac/da-app-deployer-rbac.yaml`](rbac/da-app-deployer-rbac.yaml), the

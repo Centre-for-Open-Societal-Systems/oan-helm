@@ -23,6 +23,10 @@ CHARTS = {
     "da-app": {"da-services": "oan-da-services", "da-services-gateway": "oan-da-services-gateway",
                "da-app-ui": "oan-da-app-ui"},
 }
+# Installed by the main builds of their repositories only: no job of ci/jenkins/uat-app.Jenkinsfile.
+NO_JOB = {"identitygovernance": {"identitygovernance": "oan-identitygovernance-service",
+                                 "identitygovernance-gateway": "oan-identitygovernance-gateway",
+                                 "identitygovernance-ui": "oan-identitygovernance-ui"}}
 OLD, NEW = "0.0.1-rc.9", "0.0.1-rc.10"
 FARMER_STEPS = ["dry farmer-app", "dry farmer-app-gateway", "kubectl exec", "install farmer-app", "install farmer-app-gateway"]
 STUBS = {
@@ -49,6 +53,9 @@ if [ "${DRY:-0}" = 1 ]; then
   case ${ONLY:-all} in farmer-app|all) echo "      1 Deployment farmer-app-frappe-gunicorn" ;; esac
   case ${ONLY:-all} in *-gateway|all) echo "      1 ApisixRoute service-v1" ;; esac
   case ${ONLY:-all} in da-app-ui|all) echo "      1 Deployment da-app-ui" ;; esac
+  case ${ONLY:-all} in identitygovernance|all) echo "      1 Deployment identitygovernance-oan-identitygovernance-service" ;; esac
+  case ${ONLY:-all} in identitygovernance-gateway|all) echo "      1 ApisixRoute rbac" ;; esac
+  case ${ONLY:-all} in identitygovernance-ui|all) echo "      1 Deployment identitygovernance-ui" ;; esac
 else
   echo "install ${ONLY:-all}" >> "$T/calls"
   [ "$INSTALL" = ok ] || exit 1
@@ -59,9 +66,10 @@ fi
 
 @unittest.skipUnless(shutil.which("bash"), "needs bash")
 class DeliverUatApp(unittest.TestCase):
-    def deliver(self, app="farmer-app", running=OLD, pins=NEW, after=None, status="deployed", first=True, **env):
-        """running, pins, after: one version for every release, or {release: version}. status: of the first release."""
-        charts = CHARTS[app]
+    def deliver(self, app="farmer-app", running=OLD, pins=NEW, after=None, status="deployed", first=True, only=(), **env):
+        """running, pins, after: one version for every release, or {release: version}. status: of the first release.
+        A release without an entry in pins has no pin file. only: the releases named on the command line."""
+        charts = dict(CHARTS, **NO_JOB)[app]
         version = lambda versions, release: versions if isinstance(versions, str) else versions[release]
         after = pins if after is None else after
         with tempfile.TemporaryDirectory() as tmp:
@@ -76,7 +84,8 @@ class DeliverUatApp(unittest.TestCase):
             shutil.copy(ROOT / "environments/ati/values/domain.yaml", tree / "environments/ati/values/domain.yaml")
             self.write(tree / ("environments/ati/install/%s.sh" % app), INSTALLER)
             for release, chart in charts.items():
-                self.write(tree / ("environments/ati/%s.chart" % chart), "%s %s\n" % (version(pins, release), SHA))
+                if isinstance(pins, str) or release in pins:
+                    self.write(tree / ("environments/ati/%s.chart" % chart), "%s %s\n" % (version(pins, release), SHA))
             for name, versions in (("before", running), ("after", after)):
                 rows = [{"name": r, "status": "deployed", "chart": "%s-%s" % (c, version(versions, r))} for r, c in charts.items()]
                 if name == "before":
@@ -86,7 +95,7 @@ class DeliverUatApp(unittest.TestCase):
             settings = dict(CLUSTER=UID, BACKUP="ok", IMAGE=NEW, API="401", PLAN="ok", INSTALL="ok", POLL_SECONDS="0",
                             T=tmp.as_posix(), REAL_PYTHON=Path(sys.executable).as_posix(), HELM="stray", REMOTE="stray", ONLY="stray")
             settings.update(env)
-            done = subprocess.run([shutil.which("bash"), SCRIPT, app], cwd=str(tree), capture_output=True, text=True,
+            done = subprocess.run([shutil.which("bash"), SCRIPT, app, *only], cwd=str(tree), capture_output=True, text=True,
                                   env=dict(os.environ, PATH=str(tmp / "bin") + os.pathsep + os.environ["PATH"], **settings))
             calls = tmp / "calls"
             lines = calls.read_text().splitlines() if calls.exists() else []
@@ -121,6 +130,52 @@ class DeliverUatApp(unittest.TestCase):
     def test_a_da_ui_release_leaves_the_services_and_their_older_pin_alone(self):
         running = {"da-services": "0.0.11-staging.19", "da-services-gateway": "0.0.11-staging.19", "da-app-ui": OLD}
         self.delivered(["dry da-app-ui", "install da-app-ui"], app="da-app", running=running, pins=dict(running, **{"da-app-ui": NEW}))
+
+    def test_a_da_services_build_ignores_the_ui_and_its_older_pin(self):
+        # UAT runs a UI whose release pull request is still open, so this branch still has the older UI pin.
+        running = {"da-services": OLD, "da-services-gateway": OLD, "da-app-ui": "0.0.1-rc.14"}
+        pins = {"da-services": NEW, "da-services-gateway": NEW, "da-app-ui": "0.0.1-rc.13"}
+        names = ["da-services", "da-services-gateway"]
+        kwargs = dict(app="da-app", running=running, pins=pins, after=dict(pins, **{"da-app-ui": "0.0.1-rc.14"}))
+        out = self.delivered(["dry " + n for n in names] + ["kubectl exec"] + ["install " + n for n in names], only=names, **kwargs)
+        self.assertEqual(out.count("https://da-services-oan.ati.gov.et/v1/auth/me -> 401"), 1)
+        self.assertNotIn("https://da-app-oan", out)
+        self.refused("do not run backwards", **kwargs)
+
+    def test_a_da_ui_build_ignores_the_services(self):
+        running = {"da-services": "0.0.11-rc.3", "da-services-gateway": "0.0.11-rc.3", "da-app-ui": OLD}
+        pins = {"da-services": "0.0.11-rc.2", "da-services-gateway": "0.0.11-rc.2", "da-app-ui": NEW}
+        out = self.delivered(["dry da-app-ui", "install da-app-ui"], app="da-app", running=running, pins=pins,
+                             after=dict(running, **{"da-app-ui": NEW}), only=["da-app-ui"])
+        self.assertIn("https://da-app-oan.ati.gov.et/ -> 401", out)
+        self.assertNotIn("https://da-services-oan", out)
+
+    def test_a_dry_run_of_named_releases_leaves_the_others(self):
+        self.delivered(["dry da-app-ui"], app="da-app", running=NEW, only=["da-app-ui"], DRY="1")
+
+    def test_identity_service_is_installed_without_a_backup_or_a_ui_pin(self):
+        names = ["identitygovernance", "identitygovernance-gateway"]
+        ui = {"identitygovernance-ui": "0.0.0-staging.6"}
+        pins = dict.fromkeys(names, NEW)
+        out = self.delivered(["dry " + n for n in names] + ["install " + n for n in names], app="identitygovernance", only=names,
+                             running=dict(dict.fromkeys(names, OLD), **ui), pins=pins, after=dict(pins, **ui), API="200")
+        self.assertIn("https://identitygovernance-service-oan.ati.gov.et/ping -> 200", out)
+        self.assertNotIn("https://identitygovernance-oan", out)
+
+    def test_identity_ui_is_installed_alone(self):
+        running = {"identitygovernance": OLD, "identitygovernance-gateway": OLD, "identitygovernance-ui": OLD}
+        out = self.delivered(["dry identitygovernance-ui", "install identitygovernance-ui"], app="identitygovernance",
+                             only=["identitygovernance-ui"], running=running, pins={"identitygovernance-ui": NEW},
+                             after=dict(running, **{"identitygovernance-ui": NEW}), API="307")
+        self.assertIn("https://identitygovernance-oan.ati.gov.et/ -> 307", out)
+
+    def test_identity_stops_at_a_missing_route_and_at_the_first_candidate(self):
+        ui = dict(app="identitygovernance", only=["identitygovernance-ui"])
+        self.refused("does not answer", installed=True, API="404", **ui)
+        self.refused("install it by hand", running="0.0.1-staging.6", **ui)
+
+    def test_an_unknown_release_is_refused(self):
+        self.refused("has no release da-app", app="da-app", only=["da-app"])
 
     def test_a_farmer_gateway_release_does_not_reinstall_the_service(self):
         self.delivered(["dry farmer-app-gateway", "install farmer-app-gateway"], pins={"farmer-app": OLD, "farmer-app-gateway": NEW})
