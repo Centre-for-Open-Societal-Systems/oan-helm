@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### leads-api 0.1.0-staging.11 (staging)
+
+- Merge pull request #52 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/leads-api@1c6b8a28fb27)
+- Images and rollback: [releases/history/staging/leads-api.md](releases/history/staging/leads-api.md)
+
+### oan-leads-gateway 0.2.0-staging.11 (staging)
+
+- Merge pull request #52 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/leads-api@1c6b8a28fb27)
+- Images and rollback: [releases/history/staging/oan-leads-gateway.md](releases/history/staging/oan-leads-gateway.md)
+
+## 2027-01-01
+
 ### openg2p-livestock-registry 1.0.7-staging.20 (staging)
 
 - Keep idle connections to the staff and partner APIs open (#420) (Centre-for-Open-Societal-Systems/livestock-registry@148975ec5e28)
