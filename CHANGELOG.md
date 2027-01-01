@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-a2c-ui 0.0.1-develop.107 (develop)
+
+- Merge pull request #258 from arnavam/feat/visit-schedule-status-permissions (Centre-for-Open-Societal-Systems/oan_a2c_ui@aabb95a7f108)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2027-01-01
+
 ### oan-a2c-ui 0.0.1-develop.106 (develop)
 
 - Merge pull request #262 from arnavam/feat/split-loan-hiding-flags (Centre-for-Open-Societal-Systems/oan_a2c_ui@e1cd80784f75)
