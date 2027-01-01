@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-a2c-gateway 0.0.1-develop.190 (develop)
+
+- Merge pull request #353 from arnavam/feat/visit-schedule-status-permissions (Centre-for-Open-Societal-Systems/oan_a2c_service@7332d3a9f2c2)
+- Images and rollback: [releases/history/develop/oan-a2c-gateway.md](releases/history/develop/oan-a2c-gateway.md)
+
+### oan-a2c-service 0.0.1-develop.190 (develop)
+
+- Merge pull request #353 from arnavam/feat/visit-schedule-status-permissions (Centre-for-Open-Societal-Systems/oan_a2c_service@7332d3a9f2c2)
+- Images and rollback: [releases/history/develop/oan-a2c-service.md](releases/history/develop/oan-a2c-service.md)
+
+## 2027-01-01
+
 ### oan-a2c-ui 0.0.1-develop.107 (develop)
 
 - Merge pull request #258 from arnavam/feat/visit-schedule-status-permissions (Centre-for-Open-Societal-Systems/oan_a2c_ui@aabb95a7f108)

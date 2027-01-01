@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.1-develop.190
+
+<!-- source-commit: 7332d3a9f2c21967a9cf04a4be92163ea4afb921 version: 0.0.1-develop.190 -->
+Published 2027-01-01. Archive SHA-256 `4f2bd479837b3c7c6422830e4c914ba610fef6430d162e7a4bfe6926a41213f6`.
+
+- Change: Merge pull request #353 from arnavam/feat/visit-schedule-status-permissions
+- Source: [Centre-for-Open-Societal-Systems/oan_a2c_service@7332d3a9f2c2](https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/commit/7332d3a9f2c21967a9cf04a4be92163ea4afb921)
+- Changes since 0.0.1-develop.188: https://github.com/Centre-for-Open-Societal-Systems/oan_a2c_service/compare/ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd...7332d3a9f2c21967a9cf04a4be92163ea4afb921
+
+Return to this version:
+
+```sh
+helm upgrade a2c-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-a2c-gateway-0.0.1-develop.190.tgz -n a2c --reset-values -f helm/environments/dev/oan-a2c-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.1-develop.188
 
 <!-- source-commit: ee7e7fe1bf4d7a070233de10dc6a84a6dda1a4fd version: 0.0.1-develop.188 -->
