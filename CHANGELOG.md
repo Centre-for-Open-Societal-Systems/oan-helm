@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-livestock-registry 1.0.7-staging.20 (staging)
+
+- Keep idle connections to the staff and partner APIs open (#420) (Centre-for-Open-Societal-Systems/livestock-registry@148975ec5e28)
+- Images and rollback: [releases/history/staging/openg2p-livestock-registry.md](releases/history/staging/openg2p-livestock-registry.md)
+
+## 2027-01-01
+
 ### openg2p-livestock-registry 1.0.8-develop.97 (develop)
 
 - chore: raise the version to 1.0.8 (Centre-for-Open-Societal-Systems/livestock-registry@2df7389ae512)
