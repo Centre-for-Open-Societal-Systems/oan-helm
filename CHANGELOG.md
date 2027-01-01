@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-a2c-ui 0.0.1-develop.111 (develop)
+
+- Merge pull request #268 from arnavam/fix/allow-bank-staff-loan-discovery (Centre-for-Open-Societal-Systems/oan_a2c_ui@154ef263a591)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2027-01-01
+
 ### oan-a2c-service 0.0.1-develop.192 (develop)
 
 - Merge pull request #352 from arnavam/feat/bank-user-consent-token-passthrough (Centre-for-Open-Societal-Systems/oan_a2c_service@d176921dca62)
