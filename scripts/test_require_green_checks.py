@@ -12,7 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/ci/require_green_checks.sh"
-SHELL = os.environ.get("BASH", "bash")
 BOT = "41898282+github-actions[bot]@users.noreply.github.com"
 # Answers in order from $ANSWERS/<n>.runs and <n>.status; the last pair repeats. Records each URL and header line.
 CURL = r"""#!/usr/bin/env bash
@@ -55,15 +54,7 @@ class RequireGreenChecks(unittest.TestCase):
                 (tmp / f"{n}.status").write_text(json.dumps({"statuses": statuses}))
             env = dict(os.environ, PATH=f"{tmp / 'bin'}{os.pathsep}{os.environ['PATH']}", ANSWERS=str(tmp),
                        GH_TOKEN=token, WAIT_MINUTES=wait, POLL_SECONDS="0")
-            standin = str(curl)
-            if os.name == "nt":
-                standin = subprocess.check_output([SHELL, "-c", 'cygpath -u "$1"', "test", standin],
-                                                  text=True).strip()
-            env["CURL_STANDIN"] = standin
-            env["BASH"] = SHELL
-            launcher = 'curl() { "$CURL_STANDIN" "$@"; }; export -f curl; exec "$BASH" "$@"'
-            done = subprocess.run([SHELL, "-c", launcher, "test", str(SCRIPT),
-                                   "Centre-for-Open-Societal-Systems/oan-helm", "HEAD"],
+            done = subprocess.run(["bash", str(SCRIPT), "Centre-for-Open-Societal-Systems/oan-helm", "HEAD"],
                                   cwd=str(repo), env=env, capture_output=True, text=True, timeout=60)
             calls = (tmp / "calls").read_text() if (tmp / "calls").exists() else ""
             self.commits = log  # newest first
