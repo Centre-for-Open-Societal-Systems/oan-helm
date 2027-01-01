@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-da-registry 1.0.8-develop.67 (develop)
+
+- Fix the helper images of the chart to an exact version (#165) (Centre-for-Open-Societal-Systems/da-registry@962cc14936d9)
+- Images and rollback: [releases/history/develop/openg2p-da-registry.md](releases/history/develop/openg2p-da-registry.md)
+
+## 2027-01-01
+
 ### oan-a2c-service 0.0.1-develop.194 (develop)
 
 - Merge pull request #356 from arnavam/upstream-pr (Centre-for-Open-Societal-Systems/oan_a2c_service@b12ec3909898)
