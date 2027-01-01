@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-dashboards 0.0.0-develop.91 (develop)
+
+- Add the Promote button (#37) (Centre-for-Open-Societal-Systems/oan_dashboards@9d5bbcae1408)
+- Images and rollback: [releases/history/develop/oan-dashboards.md](releases/history/develop/oan-dashboards.md)
+
+## 2027-01-01
+
 ### openg2p-farmer-registry 1.0.19-develop.241 (develop)
 
 - Fix the helper images of the chart to an exact version (#627) (Centre-for-Open-Societal-Systems/farmer-registry@71a9209a6e51)

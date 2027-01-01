@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-develop.91
+
+<!-- source-commit: 9d5bbcae140800db38c5bd718ea540b4504fe56b version: 0.0.0-develop.91 -->
+Published 2027-01-01. Archive SHA-256 `e3b76608fef5afb0f047c3946d85ec027aa544f1a3363a7628eff180eae61607`.
+
+- Change: Add the Promote button (#37)
+- Source: [Centre-for-Open-Societal-Systems/oan_dashboards@9d5bbcae1408](https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/commit/9d5bbcae140800db38c5bd718ea540b4504fe56b)
+- Changes since 0.0.0-develop.90: https://github.com/Centre-for-Open-Societal-Systems/oan_dashboards/compare/3ffafaac6084db609c0d42c52818082bbdb5fa1e...9d5bbcae140800db38c5bd718ea540b4504fe56b
+
+| Values path | Image |
+| --- | --- |
+| `image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan_dashboards/oan-dashboards:0.0.0-develop.22@sha256:dbfb7ac8524c95643ba90933999cf76689b6f88dd0331edb92913e556f05a624` |
+
+Return to this version:
+
+```sh
+helm upgrade oan-dashboards https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/develop/oan-dashboards-0.0.0-develop.91.tgz -n commons --reset-values -f helm/oan-dashboards/values-dev.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-develop.90
 
 <!-- source-commit: 3ffafaac6084db609c0d42c52818082bbdb5fa1e version: 0.0.0-develop.90 -->
