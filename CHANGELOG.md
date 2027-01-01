@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-farmer-app-service 0.0.1-staging.13 (staging)
+
+- Merge pull request #38 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_farmer_app_service@f23114f2ed8f)
+- Images and rollback: [releases/history/staging/oan-farmer-app-service.md](releases/history/staging/oan-farmer-app-service.md)
+
+## 2027-01-01
+
 ### oan-farmer-app-service 0.0.1-develop.25 (develop)
 
 - Merge pull request #38 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_farmer_app_service@f23114f2ed8f)
