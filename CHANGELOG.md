@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-a2c-ui 0.0.1-develop.112 (develop)
+
+- Merge pull request #269 from arnavam/upstream-pr (Centre-for-Open-Societal-Systems/oan_a2c_ui@6690400e4022)
+- Images and rollback: [releases/history/develop/oan-a2c-ui.md](releases/history/develop/oan-a2c-ui.md)
+
+## 2027-01-01
+
 ### openg2p-cropsown-registry 1.0.29-develop.195 (develop)
 
 - Use the New Dev values that switch sample data off (#627) (Centre-for-Open-Societal-Systems/cropsown-regsitry@954986ed8470)
