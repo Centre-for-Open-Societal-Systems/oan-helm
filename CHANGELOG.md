@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-farmer-registry 1.0.19-develop.240 (develop)
+
+- Send the Docker Hub token only to Docker Hub in the platform version check (#625) (Centre-for-Open-Societal-Systems/farmer-registry@832a9704be13)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2027-01-01
+
 ### openg2p-farmer-registry 1.0.19-develop.239 (develop)
 
 - Give the NRLAIS integration its own package (#623) (Centre-for-Open-Societal-Systems/farmer-registry@ab82cb596954)
