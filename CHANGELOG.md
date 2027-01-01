@@ -10,6 +10,13 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### openg2p-farmer-registry 1.0.19-develop.239 (develop)
+
+- Give the NRLAIS integration its own package (#623) (Centre-for-Open-Societal-Systems/farmer-registry@ab82cb596954)
+- Images and rollback: [releases/history/develop/openg2p-farmer-registry.md](releases/history/develop/openg2p-farmer-registry.md)
+
+## 2027-01-01
+
 ### leads-api 0.1.0-develop.14 (develop)
 
 - Merge pull request #51 from arnavam/feat/mesay-secure-leads-routes (Centre-for-Open-Societal-Systems/leads-api@04f1fba1bbb3)
