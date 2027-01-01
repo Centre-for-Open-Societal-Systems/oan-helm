@@ -2,6 +2,21 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.27
+
+<!-- source-commit: 19b615df47d01e7a2ccd6020752d00fab86b9b89 version: 0.0.0-staging.27 -->
+Published 2027-01-01. Archive SHA-256 `6223a14a1d63d67d7deeba97f75cbb91afd2c8798cb842a6593c29a56c6b93d2`.
+
+- Change: Merge pull request #72 from Centre-for-Open-Societal-Systems/develop
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_service@19b615df47d0](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/commit/19b615df47d01e7a2ccd6020752d00fab86b9b89)
+- Changes since 0.0.0-staging.25: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_service/compare/9cd8890823f461e1aa12ba889594adfcc5c62ca8...19b615df47d01e7a2ccd6020752d00fab86b9b89
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-gateway https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-gateway-0.0.0-staging.27.tgz -n identitygovernance --reset-values -f helm/environments/dev/oan-identitygovernance-gateway.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.25
 
 <!-- source-commit: 9cd8890823f461e1aa12ba889594adfcc5c62ca8 version: 0.0.0-staging.25 -->
