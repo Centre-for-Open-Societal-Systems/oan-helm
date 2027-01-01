@@ -10,6 +10,20 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-01
 
+### oan-apisix-gateway 0.0.1-develop.5
+
+Previous version: 0.0.1-develop.4.
+
+- feat(apisix-gateway): add oan-ecom-ivr consumer for Mesay/eCom leads-api routes (2c62ef44)
+
+### openg2p-commons-services 1.0.0-dev.92
+
+Previous version: 1.0.0-dev.91.
+
+- chore(commons): seed Master Data code lists from openg2p-data build 1.0.3-develop.17 (aeb20c27)
+
+## 2027-01-01
+
 ### oan-a2c-ui 0.0.1-develop.111 (develop)
 
 - Merge pull request #268 from arnavam/fix/allow-bank-staff-loan-discovery (Centre-for-Open-Societal-Systems/oan_a2c_ui@154ef263a591)
