@@ -94,6 +94,8 @@ dbRouter:
     livestock_registry_idgenerator: registry
     da_registry: registry
     da_registry_idgenerator: registry
+    participant_reg: registry
+    participant_reg_idgenerator: registry
     master_data: commons
     awe: commons
     audit_manager: commons
@@ -208,12 +210,12 @@ ingress:
 # Roles for commons-services' credentials sync (copies Secret commons-minio into the registry namespaces).
 objectStoreCredentialsRbac:
   enabled: true
-  namespaces: [farmer, crop, live, da-registry]
+  namespaces: [farmer, crop, live, da-registry, participant-registry]
 
 ecr:
   enabled: true
   registry: 379220350808.dkr.ecr.ap-south-1.amazonaws.com
-  namespaces: [farmer, crop, live, da-registry, commons, a2c, grievance, identitygovernance, farmer-app, da-app, campaigns]
+  namespaces: [farmer, crop, live, da-registry, participant-registry, commons, a2c, grievance, identitygovernance, farmer-app, da-app, campaigns]
 
 # Service infra/garage-admin -> the Garage VMs' admin API, for the garage-ui release (values/garage-ui.yaml).
 garageAdmin:
