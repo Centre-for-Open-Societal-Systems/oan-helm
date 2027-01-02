@@ -10,6 +10,7 @@ repository keeps publishing them. Chart source for Commons Services stays here.
 | `staging` | `<version>-staging.<BUILD_NUMBER>` | `repository/staging/` |
 | `main` | `<version>-main.<BUILD_NUMBER>` | `repository/main/` |
 | `main` of an application repository | `<version>-rc.<BUILD_NUMBER>` (release candidate for UAT) | `repository/main/` |
+| `main` of crop or livestock (Jenkins Gen2-Operator) | `<version>-rc.<BUILD_NUMBER>` (release candidate for prod) | `repository/main/` |
 | tag `N.N.N` | `N.N.N` | `repository/release/` |
 
 `<version>` is `version` in the registry's `init.yaml` and `<BUILD_NUMBER>` the Jenkins build number
@@ -77,6 +78,11 @@ that source tree, adds `<version>-rc.<BUILD_NUMBER>` as a tag to the same images
 pins `environments/ati/<chart>.chart`. Merging it approves the version for UAT; an operator installs it. UAT installs
 the exact pinned version. `-rc.N` charts published before this rule stay in `repository/staging/`; the installers look there
 second.
+
+The crop and livestock registries do the same on `main` (`ci/release/promote_rc.py`): they re-tag the images staging
+ran as `<version>-rc.<BUILD_NUMBER>` and publish the chart with `publish_chart.py --release-candidate`. Their prod pins
+(`ci/deploy/oan-chart-prod.json` in each registry) accept `repository/main/` and, for earlier candidates, `repository/staging/`.
+`environments/ati/install/{crop,livestock,farmer,da}.sh` look for an `-rc.N` chart in `repository/main/` first.
 
 A `main` build is not a promotion. A registry that delivers prod from `main` builds its images from `main`'s tree
 under `<version>-main.<BUILD_NUMBER>`, deploys that chart to prod and publishes it to `repository/main/`, as a

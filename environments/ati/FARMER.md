@@ -158,13 +158,19 @@ Deleting the Secret makes the next run generate a new key, after which both pins
 
 ### Crop and livestock (the consumers)
 
-`farmerReference` is on in [values/crop.yaml](values/crop.yaml) and [values/livestock.yaml](values/livestock.yaml),
-pinned to the key above (generated 2026-12-08). Each registry's staff API, partner API, celery worker and celery beat
-mount three read-only sources at `/etc/farmer-reference/` and carry the `REGISTRY_FARMER_REFERENCE_*` settings:
+Both registries are pinned to the key above (generated 2026-12-08). Each registry's staff API, partner API, celery
+worker and celery beat carry the `REGISTRY_FARMER_REFERENCE_*` settings and mount read-only sources at
+`/etc/farmer-reference/`:
+
+- **Crop** ([values/crop.yaml](values/crop.yaml), chart 1.0.26 and later): the chart no longer has `farmerReference` or
+  its ConfigMap (crop #354 cut the Farmer reference down to the Farmer ID lookup). The pinned key sits inline in
+  `REGISTRY_FARMER_REFERENCE_SOURCE_PUBLIC_KEY`, and only the two Secrets below are mounted.
+- **Livestock** ([values/livestock.yaml](values/livestock.yaml)): `farmerReference` is on, and the chart's ConfigMap
+  carries the record contract and the pinned key.
 
 | Source | Crop | Livestock |
 |---|---|---|
-| ConfigMap (chart): record contract + the pinned key | `cropsown-registry-farmer-reference` | `livestock-registry-farmer-reference` |
+| Pinned Farmer Registry key | inline setting | ConfigMap (chart) `livestock-registry-farmer-reference` |
 | Lookup key Secret (Ed25519, `private-key.pem`) | `crop-farmer-lookup-signing-ed25519` | `livestock-farmer-lookup-signing-ed25519` |
 | Lookup kid | `crop-lookup-ed25519-9e31e54b3e3adc20` | `livestock-lookup-ed25519-3a78da6a1e1d12c6` |
 | Partner Management sender | `Crop_sown_partner_internal` | `Live_stock_partner_internal` |

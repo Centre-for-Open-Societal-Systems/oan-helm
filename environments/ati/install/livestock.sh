@@ -1,8 +1,9 @@
 #!/bin/sh
 # Install or upgrade the livestock registry on oan-cluster with plain Helm, from this repository's pin:
 #   release livestock-registry, namespace live, chart openg2p-livestock-registry: environments/ati/livestock-registry.chart
-#   ("<version> <sha256>"), downloaded from oan-helm's staging channel (repository/staging/, the Rancher repository
-#   oan-staging) and checked against that sha256 (a channel never replaces a version; the hash decides anyway).
+#   ("<version> <sha256>"), downloaded from oan-helm's main channel (repository/main/) for a release candidate,
+#   otherwise from its staging channel (repository/staging/, the Rancher repository oan-staging), and checked against
+#   that sha256 (a channel never replaces a version; the hash decides anyway).
 # Values: environments/ati/values/domain.yaml (the environment's one domain setting) first, then the release's web
 # addresses (values/hosts/livestock.yaml), then values/livestock.yaml (passed on stdin). Before Helm changes anything,
 # install/hosts-check.sh checks the rendered release: every web address <name>-oan.<domain> (values/domain.yaml). No
@@ -25,7 +26,14 @@ cd "$(dirname "$0")/.."                       # environments/ati
 HELM=${HELM:-helm}
 KUBECTL=${KUBECTL:-kubectl}
 release=livestock-registry ns=live chart=openg2p-livestock-registry values=values/livestock.yaml hosts=values/hosts/livestock.yaml
-channel=${OAN_HELM_CHANNEL:-https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging}
+repository=https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository
+# A release candidate (-rc.N, built from the registry's main branch) is in repository/main/; the ones published before
+# that change, and every other version, in repository/staging/. OAN_HELM_CHANNEL overrides both.
+download() {
+  if [ -n "${OAN_HELM_CHANNEL:-}" ]; then curl -fsSL --retry 3 -o "$2" "$OAN_HELM_CHANNEL/$1"; return; fi
+  case $1 in *-rc.*) if curl -fsSL --retry 3 -o "$2" "$repository/main/$1" 2>/dev/null; then return; fi ;; esac
+  curl -fsSL --retry 3 -o "$2" "$repository/staging/$1"
+}
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
 die() { echo "$*" >&2; exit 1; }
@@ -33,7 +41,7 @@ die() { echo "$*" >&2; exit 1; }
 read -r version want < livestock-registry.chart || true
 [ -n "${version:-}" ] && [ -n "${want:-}" ] || die "livestock-registry.chart must be '<version> <sha256>'"
 archive="$tmp/$chart-$version.tgz"
-curl -fsSL --retry 3 -o "$archive" "$channel/$chart-$version.tgz"
+download "$chart-$version.tgz" "$archive"
 [ "$(sha256 "$archive")" = "$want" ] || die "$chart-$version.tgz does not match its pinned sha256"
 echo "== $release: $chart $version (sha256 ok), values $values"
 echo "   domain: $(awk '/baseDomain:/{print $2}' values/domain.yaml) (values/domain.yaml)"
