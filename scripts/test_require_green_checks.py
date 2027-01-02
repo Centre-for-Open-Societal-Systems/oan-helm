@@ -71,6 +71,28 @@ class RequireGreenChecks(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("not green: contracts=failure; nothing is deployed", out)
 
+    def test_red_promote_button_check_is_ignored_with_other_green_checks(self):
+        code, out, _ = self.gate(([run("promote-branch (manual button)", conclusion="failure"), run("chart")], []))
+        self.assertEqual(code, 0, out)
+        self.assertIn("green 1 check run(s): chart", out)
+
+    def test_another_red_check_still_refuses(self):
+        code, out, _ = self.gate(([run("promote-branch (manual button)", conclusion="failure"),
+                                   run("chart", conclusion="failure")], []))
+        self.assertEqual(code, 1)
+        self.assertIn("not green: chart=failure; nothing is deployed", out)
+
+    def test_similar_check_name_is_not_ignored(self):
+        code, out, _ = self.gate(([run("promote-branch (manual button) extra", conclusion="failure"),
+                                   run("chart")], []))
+        self.assertEqual(code, 1)
+        self.assertIn("promote-branch (manual button) extra=failure", out)
+
+    def test_only_promote_button_check_is_still_no_checks(self):
+        code, out, _ = self.gate(([run("promote-branch (manual button)", conclusion="failure")], []), wait="0")
+        self.assertEqual(code, 1)
+        self.assertIn("still pending after 0 min (no check runs reported yet); nothing is deployed", out)
+
     def test_a_failed_status_stops(self):
         code, out, _ = self.gate(([run("contracts")], [{"context": "ci/other", "state": "error"}]))
         self.assertEqual(code, 1)
