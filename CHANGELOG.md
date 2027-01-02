@@ -10,6 +10,18 @@ notes are under `releases/<version>.yaml`.
 
 ## 2027-01-02
 
+### oan-identitygovernance-ui 0.0.0-develop.24 (develop)
+
+- Merge pull request #31 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@6fcf5c3645c3)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-ui.md](releases/history/develop/oan-identitygovernance-ui.md)
+
+### oan-identitygovernance-ui 0.0.0-staging.21 (staging)
+
+- Merge pull request #31 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@6fcf5c3645c3)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-ui.md](releases/history/staging/oan-identitygovernance-ui.md)
+
+## 2027-01-02
+
 ### oan-identitygovernance-gateway 0.0.0-develop.38 (develop)
 
 - Merge pull request #71 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@e26095b54b89)

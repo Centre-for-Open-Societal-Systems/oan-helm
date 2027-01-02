@@ -2,6 +2,25 @@
 
 Newest first. Written by scripts/publish_channels.py. See docs/rollback.md before rolling back.
 
+## 0.0.0-staging.21
+
+<!-- source-commit: 6fcf5c3645c3b60cf9b979171982232691cd67d6 version: 0.0.0-staging.21 -->
+Published 2027-01-02. Archive SHA-256 `9e93b6972f2a77dbaae6b946b6540839afcd443515e90c2145ca3c10b1daa69e`.
+
+- Change: Merge pull request #31 from pavanns/ci/deploy-uat-from-main
+- Source: [Centre-for-Open-Societal-Systems/oan_identitygovernance_ui@6fcf5c3645c3](https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/commit/6fcf5c3645c3b60cf9b979171982232691cd67d6)
+- Changes since 0.0.0-staging.20: https://github.com/Centre-for-Open-Societal-Systems/oan_identitygovernance_ui/compare/6fcf5c3645c3b60cf9b979171982232691cd67d6...6fcf5c3645c3b60cf9b979171982232691cd67d6
+
+| Values path | Image |
+| --- | --- |
+| `ui.image` | `379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-identitygovernance-ui/identitygovernance-ui:0.0.0-staging.21` |
+
+Return to this version:
+
+```sh
+helm upgrade identitygovernance-ui https://raw.githubusercontent.com/Centre-for-Open-Societal-Systems/oan-helm/main/repository/staging/oan-identitygovernance-ui-0.0.0-staging.21.tgz -n identitygovernance --reset-values -f helm/environments/staging/oan-identitygovernance-ui.yaml --wait --timeout 15m
+```
+
 ## 0.0.0-staging.20
 
 <!-- source-commit: 6fcf5c3645c3b60cf9b979171982232691cd67d6 version: 0.0.0-staging.20 -->
