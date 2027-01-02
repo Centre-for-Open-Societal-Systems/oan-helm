@@ -8,6 +8,28 @@ notes are under `releases/<version>.yaml`.
 
 <!-- Releases are inserted below this line by scripts/release.py. -->
 
+## 2027-01-02
+
+### oan-identitygovernance-gateway 0.0.0-develop.38 (develop)
+
+- Merge pull request #71 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@e26095b54b89)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-gateway.md](releases/history/develop/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-develop.38 (develop)
+
+- Merge pull request #71 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@e26095b54b89)
+- Images and rollback: [releases/history/develop/oan-identitygovernance-service.md](releases/history/develop/oan-identitygovernance-service.md)
+
+### oan-identitygovernance-gateway 0.0.0-staging.28 (staging)
+
+- Merge pull request #72 from Centre-for-Open-Societal-Systems/develop (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@19b615df47d0)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-gateway.md](releases/history/staging/oan-identitygovernance-gateway.md)
+
+### oan-identitygovernance-service 0.0.0-staging.28 (staging)
+
+- Merge pull request #71 from pavanns/ci/deploy-uat-from-main (Centre-for-Open-Societal-Systems/oan_identitygovernance_service@e26095b54b89)
+- Images and rollback: [releases/history/staging/oan-identitygovernance-service.md](releases/history/staging/oan-identitygovernance-service.md)
+
 ## 2027-01-01
 
 ### openg2p-livestock-registry 1.0.8-develop.101 (develop)
